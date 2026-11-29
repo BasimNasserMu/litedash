@@ -323,7 +323,7 @@ private fun UnitsSettings(prefs: Preferences) {
 }
 
 /**
- * Inicio: el Diseño, acomodo (acomodar, plantillas y agregar widgets), el fondo de la primera página, la animación de
+ * Inicio: el Diseño, acomodo (acomodar, plantillas y agregar widgets), el fondo de la página que se ve, la animación de
  * entrada, tu nombre, el modo estacionado y hacerlo tu pantalla de inicio.
  */
 @Composable
@@ -337,10 +337,11 @@ private fun HomeSettings(d: Dependencies, revision: Int, onEdit: () -> Unit, onT
             Button(stringResource(R.string.add_widget), onAddTile)
         }
     }
-    // El mismo panel Fondo que al acomodar, de la primera página (la de siempre); las demás se eligen al acomodar.
+    // El mismo panel Fondo que al acomodar, de la página que se ve (con fondos por página, enseñar siempre la primera
+    // confundía: estando en la 2, su «Fondo propio» salía apagado).
     val pages = d.dashboard
-    SettingsCard(if (pages.pageCount > 1) stringResource(R.string.page_background_title, 1) else stringResource(R.string.wallpaper_title)) {
-        PageBackgroundSettings(d, page = 0)
+    SettingsCard(if (pages.pageCount > 1) stringResource(R.string.page_background_title, pages.page + 1) else stringResource(R.string.wallpaper_title)) {
+        PageBackgroundSettings(d)
     }
     // Sin título: el interruptor ya dice qué es.
     SettingsCard { IntroSettings(prefs) }

@@ -210,7 +210,7 @@ internal fun mapFocus(pages: DashboardState, board: Rect?, root: Size): Rect? {
 }
 
 /**
- * El fondo de la página [page] (de fábrica, la que se ve; Ajustes → Inicio usa la primera): una imagen (la de todas las
+ * El fondo de la página [page] (de fábrica, la que se ve; también en Ajustes → Inicio): una imagen (la de todas las
  * páginas o, con «Fondo propio de esta página», la suya) o el mapa (cómo te ves en él y el permiso de ubicación si falta).
  */
 @Composable
