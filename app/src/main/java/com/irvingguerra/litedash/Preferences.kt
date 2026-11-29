@@ -50,6 +50,7 @@ internal object PrefKeys {
     const val DESIGN_UNDO = "design_undo"
     const val DESIGN_WALLPAPER = "design_wallpaper"
     const val MY_DESIGNS = "my_designs"
+    const val TRIP_HISTORY = "trip_history"
     const val WELCOME_SEEN = "welcome_seen"
     const val WELCOME_STEP = "welcome_step"
     const val DONT_ASK_HOME = "dont_ask_home"
@@ -518,6 +519,9 @@ class Preferences(context: Context) {
 
     /** Los Diseños que guardaste ([MyDesign], en JSON); null = ninguno. */
     var myDesigns by string(PrefKeys.MY_DESIGNS)
+
+    /** Guardar cada viaje terminado (distancia y tiempo, sin lugares) para verlo en LiteDash Connect. */
+    var tripHistory by bool(PrefKeys.TRIP_HISTORY, true)
 
     var welcomeSeen by bool(PrefKeys.WELCOME_SEEN, false)
 

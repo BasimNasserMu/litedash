@@ -63,6 +63,9 @@ private const val GPS_FRESH_MS = 5_000L
  */
 internal const val TRIP_IDLE_MS = 3 * 3_600_000L
 
+/** Cada cuánto se anota en disco el viaje en curso. */
+private const val TRIP_KEEP_MS = 60_000L
+
 /** Más lento que esto (km/h) entre dos puntos es estar parado: ese rato no cuenta para el tiempo ni el promedio. */
 private const val MOVING_KMH = 3.0
 
@@ -124,6 +127,23 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
     /** El viaje tal como va (puede haber terminado: ver [current]). */
     internal var leg by mutableStateOf(TripLeg())
         private set
+
+    /** Los viajes guardados; al tocarlo por primera vez, lo que quedó en curso la vez pasada pasa al historial. */
+    internal val past by lazy { TripHistory(context).also { it.closeLeftOpen() } }
+
+    /** ¿Se guardan los viajes? (Ajustes → Celular; lo pone la app y se pregunta en cada viaje). */
+    internal var keepsHistory: () -> Boolean = { false }
+
+    private fun history() = past.takeIf { keepsHistory() }
+
+    /** Reloj de arranque de la última vez que se anotó el viaje en curso (para no escribir en cada punto del GPS). */
+    private var keptAt = 0L
+
+    /** [done] ya terminó (pasó mucho sin avanzar, o se puso en cero): si cuenta como viaje, al historial. */
+    private fun close(done: TripLeg) {
+        val trip = done.finished(SystemClock.elapsedRealtime(), System.currentTimeMillis()) ?: return
+        history()?.add(trip)
+    }
 
     /** El viaje a la hora [now] (reloj de arranque): vacío si ya terminó por llevar mucho sin avanzar. */
     internal fun current(now: Long = SystemClock.elapsedRealtime()) = leg.takeUnless { it.over(now) } ?: TripLeg()
@@ -235,6 +255,7 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
     }
 
     fun reset() {
+        close(leg)
         leg = TripLeg()
         last = null
     }
@@ -280,8 +301,15 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
         if ((speedKmh ?: 0f) > 3f) heading(l)?.let { bearing = it }
         // Solo puntos buenos y en movimiento: parado, el GPS "camina" solo unos metros.
         if (l.accuracy <= 30f && (speedKmh ?: 0f) > 3f) {
+            // El de antes ya había terminado (horas sin avanzar): este punto empieza otro y aquel se guarda.
+            if (leg.over(now)) close(leg)
             leg = leg.moved(now, last?.distanceTo(l)?.toDouble() ?: 0.0)
             last = l
+            // El que va en curso se anota cada minuto: si la pantalla se apaga con el auto, no se pierde.
+            if (now - keptAt >= TRIP_KEEP_MS) {
+                keptAt = now
+                leg.finished(now, System.currentTimeMillis())?.let { history()?.keepOpen(it) }
+            }
         }
     }
 }

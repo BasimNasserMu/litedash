@@ -42,6 +42,7 @@ import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.Radius
+import com.irvingguerra.litedash.core.ui.SwitchRow
 import com.irvingguerra.litedash.core.ui.Typography
 import com.irvingguerra.litedash.core.vehicle.LOCAL_NETWORK_PERMISSION
 import com.irvingguerra.litedash.feature.link.Pairing
@@ -88,6 +89,10 @@ internal fun PhoneSettings(d: Dependencies) {
             // Con red y el código aún sin hacer (un instante al abrir).
             else -> StatusTitle(Mark.INFO, stringResource(R.string.phone_waiting))
         }
+    }
+    // El historial de viajes es para verlo en el celular: solo tiene caso con uno vinculado.
+    if (link.paired) SettingsCard {
+        SwitchRow(stringResource(R.string.trip_history), d.prefs.tripHistory, { d.prefs.tripHistory = it }, stringResource(R.string.trip_history_help))
     }
 }
 

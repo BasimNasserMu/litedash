@@ -180,6 +180,8 @@
     <string name="design_delete_message">It is removed from your Designs. Your current home screen does not change.</string>
     <string name="page_wallpaper_own">This page\'s own wallpaper</string>
     <string name="page_wallpaper_own_help">When off, this page uses the wallpaper of all pages.</string>
+    <string name="trip_history">Save my trips</string>
+    <string name="trip_history_help">The distance and time of each trip, never where you went. You see them in LiteDash Connect.</string>
     <string name="add">Add</string>
     <string name="add_tile">Add to home</string>
     <string name="add_widget">Add widget</string>

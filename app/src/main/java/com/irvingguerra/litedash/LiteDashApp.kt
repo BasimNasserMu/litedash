@@ -51,6 +51,7 @@ class LiteDashApp : Application() {
             wirePhoneCar(link, d.prefs, d.cars, edit, carName)
             wirePhoneState(link) { dependencies }
             wirePhoneReport(link, this) { dependencies }
+            wirePhoneHistory(link) { dependencies }
             // Si ya hay una ventana a la vista (lo normal: lo crea onResume), el enlace lo sabe desde el principio.
             if (MainActivity.anyVisible) link.visible(true)
         }
@@ -97,7 +98,7 @@ class LiteDashApp : Application() {
             cars = cars,
             updates = appUpdates(this),
             weather = WeatherRepository(this, prefs),
-            trip = TripRepository(this, bus),
+            trip = TripRepository(this, bus).apply { keepsHistory = { prefs.tripHistory } },
             reminders = ReminderRepository(this),
             wheel = WheelKeys(this, prefs),
             stats = Stats(this) { prefs.stats },

@@ -156,6 +156,12 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /** El celular pide el diagnóstico de la pantalla (`report`, §5h) con el id de su reporte; en el hilo principal. */
     var onReport: ((String) -> Unit)? = null
 
+    /**
+     * El celular pide el historial del auto (`history`, §5i) desde la hora de pared que dice (ms; 0 = todo); en el hilo
+     * principal. Se contesta con [sendHistory].
+     */
+    var onHistory: ((Long) -> Unit)? = null
+
     /** El paquete que la pantalla le pidió al celular (id, kind y cuántos bytes mide); lo demás se rechaza sin escribirlo. */
     private class Expected(val id: String, val kind: String, val bytes: Long)
     @Volatile private var expected: Expected? = null
@@ -224,6 +230,11 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /** El estado de tu auto (§5g), si el celular lo pidió; [state] trae todo menos `t`. */
     fun sendState(state: JSONObject) {
         session?.takeIf { it.state }?.let { send(it, state.put("t", "state")) }
+    }
+
+    /** El historial del auto (§5i) que pidió el celular; [history] trae todo menos `t`. */
+    fun sendHistory(history: JSONObject) {
+        session?.let { send(it, history.put("t", "history")) }
     }
 
     /** El diagnóstico de la pantalla para el reporte [id] del celular (§5h). */
@@ -1114,6 +1125,10 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                         main.post { if (attempt === this) onSetCar?.invoke(edit) }
                     }
                     "pkg" -> receive(message)
+                    "history" -> {
+                        val since = message.optLong("since").coerceAtLeast(0)
+                        main.post { if (attempt === this) onHistory?.invoke(since) }
+                    }
                     "report" -> {
                         val id = message.optString("id")
                         if (REPORT_ID.matches(id)) main.post { if (attempt === this) onReport?.invoke(id) }
@@ -1219,7 +1234,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         private const val CAP_CAR = "car"
         private const val CAP_STATE = "state"
         /** Lo que entiende esta pantalla (§5, §5b, §5e–§5h). */
-        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report")
+        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history")
         /** El id de un reporte del celular: 32 hex. */
         private val REPORT_ID = Regex("[0-9a-f]{32}")
         /** El diagnóstico que se le pasa al celular para su reporte. */

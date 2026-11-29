@@ -181,6 +181,8 @@
     <string name="design_delete_message">Se quita de tus Diseños. Tu inicio de ahora no cambia.</string>
     <string name="page_wallpaper_own">Fondo propio de esta página</string>
     <string name="page_wallpaper_own_help">Apagado, esta página usa el fondo de todas.</string>
+    <string name="trip_history">Guardar mis viajes</string>
+    <string name="trip_history_help">La distancia y el tiempo de cada viaje, nunca por dónde fuiste. Se ven en LiteDash Connect.</string>
     <string name="add">Agregar</string>
     <string name="add_tile">Agregar al inicio</string>
     <string name="add_widget">Agregar widget</string>
