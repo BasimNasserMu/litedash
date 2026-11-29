@@ -148,7 +148,7 @@
     <string name="design_change">Módosítás</string>
     <string name="design_apply">Alkalmaz</string>
     <string name="design_apply_title">Alkalmazod a(z) %1$s stílust?</string>
-    <string name="design_apply_message">Megváltoztatja ennek az oldalnak az elrendezését, az egész alkalmazásban pedig a hátteret, a témát, a színeket és a térképet. Visszavonhatod.</string>
+    <string name="design_apply_message">Megváltoztatja ennek az oldalnak az elrendezését és háttérképét, az egész alkalmazásban pedig a témát, a színeket és a térképet. Visszavonhatod.</string>
     <string name="design_undo">Visszavonás</string>
     <string name="design_customize">Testreszabás</string>
     <string name="design_this_page">Erre az oldalra vonatkozik; a többi oldalad nem változik.</string>
@@ -481,7 +481,7 @@
     <string name="tab_sensors">Érzékelők</string>
     <string name="obd_no_readiness">Az autód nem jelenti a vizsgamonitorokat.</string>
     <string name="wallpaper_title">Háttérkép</string>
-    <string name="wallpaper_help">Egy LiteDash háttérkép (koppintásra letöltődik) vagy a saját fotód: ugyanaz minden képes oldalon. Ha nincs, a téma háttere.</string>
+    <string name="wallpaper_help">Egy LiteDash háttérkép (koppintásra letöltődik) vagy a saját fotód minden olyan oldalra, amelynek nincs saját háttérképe. Ha nincs, a téma háttere.</string>
     <string name="wallpaper_included">LiteDash hátterek</string>
     <string name="wallpaper_photos">Fotók</string>
     <string name="wallpaper_colors">Színek</string>

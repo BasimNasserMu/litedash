@@ -148,7 +148,7 @@
     <string name="design_change">Değiştir</string>
     <string name="design_apply">Uygula</string>
     <string name="design_apply_title">%1$s tasarımı uygulansın mı?</string>
-    <string name="design_apply_message">Bu sayfanın düzenini ve uygulamanın tamamında duvar kâğıdını, temayı, renkleri ve haritayı değiştirir. Geri alabilirsiniz.</string>
+    <string name="design_apply_message">Bu sayfanın düzenini ve duvar kağıdını, uygulamanın tamamında da temayı, renkleri ve haritayı değiştirir. Geri alabilirsiniz.</string>
     <string name="design_undo">Geri al</string>
     <string name="design_customize">Özelleştir</string>
     <string name="design_this_page">Bu sayfaya uygulanır; diğer sayfalarınız aynı kalır.</string>
@@ -481,7 +481,7 @@
     <string name="tab_sensors">Sensörler</string>
     <string name="obd_no_readiness">Arabanız muayene monitörlerini bildirmiyor.</string>
     <string name="wallpaper_title">Duvar kağıdı</string>
-    <string name="wallpaper_help">Bir LiteDash duvar kağıdı (dokununca indirilir) veya kendi fotoğrafınız: görselli tüm sayfalarda aynı. Yoksa tema arka planı.</string>
+    <string name="wallpaper_help">Bir LiteDash duvar kağıdı (dokununca indirilir) veya kendi fotoğrafınız; kendine özel duvar kağıdı olmayan tüm sayfalar için. Yoksa tema arka planı.</string>
     <string name="wallpaper_included">LiteDash duvar kağıtları</string>
     <string name="wallpaper_photos">Fotoğraflar</string>
     <string name="wallpaper_colors">Renkler</string>

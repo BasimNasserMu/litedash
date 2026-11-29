@@ -12,10 +12,11 @@ import org.json.JSONObject
 
 /**
  * Un Diseño tuyo: su [name], lo de toda la app ([look]), la página como estaba ([page]: su acomodo en la cuadrícula de
- * cuando se guardó, su fondo de página y su plantilla) y si lleva foto ([image]: una copia del fondo de entonces,
- * [designThumb]).
+ * cuando se guardó, su fondo de página y su plantilla), si lleva foto ([image]: una copia del fondo de entonces,
+ * [designThumb]) y [wallpaper]: el fondo de LiteDash que era, solo si lo había puesto un Diseño (entonces, al aplicarlo,
+ * sigue cambiando por su pareja de día o de noche con el tema; una foto o un fondo que elegiste a mano se queda fijo).
  */
-internal data class MyDesign(val id: String, val name: String, val look: DesignLook, val page: PageSnapshot, val image: Boolean) {
+internal data class MyDesign(val id: String, val name: String, val look: DesignLook, val page: PageSnapshot, val image: Boolean, val wallpaper: String? = null) {
     /** ¿Sigue todo como en este Diseño? El color del auto no cuenta con un modelo del catálogo ([ownCar]): ese no se toca. */
     fun matches(now: DesignLook, ownCar: Boolean) = now == over(now, ownCar)
 
@@ -28,6 +29,7 @@ internal data class MyDesign(val id: String, val name: String, val look: DesignL
         putLook(look)
         putPage(page)
         put("image", image)
+        putOpt("wallpaperId", wallpaper)
     }
 
     companion object {
@@ -47,7 +49,7 @@ internal data class MyDesign(val id: String, val name: String, val look: DesignL
             return (0 until array.length()).mapNotNull { i ->
                 try {
                     val o = array.getJSONObject(i)
-                    MyDesign(o.getString("id"), o.getString("name"), o.look() ?: return@mapNotNull null, o.page() ?: return@mapNotNull null, o.optBoolean("image"))
+                    MyDesign(o.getString("id"), o.getString("name"), o.look() ?: return@mapNotNull null, o.page() ?: return@mapNotNull null, o.optBoolean("image"), o.optStringOrNull("wallpaperId"))
                 } catch (e: JSONException) {
                     null
                 }
@@ -83,7 +85,8 @@ internal fun saveMyDesign(d: Dependencies, context: Context, scope: CoroutineSco
     val id = MyDesign.PREFIX + System.currentTimeMillis().toString(36)
     scope.launch {
         val image = keepDesignImage(context, id, page.image) ?: return@launch
-        prefs.myDesigns = MyDesign.encode(prefs.mine + MyDesign(id, name, look, page.copy(page = 0, image = null), image))
+        val wallpaper = if (image) designWallpaperOf(context, page.image) else null
+        prefs.myDesigns = MyDesign.encode(prefs.mine + MyDesign(id, name, look, page.copy(page = 0, image = null), image, wallpaper))
         prefs.design = id
     }
 }
@@ -109,7 +112,7 @@ internal fun applyMyDesign(d: Dependencies, context: Context, scope: CoroutineSc
     val page = before.page
     val key = newPageKey()
     scope.launch {
-        putDesignImage(context, key, mine.id.takeIf { mine.image })
+        putDesignImage(context, key, mine.id.takeIf { mine.image }, mine.wallpaper)
         if (turn == designTurn) d.dashboard.setImage(page, key)
     }
 }

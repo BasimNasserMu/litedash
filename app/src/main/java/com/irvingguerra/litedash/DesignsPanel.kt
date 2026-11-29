@@ -80,15 +80,30 @@ fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
     val alerts = LocalAlerts.current
     val res = LocalResources.current
     val mine = prefs.mine
-    // Lo que se está escribiendo: el nombre de uno nuevo ([NEW]) o el de uno tuyo (su id); null = nada.
+    // Lo que se está nombrando: uno nuevo ([NEW]) o uno tuyo (su id); null = nada. El campo empieza vacío y enseña el
+    // nombre que quedaría ([proposed]: el propuesto, o el que ya tiene); guardar sin escribir deja ese.
     var naming by remember { mutableStateOf<String?>(null) }
     var typed by remember { mutableStateOf("") }
-    fun named(id: String) {
-        val name = designName(typed)
-        if (name != null) if (id == NEW) saveMyDesign(d, context, scope, name) else renameMyDesign(prefs, id, name)
+    var proposed by remember { mutableStateOf("") }
+    fun name(id: String, hint: String) {
+        typed = ""
+        proposed = hint
+        naming = id
+    }
+    fun named() {
+        val id = naming ?: return
+        val name = designName(typed) ?: proposed
+        if (id == NEW) saveMyDesign(d, context, scope, name) else renameMyDesign(prefs, id, name)
         naming = null
     }
     PanelScaffold(stringResource(R.string.designs), close) {
+        // El nombre se escribe ARRIBA de todo: ahí el teclado nunca lo tapa (en Android 6 no se sabe cuánto mide, y de
+        // pie tapaba el campo dentro de la tarjeta).
+        if (naming != null) Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            TextInput(typed, { typed = it.take(MY_DESIGN_NAME_MAX) }, proposed, Modifier.weight(1f).then(focusedAtOnce()), compact = true, onDone = ::named)
+            Button(stringResource(R.string.cancel), { naming = null })
+            Button(stringResource(R.string.design_save), ::named, primary = true)
+        }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Label(stringResource(R.string.designs_help), Typography.body, c.textMuted)
             BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -124,11 +139,7 @@ fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
                         val applied = own.id == prefs.design
                         MyDesignCard(
                             own, grid, d.dashboard, applied, changed = applied && !own.matches(prefs.look, ownCar), Modifier.width(width),
-                            typed = typed.takeIf { naming == own.id }, onType = { typed = it.take(MY_DESIGN_NAME_MAX) }, onNamed = { named(own.id) },
-                            onRename = {
-                                typed = own.name
-                                naming = own.id
-                            },
+                            onRename = { name(own.id, own.name) },
                             onDelete = {
                                 alerts.ask(
                                     Alert(
@@ -149,13 +160,7 @@ fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
                             )
                         }
                     }
-                    SaveMineCard(
-                        grid, Modifier.width(width), typed = typed.takeIf { naming == NEW }, onType = { typed = it.take(MY_DESIGN_NAME_MAX) },
-                        onNamed = { named(NEW) }, onCancel = { naming = null },
-                    ) {
-                        typed = res.getString(R.string.design_mine_name, mine.size + 1)
-                        naming = NEW
-                    }
+                    SaveMineCard(grid, Modifier.width(width)) { name(NEW, res.getString(R.string.design_mine_name, mine.size + 1)) }
                 }
                 }
             }
@@ -231,7 +236,7 @@ private const val NEW = "new"
 
 /**
  * La tarjeta de un Diseño tuyo: su miniatura, su nombre (con la palomita si es el puesto) y, a la derecha, cambiarle el
- * nombre y eliminarlo. Con [typed] (se le está cambiando el nombre), el campo en vez del renglón.
+ * nombre y eliminarlo.
  */
 @Composable
 private fun MyDesignCard(
@@ -241,9 +246,6 @@ private fun MyDesignCard(
     applied: Boolean,
     changed: Boolean,
     modifier: Modifier,
-    typed: String?,
-    onType: (String) -> Unit,
-    onNamed: () -> Unit,
     onRename: () -> Unit,
     onDelete: () -> Unit,
     apply: () -> Unit,
@@ -253,10 +255,7 @@ private fun MyDesignCard(
     Card(modifier.border(if (applied) 3.dp else 0.dp, if (applied) c.accent else Color.Transparent, shape), onClick = apply) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MyDesignThumbnail(mine, grid, dashboard)
-            if (typed != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextInput(typed, onType, stringResource(R.string.name), Modifier.weight(1f).then(focusedAtOnce()), compact = true, onDone = onNamed)
-                IconButton(Icons.done, onNamed, size = NAME_BUTTON, color = c.accent)
-            } else Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Label(mine.name, Typography.subtitle, maxLines = 1, modifier = Modifier.weight(1f))
                 if (applied) Icon(Icons.done, c.accent, 22.dp)
                 IconButton(Icons.edit, onRename, size = NAME_BUTTON, color = c.textMuted)
@@ -275,33 +274,21 @@ private fun focusedAtOnce(): Modifier {
     return Modifier.focusRequester(focus)
 }
 
-/** Los botones junto al nombre de un Diseño tuyo (lápiz, bote y la palomita de «listo»). */
+/** Los botones junto al nombre de un Diseño tuyo (lápiz y bote). */
 private val NAME_BUTTON = 44.dp
 
-/**
- * La última tarjeta de «Tuyos»: guarda tu inicio de ahora como un Diseño. Un toque pide su nombre ([typed]) ahí mismo,
- * con «Guardar» y «Cancelar».
- */
+/** La última tarjeta de «Tuyos»: guarda tu inicio de ahora como un Diseño (un toque pide su nombre, arriba). */
 @Composable
-private fun SaveMineCard(grid: Grid, modifier: Modifier, typed: String?, onType: (String) -> Unit, onNamed: () -> Unit, onCancel: () -> Unit, start: () -> Unit) {
+private fun SaveMineCard(grid: Grid, modifier: Modifier, start: () -> Unit) {
     val c = LocalColors.current
-    Card(modifier, onClick = if (typed == null) start else null) {
+    Card(modifier, onClick = start) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (typed == null) {
-                Box(
-                    Modifier.fillMaxWidth().aspectRatio(grid.columns.toFloat() / grid.rows).clip(RoundedCornerShape(Radius.inner)).border(1.dp, c.line, RoundedCornerShape(Radius.inner)),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Icons.plus, c.textMuted, 40.dp) }
-                Label(stringResource(R.string.design_save_mine), Typography.subtitle, maxLines = 1)
-                Label(stringResource(R.string.design_save_mine_help), Typography.small, c.textMuted, maxLines = 3)
-            } else {
-                Label(stringResource(R.string.design_save_mine), Typography.subtitle, maxLines = 1)
-                TextInput(typed, onType, stringResource(R.string.name), Modifier.fillMaxWidth().then(focusedAtOnce()), compact = true, onDone = onNamed)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(stringResource(R.string.cancel), onCancel, Modifier.weight(1f))
-                    Button(stringResource(R.string.design_save), onNamed, Modifier.weight(1f), primary = true, enabled = designName(typed) != null)
-                }
-            }
+            Box(
+                Modifier.fillMaxWidth().aspectRatio(grid.columns.toFloat() / grid.rows).clip(RoundedCornerShape(Radius.inner)).border(1.dp, c.line, RoundedCornerShape(Radius.inner)),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.plus, c.textMuted, 40.dp) }
+            Label(stringResource(R.string.design_save_mine), Typography.subtitle, maxLines = 1)
+            Label(stringResource(R.string.design_save_mine_help), Typography.small, c.textMuted, maxLines = 3)
         }
     }
 }

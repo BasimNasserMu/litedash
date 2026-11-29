@@ -15,7 +15,8 @@ import org.junit.Test
 class MyDesignsTest {
     private val look = DesignLook(ThemeMode.LIGHT, 0xFF30D158.toInt(), null, CardStyle.GLASS, 0.8f, "palette=custom;color=1a1d22", BarStyle.FULL, 0xFF123456.toInt())
     private val page = PageSnapshot(0, Grid(20, 10), "clock-1 clock 0 0 4 2", PageBackground.MAP, Template.DESIGN_ROUTE)
-    private val first = MyDesign("my-a", "Diario", look, page, image = true)
+    // Con el fondo de LiteDash que le había puesto un Diseño (así sigue al tema); el segundo, sin él.
+    private val first = MyDesign("my-a", "Diario", look, page, image = true, wallpaper = "cristal-aurora-hd")
     private val second = MyDesign("my-b", "Viaje \"largo\"", look.copy(theme = ThemeMode.SUN, accent = null), page.copy(template = null, background = PageBackground.WALLPAPER), image = false)
 
     @Test

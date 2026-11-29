@@ -148,7 +148,7 @@
     <string name="design_change">Změnit</string>
     <string name="design_apply">Použít</string>
     <string name="design_apply_title">Použít styl %1$s?</string>
-    <string name="design_apply_message">Změní rozložení této stránky a v celé aplikaci tapetu, motiv, barvy a mapu. Můžeš to vrátit zpět.</string>
+    <string name="design_apply_message">Změní rozložení a tapetu této stránky a v celé aplikaci motiv, barvy a mapu. Můžeš to vrátit zpět.</string>
     <string name="design_undo">Zpět</string>
     <string name="design_customize">Upravit</string>
     <string name="design_this_page">Platí pro tuto stránku; ostatní stránky se nezmění.</string>
@@ -491,7 +491,7 @@
     <string name="tab_sensors">Senzory</string>
     <string name="obd_no_readiness">Tvoje auto nehlásí monitory pro STK.</string>
     <string name="wallpaper_title">Tapeta</string>
-    <string name="wallpaper_help">Tapeta LiteDash (stáhne se po klepnutí) nebo tvoje fotka: stejná na všech stránkách s obrázkem. Bez ní pozadí motivu.</string>
+    <string name="wallpaper_help">Tapeta LiteDash (stáhne se po klepnutí) nebo tvoje fotka pro všechny stránky bez vlastní tapety. Bez ní pozadí motivu.</string>
     <string name="wallpaper_included">Tapety LiteDash</string>
     <string name="wallpaper_photos">Fotky</string>
     <string name="wallpaper_colors">Barvy</string>

@@ -148,7 +148,7 @@
     <string name="design_change">Αλλαγή</string>
     <string name="design_apply">Εφαρμογή</string>
     <string name="design_apply_title">Εφαρμογή του στυλ %1$s;</string>
-    <string name="design_apply_message">Αλλάζει τη διάταξη αυτής της σελίδας και, σε όλη την εφαρμογή, το φόντο, το θέμα, τα χρώματα και τον χάρτη. Μπορείτε να το αναιρέσετε.</string>
+    <string name="design_apply_message">Αλλάζει τη διάταξη και την ταπετσαρία αυτής της σελίδας και, σε όλη την εφαρμογή, το θέμα, τα χρώματα και τον χάρτη. Μπορείτε να το αναιρέσετε.</string>
     <string name="design_undo">Αναίρεση</string>
     <string name="design_customize">Προσαρμογή</string>
     <string name="design_this_page">Ισχύει για αυτή τη σελίδα· οι άλλες σελίδες σας μένουν ως έχουν.</string>
@@ -481,7 +481,7 @@
     <string name="tab_sensors">Αισθητήρες</string>
     <string name="obd_no_readiness">Το αυτοκίνητό σας δεν αναφέρει τα monitor ελέγχου.</string>
     <string name="wallpaper_title">Ταπετσαρία</string>
-    <string name="wallpaper_help">Μια ταπετσαρία LiteDash (γίνεται λήψη όταν την πατήσετε) ή μια δική σας φωτογραφία: η ίδια σε κάθε σελίδα με εικόνα. Χωρίς αυτήν, το φόντο του θέματος.</string>
+    <string name="wallpaper_help">Μια ταπετσαρία LiteDash (γίνεται λήψη όταν την πατήσετε) ή μια δική σας φωτογραφία, για κάθε σελίδα χωρίς δική της ταπετσαρία. Χωρίς αυτήν, το φόντο του θέματος.</string>
     <string name="wallpaper_included">Ταπετσαρίες LiteDash</string>
     <string name="wallpaper_photos">Φωτογραφίες</string>
     <string name="wallpaper_colors">Χρώματα</string>

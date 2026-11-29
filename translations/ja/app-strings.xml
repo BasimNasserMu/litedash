@@ -148,7 +148,7 @@
     <string name="design_change">変更</string>
     <string name="design_apply">適用</string>
     <string name="design_apply_title">デザイン「%1$s」を適用しますか？</string>
-    <string name="design_apply_message">このページの配置と、アプリ全体の壁紙・テーマ・色・地図が変わります。元に戻せます。</string>
+    <string name="design_apply_message">このページの配置と壁紙、アプリ全体のテーマ・色・地図が変わります。元に戻せます。</string>
     <string name="design_undo">元に戻す</string>
     <string name="design_customize">カスタマイズ</string>
     <string name="design_this_page">このページに適用されます。ほかのページは変わりません。</string>
@@ -476,7 +476,7 @@
     <string name="tab_sensors">センサー</string>
     <string name="obd_no_readiness">この車は検査用モニターを報告しません。</string>
     <string name="wallpaper_title">壁紙</string>
-    <string name="wallpaper_help">LiteDash の壁紙（タップでダウンロード）または自分の写真。画像のあるすべてのページで共通です。未設定の場合はテーマの背景です。</string>
+    <string name="wallpaper_help">LiteDash の壁紙（タップでダウンロード）または自分の写真。専用の壁紙がないすべてのページで使われます。未設定の場合はテーマの背景です。</string>
     <string name="wallpaper_included">LiteDash の壁紙</string>
     <string name="wallpaper_photos">写真</string>
     <string name="wallpaper_colors">カラー</string>

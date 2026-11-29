@@ -148,7 +148,7 @@
     <string name="design_change">बदलें</string>
     <string name="design_apply">लागू करें</string>
     <string name="design_apply_title">%1$s डिज़ाइन लागू करें?</string>
-    <string name="design_apply_message">इस पेज का लेआउट बदलता है और पूरे ऐप में वॉलपेपर, थीम, रंग और मैप। आप इसे पहले जैसा कर सकते हैं।</string>
+    <string name="design_apply_message">इस पेज का लेआउट और वॉलपेपर बदलता है और पूरे ऐप में थीम, रंग और मैप। आप इसे पहले जैसा कर सकते हैं।</string>
     <string name="design_undo">पहले जैसा करें</string>
     <string name="design_customize">कस्टमाइज़ करें</string>
     <string name="design_this_page">सिर्फ़ इस पेज पर लागू होता है; आपके बाकी पेज वैसे ही रहेंगे।</string>
@@ -478,7 +478,7 @@
     <string name="tab_sensors">सेंसर</string>
     <string name="obd_no_readiness">आपकी कार जाँच के मॉनिटर नहीं बताती।</string>
     <string name="wallpaper_title">वॉलपेपर</string>
-    <string name="wallpaper_help">LiteDash वॉलपेपर (टैप करने पर डाउनलोड) या आपकी फ़ोटो: इमेज वाले हर पेज पर एक जैसा। न हो तो थीम का बैकग्राउंड।</string>
+    <string name="wallpaper_help">LiteDash वॉलपेपर (टैप करने पर डाउनलोड) या आपकी फ़ोटो, उन सभी पेजों के लिए जिनका अपना वॉलपेपर नहीं है। न हो तो थीम का बैकग्राउंड।</string>
     <string name="wallpaper_included">LiteDash वॉलपेपर</string>
     <string name="wallpaper_photos">फ़ोटो</string>
     <string name="wallpaper_colors">रंग</string>

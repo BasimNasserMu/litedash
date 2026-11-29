@@ -148,7 +148,7 @@
     <string name="design_change">Ändern</string>
     <string name="design_apply">Anwenden</string>
     <string name="design_apply_title">Stil %1$s anwenden?</string>
-    <string name="design_apply_message">Ändert das Layout dieser Seite und in der ganzen App Hintergrund, Design, Farben und Karte. Du kannst es rückgängig machen.</string>
+    <string name="design_apply_message">Ändert Layout und Hintergrund dieser Seite und in der ganzen App Design, Farben und Karte. Du kannst es rückgängig machen.</string>
     <string name="design_undo">Rückgängig</string>
     <string name="design_customize">Anpassen</string>
     <string name="design_this_page">Gilt für diese Seite; deine anderen Seiten bleiben, wie sie sind.</string>
@@ -481,7 +481,7 @@
     <string name="tab_sensors">Sensoren</string>
     <string name="obd_no_readiness">Dein Auto meldet die Prüfmonitore nicht.</string>
     <string name="wallpaper_title">Hintergrund</string>
-    <string name="wallpaper_help">Ein LiteDash-Hintergrund (wird beim Antippen geladen) oder ein eigenes Foto: dasselbe auf jeder Seite mit Bild. Ohne: der Hintergrund des Designs.</string>
+    <string name="wallpaper_help">Ein LiteDash-Hintergrund (wird beim Antippen geladen) oder ein eigenes Foto für jede Seite ohne eigenen Hintergrund. Ohne: der Hintergrund des Designs.</string>
     <string name="wallpaper_included">LiteDash-Hintergründe</string>
     <string name="wallpaper_photos">Fotos</string>
     <string name="wallpaper_colors">Farben</string>

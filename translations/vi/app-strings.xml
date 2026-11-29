@@ -148,7 +148,7 @@
     <string name="design_change">Đổi</string>
     <string name="design_apply">Áp dụng</string>
     <string name="design_apply_title">Áp dụng phong cách %1$s?</string>
-    <string name="design_apply_message">Thay đổi bố cục của trang này và, trong toàn bộ ứng dụng, hình nền, giao diện, màu sắc và bản đồ. Bạn có thể hoàn tác.</string>
+    <string name="design_apply_message">Thay đổi bố cục và hình nền của trang này và, trong toàn bộ ứng dụng, giao diện, màu sắc và bản đồ. Bạn có thể hoàn tác.</string>
     <string name="design_undo">Hoàn tác</string>
     <string name="design_customize">Tùy chỉnh</string>
     <string name="design_this_page">Áp dụng cho trang này; các trang khác vẫn giữ nguyên.</string>
@@ -476,7 +476,7 @@
     <string name="tab_sensors">Cảm biến</string>
     <string name="obd_no_readiness">Xe của bạn không báo các bộ giám sát kiểm định.</string>
     <string name="wallpaper_title">Hình nền</string>
-    <string name="wallpaper_help">Hình nền LiteDash (tải khi bạn nhấn) hoặc ảnh của bạn: giống nhau trên mọi trang có hình ảnh. Nếu không có, dùng nền của giao diện.</string>
+    <string name="wallpaper_help">Hình nền LiteDash (tải khi bạn nhấn) hoặc ảnh của bạn, cho mọi trang không có hình nền riêng. Nếu không có, dùng nền của giao diện.</string>
     <string name="wallpaper_included">Hình nền LiteDash</string>
     <string name="wallpaper_photos">Ảnh</string>
     <string name="wallpaper_colors">Màu sắc</string>

@@ -148,7 +148,7 @@
     <string name="design_change">Zmień</string>
     <string name="design_apply">Zastosuj</string>
     <string name="design_apply_title">Zastosować styl %1$s?</string>
-    <string name="design_apply_message">Zmienia układ tej strony, a w całej aplikacji tapetę, motyw, kolory i mapę. Możesz to cofnąć.</string>
+    <string name="design_apply_message">Zmienia układ i tapetę tej strony, a w całej aplikacji motyw, kolory i mapę. Możesz to cofnąć.</string>
     <string name="design_undo">Cofnij</string>
     <string name="design_customize">Dostosuj</string>
     <string name="design_this_page">Dotyczy tej strony; pozostałe strony się nie zmienią.</string>
@@ -491,7 +491,7 @@
     <string name="tab_sensors">Czujniki</string>
     <string name="obd_no_readiness">Twoje auto nie zgłasza monitorów przeglądu.</string>
     <string name="wallpaper_title">Tapeta</string>
-    <string name="wallpaper_help">Tapeta LiteDash (pobierana po dotknięciu) lub Twoje zdjęcie: to samo na każdej stronie z obrazem. Bez niej tło motywu.</string>
+    <string name="wallpaper_help">Tapeta LiteDash (pobierana po dotknięciu) lub Twoje zdjęcie dla każdej strony bez własnej tapety. Bez niej tło motywu.</string>
     <string name="wallpaper_included">Tapety LiteDash</string>
     <string name="wallpaper_photos">Zdjęcia</string>
     <string name="wallpaper_colors">Kolory</string>

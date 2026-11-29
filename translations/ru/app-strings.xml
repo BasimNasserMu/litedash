@@ -148,7 +148,7 @@
     <string name="design_change">Сменить</string>
     <string name="design_apply">Применить</string>
     <string name="design_apply_title">Применить стиль %1$s?</string>
-    <string name="design_apply_message">Меняет раскладку этой страницы и во всём приложении — обои, тему, цвета и карту. Это можно отменить.</string>
+    <string name="design_apply_message">Меняет раскладку и обои этой страницы, а во всём приложении — тему, цвета и карту. Это можно отменить.</string>
     <string name="design_undo">Отменить</string>
     <string name="design_customize">Настроить</string>
     <string name="design_this_page">Применяется к этой странице; другие страницы не меняются.</string>
@@ -491,7 +491,7 @@
     <string name="tab_sensors">Датчики</string>
     <string name="obd_no_readiness">Твоя машина не сообщает мониторы техосмотра.</string>
     <string name="wallpaper_title">Обои</string>
-    <string name="wallpaper_help">Обои LiteDash (скачиваются при нажатии) или твоё фото: одно и то же на всех страницах с изображением. Без них — фон темы.</string>
+    <string name="wallpaper_help">Обои LiteDash (скачиваются при нажатии) или твоё фото, для всех страниц без своих обоев. Без них — фон темы.</string>
     <string name="wallpaper_included">Обои LiteDash</string>
     <string name="wallpaper_photos">Фото</string>
     <string name="wallpaper_colors">Цвета</string>

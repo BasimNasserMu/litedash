@@ -148,7 +148,7 @@
     <string name="design_change">Wijzigen</string>
     <string name="design_apply">Toepassen</string>
     <string name="design_apply_title">Stijl %1$s toepassen?</string>
-    <string name="design_apply_message">Verandert de indeling van deze pagina en, in de hele app, de achtergrond, het thema, de kleuren en de kaart. Je kunt het ongedaan maken.</string>
+    <string name="design_apply_message">Verandert de indeling en achtergrond van deze pagina en, in de hele app, het thema, de kleuren en de kaart. Je kunt het ongedaan maken.</string>
     <string name="design_undo">Ongedaan maken</string>
     <string name="design_customize">Aanpassen</string>
     <string name="design_this_page">Geldt voor deze pagina; je andere pagina\'s blijven zoals ze zijn.</string>
@@ -481,7 +481,7 @@
     <string name="tab_sensors">Sensoren</string>
     <string name="obd_no_readiness">Je auto meldt de keuringsmonitors niet.</string>
     <string name="wallpaper_title">Achtergrond</string>
-    <string name="wallpaper_help">Een LiteDash-achtergrond (gedownload als je erop tikt) of een eigen foto: dezelfde op elke pagina met een afbeelding. Zonder, de achtergrond van het thema.</string>
+    <string name="wallpaper_help">Een LiteDash-achtergrond (gedownload als je erop tikt) of een eigen foto, voor elke pagina zonder eigen achtergrond. Zonder, de achtergrond van het thema.</string>
     <string name="wallpaper_included">LiteDash-achtergronden</string>
     <string name="wallpaper_photos">Foto\'s</string>
     <string name="wallpaper_colors">Kleuren</string>

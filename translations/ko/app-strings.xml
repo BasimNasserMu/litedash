@@ -148,7 +148,7 @@
     <string name="design_change">변경</string>
     <string name="design_apply">적용</string>
     <string name="design_apply_title">%1$s 디자인을 적용할까요?</string>
-    <string name="design_apply_message">이 페이지의 배치와 앱 전체의 배경, 테마, 색상, 지도가 바뀌어요. 되돌릴 수 있어요.</string>
+    <string name="design_apply_message">이 페이지의 배치와 배경화면, 앱 전체의 테마, 색상, 지도가 바뀌어요. 되돌릴 수 있어요.</string>
     <string name="design_undo">실행 취소</string>
     <string name="design_customize">맞춤 설정</string>
     <string name="design_this_page">이 페이지에만 적용돼요. 다른 페이지는 그대로예요.</string>
@@ -476,7 +476,7 @@
     <string name="tab_sensors">센서</string>
     <string name="obd_no_readiness">이 차는 검사 모니터를 보고하지 않아요.</string>
     <string name="wallpaper_title">배경화면</string>
-    <string name="wallpaper_help">LiteDash 배경화면(탭하면 다운로드) 또는 내 사진: 이미지가 있는 모든 페이지에 똑같이 적용돼요. 없으면 테마 배경이에요.</string>
+    <string name="wallpaper_help">LiteDash 배경화면(탭하면 다운로드) 또는 내 사진: 따로 배경화면이 없는 모든 페이지에 적용돼요. 없으면 테마 배경이에요.</string>
     <string name="wallpaper_included">LiteDash 배경화면</string>
     <string name="wallpaper_photos">사진</string>
     <string name="wallpaper_colors">색상</string>

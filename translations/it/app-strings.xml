@@ -148,7 +148,7 @@
     <string name="design_change">Cambia</string>
     <string name="design_apply">Applica</string>
     <string name="design_apply_title">Applicare lo stile %1$s?</string>
-    <string name="design_apply_message">Cambia la disposizione di questa pagina e, in tutta l\'app, lo sfondo, il tema, i colori e la mappa. Puoi annullarlo.</string>
+    <string name="design_apply_message">Cambia la disposizione e lo sfondo di questa pagina e, in tutta l\'app, il tema, i colori e la mappa. Puoi annullarlo.</string>
     <string name="design_undo">Annulla</string>
     <string name="design_customize">Personalizza</string>
     <string name="design_this_page">Vale per questa pagina; le altre pagine restano come sono.</string>
@@ -481,7 +481,7 @@
     <string name="tab_sensors">Sensori</string>
     <string name="obd_no_readiness">La tua auto non comunica i monitor per la revisione.</string>
     <string name="wallpaper_title">Sfondo</string>
-    <string name="wallpaper_help">Uno sfondo di LiteDash (si scarica quando lo tocchi) o una tua foto: la stessa in tutte le pagine con immagine. Senza, lo sfondo del tema.</string>
+    <string name="wallpaper_help">Uno sfondo di LiteDash (si scarica quando lo tocchi) o una tua foto, per tutte le pagine senza uno sfondo proprio. Senza, lo sfondo del tema.</string>
     <string name="wallpaper_included">Sfondi di LiteDash</string>
     <string name="wallpaper_photos">Foto</string>
     <string name="wallpaper_colors">Colori</string>

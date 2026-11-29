@@ -148,7 +148,7 @@
     <string name="design_change">Schimbă</string>
     <string name="design_apply">Aplică</string>
     <string name="design_apply_title">Aplici stilul %1$s?</string>
-    <string name="design_apply_message">Schimbă aranjarea acestei pagini și, în toată aplicația, fundalul, tema, culorile și harta. Poți anula.</string>
+    <string name="design_apply_message">Schimbă aranjarea și fundalul acestei pagini și, în toată aplicația, tema, culorile și harta. Poți anula.</string>
     <string name="design_undo">Anulează</string>
     <string name="design_customize">Personalizează</string>
     <string name="design_this_page">Se aplică acestei pagini; celelalte pagini rămân la fel.</string>
@@ -486,7 +486,7 @@
     <string name="tab_sensors">Senzori</string>
     <string name="obd_no_readiness">Mașina ta nu raportează monitoarele de inspecție.</string>
     <string name="wallpaper_title">Imagine de fundal</string>
-    <string name="wallpaper_help">Un fundal LiteDash (se descarcă când îl atingi) sau o fotografie a ta: aceeași pe toate paginile cu imagine. Fără, fundalul temei.</string>
+    <string name="wallpaper_help">Un fundal LiteDash (se descarcă când îl atingi) sau o fotografie a ta, pentru toate paginile fără fundal propriu. Fără, fundalul temei.</string>
     <string name="wallpaper_included">Fundaluri LiteDash</string>
     <string name="wallpaper_photos">Fotografii</string>
     <string name="wallpaper_colors">Culori</string>

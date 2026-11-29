@@ -1096,8 +1096,25 @@ private suspend fun fillPageImage(context: Context, key: String, source: File?) 
     }
 }
 
-/** La imagen propia [key] de una página = la foto del Diseño tuyo [id] (null = sin imagen). Desde el hilo principal. */
-internal suspend fun putDesignImage(context: Context, key: String, id: String?) = fillPageImage(context, key, id?.let { designImage(context, it) })
+/**
+ * La imagen propia [key] de una página = la foto del Diseño tuyo [id] (null = sin imagen). Con [wallpaper] (era el fondo
+ * de LiteDash de un Diseño) lleva su marca y la huella de Diseño: sigue al tema con su pareja. Desde el hilo principal.
+ */
+internal suspend fun putDesignImage(context: Context, key: String, id: String?, wallpaper: String?) {
+    fillPageImage(context, key, id?.let { designImage(context, it) })
+    if (id == null || wallpaper == null) return
+    withContext(Dispatchers.IO) {
+        if (!slot(key).file(context).exists()) return@withContext
+        writeMarker(wallpaperMarker(context, key), wallpaper)
+        placeSafely(context, key)
+    }
+    slot(key).bump()
+}
+
+/** El fondo de LiteDash que se ve en [key] (o en el de todas), solo si lo puso un Diseño; null si es tuyo o elegido a mano. */
+internal suspend fun designWallpaperOf(context: Context, key: String?): String? = withContext(Dispatchers.IO) {
+    if (placedByDesign(context, key)) liteDashWallpaper(context, key) else null
+}
 
 /** La imagen propia [key] de una página empieza como copia del fondo de todas (al prender «Fondo propio»), con su marca. */
 internal suspend fun startPageImage(context: Context, key: String) {

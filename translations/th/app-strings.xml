@@ -148,7 +148,7 @@
     <string name="design_change">เปลี่ยน</string>
     <string name="design_apply">ใช้</string>
     <string name="design_apply_title">ใช้ดีไซน์ %1$s ไหม</string>
-    <string name="design_apply_message">เปลี่ยนการจัดวางของหน้านี้ และวอลเปเปอร์ ธีม สี และแผนที่ของทั้งแอป เลิกทำได้</string>
+    <string name="design_apply_message">เปลี่ยนการจัดวางและวอลเปเปอร์ของหน้านี้ และธีม สี และแผนที่ของทั้งแอป เลิกทำได้</string>
     <string name="design_undo">เลิกทำ</string>
     <string name="design_customize">ปรับแต่ง</string>
     <string name="design_this_page">ใช้กับหน้านี้เท่านั้น หน้าอื่นของคุณจะไม่เปลี่ยน</string>
@@ -473,7 +473,7 @@
     <string name="tab_sensors">เซ็นเซอร์</string>
     <string name="obd_no_readiness">รถของคุณไม่รายงานมอนิเตอร์การตรวจสภาพ</string>
     <string name="wallpaper_title">วอลเปเปอร์</string>
-    <string name="wallpaper_help">วอลเปเปอร์ LiteDash (ดาวน์โหลดเมื่อแตะ) หรือรูปของคุณเอง: เหมือนกันในทุกหน้าที่มีรูป ถ้าไม่มี จะใช้พื้นหลังของธีม</string>
+    <string name="wallpaper_help">วอลเปเปอร์ LiteDash (ดาวน์โหลดเมื่อแตะ) หรือรูปของคุณเอง สำหรับทุกหน้าที่ไม่มีวอลเปเปอร์ของตัวเอง ถ้าไม่มี จะใช้พื้นหลังของธีม</string>
     <string name="wallpaper_included">วอลเปเปอร์ LiteDash</string>
     <string name="wallpaper_photos">รูปภาพ</string>
     <string name="wallpaper_colors">สี</string>
