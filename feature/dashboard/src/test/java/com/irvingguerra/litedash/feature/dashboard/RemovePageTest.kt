@@ -62,4 +62,21 @@ class RemovePageTest {
         assertEquals(null, after["page_background_2"])
         assertEquals("page3", after["page_layout_2_8x6"])
     }
+
+    /** La imagen propia de cada página va con ella: se recorre, y la de la página quitada se suelta. */
+    @Test
+    fun eachPageKeepsItsOwnImageWhenOneIsRemoved() {
+        // La 0, la 2 y la 4 con imagen propia; la 1 y la 3 con la de todas.
+        val all = saved(5) + mapOf("page_image_0" to "k0", "page_image_2" to "k2", "page_image_4" to "k4")
+        val after = applied(all, withoutPage(all, page = 2, count = 5))
+        assertEquals("k0", after["page_image_0"])
+        // La que era la 4 es ahora la 3; la de la página quitada (k2) ya no es de nadie.
+        assertEquals("k4", after["page_image_3"])
+        assertEquals(setOf("page_image_0", "page_image_3"), after.keys.filter { it.startsWith("page_image_") }.toSet())
+        // Quitar la que no tiene imagen propia entre dos que sí: la de después conserva la suya.
+        val other = applied(all, withoutPage(all, page = 1, count = 5))
+        assertEquals("k2", other["page_image_1"])
+        assertEquals("k4", other["page_image_3"])
+        assertEquals(setOf("page_image_0", "page_image_1", "page_image_3"), other.keys.filter { it.startsWith("page_image_") }.toSet())
+    }
 }
