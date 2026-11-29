@@ -144,6 +144,13 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     var wantsState by mutableStateOf(false)
         private set
 
+    /** El celular conectado quiere el aspecto de la pantalla (§5j): se le manda con [sendLook]. */
+    var wantsLook by mutableStateOf(false)
+        private set
+
+    /** El celular pide cambiar el aspecto (`setLook`, §5j): el mensaje tal cual (quien lo recibe revisa cada campo); en el hilo principal. */
+    var onSetLook: ((JSONObject) -> Unit)? = null
+
     /** El celular pide cambiar tu auto (`setCar`, §5e); en el hilo principal. */
     var onSetCar: ((CarEdit) -> Unit)? = null
 
@@ -181,6 +188,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
             phoneSound = null
             wantsCar = false
             wantsState = false
+            wantsLook = false
         }
         onLink?.invoke(on)
     }
@@ -230,6 +238,11 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /** El estado de tu auto (§5g), si el celular lo pidió; [state] trae todo menos `t`. */
     fun sendState(state: JSONObject) {
         session?.takeIf { it.state }?.let { send(it, state.put("t", "state")) }
+    }
+
+    /** El aspecto de la pantalla (§5j), si el celular lo pidió; [look] trae todo menos `t`. */
+    fun sendLook(look: JSONObject) {
+        session?.takeIf { it.look }?.let { send(it, look.put("t", "look")) }
     }
 
     /** El historial del auto (§5i) que pidió el celular; [history] trae todo menos `t`. */
@@ -753,10 +766,11 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         sync()
     }
 
-    private fun heard(from: Attempt, name: String, version: String, car: Boolean, state: Boolean) {
+    private fun heard(from: Attempt, name: String, version: String, car: Boolean, state: Boolean, look: Boolean) {
         if (attempt !== from) return
         wantsCar = car
         wantsState = state
+        wantsLook = look
         phoneName = name
         phoneApp = version
         store.edit().putString(PHONE_NAME, name).putString(PHONE_APP, version).apply()
@@ -819,6 +833,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         @Volatile var carImage: String? = null
         /** El celular declaró el estado de tu auto ([CAP_STATE]). */
         @Volatile var state = false
+        /** El celular declaró el aspecto de la pantalla ([CAP_LOOK]). */
+        @Volatile var look = false
 
         fun send(message: JSONObject) {
             writing.lock()
@@ -1112,7 +1128,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                         ready.carImage = message.optString("carImg")
                         ready.car = CAP_CAR in caps
                         ready.state = CAP_STATE in caps
-                        main.post { heard(this, name, version, ready.car, ready.state) }
+                        ready.look = CAP_LOOK in caps
+                        main.post { heard(this, name, version, ready.car, ready.state, ready.look) }
                     }
                     "setCar" -> {
                         val edit = CarEdit.parse(message)
@@ -1125,6 +1142,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                         main.post { if (attempt === this) onSetCar?.invoke(edit) }
                     }
                     "pkg" -> receive(message)
+                    "setLook" -> main.post { if (attempt === this) onSetLook?.invoke(message) }
                     "history" -> {
                         val since = message.optLong("since").coerceAtLeast(0)
                         main.post { if (attempt === this) onHistory?.invoke(since) }
@@ -1233,8 +1251,9 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         private const val CAP_MUSIC = "music"
         private const val CAP_CAR = "car"
         private const val CAP_STATE = "state"
-        /** Lo que entiende esta pantalla (§5, §5b, §5e–§5h). */
-        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history")
+        private const val CAP_LOOK = "look"
+        /** Lo que entiende esta pantalla (§5, §5b, §5e–§5j). */
+        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history", CAP_LOOK)
         /** El id de un reporte del celular: 32 hex. */
         private val REPORT_ID = Regex("[0-9a-f]{32}")
         /** El diagnóstico que se le pasa al celular para su reporte. */
