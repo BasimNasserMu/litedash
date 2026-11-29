@@ -177,6 +177,8 @@
     <string name="design_delete_message">Viene tolto dai tuoi stili. La tua Home attuale non cambia.</string>
     <string name="page_wallpaper_own">Sfondo proprio di questa pagina</string>
     <string name="page_wallpaper_own_help">Se disattivato, questa pagina usa lo sfondo di tutte le pagine.</string>
+    <string name="trip_history">Salva i miei viaggi</string>
+    <string name="trip_history_help">La distanza e il tempo di ogni viaggio, mai il percorso. Li vedi in LiteDash Connect.</string>
     <string name="add">Aggiungi</string>
     <string name="add_tile">Aggiungi alla Home</string>
     <string name="add_group_car">La tua auto</string>

@@ -177,6 +177,8 @@
     <string name="design_delete_message">Zniknie z Twoich stylów. Twój obecny ekran główny się nie zmieni.</string>
     <string name="page_wallpaper_own">Własna tapeta tej strony</string>
     <string name="page_wallpaper_own_help">Gdy wyłączone, ta strona używa tapety wszystkich stron.</string>
+    <string name="trip_history">Zapisuj moje trasy</string>
+    <string name="trip_history_help">Dystans i czas każdej trasy, nigdy miejsca, przez które przejeżdżasz. Zobaczysz je w LiteDash Connect.</string>
     <string name="add">Dodaj</string>
     <string name="add_tile">Dodaj do ekranu</string>
     <string name="add_group_car">Twoje auto</string>

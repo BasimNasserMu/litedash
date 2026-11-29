@@ -177,6 +177,8 @@
     <string name="design_delete_message">Den tas bort från dina stilar. Din nuvarande startskärm ändras inte.</string>
     <string name="page_wallpaper_own">Egen bakgrund för den här sidan</string>
     <string name="page_wallpaper_own_help">När det är av använder sidan bakgrunden för alla sidor.</string>
+    <string name="trip_history">Spara mina resor</string>
+    <string name="trip_history_help">Sträcka och tid för varje resa, aldrig var du åkte. Du ser dem i LiteDash Connect.</string>
     <string name="add">Lägg till</string>
     <string name="add_tile">Lägg till på start</string>
     <string name="add_group_car">Din bil</string>

@@ -179,6 +179,8 @@
     <string name="design_delete_message">Il est retiré de vos styles. Votre écran d\'accueil actuel ne change pas.</string>
     <string name="page_wallpaper_own">Fond d\'écran propre à cette page</string>
     <string name="page_wallpaper_own_help">Désactivé, cette page utilise le fond d\'écran de toutes les pages.</string>
+    <string name="trip_history">Enregistrer mes trajets</string>
+    <string name="trip_history_help">La distance et la durée de chaque trajet, jamais l\'itinéraire. Vous les voyez dans LiteDash Connect.</string>
     <string name="add">Ajouter</string>
     <string name="add_tile">Ajouter à l\'accueil</string>
     <string name="add_group_car">Votre voiture</string>

@@ -177,6 +177,8 @@
     <string name="design_delete_message">Hij verdwijnt uit je stijlen. Je huidige startscherm verandert niet.</string>
     <string name="page_wallpaper_own">Eigen achtergrond voor deze pagina</string>
     <string name="page_wallpaper_own_help">Uit: deze pagina gebruikt de achtergrond van alle pagina\'s.</string>
+    <string name="trip_history">Mijn ritten bewaren</string>
+    <string name="trip_history_help">De afstand en tijd van elke rit, nooit waar je heen ging. Je ziet ze in LiteDash Connect.</string>
     <string name="add">Toevoegen</string>
     <string name="add_tile">Aan startscherm toevoegen</string>
     <string name="add_group_car">Je auto</string>

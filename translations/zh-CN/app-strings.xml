@@ -177,6 +177,8 @@
     <string name="design_delete_message">它会从你的风格中移除。当前主屏幕不会改变。</string>
     <string name="page_wallpaper_own">此页面专属壁纸</string>
     <string name="page_wallpaper_own_help">关闭时，此页面使用所有页面共用的壁纸。</string>
+    <string name="trip_history">保存我的行程</string>
+    <string name="trip_history_help">只保存每次行程的距离和时间，绝不记录你去过哪里。可在 LiteDash Connect 中查看。</string>
     <string name="add">添加</string>
     <string name="add_tile">添加到主屏幕</string>
     <string name="add_group_car">你的车</string>

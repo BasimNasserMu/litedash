@@ -177,6 +177,8 @@
     <string name="design_delete_message">Kikerül a stílusaid közül. A jelenlegi kezdőképernyőd nem változik.</string>
     <string name="page_wallpaper_own">Saját háttérkép ennek az oldalnak</string>
     <string name="page_wallpaper_own_help">Kikapcsolva ez az oldal az összes oldal háttérképét használja.</string>
+    <string name="trip_history">Útjaim mentése</string>
+    <string name="trip_history_help">Minden út táva és ideje, de soha nem az, hogy merre jártál. A LiteDash Connect appban látod őket.</string>
     <string name="add">Hozzáadás</string>
     <string name="add_tile">Hozzáadás a kezdőképernyőhöz</string>
     <string name="add_group_car">Az autód</string>

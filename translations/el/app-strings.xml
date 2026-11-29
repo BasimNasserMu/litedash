@@ -177,6 +177,8 @@
     <string name="design_delete_message">Αφαιρείται από τα στυλ σας. Η τρέχουσα αρχική οθόνη σας δεν αλλάζει.</string>
     <string name="page_wallpaper_own">Δική της ταπετσαρία για αυτή τη σελίδα</string>
     <string name="page_wallpaper_own_help">Όταν είναι ανενεργό, η σελίδα χρησιμοποιεί την ταπετσαρία όλων των σελίδων.</string>
+    <string name="trip_history">Αποθήκευση των διαδρομών μου</string>
+    <string name="trip_history_help">Η απόσταση και ο χρόνος κάθε διαδρομής, ποτέ πού πήγατε. Τα βλέπετε στο LiteDash Connect.</string>
     <string name="add">Προσθήκη</string>
     <string name="add_tile">Προσθήκη στην αρχική</string>
     <string name="add_group_car">Το αυτοκίνητό σας</string>

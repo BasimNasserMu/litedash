@@ -177,6 +177,8 @@
     <string name="design_delete_message">デザインの一覧から削除されます。今のホーム画面は変わりません。</string>
     <string name="page_wallpaper_own">このページ専用の壁紙</string>
     <string name="page_wallpaper_own_help">オフのときは、すべてのページ共通の壁紙を使います。</string>
+    <string name="trip_history">走行を保存</string>
+    <string name="trip_history_help">各走行の距離と時間だけを保存し、どこを走ったかは保存しません。LiteDash Connect で確認できます。</string>
     <string name="add">追加</string>
     <string name="add_tile">ホームに追加</string>
     <string name="add_group_car">あなたの車</string>

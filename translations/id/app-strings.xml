@@ -177,6 +177,8 @@
     <string name="design_delete_message">Desain ini dihapus dari daftar desain Anda. Layar beranda Anda saat ini tidak berubah.</string>
     <string name="page_wallpaper_own">Wallpaper sendiri untuk halaman ini</string>
     <string name="page_wallpaper_own_help">Jika nonaktif, halaman ini memakai wallpaper semua halaman.</string>
+    <string name="trip_history">Simpan perjalanan saya</string>
+    <string name="trip_history_help">Jarak dan waktu tiap perjalanan, tidak pernah ke mana Anda pergi. Lihat di LiteDash Connect.</string>
     <string name="add">Tambah</string>
     <string name="add_tile">Tambah ke beranda</string>
     <string name="add_group_car">Mobil Anda</string>
