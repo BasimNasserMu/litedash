@@ -6,7 +6,8 @@ import android.content.Context
 import android.util.Log
 import java.io.File
 import java.io.IOException
-import java.util.concurrent.Executor
+import java.util.concurrent.Callable
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /** Un viaje que ya terminó: horas de pared de su primer y último punto en movimiento, metros y tiempo en movimiento. */
@@ -43,7 +44,7 @@ internal object TripLog {
  * Los viajes guardados (`files/trips.log`) y el que va en curso (`trips.open`: si la pantalla se apaga a medio viaje,
  * al volver a abrir ese ya es un viaje terminado). Todo el disco va en un solo hilo propio, nunca en el principal.
  */
-internal class TripHistory(context: Context, private val io: Executor = Executors.newSingleThreadExecutor()) {
+internal class TripHistory(context: Context, private val io: ExecutorService = Executors.newSingleThreadExecutor()) {
     private val log = File(context.filesDir, "trips.log")
     private val open = File(context.filesDir, "trips.open")
 
@@ -63,8 +64,12 @@ internal class TripHistory(context: Context, private val io: Executor = Executor
         open.delete()
     }
 
-    /** Los viajes que empezaron después de [since] (hora de pared), del más viejo al más nuevo. Bloquea: no en el hilo principal. */
-    fun since(since: Long): List<PastTrip> = read(log).filter { it.start > since }
+    /**
+     * Los viajes que empezaron después de [since] (hora de pared), del más viejo al más nuevo. Espera su turno en el
+     * mismo hilo que escribe (así ve lo que se estuviera guardando, como el viaje que quedó en curso). Bloquea: no en el
+     * hilo principal.
+     */
+    fun since(since: Long): List<PastTrip> = io.submit(Callable { read(log).filter { it.start > since } }).get()
 
     private fun read(file: File): List<PastTrip> = try {
         if (file.exists()) TripLog.decode(file.readText()) else emptyList()
