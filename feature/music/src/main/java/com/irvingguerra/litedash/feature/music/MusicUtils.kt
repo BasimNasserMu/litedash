@@ -97,6 +97,22 @@ internal fun launchIntent(context: Context, pkg: String, bluetooth: Boolean = fa
 }
 
 /**
+ * Apps de fábrica que traen la radio y el Bluetooth juntos y en el cajón solo ponen el Bluetooth: la pantalla de su
+ * radio. Sin esto, «play» en Radio abría la del Bluetooth (issue #58: 8227L con `com.ts.MainUI`). Solo esa familia.
+ */
+private val RADIO_SCREENS = mapOf("com.ts.MainUI" to "com.ts.main.radio.RadioMainActivity")
+
+/** La pantalla de la radio dentro de [pkg], si es una app de las de [RADIO_SCREENS]; null = se abre como cualquiera. */
+internal fun radioScreenOf(pkg: String): String? = RADIO_SCREENS[pkg]
+
+/** Cómo abrir la radio de [pkg]: su pantalla de radio si la trae y se puede abrir desde fuera; si no, la que da Android. */
+internal fun radioIntent(context: Context, pkg: String): Intent? {
+    val screen = radioScreenOf(pkg)?.let { ComponentName(pkg, it) }
+    val usable = screen != null && runCatching { context.packageManager.getActivityInfo(screen, 0).let { it.exported && it.enabled } }.getOrDefault(false)
+    return if (usable) Intent(Intent.ACTION_MAIN).setComponent(screen) else launchIntent(context, pkg)
+}
+
+/**
  * Cómo abrir la app del Bluetooth [pkg] para conectar un celular: si trae varias actividades de inicio, la que NO es la
  * de la música (la de emparejar; issue #13: «Bluetooth» y «BT Music» en la misma app); si no, la que da Android.
  */

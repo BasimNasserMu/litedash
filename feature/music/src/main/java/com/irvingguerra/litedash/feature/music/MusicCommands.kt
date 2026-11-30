@@ -219,7 +219,7 @@ internal fun MusicRepository.armWake(lens: Lens, pkg: String, opens: Boolean) {
     // Uno solo por pieza: el de un despertar anterior no debe quitar el "Abriendo…" de este.
     mainHandler.removeCallbacks(lens.wakeTimeout)
     lens.wakeTimeout = Runnable {
-        if (lens.song == null && lens.starting != null && opens) open(pkg)
+        if (lens.song == null && lens.starting != null && opens) open(pkg, radio = lens === radio)
         lens.starting = null
     }
     mainHandler.postDelayed(lens.wakeTimeout, APP_ANSWER_MS)

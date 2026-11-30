@@ -177,7 +177,7 @@ internal fun MusicRepository.radioSettled(heard: Boolean) {
 internal fun MusicRepository.openAndReturn(verify: Boolean) {
     val play = fmPlay ?: return
     radio.starting = null
-    val over = openOver(play.pkg, FACTORY_RETURN_MS) { factoryFor(radio)?.started() }
+    val over = openOver(play.pkg, FACTORY_RETURN_MS, radio = true) { factoryFor(radio)?.started() }
     trace("radio sin control: se abre ${play.pkg}${if (over) " y se regresa" else ""}")
     play.verifyOpen = verify
     mainHandler.removeCallbacks(radioCheck)

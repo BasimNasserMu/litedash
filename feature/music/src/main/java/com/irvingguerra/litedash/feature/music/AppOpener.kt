@@ -8,13 +8,16 @@ internal enum class Opened { NONE, BESIDE, OVER }
 // —— Abrir apps y regresar ——
 
 /**
- * La única forma de abrir una app, encima o a un lado: si es la del Bluetooth, su pantalla de música ([launchIntent]).
+ * La única forma de abrir una app, encima o a un lado: si es la del Bluetooth, su pantalla de música ([launchIntent]);
+ * si se abre como la radio ([radio]) y trae pantalla de radio propia, esa ([radioIntent]).
  * Es la del Bluetooth si es la fuente Bluetooth, una de marca conocida o una del sistema que lo parece por su paquete
  * (las de la pantalla que aún no se conocen; una app del usuario con "bt" en el paquete no cuenta).
  */
-internal fun MusicRepository.open(pkg: String): Opened {
-    val bluetooth = sourceOf(pkg) == SourceKind.BLUETOOTH || pkg in HeadUnit.bluetoothApps || looksBluetooth(pkg) && isSystemApp(context, pkg)
-    val intent = launchIntentFor(pkg, bluetooth)?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return Opened.NONE
+internal fun MusicRepository.open(pkg: String, radio: Boolean = false): Opened {
+    // Abierta como radio ([radio]) y con pantalla de radio propia (#58): esa, aunque el paquete también sea el del Bluetooth.
+    val asRadio = radio && radioScreenOf(pkg) != null
+    val bluetooth = !asRadio && (sourceOf(pkg) == SourceKind.BLUETOOTH || pkg in HeadUnit.bluetoothApps || looksBluetooth(pkg) && isSystemApp(context, pkg))
+    val intent = (if (asRadio) radioIntent(context, pkg) else launchIntentFor(pkg, bluetooth))?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return Opened.NONE
     if (opener?.invoke(context, intent, pkg) == true) return Opened.BESIDE
     return if (runCatching { context.startActivity(intent) }.onFailure {
             trace("no se abrió $pkg (${it.javaClass.simpleName})")
@@ -28,8 +31,8 @@ internal fun MusicRepository.open(pkg: String): Opened {
  * el nuevo reemplaza al anterior, y se cancela si LiteDash vuelve al frente por su cuenta ([cancelReturn]). True = quedó
  * encima (a un lado, en pantalla dividida, no se regresa).
  */
-internal fun MusicRepository.openOver(pkg: String, afterMs: Long, then: () -> Unit): Boolean {
-    val over = open(pkg) == Opened.OVER
+internal fun MusicRepository.openOver(pkg: String, afterMs: Long, radio: Boolean = false, then: () -> Unit): Boolean {
+    val over = open(pkg, radio) == Opened.OVER
     mainHandler.removeCallbacks(pendingReturn)
     if (over) {
         pendingReturn = Runnable {

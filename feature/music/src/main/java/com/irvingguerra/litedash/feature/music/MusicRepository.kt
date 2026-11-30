@@ -1073,7 +1073,7 @@ class MusicRepository(internal val context: Context) {
 
     /** Abre la app de radio de la pantalla (si hay una enlazada). */
     fun openRadioApp() {
-        sourceApps[SourceKind.RADIO]?.let(::open)
+        sourceApps[SourceKind.RADIO]?.let { open(it, radio = true) }
     }
 
     /**

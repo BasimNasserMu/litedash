@@ -5,6 +5,14 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class FactoryRadioTest {
+    // #58 (8227L): `com.ts.MainUI` trae radio y Bluetooth y en el cajón solo pone el Bluetooth; «play» en Radio abría esa.
+    @Test
+    fun issue58_tsMainUiOpensItsRadioScreen() {
+        assertEquals("com.ts.main.radio.RadioMainActivity", radioScreenOf("com.ts.MainUI"))
+        // Solo esa familia: las demás radios se abren como siempre.
+        for (other in listOf("com.ts.radio", "com.android.fmradio", "com.hcn.autoradio", "com.ts.bt")) assertNull(radioScreenOf(other))
+    }
+
     @Test
     fun fmInHundredths() = assertEquals("FM 91.1", stationText(am = false, frequency = 9110))
 
