@@ -148,6 +148,13 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     var wantsLook by mutableStateOf(false)
         private set
 
+    /**
+     * El celular va a mandar una foto para el fondo (`setWall`, §5k): su id, cuánto mide, su SHA-256 y la página a la
+     * que va (null = el fondo de todas). Hasta [WALL_MAX_BYTES] ya se espera su paquete (kind [KIND_WALL]); quien lo
+     * recibe puede dejar de esperarlo ([expectPackage] con null) y contesta con [sendWall]. En el hilo principal.
+     */
+    var onSetWall: ((id: String, bytes: Long, sha256: String, page: Int?) -> Unit)? = null
+
     /** El celular pide cambiar el aspecto (`setLook`, §5j): el mensaje tal cual (quien lo recibe revisa cada campo); en el hilo principal. */
     var onSetLook: ((JSONObject) -> Unit)? = null
 
@@ -243,6 +250,11 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /** El aspecto de la pantalla (§5j), si el celular lo pidió; [look] trae todo menos `t`. */
     fun sendLook(look: JSONObject) {
         session?.takeIf { it.look }?.let { send(it, look.put("t", "look")) }
+    }
+
+    /** Cómo le fue a la foto [id] que mandó el celular (§5k): puesta de fondo o no. */
+    fun sendWall(id: String, ok: Boolean) {
+        session?.let { send(it, JSONObject().put("t", "wall").put("id", id).put("ok", ok)) }
     }
 
     /** El historial del auto (§5i) que pidió el celular; [history] trae todo menos `t`. */
@@ -1143,6 +1155,18 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                     }
                     "pkg" -> receive(message)
                     "setLook" -> main.post { if (attempt === this) onSetLook?.invoke(message) }
+                    "setWall" -> {
+                        val id = message.optString("id")
+                        val sha = message.optString("sha256").lowercase()
+                        val bytes = message.optLong("bytes")
+                        val page = if (message.has("page")) message.optInt("page", -1).takeIf { it >= 0 } else null
+                        if (REPORT_ID.matches(id) && SHA_HEX.matches(sha) && bytes > 0 && (page != null || !message.has("page"))) {
+                            // Se espera desde aquí: sus partes vienen pegadas al aviso y este hilo las lee antes de que
+                            // el principal lo atienda (recién abierta la app, las rechazaba).
+                            if (bytes <= WALL_MAX_BYTES) expected = Expected(id, KIND_WALL, bytes)
+                            main.post { if (attempt === this) onSetWall?.invoke(id, bytes, sha, page) }
+                        }
+                    }
                     "history" -> {
                         val since = message.optLong("since").coerceAtLeast(0)
                         main.post { if (attempt === this) onHistory?.invoke(since) }
@@ -1252,8 +1276,13 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         private const val CAP_CAR = "car"
         private const val CAP_STATE = "state"
         private const val CAP_LOOK = "look"
-        /** Lo que entiende esta pantalla (§5, §5b, §5e–§5j). */
-        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history", CAP_LOOK)
+        /** El `kind` de las partes `pkg` de una foto de fondo (§5k). */
+        const val KIND_WALL = "wall"
+        /** Lo más que pesa una foto de fondo (el celular la manda reducida: unos cientos de KB). */
+        const val WALL_MAX_BYTES = 3L * 1024 * 1024
+        private val SHA_HEX = Regex("[0-9a-f]{64}")
+        /** Lo que entiende esta pantalla (§5, §5b, §5e–§5k). */
+        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history", CAP_LOOK, KIND_WALL)
         /** El id de un reporte del celular: 32 hex. */
         private val REPORT_ID = Regex("[0-9a-f]{32}")
         /** El diagnóstico que se le pasa al celular para su reporte. */

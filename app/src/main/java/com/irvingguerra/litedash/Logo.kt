@@ -1116,6 +1116,30 @@ internal suspend fun designWallpaperOf(context: Context, key: String?): String? 
     if (placedByDesign(context, key)) liteDashWallpaper(context, key) else null
 }
 
+/** La imagen propia [key] de una página = la foto [photo] (la que mandó el celular). Desde el hilo principal. */
+internal suspend fun putPagePhoto(context: Context, key: String, photo: File) = fillPageImage(context, key, photo)
+
+/**
+ * El fondo de todas las páginas = la foto [photo] (la que mandó el celular), como si la hubieras elegido en Ajustes:
+ * ya no es uno de los fondos de LiteDash. false si no se pudo copiar (se queda el de antes). Desde el hilo principal.
+ */
+internal suspend fun putOwnWallpaper(context: Context, photo: File): Boolean = withContext(NonCancellable) {
+    WALLPAPER.lock.withLock {
+        val ok = withContext(Dispatchers.IO) {
+            try {
+                replaceFile(WALLPAPER.file(context)) { photo.copyTo(it, overwrite = true) }
+                wallpaperMarker(context).delete()
+                true
+            } catch (e: IOException) {
+                Log.w(LOG_TAG, "No se pudo poner la foto del celular", e)
+                false
+            }
+        }
+        if (ok) WALLPAPER.bump()
+        ok
+    }
+}
+
 /** La imagen propia [key] de una página empieza como copia del fondo de todas (al prender «Fondo propio»), con su marca. */
 internal suspend fun startPageImage(context: Context, key: String) {
     fillPageImage(context, key, WALLPAPER.file(context))
