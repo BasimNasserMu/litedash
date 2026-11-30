@@ -16,6 +16,14 @@ import javax.crypto.spec.SecretKeySpec
 internal object LinkProtocol {
     const val VERSION = 1
     const val PORT = 47600
+    /**
+     * Donde escucha el celular si [PORT] no le abre (§1e): se prueba solo en una dirección que contestó «ahí no hay
+     * nadie» en el de siempre (otra app del celular lo tiene ocupado).
+     */
+    const val FALLBACK_PORT = 27600
+
+    /** Las direcciones de respaldo para los equipos [refused] que rechazaron el puerto de siempre. */
+    fun fallbacks(refused: Collection<String>): List<String> = refused.map { "$it:$FALLBACK_PORT" }
     const val KEY_BYTES = 32
     const val NONCE_BYTES = 16
 

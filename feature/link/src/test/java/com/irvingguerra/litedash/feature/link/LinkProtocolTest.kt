@@ -20,6 +20,15 @@ class LinkProtocolTest {
 
     private fun hex(bytes: ByteArray) = bytes.joinToString("") { "%02x".format(it) }
 
+    // Reportes de Connect 1CD1D2 y 4C379D: el celular no pudo abrir el 47600 (lo tenía otra app) y nunca se conectó.
+    @Test
+    fun aRefusedPhoneIsTriedOnTheFallbackPort() {
+        assertEquals(listOf("192.168.43.1:27600", "10.0.0.7:27600"), LinkProtocol.fallbacks(listOf("192.168.43.1", "10.0.0.7")))
+        assertEquals(47600, LinkProtocol.PORT)
+        // Fuera del rango que Android reparte a las conexiones de salida.
+        assertTrue(LinkProtocol.FALLBACK_PORT !in 32768..60999)
+    }
+
     @Test
     fun vectorEncodings() {
         assertEquals("AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8", Base64.url(key))

@@ -914,6 +914,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         }
 
         private var error: String? = "sin celular en la red"
+        /** Los equipos que rechazaron la conexión al puerto de siempre (están, pero nadie escucha ahí). */
+        private val refused = LinkedHashSet<String>()
         private var bye = false
         private var served = false
 
@@ -933,6 +935,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                 }
             }
             pass(found.gateways.keys.map { "$it:${LinkProtocol.PORT}" to "puerta de enlace" } + known)
+            // Un equipo que está ahí pero rechazó el puerto de siempre: el celular pudo abrir el de respaldo (§1e).
+            pass(LinkProtocol.fallbacks(refused).map { it to "puerto de respaldo" })
             if (sweep && !served && !cancelled) pass(neighbors(found.own.take(SWEEP_NETWORKS)).map { it to "vecinos" })
             main.post { closed(this, error.takeIf { !cancelled }, bye) }
         }
@@ -966,6 +970,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                 error = null
             } catch (e: Exception) {
                 // Nadie escucha en esa dirección: no es un error que contar, se prueba la siguiente.
+                if (e is java.net.ConnectException && port == LinkProtocol.PORT) refused += host
                 if (open.isConnected) error = "$address: ${e.message ?: e.javaClass.simpleName}"
             } finally {
                 runCatching { open.close() }
