@@ -467,27 +467,29 @@ private fun arrivedText(to: SearchHit): String =
  * [compact] = más chica (poco alto).
  */
 @Composable
-private fun TurnCard(d: Dependencies, session: DriveSession, compact: Boolean, then: Boolean, modifier: Modifier) {
+private fun TurnCard(d: Dependencies, session: DriveSession, compact: Boolean, then: Boolean, modifier: Modifier, backdrop: Boolean = false) {
     val c = LocalColors.current
     val s = session.state
     val status = guideStatus(session)
-    val arrow = if (compact) 52.dp else 64.dp
+    // Sobre el mapa de fondo ([backdrop]) va entre tus widgets: más chica y con la indicación completa (#57).
+    val arrow = if (backdrop) 44.dp else if (compact) 52.dp else 64.dp
+    val title = if (backdrop) Typography.subtitle else Typography.title
     Row(
-        modifier.clip(RoundedCornerShape(Radius.card)).background(c.surface.copy(alpha = CARD_ALPHA)).padding(if (compact) 10.dp else 14.dp),
+        modifier.clip(RoundedCornerShape(Radius.card)).background(c.surface.copy(alpha = CARD_ALPHA)).padding(if (compact || backdrop) 10.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         when {
-            status != null -> Label(stringResource(status), Typography.title, maxLines = 2)
+            status != null -> Label(stringResource(status), title, maxLines = 2)
             s!!.arrived -> {
                 ArrowBox(nextManeuver(session, s), arrow)
-                Label(arrivedText(session.to), Typography.title, maxLines = 2, modifier = Modifier.padding(start = 14.dp))
+                Label(arrivedText(session.to), title, maxLines = 2, modifier = Modifier.padding(start = 14.dp))
             }
             else -> {
                 val m = nextManeuver(session, s)
                 ArrowBox(m, arrow)
                 Column(Modifier.padding(start = if (compact) 12.dp else 14.dp)) {
-                    Label(distanceLabel(s.toNextM / 1000, d.prefs.units.miles), Typography.clock.copy(fontSize = if (compact) 26.sp else 30.sp), maxLines = 1)
-                    Label(maneuverText(m, session.to), Typography.body, maxLines = if (compact) 1 else 2)
+                    Label(distanceLabel(s.toNextM / 1000, d.prefs.units.miles), Typography.clock.copy(fontSize = if (backdrop) 22.sp else if (compact) 26.sp else 30.sp), maxLines = 1)
+                    Label(maneuverText(m, session.to), if (backdrop) Typography.small else Typography.body, maxLines = if (compact && !backdrop) 1 else 2)
                     val next = s.then?.let { session.route.maneuvers[it] }
                     if (then && next != null && next.type != ManeuverType.ARRIVE) {
                         Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -582,7 +584,7 @@ internal fun GuideCards(d: Dependencies, session: DriveSession, modifier: Modifi
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                TurnCard(d, session, compact = true, then = false, modifier = Modifier.weight(1f, fill = false))
+                TurnCard(d, session, compact = true, then = false, modifier = Modifier.weight(1f, fill = false), backdrop = true)
                 IconButton(Icons.close, endGuide, size = ROUND_SMALL, background = c.danger, color = Color.White, label = stringResource(R.string.guide_end))
             }
             return@BoxWithConstraints
@@ -590,7 +592,7 @@ internal fun GuideCards(d: Dependencies, session: DriveSession, modifier: Modifi
         val compact = maxHeight < COMPACT_CARDS_HEIGHT
         val gap = if (compact) 8.dp else 12.dp
         val density = LocalDensity.current
-        TurnCard(d, session, compact, then = !compact, modifier = Modifier.align(Alignment.TopStart).padding(gap).widthIn(max = TURN_MAX_WIDTH))
+        TurnCard(d, session, compact, then = !compact, modifier = Modifier.align(Alignment.TopStart).padding(gap).widthIn(max = TURN_MAX_WIDTH), backdrop = true)
         ArrivalCard(
             d, session, compact, progress = !compact, onEnd = endGuide,
             modifier = Modifier.align(Alignment.BottomStart).padding(gap).widthIn(max = TURN_MAX_WIDTH).fillMaxWidth()
