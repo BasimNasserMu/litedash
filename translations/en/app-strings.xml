@@ -152,7 +152,7 @@
     <string name="design_change">Change</string>
     <string name="design_apply">Apply</string>
     <string name="design_apply_title">Apply the %1$s design?</string>
-    <string name="design_apply_message">Changes this page\'s layout and, across the app, the wallpaper, theme, colors and map. You can undo it.</string>
+    <string name="design_apply_message">Changes this page\'s layout and wallpaper and, across the app, the theme, colors and map. You can undo it.</string>
     <string name="design_undo">Undo</string>
     <string name="design_customize">Customize</string>
     <string name="design_this_page">Applies to this page; your other pages stay as they are.</string>
@@ -172,6 +172,17 @@
     <string name="design_neon_tagline">Night mode with a glow.</string>
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Aurora at night, mist by day.</string>
+    <string name="designs_yours">Yours</string>
+    <string name="design_save_mine">Save my home screen</string>
+    <string name="design_save_mine_help">Saves this page, your colors and your wallpaper as a Design of your own.</string>
+    <string name="design_mine_name">My Design %1$d</string>
+    <string name="design_save">Save</string>
+    <string name="design_delete_title">Delete the design %1$s?</string>
+    <string name="design_delete_message">It is removed from your Designs. Your current home screen does not change.</string>
+    <string name="page_wallpaper_own">This page\'s own wallpaper</string>
+    <string name="page_wallpaper_own_help">When off, this page uses the wallpaper of all pages.</string>
+    <string name="trip_history">Save my trips</string>
+    <string name="trip_history_help">The distance and time of each trip, never where you went. You see them in LiteDash Connect.</string>
     <string name="add">Add</string>
     <string name="add_tile">Add to home</string>
     <string name="add_widget">Add widget</string>
@@ -481,7 +492,7 @@
     <string name="tab_sensors">Sensors</string>
     <string name="obd_no_readiness">Your car doesn\'t report the inspection monitors.</string>
     <string name="wallpaper_title">Wallpaper</string>
-    <string name="wallpaper_help">A LiteDash wallpaper (downloaded when you tap it) or a photo of yours: the same on every page with an image. Without one, the theme background.</string>
+    <string name="wallpaper_help">A LiteDash wallpaper (downloaded when you tap it) or a photo of yours, for every page without its own wallpaper. Without one, the theme background.</string>
     <string name="wallpaper_included">LiteDash wallpapers</string>
     <string name="wallpaper_photos">Photos</string>
     <string name="wallpaper_colors">Colors</string>

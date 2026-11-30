@@ -3,6 +3,30 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.6.0] - 2026-11-29
+
+Your own Designs, a different wallpaper on each page and more things from your phone.
+
+### New
+- **Your Designs:** save your home as it is (layout, colors and wallpaper) under any name and go back to it in one tap.
+  Find them in Designs → "Yours"; you can rename and delete them.
+- **A wallpaper per page:** each page can have its own photo or wallpaper (Settings → Home & look → Home → Wallpaper →
+  "This page's own wallpaper"). A Design now puts its photo only on the page where you apply it.
+- **With LiteDash Connect 1.0** (the phone app): the history of your trips, tires and reminders, changing the theme,
+  colors, cards, Design and page from your phone, and sending a photo from your phone as wallpaper. Trips are kept on
+  your screen; turn it off in Settings → Phone → "Save my trips".
+
+### Changed
+- Settings → Home & look → Home → Wallpaper shows the one for the page you are looking at.
+- **Guidance over the map background:** the turn card is smaller and shows the whole instruction, so it fits between
+  your widgets (#57).
+
+### Fixed
+- **Radio on 8227L screens with `com.ts.MainUI`:** play and "Open app" opened the Bluetooth screen; now they open the
+  radio (#58).
+- **Phone that would not connect the first time:** if another app on the phone holds the link's port, Connect 1.0 uses
+  a fallback one and the screen looks for it there.
+
 ## [1.5.30] - 2026-11-28
 
 A new Design and wallpapers by category.

@@ -4,6 +4,30 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.6.0] - 2026-11-29
+
+Tus propios Diseños, un fondo distinto en cada página y más cosas desde el celular.
+
+### Nuevo
+- **Tus Diseños:** guarda tu inicio como está (acomodo, colores y fondo) con el nombre que quieras y vuelve a él de un
+  toque. Están en Diseños → «Tuyos»; se pueden renombrar y eliminar.
+- **Un fondo por página:** cada página puede llevar su propia foto o fondo (Ajustes → Inicio y apariencia → Inicio →
+  Fondo → «Fondo propio de esta página»). Un Diseño ahora pone su foto solo en la página donde lo aplicas.
+- **Con LiteDash Connect 1.0** (la app del celular): el historial de tus viajes, llantas y recordatorios, cambiar el
+  tema, los colores, las tarjetas, el Diseño y la página desde el celular, y mandar una foto del celular como fondo.
+  Los viajes se guardan en tu pantalla; se apaga en Ajustes → Celular → «Guardar mis viajes».
+
+### Cambiado
+- Ajustes → Inicio y apariencia → Inicio → Fondo muestra el de la página que tienes a la vista.
+- **Guía sobre el mapa de fondo:** la tarjeta de la vuelta va más chica y con la indicación completa, para que quepa
+  entre tus widgets (#57).
+
+### Arreglado
+- **Radio en pantallas 8227L con `com.ts.MainUI`:** play y «Abrir app» abrían la pantalla de Bluetooth; ahora abren la
+  radio (#58).
+- **Celular que no conectaba la primera vez:** si otra app del celular ocupa el puerto del enlace, Connect 1.0 usa uno
+  de respaldo y la pantalla lo busca ahí.
+
 ## [1.5.30] - 2026-11-28
 
 Un Diseño nuevo y los fondos por categoría.
