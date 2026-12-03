@@ -73,6 +73,7 @@
     <string name="split_left">Links</string>
     <string name="split_right">Rechts</string>
     <string name="split_swap_help">Du kannst es auch direkt dort mit dem Pfeil-Button in der unteren Ecke wechseln.</string>
+    <string name="split_turned_off">Hat sich selbst ausgeschaltet, weil dein Bildschirm nicht teilen konnte: Apps öffnen im Vollbild. Du kannst es wieder einschalten.</string>
     <string name="gauge_style_needle">Zeiger</string>
     <string name="gauge_style_digital">Digital</string>
     <string name="gauge_style_bar">Balken</string>

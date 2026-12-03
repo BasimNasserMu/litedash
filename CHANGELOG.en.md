@@ -3,6 +3,13 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.6.2] - 2026-12-02
+
+### Fixed
+- **Split screen that crashes the system:** on screens where Android can't split (on some, its interface closes), after
+  two tries in a row split screen turns itself off and apps open full screen. Settings → Apps → Split screen tells you,
+  and you can turn it back on.
+
 ## [1.6.1] - 2026-12-02
 
 ### New

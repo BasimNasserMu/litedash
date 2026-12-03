@@ -75,6 +75,7 @@
     <string name="split_left">Izquierda</string>
     <string name="split_right">Derecha</string>
     <string name="split_swap_help">También lo cambias ahí mismo con el botón de las flechas, en la esquina de abajo.</string>
+    <string name="split_turned_off">Se apagó sola porque tu pantalla no pudo dividirse: las apps se abren completas. Puedes volver a prenderla.</string>
     <string name="gauge_style_needle">Aguja</string>
     <string name="gauge_style_digital">Digital</string>
     <string name="gauge_style_bar">Barra</string>

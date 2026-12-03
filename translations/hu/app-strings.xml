@@ -73,6 +73,7 @@
     <string name="split_left">Bal</string>
     <string name="split_right">Jobb</string>
     <string name="split_swap_help">Ott helyben is átválthatod az alsó sarokban lévő nyilas gombbal.</string>
+    <string name="split_turned_off">Magától kikapcsolt, mert a kijelző nem tudott osztódni: az alkalmazások teljes képernyőn nyílnak meg. Visszakapcsolhatod.</string>
     <string name="gauge_style_needle">Mutató</string>
     <string name="gauge_style_digital">Digitális</string>
     <string name="gauge_style_bar">Sáv</string>

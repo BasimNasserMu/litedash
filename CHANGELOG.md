@@ -4,6 +4,13 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.6.2] - 2026-12-02
+
+### Arreglado
+- **Pantalla dividida que cierra el sistema:** en pantallas donde Android no logra dividir (en algunas se cierra su
+  interfaz), tras dos intentos seguidos la pantalla dividida se apaga sola y las apps se abren completas. Ajustes →
+  Apps → Pantalla dividida lo avisa y puedes volver a prenderla.
+
 ## [1.6.1] - 2026-12-02
 
 ### Nuevo

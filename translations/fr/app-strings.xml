@@ -75,6 +75,7 @@
     <string name="split_left">Gauche</string>
     <string name="split_right">Droite</string>
     <string name="split_swap_help">Vous pouvez aussi l\'inverser sur place avec le bouton à flèches dans le coin inférieur.</string>
+    <string name="split_turned_off">Désactivé automatiquement car ton écran n\'a pas pu se diviser : les apps s\'ouvrent en plein écran. Tu peux le réactiver.</string>
     <string name="gauge_style_needle">Aiguille</string>
     <string name="gauge_style_digital">Numérique</string>
     <string name="gauge_style_bar">Barre</string>

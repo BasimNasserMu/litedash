@@ -73,6 +73,7 @@
     <string name="split_left">Vlevo</string>
     <string name="split_right">Vpravo</string>
     <string name="split_swap_help">Stranu můžeš přepnout i přímo tam tlačítkem se šipkami v dolním rohu.</string>
+    <string name="split_turned_off">Vypnulo se samo, protože se obrazovka nedokázala rozdělit: aplikace se otevírají přes celou obrazovku. Můžete ho znovu zapnout.</string>
     <string name="gauge_style_needle">Ručička</string>
     <string name="gauge_style_digital">Digitální</string>
     <string name="gauge_style_bar">Pruh</string>

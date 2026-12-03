@@ -73,6 +73,7 @@
     <string name="split_left">ซ้าย</string>
     <string name="split_right">ขวา</string>
     <string name="split_swap_help">สลับได้ตรงนั้นเลยด้วยปุ่มลูกศรที่มุมล่าง</string>
+    <string name="split_turned_off">ปิดเองเพราะหน้าจอของคุณแบ่งไม่ได้ แอปจะเปิดเต็มจอ คุณเปิดใหม่ได้</string>
     <string name="gauge_style_needle">เข็ม</string>
     <string name="gauge_style_digital">ดิจิทัล</string>
     <string name="gauge_style_bar">แถบ</string>

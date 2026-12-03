@@ -73,6 +73,7 @@
     <string name="split_left">Слева</string>
     <string name="split_right">Справа</string>
     <string name="split_swap_help">Можно поменять и прямо там кнопкой со стрелками в нижнем углу.</string>
+    <string name="split_turned_off">Отключилось само, потому что экран не смог разделиться: приложения открываются на весь экран. Можно включить снова.</string>
     <string name="gauge_style_needle">Стрелка</string>
     <string name="gauge_style_digital">Цифры</string>
     <string name="gauge_style_bar">Шкала</string>

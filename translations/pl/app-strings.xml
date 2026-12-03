@@ -73,6 +73,7 @@
     <string name="split_left">Lewa</string>
     <string name="split_right">Prawa</string>
     <string name="split_swap_help">Możesz też zmienić to na miejscu przyciskiem ze strzałkami w dolnym rogu.</string>
+    <string name="split_turned_off">Wyłączyło się samo, bo ekran nie mógł się podzielić: aplikacje otwierają się na pełnym ekranie. Możesz włączyć je ponownie.</string>
     <string name="gauge_style_needle">Wskazówka</string>
     <string name="gauge_style_digital">Cyfrowy</string>
     <string name="gauge_style_bar">Pasek</string>

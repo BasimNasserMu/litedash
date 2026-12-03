@@ -73,6 +73,7 @@
     <string name="split_left">Stânga</string>
     <string name="split_right">Dreapta</string>
     <string name="split_swap_help">Poți schimba partea și de acolo, cu butonul cu săgeți din colțul de jos.</string>
+    <string name="split_turned_off">S-a oprit singur pentru că ecranul nu s-a putut împărți: aplicațiile se deschid pe tot ecranul. Îl poți porni din nou.</string>
     <string name="gauge_style_needle">Ac</string>
     <string name="gauge_style_digital">Digital</string>
     <string name="gauge_style_bar">Bară</string>

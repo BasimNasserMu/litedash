@@ -73,6 +73,7 @@
     <string name="split_left">Trái</string>
     <string name="split_right">Phải</string>
     <string name="split_swap_help">Bạn cũng có thể đổi ngay tại đó bằng nút mũi tên ở góc dưới.</string>
+    <string name="split_turned_off">Tự tắt vì màn hình của bạn không chia được: ứng dụng mở toàn màn hình. Bạn có thể bật lại.</string>
     <string name="gauge_style_needle">Kim</string>
     <string name="gauge_style_digital">Số</string>
     <string name="gauge_style_bar">Thanh</string>

@@ -73,6 +73,7 @@
     <string name="split_left">Sol</string>
     <string name="split_right">Sağ</string>
     <string name="split_swap_help">Alt köşedeki oklar düğmesiyle de orada değiştirebilirsiniz.</string>
+    <string name="split_turned_off">Ekranın bölünemediği için kendiliğinden kapandı: uygulamalar tam ekran açılır. Yeniden açabilirsin.</string>
     <string name="gauge_style_needle">İbre</string>
     <string name="gauge_style_digital">Dijital</string>
     <string name="gauge_style_bar">Çubuk</string>

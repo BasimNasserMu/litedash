@@ -73,6 +73,7 @@
     <string name="split_left">Kiri</string>
     <string name="split_right">Kanan</string>
     <string name="split_swap_help">Anda juga bisa menukarnya di sana dengan tombol panah di sudut bawah.</string>
+    <string name="split_turned_off">Mati sendiri karena layarmu tidak bisa dibagi: aplikasi terbuka layar penuh. Kamu bisa menyalakannya lagi.</string>
     <string name="gauge_style_needle">Jarum</string>
     <string name="gauge_style_digital">Digital</string>
     <string name="gauge_style_bar">Bilah</string>

@@ -73,6 +73,7 @@
     <string name="split_left">左</string>
     <string name="split_right">右</string>
     <string name="split_swap_help">也可以用底角的箭头按钮直接切换。</string>
+    <string name="split_turned_off">由于屏幕无法分屏，已自动关闭：应用将全屏打开。你可以重新打开。</string>
     <string name="gauge_style_needle">指针</string>
     <string name="gauge_style_digital">数字</string>
     <string name="gauge_style_bar">条形</string>

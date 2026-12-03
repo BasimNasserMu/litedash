@@ -73,6 +73,7 @@
     <string name="split_left">Αριστερά</string>
     <string name="split_right">Δεξιά</string>
     <string name="split_swap_help">Μπορείτε επίσης να το αλλάξετε εκεί με το κουμπί με τα βέλη στην κάτω γωνία.</string>
+    <string name="split_turned_off">Απενεργοποιήθηκε μόνο του επειδή η οθόνη σου δεν μπόρεσε να χωριστεί: οι εφαρμογές ανοίγουν σε πλήρη οθόνη. Μπορείς να το ενεργοποιήσεις ξανά.</string>
     <string name="gauge_style_needle">Βελόνα</string>
     <string name="gauge_style_digital">Ψηφιακό</string>
     <string name="gauge_style_bar">Μπάρα</string>

@@ -75,6 +75,7 @@
     <string name="split_left">Esquerda</string>
     <string name="split_right">Direita</string>
     <string name="split_swap_help">Você também pode trocar ali mesmo com o botão das setas, no canto de baixo.</string>
+    <string name="split_turned_off">Desligou sozinho porque sua tela não conseguiu dividir: os apps abrem em tela cheia. Você pode ligar de novo.</string>
     <string name="gauge_style_needle">Ponteiro</string>
     <string name="gauge_style_digital">Digital</string>
     <string name="gauge_style_bar">Barra</string>

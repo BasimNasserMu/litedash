@@ -73,6 +73,7 @@
     <string name="split_left">Sinistra</string>
     <string name="split_right">Destra</string>
     <string name="split_swap_help">Puoi anche cambiarlo lì stesso con il pulsante delle frecce nell\'angolo in basso.</string>
+    <string name="split_turned_off">Si è spento da solo perché lo schermo non è riuscito a dividersi: le app si aprono a schermo intero. Puoi riattivarlo.</string>
     <string name="gauge_style_needle">Lancetta</string>
     <string name="gauge_style_digital">Digitale</string>
     <string name="gauge_style_bar">Barra</string>

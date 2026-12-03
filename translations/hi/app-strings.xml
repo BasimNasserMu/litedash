@@ -73,6 +73,7 @@
     <string name="split_left">बाएँ</string>
     <string name="split_right">दाएँ</string>
     <string name="split_swap_help">नीचे कोने के तीर वाले बटन से वहीं बदल भी सकते हैं।</string>
+    <string name="split_turned_off">यह अपने आप बंद हो गया क्योंकि आपकी स्क्रीन विभाजित नहीं हो सकी: ऐप पूरी स्क्रीन में खुलते हैं। आप इसे फिर से चालू कर सकते हैं।</string>
     <string name="gauge_style_needle">सुई</string>
     <string name="gauge_style_digital">डिजिटल</string>
     <string name="gauge_style_bar">बार</string>

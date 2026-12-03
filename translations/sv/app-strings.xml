@@ -73,6 +73,7 @@
     <string name="split_left">Vänster</string>
     <string name="split_right">Höger</string>
     <string name="split_swap_help">Du kan också byta direkt där med pilknappen i nedre hörnet.</string>
+    <string name="split_turned_off">Stängdes av automatiskt eftersom skärmen inte kunde delas: appar öppnas i helskärm. Du kan slå på det igen.</string>
     <string name="gauge_style_needle">Nål</string>
     <string name="gauge_style_digital">Digital</string>
     <string name="gauge_style_bar">Stapel</string>

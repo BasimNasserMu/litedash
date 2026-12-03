@@ -35,4 +35,11 @@ class SplitScreenTest {
         // Sin medidas todavía: no truena y no da por acomodada la ventana (se sigue esperando).
         assertFalse(onSide(left = true, x = 0, width = 0, screen = 0, multiWindow = false))
     }
+
+    @Test
+    fun issue61_splitTurnsOffAfterTwoFailedTriesInARow() {
+        // #61 (M.I.C. FL10-U / MT8781, Android 14): su System UI se cierra al dividir. Un fallo suelto no la apaga.
+        assertFalse(SplitScreen.turnsOff(1))
+        assertTrue(SplitScreen.turnsOff(2))
+    }
 }

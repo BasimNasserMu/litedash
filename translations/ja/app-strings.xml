@@ -73,6 +73,7 @@
     <string name="split_left">左</string>
     <string name="split_right">右</string>
     <string name="split_swap_help">下の隅にある矢印ボタンでも、その場で入れ替えられます。</string>
+    <string name="split_turned_off">画面を分割できなかったため自動でオフになりました。アプリは全画面で開きます。もう一度オンにできます。</string>
     <string name="gauge_style_needle">針</string>
     <string name="gauge_style_digital">デジタル</string>
     <string name="gauge_style_bar">バー</string>

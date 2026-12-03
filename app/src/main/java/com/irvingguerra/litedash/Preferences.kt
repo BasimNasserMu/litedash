@@ -104,6 +104,9 @@ internal object PrefKeys {
     const val SPLIT_SCREEN = "split_screen"
     const val SPLIT_CAR_LEFT = "split_car_left"
     const val SPLIT_ROAD = "split_road"
+    const val SPLIT_PENDING = "split_pending"
+    const val SPLIT_FAILS = "split_fails"
+    const val SPLIT_OFF_BY_FAILURE = "split_off_by_failure"
     const val TRIP_LOG = "trip_log"
     const val BEST_ACCEL = "best_0_100"
     const val STATS = "anonymous_stats"
@@ -694,6 +697,20 @@ class Preferences(context: Context) {
 
     /** En pantalla dividida, al lado del mapa va la carretera (si no, el auto 3D). */
     var splitRoad by bool(PrefKeys.SPLIT_ROAD, false)
+
+    /**
+     * Hora (ms) del intento de dividir que aún no se arma; 0 = ninguno (#61). Con commit: si al dividir se cierra el sistema
+     * y se lleva el proceso, el intento debe quedar escrito para contarlo como fallido al siguiente.
+     */
+    var splitPending: Long
+        get() = p.getLong(PrefKeys.SPLIT_PENDING, 0L)
+        set(v) { p.edit(commit = true) { putLong(PrefKeys.SPLIT_PENDING, v) } }
+
+    /** Intentos seguidos en que la división no se armó (#61). */
+    var splitFails by int(PrefKeys.SPLIT_FAILS, 0)
+
+    /** La pantalla dividida se apagó sola porque no se armaba (#61): Ajustes lo dice. */
+    var splitOffByFailure by bool(PrefKeys.SPLIT_OFF_BY_FAILURE, false)
 
     /**
      * El interruptor de la radio por internet de antes de la 1.4.112: solo se lee al arrancar para pasar

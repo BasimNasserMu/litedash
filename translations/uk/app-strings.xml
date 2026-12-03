@@ -73,6 +73,7 @@
     <string name="split_left">Ліворуч</string>
     <string name="split_right">Праворуч</string>
     <string name="split_swap_help">Можна змінити й просто там кнопкою зі стрілками в нижньому куті.</string>
+    <string name="split_turned_off">Вимкнулося саме, бо екран не зміг розділитися: застосунки відкриваються на весь екран. Можна ввімкнути знову.</string>
     <string name="gauge_style_needle">Стрілка</string>
     <string name="gauge_style_digital">Цифри</string>
     <string name="gauge_style_bar">Шкала</string>

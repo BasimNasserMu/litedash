@@ -73,6 +73,7 @@
     <string name="split_left">Links</string>
     <string name="split_right">Rechts</string>
     <string name="split_swap_help">Je kunt het ook daar wisselen met de pijlenknop in de hoek onderaan.</string>
+    <string name="split_turned_off">Vanzelf uitgeschakeld omdat je scherm niet kon splitsen: apps openen schermvullend. Je kunt het weer aanzetten.</string>
     <string name="gauge_style_needle">Naald</string>
     <string name="gauge_style_digital">Digitaal</string>
     <string name="gauge_style_bar">Balk</string>

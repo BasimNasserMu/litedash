@@ -55,6 +55,9 @@ object SplitScreen {
     private const val CHECK_MS = 100L
     private const val GIVE_UP_MS = 3_000L
 
+    /** Tras abrir la app al lado, cuánto esperar a que la división se arme antes de darla por fallida (#61). */
+    private const val CONFIRM_MS = 5_000L
+
     /** Si esta pantalla deja abrir dos apps lado a lado desde una app (Android 12L+). */
     // El ajuste del sistema no tiene constante pública: se busca por nombre (una vez por consulta).
     @SuppressLint("DiscouragedApi")
@@ -85,9 +88,39 @@ object SplitScreen {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S_V2 || !d.prefs.splitScreen || !supported()) return false
         if (context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) return false
         if (!isMapOrMusic(context, d, pkg)) return false
+        // El intento anterior nunca se armó (el proceso se fue antes de confirmarlo): cuenta como fallido.
+        if (d.prefs.splitPending != 0L) failed(d.prefs)
+        if (!d.prefs.splitScreen) return false
+        d.prefs.splitPending = System.currentTimeMillis()
         start(context, intent, d.prefs.splitCarLeft)
         return true
     }
+
+    /** La división se armó: se olvidan los intentos fallidos. */
+    internal fun formed(prefs: Preferences) {
+        if (prefs.splitPending != 0L) prefs.splitPending = 0L
+        if (prefs.splitFails != 0) prefs.splitFails = 0
+    }
+
+    /**
+     * La división no se armó (#61: en algunas pantallas el sistema se cierra al dividir). Tras [FAILS_TO_TURN_OFF]
+     * seguidos se apaga sola y las apps se abren normal; Ajustes lo avisa y se puede volver a prender.
+     */
+    private fun failed(prefs: Preferences) {
+        prefs.splitPending = 0L
+        val fails = prefs.splitFails + 1
+        if (turnsOff(fails)) {
+            prefs.splitFails = 0
+            prefs.splitScreen = false
+            prefs.splitOffByFailure = true
+        } else {
+            prefs.splitFails = fails
+        }
+    }
+
+    internal fun turnsOff(fails: Int) = fails >= FAILS_TO_TURN_OFF
+
+    private const val FAILS_TO_TURN_OFF = 2
 
     /**
      * Android solo arma la división desde la ventana que está al frente, y lo que se abre
@@ -145,6 +178,11 @@ object SplitScreen {
                 return
             }
             launch(activity, Intent(app).addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or Intent.FLAG_ACTIVITY_NEW_TASK))
+            view.postDelayed({
+                val prefs = (activity.application as LiteDashApp).dependencies.prefs
+                if (activity.isDestroyed || prefs.splitPending == 0L) return@postDelayed
+                if (activity.isInMultiWindowMode) formed(prefs) else failed(prefs)
+            }, CONFIRM_MS)
         }
         view.post(::tryOpen)
     }
@@ -222,6 +260,12 @@ class SplitActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         revision.intValue++
+        if (isInMultiWindowMode) SplitScreen.formed(dependencies.prefs)
+    }
+
+    override fun onMultiWindowModeChanged(isInMultiWindowMode: Boolean, newConfig: Configuration) {
+        super.onMultiWindowModeChanged(isInMultiWindowMode, newConfig)
+        if (isInMultiWindowMode) SplitScreen.formed(dependencies.prefs)
     }
 
     // Ya con el auto al frente (y en su lado), se arma la división desde su ventana.
@@ -266,7 +310,11 @@ private fun SplitBoard(d: Dependencies, onSwap: () -> Unit, onExit: () -> Unit) 
 @Composable
 fun SplitSettings(d: Dependencies) {
     val c = LocalColors.current
-    SwitchRow(stringResource(R.string.split_title), d.prefs.splitScreen, { d.prefs.splitScreen = it }, stringResource(R.string.split_help))
+    SwitchRow(stringResource(R.string.split_title), d.prefs.splitScreen, {
+        d.prefs.splitScreen = it
+        if (it) d.prefs.splitOffByFailure = false
+    }, stringResource(R.string.split_help))
+    if (!d.prefs.splitScreen && d.prefs.splitOffByFailure) Label(stringResource(R.string.split_turned_off), Typography.small, c.textMuted)
     if (d.prefs.splitScreen) {
         Label(stringResource(R.string.split_view), Typography.label, c.textMuted)
         Segmented(
