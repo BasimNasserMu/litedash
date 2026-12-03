@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import com.irvingguerra.litedash.core.ui.CardBorder
 import com.irvingguerra.litedash.core.ui.CardStyle
 import com.irvingguerra.litedash.core.ui.GlassDepth
 import com.irvingguerra.litedash.core.ui.MIN_OPACITY
@@ -41,6 +42,11 @@ internal data class PhoneLook(
     val accent: String,
     val cards: String,
     val glass: Boolean,
+    /** `glass`/`frosted`/`solid` (después de la 1.7.0; `glass` sigue para los celulares que no lo conocen). */
+    val style: String,
+    /** El borde de los widgets: `none`/`thin`/`thick`, y su color ("" = el de la interfaz). */
+    val border: String,
+    val borderColor: String,
     /** «Cuánto se ven» las tarjetas de vidrio: 0 = puro cristal, 1 = lisas. */
     val solid: Double,
     val depth: String,
@@ -50,7 +56,8 @@ internal data class PhoneLook(
     val pages: Int,
 ) {
     fun json(): JSONObject = JSONObject()
-        .put("theme", theme).put("accent", accent).put("cards", cards).put("glass", glass).put("solid", solid).put("depth", depth)
+        .put("theme", theme).put("accent", accent).put("cards", cards).put("glass", glass).put("style", style).put("solid", solid).put("depth", depth)
+        .put("border", border).put("borderColor", borderColor)
         .put("design", design)
         .put("designs", JSONArray(designs.map { JSONObject().put("id", it.id).put("name", it.name) }))
         .put("page", page).put("pages", pages)
@@ -64,6 +71,9 @@ private fun readLook(context: Context, d: Dependencies): PhoneLook {
         accent = prefs.accentColor.hex(),
         cards = prefs.cardColor.hex(),
         glass = prefs.cardStyle.see,
+        style = prefs.cardStyle.stored,
+        border = prefs.cardBorder.stored,
+        borderColor = prefs.cardBorderColor.hex(),
         solid = solidOf(prefs.cardOpacity),
         depth = prefs.glassDepth.stored,
         design = prefs.design.orEmpty(),
@@ -93,6 +103,11 @@ internal data class PhoneLookEdit(
     val cards: Int? = null,
     val cardsNone: Boolean = false,
     val glass: Boolean? = null,
+    /** Gana sobre [glass] (el celular nuevo manda los dos, para que una pantalla vieja al menos quede translúcida). */
+    val style: CardStyle? = null,
+    val border: CardBorder? = null,
+    val borderColor: Int? = null,
+    val borderColorNone: Boolean = false,
     val solid: Double? = null,
     val depth: GlassDepth? = null,
     val design: String? = null,
@@ -112,6 +127,10 @@ internal data class PhoneLookEdit(
                 cards = color("cards"),
                 cardsNone = none("cards"),
                 glass = if (m.has("glass")) m.optBoolean("glass") else null,
+                style = if (m.has("style")) CardStyle.entries.firstOrNull { it.stored == m.optString("style") } else null,
+                border = if (m.has("border")) CardBorder.entries.firstOrNull { it.stored == m.optString("border") } else null,
+                borderColor = color("borderColor"),
+                borderColorNone = none("borderColor"),
                 solid = m.optDouble("solid", Double.NaN).takeIf { it in 0.0..1.0 },
                 depth = if (m.has("depth")) GlassDepth.entries.firstOrNull { it.stored == m.optString("depth") } else null,
                 design = m.optString("design").takeIf { it.isNotEmpty() && it.length <= ID_MAX },
@@ -135,8 +154,11 @@ private fun applyLook(context: Context, d: Dependencies, edit: PhoneLookEdit) {
     edit.theme?.let { prefs.theme = it }
     if (edit.accentNone) prefs.accentColor = null else edit.accent?.let { prefs.accentColor = Color(it) }
     if (edit.cardsNone) prefs.cardColor = null else edit.cards?.let { prefs.cardColor = Color(it) }
-    // El celular solo sabe vidrio o lisas: con «vidrio» deja el esmerilado si ya lo tenías.
-    edit.glass?.let { if (it != prefs.cardStyle.see) prefs.cardStyle = if (it) CardStyle.GLASS else CardStyle.SOLID }
+    // Un celular viejo solo sabe vidrio o lisas: con «vidrio» deja el esmerilado si ya lo tenías.
+    if (edit.style != null) prefs.cardStyle = edit.style
+    else edit.glass?.let { if (it != prefs.cardStyle.see) prefs.cardStyle = if (it) CardStyle.GLASS else CardStyle.SOLID }
+    edit.border?.let { prefs.cardBorder = it }
+    if (edit.borderColorNone) prefs.cardBorderColor = null else edit.borderColor?.let { prefs.cardBorderColor = Color(it) }
     edit.solid?.let { prefs.cardOpacity = opacityOf(it) }
     edit.depth?.let { prefs.glassDepth = it }
 }
