@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <b>El launcher para pantallas Android de auto y moto: 2.2 MB con navegación sin conexión, escáner OBD2, presión de llantas, radio FM y música USB.</b><br>
-  <i>The car launcher for Android head units: 2.2 MB with offline navigation, an OBD2 scanner, TPMS, FM radio and USB music.</i><br><br>
+  <b>El launcher para pantallas Android de auto y moto: 2.4 MB con navegación sin conexión, escáner OBD2, presión de llantas, radio FM, música USB y Diseños de un toque.</b><br>
+  <i>The car launcher for Android head units: 2.4 MB with offline navigation, an OBD2 scanner, TPMS, FM radio, USB music and one-tap Designs.</i><br><br>
   <b>Android 6.0+ · Gratis · Sin anuncios · GPL-3.0</b><br><br>
   <a href="https://litedash.dev/">Sitio</a> ·
   <a href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash">Google Play</a> ·
@@ -36,36 +36,39 @@
 ## Qué es
 
 LiteDash es la pantalla de inicio (launcher) para las pantallas Android de autos y motos
-(*head units*, las "chinas" de 7" a 11"), tablets y teléfonos. **En 2.2 MB trae navegación sin
+(*head units*, las "chinas" de 7" a 11"), tablets y teléfonos. **En 2.4 MB trae navegación sin
 conexión, escáner OBD2, presión de llantas, la radio FM de tu pantalla, reproductor USB,
 velocímetros y tu auto en 3D.** Todo es opcional y viene apagado, para que vuele hasta en una pantalla de 1 GB de RAM: lo
 apagado no gasta memoria, batería ni permisos. Tú acomodas tu inicio: deja presionado para mover,
-agrandar o quitar widgets.
+agrandar o quitar widgets, o cámbialo todo de un toque con un Diseño.
 
 ## Qué trae
 
 | | |
 | --- | --- |
-| **Navegación sin conexión** (nuevo en 1.5) | Baja tu estado o una zona y busca, traza tu ruta y síguela vuelta por vuelta con tu auto en 3D: ruta azul, edificios en 3D y tu música junto al mapa. Sin internet, sin claves de API ni cuentas. Mapas de OpenStreetMap (hoy México por estado; [pide tu país](https://github.com/IrvingGuerra/litedash/issues) o desde la app). |
+| **Navegación sin conexión** | Baja tu estado o región, o una zona, y busca, traza tu ruta y síguela vuelta por vuelta con tu auto en 3D: ruta azul, edificios en 3D y tu música junto al mapa. Sin internet, sin claves de API ni cuentas. Mapas de OpenStreetMap de 43 países, por estado o región ([pide el tuyo](https://github.com/IrvingGuerra/litedash/issues) o desde la app). Si no bajaste el mapa, la ruta puede trazarse en línea. |
 | **Escáner OBD2** (Taller) | Adaptador ELM327 por Bluetooth, BLE, Wi‑Fi o USB. Salud del auto, códigos de falla explicados y borrarlos, monitores de verificación, gráficas en vivo, 0 a 100 y registro de viajes. Sin otra app. |
 | **Presión de llantas (TPMS)** | Kits con receptor USB, sensores Bluetooth comunes o la presión de fábrica por OBD en algunos autos. Avisos de presión baja, fuga, calor y pila. |
 | **Radio FM de tu pantalla** | Controla la radio de fábrica (TopWay, NWD, Hengchen) desde su widget, y radio por internet con las estaciones cerca de ti. |
 | **Música** | Reproductor USB propio (carpetas, artistas, álbumes), Bluetooth con carátula y tu app (Spotify, YouTube Music…). |
-| **Mapa** | Tu posición en vivo, plano o inclinado, con brújula; de fondo en tu inicio; y Waze o Google Maps a un toque. |
+| **Mapa** | Tu posición en vivo, plano o en 3D aunque no lleves ruta, con brújula y el nombre de la calle bajo tu flecha; en vez de la flecha, tu auto. De fondo en tu inicio, y Waze o Google Maps a un toque. |
 | **Velocímetros y medidores** | Por OBD o GPS: esfera, aguja, digital, barra o degradado; tacómetro, temperatura, gasolina, batería, turbo. |
-| **Tu auto en 3D** | Catálogo de 21 modelos, del color que quieras, con giro de 360°. |
-| **Tu inicio** | Widgets que se mueven y crecen, hasta 5 páginas, tarjetas de vidrio con tus colores, barra de apps a tu manera, plantillas para 7", 10" y 11", mandos al volante, día y noche por hora, sensor de luz o faros, pantalla dividida. |
+| **Tu auto en 3D** | Catálogo de 21 modelos, del color que quieras, con giro de 360°; si quieres, gira solo en tu inicio. |
+| **Diseños** | Seis estilos completos (Grafito, Nube, Pista, Ruta, Neón y Esmeralda) que ponen acomodo, colores y una foto de fondo de día y otra de noche de un toque, con «Deshacer». Guarda tu inicio como **Diseño tuyo**, con su nombre, y vuelve a él cuando quieras. |
+| **Tu inicio** | Widgets que se mueven y crecen, hasta 5 páginas con un fondo distinto en cada una, tarjetas de vidrio líquido (con grosor a tu gusto), esmeriladas o lisas, con borde opcional y tus colores; plantillas de acomodo, barra de apps a tu manera, mandos al volante, día y noche por hora, sensor de luz o faros, pantalla dividida. |
 | **23 idiomas** | Español e inglés incluidos y 21 más que se descargan desde la app. |
 | **Android Auto y CarPlay** | Zlink, AutoKit, CarLink u Open Headunit a un toque. |
-| **App del celular** | [LiteDash Connect](https://litedash.dev/connect/) (opcional): lo que suena en tu celular, con carátula y controles. |
+| **App del celular** | [LiteDash Connect](https://litedash.dev/connect/) (opcional): tu garage con cada auto aunque no esté conectado, el historial de viajes, llantas y motor, cambiar el color y el acabado de tu auto, el aspecto de la pantalla y su foto de fondo, y lo que suena en tu celular con carátula y controles. Se vincula con un código QR o de 6 dígitos. |
 
 ¿Cómo se compara con StradaOS, AGAMA o CarWebGuru? → [litedash.dev/compare](https://litedash.dev/compare/)
 
 ## What it is (English)
 
 LiteDash is a home screen (launcher) for Android car and motorcycle head units, tablets and phones.
-**In 2.2 MB it packs offline turn-by-turn navigation, an OBD2 scanner, TPMS tire pressure, your
-unit's factory FM radio, its own USB music player, speedometers and your car in 3D.** Everything is optional and off by
+**In 2.4 MB it packs offline turn-by-turn navigation (43 countries), an OBD2 scanner, TPMS tire pressure, your
+unit's factory FM radio, its own USB music player, speedometers and your car in 3D.** One-tap Designs restyle the
+whole home screen (layout, colors, a day and a night photo), and you can save your own. Liquid-glass, frosted or
+plain cards, a different wallpaper per page, and your car on the map. Everything is optional and off by
 default, so it stays fast on 1 GB units running Android 6.0 or newer. No ads, no tracking, no
 account. See the [comparison with other car launchers](https://litedash.dev/en/compare/).
 
@@ -93,9 +96,11 @@ tools/spin.sh                      # qué tan fluido gira el auto (cuadros por s
 tools/measure.sh                   # medir arranque, memoria y fluidez en un equipo conectado
 ```
 
-Hay dos variantes del mismo código: `play` (Google Play, sin permiso de
-internet) y `github` (APK; usa internet solo cuando tocas "Buscar
-actualizaciones" en Ajustes, para bajar e instalar la versión nueva).
+Hay dos variantes del mismo código, con el mismo paquete y número de versión: `play` (Google Play,
+que se actualiza desde la tienda) y `github` (el APK de Releases, que trae su propio actualizador:
+busca la versión nueva en Ajustes, la verifica con SHA-256 y la instala con tu confirmación). Las
+dos usan internet solo para lo que pides: mapas, ruta en línea, clima, autos del catálogo, fondos,
+radio por internet y el enlace con el celular; todo es opcional.
 
 ## Contribuir / Contributing
 
