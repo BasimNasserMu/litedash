@@ -1,12 +1,15 @@
 package com.irvingguerra.litedash.feature.music
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.os.IBinder
 import android.os.Parcel
 import android.os.SystemClock
 import android.view.KeyEvent
+import java.util.Locale
 
 /**
  * La radio FM de las pantallas Hengchen (HCN: Junsun/Jansun V1 y V7, UIS8581A, MT8163 y otras; app
@@ -241,7 +244,34 @@ internal class HcnRadio(
             val version = runCatching { context.packageManager.getPackageInfo(PACKAGE, 0).versionName }.getOrNull() ?: "no"
             return "HCN: app=$version perfil=${yes(radio?.open == true)} conectado=${yes(radio?.connected == true)} " +
                 "contrato=${radio?.contract?.takeIf { it > 0 } ?: "-"} avisos=${yes(radio?.notified == true)} " +
-                "estación=${radio?.station ?: "-"} nombre=${radio?.name?.ifEmpty { "-" } ?: "-"}"
+                "estación=${radio?.station ?: "-"} nombre=${radio?.name?.ifEmpty { "-" } ?: "-"} ${muteHints(context)}"
         }
+
+        /**
+         * Cómo se podría callar esta radio por fuera de su servicio (issue #17: en el contrato de 25 la pausa es una
+         * tecla que algunas ignoran), SOLO leyendo: los métodos de silencio de `android.carsource.McuManager` (sin
+         * pedir su instancia ni llamar ninguno) y lo que el audio dice de la FM (`getParameters` no cambia nada).
+         */
+        @SuppressLint("PrivateApi") // solo se lee la clase de la pantalla, no se llama nada
+        private fun muteHints(context: Context): String {
+            val mcu = runCatching { Class.forName(MCU_CLASS).methods.map { it.name to it.parameterTypes.map { p -> p.simpleName } } }
+                .getOrNull()
+            val audio = context.getSystemService(AudioManager::class.java)
+            val params = FM_PARAMS.joinToString(",") { key ->
+                val value = runCatching { audio?.getParameters(key) }.getOrNull()?.substringAfter('=', "").orEmpty()
+                "$key=${value.ifEmpty { "-" }}"
+            }
+            return "silenciar: mcu=${mcu?.let(::muteMethods)?.ifEmpty { "sin métodos" } ?: "no"} audio=$params"
+        }
+
+        /** Los métodos de silencio (nombre con mute/silen y al menos un parámetro), sin repetir y en orden, a lo más 12. */
+        internal fun muteMethods(methods: List<Pair<String, List<String>>>): String = methods
+            .filter { (name, params) -> params.isNotEmpty() && MUTE_WORDS.any { name.lowercase(Locale.US).contains(it) } }
+            .distinct().sortedBy { "${it.first}(${it.second})" }.take(12)
+            .joinToString(" ") { (name, params) -> "$name(${params.joinToString(",")})" }
+
+        private const val MCU_CLASS = "android.carsource.McuManager"
+        private val MUTE_WORDS = listOf("mute", "silen")
+        private val FM_PARAMS = listOf("fm_mute", "hcn_fm_mute", "fm_radio_on")
     }
 }

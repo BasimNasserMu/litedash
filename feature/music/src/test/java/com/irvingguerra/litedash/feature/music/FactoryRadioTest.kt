@@ -68,4 +68,22 @@ class FactoryRadioTest {
         assertEquals(0, contract(tries = 3, pauses = none) { _, _ -> 0 })
         assertEquals(2, none[0])
     }
+
+    /** #17: el reporte dice cómo se podría callar la HCN, sin llamar nada; solo métodos de silencio con parámetros. */
+    @Test
+    fun issue17_hcnReportListsOnlyMuteMethods() {
+        val methods = listOf(
+            "setMute" to listOf("boolean"),
+            "getMute" to emptyList(),
+            "setVolume" to listOf("int"),
+            "setChannelMute" to listOf("int", "boolean"),
+            "setMute" to listOf("boolean"),
+            "setSilence" to listOf("int"),
+        )
+        assertEquals(
+            "setChannelMute(int,boolean) setMute(boolean) setSilence(int)",
+            HcnRadio.muteMethods(methods),
+        )
+        assertEquals("", HcnRadio.muteMethods(listOf("toString" to emptyList())))
+    }
 }
