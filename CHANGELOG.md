@@ -4,6 +4,25 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.7.0] - 2026-12-03
+
+Mapa vivo y widgets a tu gusto.
+
+### Nuevo
+- **Mapa en 3D sin ruta:** el mapa se inclina, mira hacia donde vas y se acerca o se aleja con tu velocidad, como en la
+  guía. Ajustes → Apps → Navegación → Aspecto del mapa → Vista: 3D (de fábrica, Plano).
+- **La calle donde vas, bajo tu flecha:** de viaje, el nombre de la calle va justo debajo de ti (también en el mapa de
+  fondo).
+- **Tu auto en el mapa:** en vez de la flecha, tu auto visto por detrás (Aspecto del mapa → Tu posición: Tu auto).
+- **Borde de los widgets:** fino o grueso, con el color de la interfaz o uno propio (Ajustes → Inicio y apariencia →
+  Interfaz → Tarjetas) (#66).
+- **Tarjetas Esmerilado:** vidrio mate, más ligero que el Vidrio (#65).
+- **Girar solo:** el auto del inicio da vueltas despacio mientras no lo tocas (Ajustes → Tu auto; apagado de fábrica). Si
+  el auto es muy grande para la memoria de la pantalla, se queda quieto (#54).
+
+### Cambiado
+- **Brújula:** un toque pasa por Hacia donde vas → 3D → Siempre al norte.
+
 ## [1.6.2] - 2026-12-02
 
 ### Arreglado

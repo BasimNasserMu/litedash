@@ -3,6 +3,25 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.7.0] - 2026-12-03
+
+A live map and widgets your way.
+
+### New
+- **3D map without a route:** the map tilts, faces where you're going and zooms in or out with your speed, like in
+  guidance. Settings → Apps → Navigation → Map look → View: 3D (Flat by default).
+- **The street you're on, under your arrow:** while driving, the street name sits right below you (also on the map
+  background).
+- **Your car on the map:** instead of the arrow, your car seen from behind (Map look → Your position: Your car).
+- **Widget border:** thin or thick, in the interface color or your own (Settings → Home & look → Interface → Cards)
+  (#66).
+- **Frosted cards:** matte glass, lighter than Glass (#65).
+- **Turn by itself:** the car on the home screen turns slowly while you're not touching it (Settings → Your car; off by
+  default). If the car is too big for the screen's memory, it stays still (#54).
+
+### Changed
+- **Compass:** one tap goes Heading up → 3D → Always north.
+
 ## [1.6.2] - 2026-12-02
 
 ### Fixed
