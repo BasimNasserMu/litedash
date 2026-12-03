@@ -63,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import com.irvingguerra.litedash.core.ui.LocalCardLook
 import com.irvingguerra.litedash.core.ui.CardStyle
+import com.irvingguerra.litedash.core.ui.CardBorder
 import com.irvingguerra.litedash.core.ui.CardLook
 import com.irvingguerra.litedash.core.ui.GLASS_GUARD
 import com.irvingguerra.litedash.core.ui.GLASS_LIFT
@@ -671,7 +672,8 @@ private const val CANVAS_VEIL = 0.62f
  * si no cambió: una piel nueva en cada recomposición hacía recomponer todo lo que la lee.
  */
 internal fun globalLook(look: CardLook): CardLook {
-    if (look.backdrop == null && look.clear) return look
+    // El borde es solo de los widgets del inicio: lo que tapa el inicio (música, mapa en grande) va sin él.
+    if (look.backdrop == null && look.clear && look.border == CardBorder.NONE) return look
     lastGlobal?.let { (from, to) -> if (from === look) return to }
     return CardLook(look.style, look.opacity, depth = look.depth).also { lastGlobal = look to it }
 }

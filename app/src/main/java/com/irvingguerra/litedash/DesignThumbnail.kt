@@ -88,7 +88,7 @@ internal class DesignColors(val ui: Colors, val base: Color, val glowA: Color, v
             val ui = themeColors(dark, accent, cards)
             val (base, a, b) = haze ?: Triple(ui.background, ui.surface, ui.background)
             val map = mapLook.colors(dark, (cards ?: accent)?.toArgb()?.and(0xFFFFFF))
-            val glass = cardStyle == CardStyle.GLASS
+            val glass = cardStyle.see
             // Lisa entera; de vidrio, según «Cuánto se ven» (casi cristal = poco relleno).
             val fill = if (glass) 0.38f + 0.5f * (cardOpacity - MIN_OPACITY) / (1f - MIN_OPACITY) else 1f
             return DesignColors(ui, base, a, b, map, car, glass, fill)

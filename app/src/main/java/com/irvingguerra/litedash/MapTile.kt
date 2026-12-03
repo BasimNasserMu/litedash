@@ -586,13 +586,30 @@ internal fun MapBackdrop(d: Dependencies, focus: Rect?, covered: Boolean, guide:
 /** Sin hueco medido todavía: toda la pantalla. */
 private val WHOLE_SCREEN = Rect(0f, 0f, 1f, 1f)
 
-/** Tu auto de espaldas para ponerlo sobre el mapa ([car] null = sin auto: la flecha); se dibuja y recorta fuera del hilo principal. */
+/** El último marcador hecho (auto, versión y pintura): el widget, el mapa en grande y el de fondo usan el mismo. */
+private var lastMarker: Pair<Any, ImageBitmap>? = null
+
+/**
+ * Tu auto de espaldas para ponerlo sobre el mapa ([car] null = sin auto: la flecha); se dibuja y recorta fuera del hilo
+ * principal una vez por auto y pintura (al volver a verse el mapa sale de una vez, sin pasar por la flecha).
+ */
 @Composable
 internal fun rememberRearMarker(d: Dependencies, car: CarPackage?): ImageBitmap? {
     val paint = d.prefs.carPaint
-    val marker by produceState<ImageBitmap?>(null, car?.id, paint) {
-        value = car?.let { d.cars.snapshot(it, paint, MARKER_PX, turn = REAR_TURN, floor = false) }
+    val key: Any? = car?.let { Triple(it.id, it.sha256, paint) }
+    val marker by produceState(lastMarker?.takeIf { it.first == key }?.second, key) {
+        if (car == null || key == null) {
+            value = null
+            return@produceState
+        }
+        lastMarker?.takeIf { it.first == key }?.let {
+            value = it.second
+            return@produceState
+        }
+        val made = d.cars.snapshot(car, paint, MARKER_PX, turn = REAR_TURN, floor = false)
             ?.let { withContext(Dispatchers.Default) { it.solidPart().asImageBitmap() } }
+        if (made != null) lastMarker = key to made
+        value = made
     }
     return marker
 }
@@ -830,7 +847,8 @@ internal fun MapOfflineSettings(d: Dependencies, requestMap: () -> Unit) {
  */
 @Composable
 private fun MapCompass(d: Dependencies, look: MapLook, modifier: Modifier, size: Dp, background: Color) {
-    val heading = look.tilted || look.orientation == MapOrientation.HEADING
+    // Con tu auto (bajado) el mapa siempre gira hacia donde vas: la aguja lo dice igual.
+    val heading = look.tilted || look.orientation == MapOrientation.HEADING || (look.car && d.cars.pkg(d.prefs.carModel) != null)
     val next = when {
         look.tilted -> look.copy(tilted = false, orientation = MapOrientation.NORTH_UP)
         heading -> look.copy(tilted = true)

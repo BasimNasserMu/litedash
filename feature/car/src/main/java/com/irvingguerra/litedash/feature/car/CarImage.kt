@@ -60,8 +60,9 @@ private fun restFrame(count: Int) = count * 3 / 8
  * dejas. [angle] es la vuelta en fracción (0..1; null = tres cuartos con el
  * frente a la izquierda) y [onAngle] la recibe al soltar para guardarla.
  * [onReady] se llama una vez, cuando ya se ve (para animar sin que se vea vacío).
- * Con [spin] da vueltas despacio mientras nadie lo toca (no guarda el ángulo: al
- * apagarlo o taparlo se queda donde iba; solo el dedo guarda).
+ * Con [spin] da vueltas despacio mientras nadie lo toca. No guarda el ángulo (solo el
+ * dedo guarda): al apagarlo o taparlo se queda donde iba, y si la pieza se vuelve a
+ * armar (al regresar de Ajustes) empieza otra vez desde el ángulo guardado.
  */
 @Composable
 fun CarTurntable(
