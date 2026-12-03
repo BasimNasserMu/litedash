@@ -281,7 +281,27 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
         val moved = if (from != null && from.distanceTo(l) >= COURSE_METERS) ((from.bearingTo(l) + 360f) % 360f).also { courseFrom = l } else null
         if (from == null) courseFrom = l
         val trusted = l.hasBearing() && (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !l.hasBearingAccuracy() || l.bearingAccuracyDegrees <= MAX_BEARING_ERROR)
-        return if (trusted) l.bearing else moved
+        return pickHeading(if (trusted) l.bearing else null, moved)
+    }
+
+    /**
+     * Sin velocidad del GPS (algunas pantallas no la mandan) el rumbo sale solo del avance, y solo con lecturas buenas y
+     * seguidas: estacionado, el punto «camina» unos metros y el mapa giraría solo.
+     */
+    private fun courseWithoutSpeed(l: Location): Float? {
+        val from = courseFrom
+        if (from == null || l.accuracy > COURSE_ACCURACY) {
+            courseFrom = l.takeIf { it.accuracy <= COURSE_ACCURACY }
+            return null
+        }
+        val seconds = (l.elapsedRealtimeNanos - from.elapsedRealtimeNanos) / 1e9
+        if (from.elapsedRealtimeNanos != 0L && l.elapsedRealtimeNanos != 0L && seconds > COURSE_MAX_SECONDS) {
+            courseFrom = l
+            return null
+        }
+        if (from.distanceTo(l) < maxOf(COURSE_METERS, l.accuracy * 1.5f)) return null
+        courseFrom = l
+        return (from.bearingTo(l) + 360f) % 360f
     }
 
     private fun update(l: Location) {
@@ -298,7 +318,9 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
         position = l
         speedKmh = if (l.hasSpeed()) l.speed * 3.6f else null
         bus.publish(Signal.SPEED, speedKmh, Source.GPS)
-        if ((speedKmh ?: 0f) > 3f) heading(l)?.let { bearing = it }
+        // Bastian (Facebook, 2026-12-02): el mapa no miraba hacia donde iba; sin velocidad del GPS no giraba nunca.
+        val kmh = speedKmh
+        if (kmh == null) courseWithoutSpeed(l)?.let { bearing = it } else if (kmh > 3f) heading(l)?.let { bearing = it }
         // Solo puntos buenos y en movimiento: parado, el GPS "camina" solo unos metros.
         if (l.accuracy <= 30f && (speedKmh ?: 0f) > 3f) {
             // El de antes ya había terminado (horas sin avanzar): este punto empieza otro y aquel se guarda.
@@ -509,3 +531,15 @@ private const val COURSE_METERS = 8f
 
 /** Más imprecisión que esto (grados) y el rumbo del GPS no se usa. */
 private const val MAX_BEARING_ERROR = 20f
+
+/** Sin velocidad del GPS: lecturas con más error que esto (metros) no cuentan para el rumbo. */
+private const val COURSE_ACCURACY = 20f
+
+/** Sin velocidad del GPS: dos lecturas más separadas que esto (segundos) no dan rumbo (sería deriva de estacionado). */
+private const val COURSE_MAX_SECONDS = 10.0
+
+/**
+ * El rumbo que se usa: el del GPS, salvo 0° exacto, que algunas pantallas mandan siempre (el mapa se quedaba al norte);
+ * ahí, el del avance, y sin avance aún, ninguno (se queda el último). Ir justo al norte da casi lo mismo por el avance.
+ */
+internal fun pickHeading(gps: Float?, moved: Float?): Float? = gps?.takeUnless { it == 0f } ?: moved

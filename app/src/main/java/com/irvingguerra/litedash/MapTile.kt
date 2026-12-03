@@ -61,6 +61,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.irvingguerra.litedash.core.ui.floatingGlass
@@ -170,6 +171,7 @@ fun MapTile(
         val external = app != null
         val turnWidth = maxWidth - if (external) 16.dp else 68.dp
         val withPlaces = maxHeight >= PLACES_HEIGHT
+        val withCompass = maxHeight >= COMPASS_HEIGHT
         Card(Modifier.fillMaxSize()) {
             LiveMap(d, look, Modifier.fillMaxSize(), tileId, onTap = onTap)
             // La vuelta no llega al botón de la app.
@@ -181,10 +183,14 @@ fun MapTile(
                 )
             }
             // La lupa abre el mapa en grande con el buscador (al acomodar se esconde: estorba al botón de tamaño).
-            // Sin brújula: esa es de la navegación (el mapa en grande y la guía).
             if (!editing && !external) IconButton(
                 Icons.search, onSearch, Modifier.align(Alignment.TopEnd).padding(8.dp), size = 44.dp, background = c.surface.copy(alpha = 0.85f),
                 color = c.accent, label = stringResource(R.string.search_place),
+            )
+            // La brújula, también sin ruta (Bastian, Facebook 2026-12-02): debajo de la lupa si cabe.
+            if (!editing && withCompass) MapCompass(
+                d, look, Modifier.align(Alignment.TopEnd).padding(top = if (external) 8.dp else 60.dp, end = 8.dp), 44.dp,
+                c.surface.copy(alpha = 0.85f),
             )
         }
     }
@@ -379,6 +385,7 @@ fun MapExpanded(
             if (route == null && granted) Column(
                 Modifier.align(Alignment.CenterEnd).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                MapCompass(d, look, Modifier, 48.dp, c.surface.copy(alpha = 0.9f))
                 IconButton(
                     Icons.plus, { camera.zoomBy(1) }, size = 48.dp, background = c.surface.copy(alpha = 0.9f), color = c.text,
                     label = stringResource(R.string.map_zoom_near),
@@ -787,6 +794,23 @@ internal fun MapOfflineSettings(d: Dependencies, requestMap: () -> Unit) {
     val listLoading = packs.catalog.isEmpty() && packs.indexState == IndexState.LOADING
     Button(stringResource(R.string.map_request_country), requestMap, enabled = !listLoading)
 }
+
+/**
+ * La brújula de los mapas sin guía: un toque cambia entre «hacia donde vas» y «siempre al norte» para todos los mapas
+ * (lo mismo que Ajustes → Navegación → Aspecto). Con «Automático» el primer toque pone «hacia donde vas».
+ */
+@Composable
+private fun MapCompass(d: Dependencies, look: MapLook, modifier: Modifier, size: Dp, background: Color) {
+    val heading = look.orientation == MapOrientation.HEADING
+    CompassButton(
+        if (heading) -(d.trip.bearing ?: 0f) else 0f, northUp = !heading,
+        onClick = { applyMapLook(d, look.copy(orientation = if (heading) MapOrientation.NORTH_UP else MapOrientation.HEADING)) },
+        modifier = modifier, size = size, background = background,
+    )
+}
+
+/** Alto del widget Mapa desde el que cabe la brújula debajo de la lupa. */
+private val COMPASS_HEIGHT = 150.dp
 
 /** Guarda el aspecto del mapa: todos los mapas de LiteDash lo leen de aquí ([rememberMapLook]). */
 private fun applyMapLook(d: Dependencies, look: MapLook) {

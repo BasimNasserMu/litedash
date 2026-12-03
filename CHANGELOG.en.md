@@ -3,6 +3,16 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.6.1] - 2026-12-02
+
+### New
+- **Compass on the map without a route too:** on the Map widget (under the search button) and on the full-screen map
+  (above + and −). One tap switches between "Heading up" and "Always north" for every map.
+
+### Fixed
+- **The map didn't face where the car was going** on screens whose GPS always sends 0° or sends no speed: the heading now
+  comes from how you move.
+
 ## [1.6.0] - 2026-11-29
 
 Your own Designs, a different wallpaper on each page and more things from your phone.

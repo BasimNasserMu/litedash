@@ -4,6 +4,16 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.6.1] - 2026-12-02
+
+### Nuevo
+- **Brújula en el mapa también sin ruta:** en el widget Mapa (debajo de la lupa) y en el mapa en grande (arriba de + y −).
+  Un toque cambia entre «Hacia donde vas» y «Siempre al norte» para todos los mapas.
+
+### Arreglado
+- **El mapa no miraba hacia donde va el auto** en pantallas cuyo GPS manda siempre 0° o no manda la velocidad: ahora el
+  rumbo sale de cómo avanzas.
+
 ## [1.6.0] - 2026-11-29
 
 Tus propios Diseños, un fondo distinto en cada página y más cosas desde el celular.
