@@ -11,6 +11,7 @@
     <string name="cards_solid">Plné</string>
     <string name="cards_glass">Sklo</string>
     <string name="cards_opacity">Jak moc jsou vidět</string>
+    <string name="cards_frosted">Matné</string>
     <string name="cards_glass_help">Tvoje tapeta je vidět rozmazaná za každou kartou; nad mapou v pozadí je mapa ztlumená.</string>
     <string name="cards_border">Okraj widgetů</string>
     <string name="cards_border_none">Bez okraje</string>

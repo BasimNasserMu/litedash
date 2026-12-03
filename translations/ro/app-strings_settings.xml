@@ -11,6 +11,7 @@
     <string name="cards_solid">Opace</string>
     <string name="cards_glass">Sticlă</string>
     <string name="cards_opacity">Cât se văd</string>
+    <string name="cards_frosted">Mate</string>
     <string name="cards_glass_help">Imaginea ta de fundal se vede estompată în spatele fiecărui card; peste harta de fundal, harta se vede atenuată.</string>
     <string name="cards_border">Chenarul widgeturilor</string>
     <string name="cards_border_none">Fără chenar</string>

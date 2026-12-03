@@ -11,6 +11,7 @@
     <string name="cards_solid">Täckande</string>
     <string name="cards_glass">Glas</string>
     <string name="cards_opacity">Hur synliga</string>
+    <string name="cards_frosted">Frostade</string>
     <string name="cards_glass_help">Din bakgrundsbild syns suddig bakom varje kort; över en karta i bakgrunden syns kartan dämpad.</string>
     <string name="cards_border">Widgetram</string>
     <string name="cards_border_none">Ingen ram</string>

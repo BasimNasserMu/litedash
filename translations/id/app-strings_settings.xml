@@ -11,6 +11,7 @@
     <string name="cards_solid">Solid</string>
     <string name="cards_glass">Kaca</string>
     <string name="cards_opacity">Seberapa terlihat</string>
+    <string name="cards_frosted">Buram</string>
     <string name="cards_glass_help">Wallpaper Anda tampak buram di balik setiap kartu; di atas latar peta, peta tampak diredupkan.</string>
     <string name="cards_border">Bingkai widget</string>
     <string name="cards_border_none">Tanpa bingkai</string>

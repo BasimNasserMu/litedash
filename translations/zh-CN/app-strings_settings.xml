@@ -11,6 +11,7 @@
     <string name="cards_solid">不透明</string>
     <string name="cards_glass">玻璃</string>
     <string name="cards_opacity">可见度</string>
+    <string name="cards_frosted">磨砂</string>
     <string name="cards_glass_help">你的壁纸会模糊地显示在每张卡片后面；在地图背景上，地图会调暗显示。</string>
     <string name="cards_border">小组件边框</string>
     <string name="cards_border_none">无</string>

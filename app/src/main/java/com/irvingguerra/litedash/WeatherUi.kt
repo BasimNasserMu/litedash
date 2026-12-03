@@ -173,7 +173,7 @@ fun WeatherTile(repo: WeatherRepository, days: Boolean = true, range: Boolean = 
         // Un tinte suave del color del cielo desde la esquina (como el clima de iOS); nada se anima.
         // (Sin tarjeta no: sería un rectángulo de color sobre el fondo; de vidrio tampoco: se veía como una tarjeta de
         // otro color junto a las demás, #33.) Hasta la esquina contraria, en cualquier pantalla.
-        if (!LocalPlainCard.current && LocalCardLook.current.style != CardStyle.GLASS) Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(skyTint(sky, w.day, c), Color.Transparent), end = Offset.Infinite)))
+        if (!LocalPlainCard.current && !LocalCardLook.current.style.see) Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(skyTint(sky, w.day, c), Color.Transparent), end = Offset.Infinite)))
         BoxWithConstraints(Modifier.fillMaxSize().padding(TilePadding)) {
             // El tamaño se lee aquí: dentro de las filas y columnas no se alcanza.
             val width = maxWidth

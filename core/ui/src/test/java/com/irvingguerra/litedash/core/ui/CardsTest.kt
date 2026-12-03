@@ -214,4 +214,18 @@ class CardsTest {
         assertTrue(GlassDepth.THIN.scale < 1f)
         assertTrue(GlassDepth.THICK.scale > 1f)
     }
+
+    @Test fun esmerilado_se_guarda_y_su_texto_se_lee_sobre_el_peor_fondo() {
+        // #65: tercera piel; lo guardado antes sigue igual.
+        assertEquals(CardStyle.FROSTED, CardStyle.fromStored(CardStyle.FROSTED.stored))
+        assertEquals(CardStyle.SOLID, CardStyle.fromStored("solid"))
+        assertTrue(CardStyle.FROSTED.see && CardStyle.GLASS.see && !CardStyle.SOLID.see)
+        for (theme in themes) for (color in listOf<Color?>(null) + hard) {
+            val c = theme.withCards(color)
+            val worst = if (c.dark) Color.White else Color.Black
+            val veil = glassVeil(c, worst, 0f, frosted = true)
+            val seen = Color.White.copy(alpha = frostedMilk(c.dark)).compositeOver(c.background.copy(alpha = veil).compositeOver(worst))
+            assertTrue("tema oscuro=${theme.dark} tarjeta=$color", contrast(c.text, seen) >= 4.5f)
+        }
+    }
 }

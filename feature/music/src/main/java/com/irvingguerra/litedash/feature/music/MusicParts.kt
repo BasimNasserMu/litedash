@@ -305,7 +305,7 @@ private val LABEL_MIN = 88.dp
  */
 @Composable
 private fun ArtworkTint(song: Song) {
-    if (LocalCardLook.current.style == CardStyle.GLASS) return
+    if (LocalCardLook.current.style.see) return
     val artwork = song.artwork ?: return
     val dark = LocalColors.current.dark
     // Una vez por carátula: se reduce a 16×16 y se promedia (si no se puede leer, sin tinte). La llave es la

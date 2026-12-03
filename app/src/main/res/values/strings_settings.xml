@@ -15,6 +15,7 @@
     <string name="cards_solid">Lisas</string>
     <string name="cards_glass">Vidrio</string>
     <string name="cards_opacity">Cuánto se ven</string>
+    <string name="cards_frosted">Esmerilado</string>
     <string name="cards_glass_help">Detrás de cada tarjeta se ve tu fondo desenfocado; sobre el mapa de fondo, el mapa atenuado.</string>
     <string name="cards_border">Borde de los widgets</string>
     <string name="cards_border_none">Sin borde</string>

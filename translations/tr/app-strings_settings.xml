@@ -11,6 +11,7 @@
     <string name="cards_solid">Düz</string>
     <string name="cards_glass">Cam</string>
     <string name="cards_opacity">Görünürlük</string>
+    <string name="cards_frosted">Buzlu</string>
     <string name="cards_glass_help">Duvar kağıdınız her kartın arkasında bulanık görünür; harita arka planında harita soluk görünür.</string>
     <string name="cards_border">Widget kenarlığı</string>
     <string name="cards_border_none">Kenarlık yok</string>

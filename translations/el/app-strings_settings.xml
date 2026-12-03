@@ -11,6 +11,7 @@
     <string name="cards_solid">Συμπαγείς</string>
     <string name="cards_glass">Γυαλί</string>
     <string name="cards_opacity">Πόσο φαίνονται</string>
+    <string name="cards_frosted">Ματ</string>
     <string name="cards_glass_help">Η ταπετσαρία σας φαίνεται θολή πίσω από κάθε κάρτα· πάνω σε χάρτη φόντου, ο χάρτης φαίνεται αχνός.</string>
     <string name="cards_border">Περίγραμμα των widget</string>
     <string name="cards_border_none">Χωρίς περίγραμμα</string>

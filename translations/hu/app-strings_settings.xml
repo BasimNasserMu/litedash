@@ -11,6 +11,7 @@
     <string name="cards_solid">Tömör</string>
     <string name="cards_glass">Üveg</string>
     <string name="cards_opacity">Mennyire látszanak</string>
+    <string name="cards_frosted">Matt</string>
     <string name="cards_glass_help">A háttérképed elmosódva látszik minden kártya mögött; térképes háttér fölött a térkép tompítva látszik.</string>
     <string name="cards_border">Widgetek kerete</string>
     <string name="cards_border_none">Nincs keret</string>

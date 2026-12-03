@@ -799,14 +799,14 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         // Los paneles tapan todo el inicio: mientras hay uno abierto no se compone ni se pinta nada debajo (el
         // auto del tablero no se tiñe dos veces al cambiar el color).
         // En el inicio el vidrio lleva tu fondo desenfocado detrás de cada tarjeta y de la barra.
-        val glass = d.prefs.cardStyle == CardStyle.GLASS
+        val glass = d.prefs.cardStyle.see
         // Como cristal sobre tu fondo o el resplandor del tema; sobre el mapa de fondo (se mueve), con su relleno.
         val calm = d.dashboard.background == PageBackground.WALLPAPER
         // El fondo de esta página: su imagen propia o la de todas.
         val wallpaper = d.dashboard.image
         ShownWallpaper(wallpaper)
         UnusedPageImages(d)
-        val blurred = rememberWallpaperBackdrop(glass && calm, wallpaper) { d.prefs.wallpaperDim }
+        val blurred = rememberWallpaperBackdrop(glass && calm, wallpaper, d.prefs.cardStyle == CardStyle.FROSTED) { d.prefs.wallpaperDim }
         val homeLook = remember(d.prefs.cardStyle, d.prefs.cardOpacity, d.prefs.glassDepth, blurred, calm, d.prefs.cardBorder, d.prefs.cardBorderColor) {
             CardLook(d.prefs.cardStyle, d.prefs.cardOpacity, blurred, calm, d.prefs.glassDepth, d.prefs.cardBorder, d.prefs.cardBorderColor)
         }

@@ -11,6 +11,7 @@
     <string name="cards_solid">Сплошные</string>
     <string name="cards_glass">Стекло</string>
     <string name="cards_opacity">Насколько видны</string>
+    <string name="cards_frosted">Матовые</string>
     <string name="cards_glass_help">Твои обои видны размытыми за каждой карточкой; поверх карты на фоне карта видна приглушённой.</string>
     <string name="cards_border">Рамка виджетов</string>
     <string name="cards_border_none">Без рамки</string>

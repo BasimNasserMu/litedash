@@ -168,7 +168,7 @@ private fun CardSettings(prefs: Preferences) {
     val c = LocalColors.current
     // La muestra es tu inicio de verdad: el pedazo de tu fondo que cae ahí (o el del tema) y una tarjeta con la misma
     // piel, que de vidrio lleva tu fondo desenfocado detrás, igual que los widgets.
-    val backdrop = rememberWallpaperBackdrop(prefs.cardStyle == CardStyle.GLASS) { prefs.wallpaperDim }
+    val backdrop = rememberWallpaperBackdrop(prefs.cardStyle.see, frosted = prefs.cardStyle == CardStyle.FROSTED) { prefs.wallpaperDim }
     val look = remember(prefs.cardStyle, prefs.cardOpacity, prefs.glassDepth, backdrop, prefs.cardBorder, prefs.cardBorderColor) {
         CardLook(prefs.cardStyle, prefs.cardOpacity, backdrop, depth = prefs.glassDepth, border = prefs.cardBorder, borderColor = prefs.cardBorderColor)
     }
@@ -181,19 +181,23 @@ private fun CardSettings(prefs: Preferences) {
         }
     }
     Segmented(
-        listOf(CardStyle.GLASS to stringResource(R.string.cards_glass), CardStyle.SOLID to stringResource(R.string.cards_solid)),
+        listOf(
+            CardStyle.GLASS to stringResource(R.string.cards_glass), CardStyle.FROSTED to stringResource(R.string.cards_frosted),
+            CardStyle.SOLID to stringResource(R.string.cards_solid),
+        ),
         prefs.cardStyle,
         { prefs.cardStyle = it },
     )
-    if (prefs.cardStyle == CardStyle.GLASS) {
+    if (prefs.cardStyle.see) {
         Label(stringResource(R.string.cards_opacity), Typography.label, c.textMuted)
         // El deslizador va de lo más transparente que se permite a sólida.
         val toSlider = { o: Float -> ((o - MIN_OPACITY) / (1f - MIN_OPACITY)).coerceIn(0f, 1f) }
         val fromSlider = { v: Float -> MIN_OPACITY + v * (1f - MIN_OPACITY) }
         LevelSlider(toSlider(prefs.cardOpacity), { prefs.previewCardOpacity(fromSlider(it)) }) { prefs.cardOpacity = fromSlider(it) }
         Label(stringResource(R.string.cards_glass_help), Typography.small, c.textMuted)
-        Label(stringResource(R.string.glass_depth), Typography.label, c.textMuted)
-        Segmented(
+        // El esmerilado no tiene canto: el grosor es solo del vidrio.
+        if (prefs.cardStyle == CardStyle.GLASS) Label(stringResource(R.string.glass_depth), Typography.label, c.textMuted)
+        if (prefs.cardStyle == CardStyle.GLASS) Segmented(
             listOf(
                 GlassDepth.THIN to stringResource(R.string.glass_depth_thin),
                 GlassDepth.MEDIUM to stringResource(R.string.glass_depth_medium),

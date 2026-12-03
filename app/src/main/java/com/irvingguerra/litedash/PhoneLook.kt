@@ -63,7 +63,7 @@ private fun readLook(context: Context, d: Dependencies): PhoneLook {
         theme = prefs.theme.stored,
         accent = prefs.accentColor.hex(),
         cards = prefs.cardColor.hex(),
-        glass = prefs.cardStyle == CardStyle.GLASS,
+        glass = prefs.cardStyle.see,
         solid = solidOf(prefs.cardOpacity),
         depth = prefs.glassDepth.stored,
         design = prefs.design.orEmpty(),
@@ -135,7 +135,8 @@ private fun applyLook(context: Context, d: Dependencies, edit: PhoneLookEdit) {
     edit.theme?.let { prefs.theme = it }
     if (edit.accentNone) prefs.accentColor = null else edit.accent?.let { prefs.accentColor = Color(it) }
     if (edit.cardsNone) prefs.cardColor = null else edit.cards?.let { prefs.cardColor = Color(it) }
-    edit.glass?.let { prefs.cardStyle = if (it) CardStyle.GLASS else CardStyle.SOLID }
+    // El celular solo sabe vidrio o lisas: con «vidrio» deja el esmerilado si ya lo tenías.
+    edit.glass?.let { if (it != prefs.cardStyle.see) prefs.cardStyle = if (it) CardStyle.GLASS else CardStyle.SOLID }
     edit.solid?.let { prefs.cardOpacity = opacityOf(it) }
     edit.depth?.let { prefs.glassDepth = it }
 }

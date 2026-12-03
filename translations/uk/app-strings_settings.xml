@@ -11,6 +11,7 @@
     <string name="cards_solid">Суцільні</string>
     <string name="cards_glass">Скло</string>
     <string name="cards_opacity">Наскільки видно</string>
+    <string name="cards_frosted">Матові</string>
     <string name="cards_glass_help">Шпалери видно розмитими за кожною карткою; поверх мапи на тлі мапу видно приглушеною.</string>
     <string name="cards_border">Рамка віджетів</string>
     <string name="cards_border_none">Без рамки</string>

@@ -13,6 +13,7 @@
     <string name="cards_solid">Sólidos</string>
     <string name="cards_glass">Vidro</string>
     <string name="cards_opacity">Quanto aparecem</string>
+    <string name="cards_frosted">Foscos</string>
     <string name="cards_glass_help">Seu plano de fundo aparece desfocado atrás de cada cartão; sobre o mapa de fundo, o mapa aparece atenuado.</string>
     <string name="cards_border">Borda dos widgets</string>
     <string name="cards_border_none">Sem borda</string>

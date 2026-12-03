@@ -11,6 +11,7 @@
     <string name="cards_solid">ठोस</string>
     <string name="cards_glass">ग्लास</string>
     <string name="cards_opacity">कितने दिखें</string>
+    <string name="cards_frosted">फ्रॉस्टेड</string>
     <string name="cards_glass_help">आपका वॉलपेपर हर कार्ड के पीछे धुंधला दिखता है; मैप बैकग्राउंड पर मैप हल्का दिखता है।</string>
     <string name="cards_border">विजेट की बॉर्डर</string>
     <string name="cards_border_none">कोई बॉर्डर नहीं</string>

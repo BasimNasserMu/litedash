@@ -566,7 +566,7 @@ fun HomeWallpaper(prefs: Preferences, asInWindow: Boolean = false, key: String? 
     val floor = rememberLegibleFloor(image)
     if (image == null) {
         // Sin imagen, el vidrio se luce sobre el resplandor del tema.
-        if (LocalCardLook.current.style == CardStyle.GLASS) Box(Modifier.fillMaxSize().glow())
+        if (LocalCardLook.current.style.see) Box(Modifier.fillMaxSize().glow())
         return
     }
     // Una muestra ([asInWindow]): el pedazo de tu fondo que cae justo ahí, a la escala del inicio (no la imagen
@@ -620,17 +620,18 @@ private fun rememberBlurredWallpaper(wanted: Boolean, clear: Boolean, key: Strin
 /**
  * Para las tarjetas de vidrio del inicio ([wanted]): tu fondo desenfocado como cristal y el velo que lleva detrás: el de
  * tu fondo ([dim], se lee al dibujar, nunca menos del que pide tu imagen), cerrado lo que haga falta para que el texto
- * de la tarjeta se lea. null = sin fondo (o aún no está).
+ * de la tarjeta se lea; [frosted] = esmeriladas (más desenfocado). null = sin fondo (o aún no está).
  */
 @Composable
-fun rememberWallpaperBackdrop(wanted: Boolean, key: String? = shownKey, dim: () -> Float): CardBackdrop? {
-    val pair = rememberBlurredWallpaper(wanted, clear = true, key)
+fun rememberWallpaperBackdrop(wanted: Boolean, key: String? = shownKey, frosted: Boolean = false, dim: () -> Float): CardBackdrop? {
+    // Esmerilado: la copia más desenfocada (la misma del lienzo de Ajustes: no cuesta otra).
+    val pair = rememberBlurredWallpaper(wanted, clear = !frosted, key)
     val floor = rememberLegibleFloor(pair?.first)
     val b = pair?.second ?: return null
     val c = LocalColors.current
     // Se calcula una vez por valor, no en cada dibujo.
     val currentDim by rememberUpdatedState(dim)
-    return remember(b, c, floor) {
+    return remember(b, c, floor, frosted) {
         // Con margen ([GLASS_GUARD]): detrás del cristal tu fondo va más claro que afuera y una mancha brillante pesa más.
         val extreme = if (c.dark) lerp(b.light, Color.White, GLASS_GUARD) else lerp(b.shade, Color.Black, GLASS_GUARD)
         var lastDim = Float.NaN
@@ -640,7 +641,7 @@ fun rememberWallpaperBackdrop(wanted: Boolean, key: String? = shownKey, dim: () 
             val base = maxOf(currentDim(), floor) * GLASS_LIFT
             if (base != lastDim) {
                 lastDim = base
-                veil = glassVeil(c, extreme, base)
+                veil = glassVeil(c, extreme, base, frosted)
             }
             c.background.copy(alpha = veil)
         }
@@ -686,7 +687,7 @@ private var lastGlobal: Pair<CardLook, CardLook>? = null
 @Composable
 internal fun Modifier.canvas(): Modifier {
     val c = LocalColors.current
-    val glass = LocalCardLook.current.style == CardStyle.GLASS
+    val glass = LocalCardLook.current.style.see
     val blurred = rememberBlurredWallpaper(glass, clear = false)?.second
     val veil = remember(blurred, c) { blurred?.let { c.background.copy(alpha = canvasVeil(c, if (c.dark) it.light else it.shade, CANVAS_VEIL)) } }
     val base = background(c.background)

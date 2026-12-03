@@ -11,6 +11,7 @@
     <string name="cards_solid">ทึบ</string>
     <string name="cards_glass">กระจก</string>
     <string name="cards_opacity">ความชัด</string>
+    <string name="cards_frosted">ฝ้า</string>
     <string name="cards_glass_help">วอลเปเปอร์ของคุณจะเห็นเป็นภาพเบลออยู่หลังการ์ดแต่ละใบ บนพื้นหลังแผนที่ แผนที่จะดูจางลง</string>
     <string name="cards_border">ขอบวิดเจ็ต</string>
     <string name="cards_border_none">ไม่มีขอบ</string>
