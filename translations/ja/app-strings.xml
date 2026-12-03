@@ -370,6 +370,8 @@
     <string name="brightness_all_apps">すべてのアプリ</string>
     <string name="brightness_permission">権限がありません：LiteDash に「システム設定の変更」を許可してください。</string>
     <string name="car_home_help">ホーム画面で、指で車を回転できます。タップすると大きく表示します（「タイヤ」で選んだ場合はタイヤを表示）。</string>
+    <string name="car_spin">自動で回転</string>
+    <string name="car_spin_help">触れていない間、ホーム画面でゆっくり回ります。回転の品質を高にすると、より滑らかに回ります。</string>
     <string name="car_update">アップデート · %1$s</string>
     <string name="car_update_notice">%1$s の新しい 3D モデルがあります</string>
     <string name="your_models">あなたのモデル</string>

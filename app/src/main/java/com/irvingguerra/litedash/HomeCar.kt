@@ -12,7 +12,10 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -25,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import com.irvingguerra.litedash.core.ui.Button
 import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
@@ -58,13 +62,22 @@ fun HomeCar(
     // El sedán dibujado no carga nada: listo de una vez.
     if (pkg == null) ReadyNow(onReady)
     val wheels: (@Composable (() -> WheelSpots) -> Unit)? = remember(onTires) { onTires?.let { open -> { spots -> WheelPills(d, spots, open) } } }
+    // «Girar solo» (#54): solo a la vista. Tapado (el auto en grande, Llantas, estacionado…) o con
+    // LiteDash detrás de otra app o la pantalla apagada, se queda quieto (animaciones al mínimo).
+    val covered = LocalHomeCovered.current
+    var visible by remember { mutableStateOf(false) }
+    LifecycleStartEffect(Unit) {
+        visible = true
+        onStopOrDispose { visible = false }
+    }
+    val spin = pkg != null && d.prefs.carSpin && !covered && visible
     CarTile(
         name = d.prefs.carName ?: pkg?.name ?: stringResource(R.string.my_car),
         color = color,
         onClick = onClick,
         modifier = modifier,
         drawing = pkg?.let { p ->
-            { m -> CarTurntable(d.cars, p, d.prefs.carPaint, m, d.prefs.carAngle, { d.prefs.carAngle = it }, onReady, wheels) }
+            { m -> CarTurntable(d.cars, p, d.prefs.carPaint, m, d.prefs.carAngle, { d.prefs.carAngle = it }, onReady, wheels, spin) }
         },
         hasFloor = pkg?.hasFloor == true,
     )

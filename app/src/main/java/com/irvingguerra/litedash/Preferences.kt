@@ -81,6 +81,7 @@ internal object PrefKeys {
     const val PARKED_VIEW = "parked_view"
     const val WHEEL_KEYS = "wheel_keys"
     const val CAR_ANGLE = "car_angle"
+    const val CAR_SPIN = "car_spin"
     const val BRIGHTNESS_BY_SUN = "brightness_by_sun"
     const val DAY_BRIGHTNESS = "day_brightness"
     const val NIGHT_BRIGHTNESS = "night_brightness"
@@ -546,6 +547,9 @@ class Preferences(context: Context) {
 
     /** Guardar cada viaje terminado (distancia y tiempo, sin lugares) para verlo en LiteDash Connect. */
     var tripHistory by bool(PrefKeys.TRIP_HISTORY, true)
+
+    /** «Girar solo»: el auto del inicio da vueltas despacio mientras nadie lo toca (#54). */
+    var carSpin by bool(PrefKeys.CAR_SPIN, false)
 
     var welcomeSeen by bool(PrefKeys.WELCOME_SEEN, false)
 

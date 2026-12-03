@@ -370,6 +370,8 @@
     <string name="brightness_all_apps">모든 앱에서</string>
     <string name="brightness_permission">권한 없음: LiteDash에 \"시스템 설정 수정\"을 허용하세요.</string>
     <string name="car_home_help">홈 화면에서 손가락으로 차를 돌려 보세요. 탭하면 크게 보여요(타이어에서 선택했다면 타이어를 보여 줘요).</string>
+    <string name="car_spin">자동으로 회전</string>
+    <string name="car_spin_help">만지지 않는 동안 홈 화면에서 천천히 돌아갑니다. 회전 품질을 높음으로 하면 더 부드럽게 돌아갑니다.</string>
     <string name="car_update">업데이트 · %1$s</string>
     <string name="car_update_notice">%1$s의 새 3D 모델이 있어요</string>
     <string name="your_models">내 모델</string>

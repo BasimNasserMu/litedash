@@ -370,6 +370,8 @@
     <string name="brightness_all_apps">Di semua aplikasi</string>
     <string name="brightness_permission">Izin belum ada: izinkan \"Ubah setelan sistem\" untuk LiteDash.</string>
     <string name="car_home_help">Di beranda, putar mobil dengan jari Anda. Sekali ketuk menampilkannya besar (atau bannya, jika Anda memilihnya di Ban).</string>
+    <string name="car_spin">Berputar sendiri</string>
+    <string name="car_spin_help">Berputar pelan di layar utama selama tidak kamu sentuh. Dengan Kualitas putaran di Tinggi, putarannya terlihat lebih halus.</string>
     <string name="car_update">Perbarui · %1$s</string>
     <string name="car_update_notice">Ada model 3D baru untuk %1$s Anda</string>
     <string name="your_models">Model Anda</string>

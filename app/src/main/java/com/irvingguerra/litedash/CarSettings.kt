@@ -48,6 +48,7 @@ import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.raised
 import com.irvingguerra.litedash.core.ui.TextInput
+import com.irvingguerra.litedash.core.ui.SwitchRow
 import com.irvingguerra.litedash.core.ui.Typography
 import com.irvingguerra.litedash.feature.apps.normalize
 import com.irvingguerra.litedash.feature.car.CAR_ASPECT
@@ -114,6 +115,7 @@ internal fun CarSettings(d: Dependencies) {
         Label(stringResource(R.string.color), Typography.label, c.textMuted)
         CarColorPicker(prefs)
         if (pkg != null) FinishPicker(prefs, cars, pkg, entry)
+        if (pkg != null) SwitchRow(stringResource(R.string.car_spin), prefs.carSpin, { prefs.carSpin = it }, stringResource(R.string.car_spin_help))
     }
     if (tab == 0 && pkg != null) {
         SettingsCard("${pkg.make} ${pkg.name} ${entry?.years ?: pkg.year}") {

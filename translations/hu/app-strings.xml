@@ -373,6 +373,8 @@
     <string name="brightness_all_apps">Minden alkalmazásban</string>
     <string name="brightness_permission">Hiányzó engedély: engedélyezd a „Rendszerbeállítások módosítása” opciót a LiteDash-nek.</string>
     <string name="car_home_help">A kezdőképernyőn forgasd az autót az ujjaddal. Egy koppintás nagyban mutatja (vagy a gumijait, ha a Gumiknál ezt választottad).</string>
+    <string name="car_spin">Magától forog</string>
+    <string name="car_spin_help">A kezdőképernyőn lassan forog, amíg nem érsz hozzá. Ha a Forgatás minősége Magas, a forgás simábbnak látszik.</string>
     <string name="car_update">Frissítés · %1$s</string>
     <string name="car_update_notice">Új 3D modell érhető el: %1$s</string>
     <string name="your_models">Modelljeid</string>

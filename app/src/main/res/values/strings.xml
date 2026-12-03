@@ -387,6 +387,8 @@
     <string name="brightness_all_apps">En todas las apps</string>
     <string name="brightness_permission">Falta el permiso: activa \"Modificar ajustes del sistema\" para LiteDash.</string>
     <string name="car_home_help">En el inicio gira el auto con el dedo. Un toque lo muestra en grande (o sus llantas, si así lo elegiste en Llantas).</string>
+    <string name="car_spin">Girar solo</string>
+    <string name="car_spin_help">Da vueltas despacio en el inicio mientras no lo tocas. Con «Calidad del giro» en Alta, la vuelta se ve más suave.</string>
     <string name="car_update">Actualizar · %1$s</string>
     <string name="car_update_notice">Hay un modelo 3D nuevo de tu %1$s</string>
     <string name="your_models">Tus modelos</string>

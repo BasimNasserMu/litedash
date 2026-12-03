@@ -379,6 +379,8 @@
     <string name="brightness_all_apps">Во всех приложениях</string>
     <string name="brightness_permission">Нет разрешения: разреши LiteDash «Изменение системных настроек».</string>
     <string name="car_home_help">На главном экране крути машину пальцем. Нажатие покажет её крупно (или её шины, если так выбрано в «Шинах»).</string>
+    <string name="car_spin">Вращаться самому</string>
+    <string name="car_spin_help">Медленно вращается на главном экране, пока ты её не трогаешь. Если Качество вращения — Высокое, вращение выглядит плавнее.</string>
     <string name="car_update">Обновить · %1$s</string>
     <string name="car_update_notice">Есть новая 3D-модель: %1$s</string>
     <string name="your_models">Твои модели</string>
