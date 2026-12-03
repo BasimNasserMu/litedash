@@ -4,6 +4,14 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.7.1] - 2026-12-03
+
+### Cambiado
+- **LiteDash Connect y las tarjetas nuevas:** la pantalla ya le dice al celular si usas tarjetas Esmerilado y el borde de
+  los widgets, y acepta cambiarlos desde Connect (con la versión nueva de Connect).
+- **Reportes más útiles:** el reporte de Música dice qué Bluetooth de fábrica encontró en tu pantalla y el de Radio, en
+  pantallas HCN, cómo se podría callar la radio. Así se arreglan más rápido las pantallas que todavía fallan (#17).
+
 ## [1.7.0] - 2026-12-03
 
 Mapa vivo y widgets a tu gusto.

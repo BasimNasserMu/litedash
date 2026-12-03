@@ -3,6 +3,14 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.7.1] - 2026-12-03
+
+### Changed
+- **LiteDash Connect and the new cards:** the screen now tells your phone if you use Frosted cards and the widget border,
+  and lets you change them from Connect (with the new Connect version).
+- **More useful reports:** the Music report says which factory Bluetooth it found on your screen, and the Radio report on
+  HCN screens says how the radio could be muted. This helps fix the screens that still fail sooner (#17).
+
 ## [1.7.0] - 2026-12-03
 
 A live map and widgets your way.
