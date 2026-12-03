@@ -60,7 +60,8 @@ private fun restFrame(count: Int) = count * 3 / 8
  * dejas. [angle] es la vuelta en fracción (0..1; null = tres cuartos con el
  * frente a la izquierda) y [onAngle] la recibe al soltar para guardarla.
  * [onReady] se llama una vez, cuando ya se ve (para animar sin que se vea vacío).
- * Con [spin] da vueltas despacio mientras nadie lo toca. No guarda el ángulo (solo el
+ * Con [spin] da vueltas despacio mientras nadie lo toca, si la vuelta entera cabe en la caché
+ * ([CarRepository.lapFits]; si no, se queda quieto). No guarda el ángulo (solo el
  * dedo guarda): al apagarlo o taparlo se queda donde iba, y si la pieza se vuelve a
  * armar (al regresar de Ajustes) empieza otra vez desde el ángulo guardado.
  */
@@ -99,8 +100,13 @@ fun CarTurntable(
     }
     // Girar solo: un cuadro a la vez, al ritmo de una vuelta lenta; tocarlo lo detiene y,
     // ya suelto, sigue tras una pausa. Cada paso es un cuadro del paquete (sin cuadros de en medio).
-    LaunchedEffect(p, spin, dragging) {
-        if (!spin || dragging) return@LaunchedEffect
+    // Solo si la vuelta entera cabe en la caché: si no (auto muy grande para la memoria), se queda quieto.
+    var lapFits by remember(p, widthPx) { mutableStateOf(false) }
+    LaunchedEffect(p, widthPx, spin) {
+        if (spin && widthPx > 0) lapFits = repo.lapFits(p, frames[frame], currentPaint, widthPx, n)
+    }
+    LaunchedEffect(p, spin, dragging, lapFits) {
+        if (!spin || dragging || !lapFits) return@LaunchedEffect
         delay(SPIN_REST_MS)
         val pause = minOf(SPIN_TURN_MS / n, SPIN_STEP_MAX_MS)
         while (true) {

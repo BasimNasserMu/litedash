@@ -676,6 +676,17 @@ class CarRepository(private val context: Context, val catalogUrl: String) {
         )
     }
 
+    /**
+     * Si las [frames] imágenes de la vuelta, del tamaño de [name] a [widthPx] (con sombra y reflejo), caben juntas en
+     * la caché con aire para lo demás. Si no, dar vueltas en círculo borraría siempre el cuadro que sigue y se
+     * decodificaría cada uno sin parar (en el auto grande de pie, ~20 % de un núcleo en el emulador).
+     */
+    suspend fun lapFits(p: CarPackage, name: String, paint: CarPaint, widthPx: Int, frames: Int): Boolean {
+        val c = layers(p, name, paint, widthPx) ?: return false
+        val each = listOfNotNull(c.car, c.shadow, c.reflection).sumOf { it.width.toLong() * it.height * 4 }
+        return each * frames <= images.maxSize() * LAP_SHARE
+    }
+
     // Con la huella: una carga del modelo viejo que termine tarde no se confunde con el nuevo.
     private val CarPackage.cacheKey get() = "$id:${sha256.take(8)}"
 
@@ -907,6 +918,9 @@ class CarRepository(private val context: Context, val catalogUrl: String) {
         private const val THUMBNAIL_SEPARATOR = "@"
         /** Tope de las miniaturas en memoria (~230 KB cada una: caben casi todas las del catálogo). */
         private const val THUMBNAIL_CACHE_BYTES = 4 shl 20
+
+        // Lo que puede ocupar la vuelta de «Girar solo»: el resto queda para la precarga y el auto de otras pantallas.
+        private const val LAP_SHARE = 0.8
         /** Cuántas notas guarda [describe]. */
         private const val MAX_NOTES = 10
         /** Lo que no va en el nombre de la carpeta de un auto. */

@@ -374,7 +374,7 @@
     <string name="brightness_permission">İzin eksik: LiteDash için \"Sistem ayarlarını değiştir\"e izin verin.</string>
     <string name="car_home_help">Ana ekranda arabayı parmağınızla döndürün. Dokunuş onu büyük gösterir (veya Lastikler’de seçtiyseniz lastiklerini).</string>
     <string name="car_spin">Kendi kendine dön</string>
-    <string name="car_spin_help">Siz dokunmadığınız sürece ana ekranda yavaşça döner. Döndürme kalitesi Yüksek olduğunda dönüş daha akıcı görünür.</string>
+    <string name="car_spin_help">Siz dokunmadığınız sürece ana ekranda yavaşça döner. Araç ekranın belleği için çok büyükse yerinde durur.</string>
     <string name="car_update">Güncelle · %1$s</string>
     <string name="car_update_notice">%1$s için yeni bir 3D model var</string>
     <string name="your_models">Modelleriniz</string>

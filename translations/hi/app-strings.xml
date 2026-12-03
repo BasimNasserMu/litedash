@@ -371,7 +371,7 @@
     <string name="brightness_permission">अनुमति नहीं: LiteDash के लिए \"सिस्टम सेटिंग्स बदलें\" की अनुमति दें।</string>
     <string name="car_home_help">होम स्क्रीन पर उँगली से कार घुमाएँ। एक टैप से बड़ी दिखती है (या उसके टायर, अगर टायर में यह चुना हो)।</string>
     <string name="car_spin">अपने-आप घूमे</string>
-    <string name="car_spin_help">जब तक आप इसे नहीं छूते, होम स्क्रीन पर यह धीरे-धीरे घूमती है। घुमाने की क्वालिटी को ज़्यादा पर रखने से घूमना ज़्यादा स्मूथ दिखता है।</string>
+    <string name="car_spin_help">जब तक आप इसे नहीं छूते, होम स्क्रीन पर यह धीरे-धीरे घूमती है। अगर गाड़ी स्क्रीन की मेमोरी के लिए बहुत बड़ी है, तो वह रुकी रहती है।</string>
     <string name="car_update">अपडेट · %1$s</string>
     <string name="car_update_notice">आपकी %1$s का नया 3D मॉडल आया है</string>
     <string name="your_models">आपके मॉडल</string>

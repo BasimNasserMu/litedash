@@ -371,7 +371,7 @@
     <string name="brightness_permission">Thiếu quyền: hãy cho phép \"Sửa đổi cài đặt hệ thống\" cho LiteDash.</string>
     <string name="car_home_help">Trên màn hình chính, xoay xe bằng ngón tay. Nhấn để xem lớn (hoặc xem lốp, nếu bạn đã chọn trong Lốp).</string>
     <string name="car_spin">Tự xoay</string>
-    <string name="car_spin_help">Xoay chậm trên màn hình chính khi bạn không chạm vào. Đặt Chất lượng xoay ở mức Cao thì vòng xoay trông mượt hơn.</string>
+    <string name="car_spin_help">Xoay chậm trên màn hình chính khi bạn không chạm vào. Nếu xe quá lớn so với bộ nhớ của màn hình, xe sẽ đứng yên.</string>
     <string name="car_update">Cập nhật · %1$s</string>
     <string name="car_update_notice">Có mô hình 3D mới cho %1$s của bạn</string>
     <string name="your_models">Mẫu xe của bạn</string>
