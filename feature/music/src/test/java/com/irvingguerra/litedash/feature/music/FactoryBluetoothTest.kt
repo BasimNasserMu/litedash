@@ -73,4 +73,32 @@ class FactoryBluetoothTest {
         assertEquals(read.distinct(), read)
         for (action in read) assertEquals(action, true, action in BroadcastMeta.ACTIONS)
     }
+
+    /** P3: el renglón del reporte por perfil (#68 TopWay/`com.tw.bt` en Allwinner, #13 Autochips/Essgoo). */
+    @Test fun reportLineFormat() {
+        // TopWay en uso, con su app de música del sistema y un servicio instalado a mano; la fuente 8 no se puede ahora.
+        val topway = mapOf("com.tw.bt" to true, "com.ts.bt" to false)
+        assertEquals(
+            listOf(
+                "Perfil Bluetooth topway (en uso): familia=topway apps=com.tw.bt,com.ts.bt (instalada) (servicio) lee avisos=no " +
+                    "recetas=tw.source8(no),plain,open.factory aplicada=-",
+            ),
+            FactoryBluetoothKind.reportLines(TopWayBluetooth, topway, setOf(Recipes.PLAIN, Recipes.OPEN_FACTORY), null),
+        )
+        // Autochips en uso con Goodocom al lado: el que no está en uso también sale, sin «aplicada».
+        val essgoo = mapOf("com.autochips.bluetooth" to true, "com.goodocom.gocsdk" to true)
+        assertEquals(
+            listOf(
+                "Perfil Bluetooth autochips (en uso): familia=autochips apps=com.autochips.bluetooth lee avisos=sí (2) " +
+                    "recetas=plain,open.factory pide sonido al sonar el celular aplicada=plain",
+                "Perfil Bluetooth goodocom: familia=generic apps=com.goodocom.gocsdk (servicio) lee avisos=no recetas=plain,open.factory",
+            ),
+            FactoryBluetoothKind.reportLines(AutochipsBluetooth, essgoo, setOf(Recipes.PLAIN, Recipes.OPEN_FACTORY), Recipes.PLAIN),
+        )
+        // Sin apps de marca: solo el genérico, sin app que abrir.
+        assertEquals(
+            listOf("Perfil Bluetooth generic (en uso): familia=generic apps=ninguna lee avisos=no recetas=plain,open.factory(no) aplicada=-"),
+            FactoryBluetoothKind.reportLines(GenericBluetooth, emptyMap(), setOf(Recipes.PLAIN), null),
+        )
+    }
 }

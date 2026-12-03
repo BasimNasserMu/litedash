@@ -1353,6 +1353,8 @@ class MusicRepository(internal val context: Context) {
         }
         val profile = factory
         val btRecipe = btApplied?.id
+        // Las recetas se preguntan en el hilo principal (como al calibrar); solo lectura.
+        val btUsable = btRecipes.filterValues { it.available() }.keys
         val calibration = describeCalibration()
         return {
             buildString {
@@ -1377,7 +1379,7 @@ class MusicRepository(internal val context: Context) {
                 }
                 appendLine(phoneLine)
                 appendLine("Archivos: ${ownDescribe?.invoke() ?: "-"}; memorias=${Drives.describe(context)}")
-                append(describeBluetooth())
+                append(describeBluetooth(btUsable, btRecipe))
                 // Qué pantalla abre LiteDash en las apps con varias (issue #13: "Bluetooth" y "BT Music" en la misma).
                 (sources[SourceKind.BLUETOOTH] ?: knownBluetooth)?.let { appendLine("Inicio de Bluetooth: ${describeLaunch(context, it, bluetooth = true)}") }
                 preferredNow?.let { appendLine("Inicio de la elegida: ${describeLaunch(context, it, bluetooth = sourceOf(it) == SourceKind.BLUETOOTH)}") }

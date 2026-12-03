@@ -13,14 +13,20 @@ internal fun MusicRepository.describeCalibration(): String {
     return "Calibración: familia=${headUnit.id}, bluetooth=${line(btStore.saved)}, radio=${line(fmStore.saved)}, fallos=$fails"
 }
 
-/** Para los reportes: qué Bluetooth trae la pantalla y qué apps de marca, para saber su familia. */
-internal fun MusicRepository.describeBluetooth(): String = buildString {
+/**
+ * Para los reportes: qué Bluetooth trae la pantalla, qué apps de marca (para saber su familia) y el renglón de cada
+ * perfil de Bluetooth de fábrica (P3 de `PLAN_BLUETOOTH_PERFILES.md`). [usable] y [applied] se toman en el hilo
+ * principal (las recetas se preguntan ahí); lo demás pregunta al sistema y va en otro hilo.
+ */
+internal fun MusicRepository.describeBluetooth(usable: Set<String>, applied: String?): String = buildString {
     val adapter = runCatching { context.getSystemService(BluetoothManager::class.java)?.adapter }.getOrNull()
     val service = bluetoothService
     appendLine("Bluetooth de Android: AVRCP=${service?.let { "${it.packageName}/${it.name}" } ?: "no"}; adaptador=${adapter?.let { if (it.isEnabled) "encendido" else "apagado" } ?: "no"}")
     val brand = HeadUnit.bluetoothApps.filter(context::hasPackage)
     // Las instaladas a mano cuentan para el motor ([HeadUnit.of]) pero no para las estadísticas ([HeadUnit.ofSystem]): se marcan.
-    appendLine("Apps de Bluetooth de marca: ${brand.joinToString { if (isSystemApp(context, it)) it else "$it (instalada)" }.ifBlank { "ninguna" }}")
+    val present = brand.associateWith { isSystemApp(context, it) }
+    appendLine("Apps de Bluetooth de marca: ${brand.joinToString { if (present[it] == true) it else "$it (instalada)" }.ifBlank { "ninguna" }}")
+    FactoryBluetoothKind.reportLines(bluetoothKind, present, usable, applied).forEach(::appendLine)
 }
 
 internal fun MusicRepository.actionNames(actions: Long): String = listOf(

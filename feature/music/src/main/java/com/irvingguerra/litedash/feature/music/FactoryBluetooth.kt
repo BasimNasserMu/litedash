@@ -44,6 +44,26 @@ internal abstract class FactoryBluetoothKind(
      */
     open fun readBroadcast(action: String, extras: Map<String, Any?>): BroadcastMeta? = null
 
+    /**
+     * P3: su renglón del reporte, puro (solo lectura, no decide nada). [chosen] = el perfil que usa el motor
+     * ([forFamily] de la familia de la pantalla); [present] = sus apps que trae la pantalla (paquete → es del sistema);
+     * [usable] = las recetas que se pueden ahora; [applied] = la receta aplicada ahora (solo en el que está en uso).
+     * Formato fijo en `FactoryBluetoothTest`.
+     */
+    fun reportLine(chosen: Boolean, present: Map<String, Boolean>, usable: Set<String>, applied: String?): String = buildString {
+        append("Perfil Bluetooth ").append(id)
+        if (chosen) append(" (en uso)")
+        append(": familia=").append(family.id)
+        val mine = apps.filter { it.pkg in present }.joinToString(",") { app ->
+            app.pkg + (if (present[app.pkg] == false) " (instalada)" else "") + (if (!app.music) " (servicio)" else "")
+        }
+        append(" apps=").append(mine.ifEmpty { "ninguna" })
+        append(" lee avisos=").append(if (broadcasts.isEmpty()) "no" else "sí (${broadcasts.size})")
+        append(" recetas=").append(recipes.joinToString(",") { if (it in usable) it else "$it(no)" })
+        if (asksSoundWhenPhoneStarts) append(" pide sonido al sonar el celular")
+        if (chosen) append(" aplicada=").append(applied ?: "-")
+    }
+
     companion object {
         /**
          * Los perfiles de marca en el orden de prioridad de siempre (antes una sola lista `BRAND_BLUETOOTH`; las nuevas,
@@ -66,6 +86,14 @@ internal abstract class FactoryBluetoothKind(
 
         /** Quién lee cada aviso con claves propias ([broadcasts]). */
         val readers: Map<String, FactoryBluetoothKind> by lazy { withBroadcasts.flatMap { k -> k.broadcasts.map { it to k } }.toMap() }
+
+        /**
+         * P3: los renglones del reporte: primero el perfil en uso ([chosen]) y luego cada perfil de marca con alguna app en
+         * la pantalla ([present], paquete → es del sistema), aunque no sea el elegido (p. ej. Goodocom junto a otro).
+         */
+        fun reportLines(chosen: FactoryBluetoothKind, present: Map<String, Boolean>, usable: Set<String>, applied: String?): List<String> =
+            (listOf(chosen) + all.filter { k -> k !== chosen && k.apps.any { it.pkg in present } })
+                .map { it.reportLine(it === chosen, present, usable, applied) }
 
         /** El perfil al que pertenece la app [pkg]; null si no es de marca. */
         fun ofPackage(pkg: String): FactoryBluetoothKind? = all.firstOrNull { k -> k.apps.any { it.pkg == pkg } }
