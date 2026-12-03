@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.edit
 import com.irvingguerra.litedash.core.ui.CardStyle
+import com.irvingguerra.litedash.core.ui.CardBorder
 import com.irvingguerra.litedash.core.ui.GlassDepth
 import com.irvingguerra.litedash.feature.car.CarColors
 import com.irvingguerra.litedash.feature.car.CarPaint
@@ -43,6 +44,9 @@ internal object PrefKeys {
     const val CARD_OPACITY = "card_opacity"
     /** Qué tan grueso se ve el vidrio de las tarjetas: thin, medium (sin guardar) o thick. */
     const val GLASS_DEPTH = "glass_depth"
+    /** El borde de los widgets (#66): none (sin guardar), thin o thick, y su color Int ARGB (sin guardar = la interfaz). */
+    const val CARD_BORDER = "card_border"
+    const val CARD_BORDER_COLOR = "card_border_argb"
     /** Cuánto se oscurece (o aclara) tu fondo de pantalla en el inicio (0–[MAX_WALLPAPER_DIM]). */
     const val WALLPAPER_DIM = "wallpaper_dim"
     const val CAR_MODEL = "car_model"
@@ -481,6 +485,23 @@ class Preferences(context: Context) {
 
     /** Qué tan grueso se ve el vidrio: fino, medio (lo de fábrica) o grueso. */
     var glassDepth by mapped(PrefKeys.GLASS_DEPTH, GlassDepth::fromStored) { it.stored }
+
+    /** El borde de los widgets del inicio (#66): sin borde (lo de fábrica), fino o grueso. */
+    var cardBorder by mapped(PrefKeys.CARD_BORDER, CardBorder::fromStored) { it.stored }
+
+    // El color del borde; null = el de la interfaz.
+    private var _border by mutableStateOf(if (p.contains(PrefKeys.CARD_BORDER_COLOR)) p.getInt(PrefKeys.CARD_BORDER_COLOR, 0) else null)
+    var cardBorderColor: Color?
+        get() = _border?.let { Color(it) }
+        set(v) {
+            _border = v?.toArgb()
+            p.edit { if (v == null) remove(PrefKeys.CARD_BORDER_COLOR) else putInt(PrefKeys.CARD_BORDER_COLOR, v.toArgb()) }
+        }
+
+    /** Mientras se arrastra el selector: los bordes cambian en vivo y se guarda al soltar ([cardBorderColor]). */
+    fun previewCardBorderColor(v: Color) {
+        _border = v.toArgb()
+    }
 
     // Cuánto se ven las de vidrio (0–1); se arrastra en vivo y se guarda al soltar.
     private var _cardOpacity by mutableFloatStateOf(p.getFloat(PrefKeys.CARD_OPACITY, DEFAULT_CARD_OPACITY))

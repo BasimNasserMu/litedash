@@ -74,6 +74,16 @@ enum class GlassDepth(val stored: String, val scale: Float) {
     }
 }
 
+/** El borde de los widgets del inicio (#66): sin borde (lo de fábrica), fino o grueso ([width] en dp). */
+enum class CardBorder(val stored: String, val width: Float) {
+    NONE("none", 0f), THIN("thin", 1.5f), THICK("thick", 3f);
+
+    companion object {
+        /** Sin elegir (o algo desconocido), sin borde. */
+        fun fromStored(value: String?) = entries.firstOrNull { it.stored == value } ?: NONE
+    }
+}
+
 /**
  * El fondo de pantalla ya desenfocado (una sola vez, en chico) y el velo que lleva encima: el vidrio lo dibuja detrás
  * de cada tarjeta, recortado como el fondo (que llena la ventana sin deformarse), así parece que la tarjeta lo
@@ -96,7 +106,7 @@ class CardBackdrop(val image: ImageBitmap, internal val sharp: Pixels? = null, v
 
 /**
  * La piel de las tarjetas de toda la app (Inicio y apariencia → Interfaz → Tarjetas): su [style] y, de vidrio, cuánto
- * se ve de ellas ([opacity], 0–1) y qué tan grueso ([depth]). Su color viene del tema ([Colors.withCards]). El [backdrop] solo lo pone el inicio
+ * se ve de ellas ([opacity], 0–1) y qué tan grueso ([depth]); en el inicio, el [border] de los widgets. Su color viene del tema ([Colors.withCards]). El [backdrop] solo lo pone el inicio
  * (cada tarjeta recorta tu fondo desenfocado); lo demás va sobre un lienzo ya desenfocado y no lo necesita.
  */
 @Immutable
@@ -110,6 +120,9 @@ class CardLook(
      */
     val clear: Boolean = true,
     val depth: GlassDepth = GlassDepth.MEDIUM,
+    /** El borde de cada tarjeta (solo lo pone el inicio: los widgets) y su color ([borderColor] null = el de la interfaz). */
+    val border: CardBorder = CardBorder.NONE,
+    val borderColor: Color? = null,
 )
 
 // Dinámico: al arrastrar la opacidad solo se redibujan las tarjetas, no toda la app.

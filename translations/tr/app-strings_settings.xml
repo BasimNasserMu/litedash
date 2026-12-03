@@ -12,6 +12,11 @@
     <string name="cards_glass">Cam</string>
     <string name="cards_opacity">Görünürlük</string>
     <string name="cards_glass_help">Duvar kağıdınız her kartın arkasında bulanık görünür; harita arka planında harita soluk görünür.</string>
+    <string name="cards_border">Widget kenarlığı</string>
+    <string name="cards_border_none">Kenarlık yok</string>
+    <string name="cards_border_thin">İnce</string>
+    <string name="cards_border_thick">Kalın</string>
+    <string name="cards_border_interface">Arayüz rengi</string>
     <string name="glass_depth">Cam kalınlığı</string>
     <string name="glass_depth_thin">İnce</string>
     <string name="glass_depth_medium">Orta</string>

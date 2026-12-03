@@ -12,6 +12,11 @@
     <string name="cards_glass">Стекло</string>
     <string name="cards_opacity">Насколько видны</string>
     <string name="cards_glass_help">Твои обои видны размытыми за каждой карточкой; поверх карты на фоне карта видна приглушённой.</string>
+    <string name="cards_border">Рамка виджетов</string>
+    <string name="cards_border_none">Без рамки</string>
+    <string name="cards_border_thin">Тонкая</string>
+    <string name="cards_border_thick">Толстая</string>
+    <string name="cards_border_interface">Цвет интерфейса</string>
     <string name="glass_depth">Толщина стекла</string>
     <string name="glass_depth_thin">Тонкое</string>
     <string name="glass_depth_medium">Среднее</string>

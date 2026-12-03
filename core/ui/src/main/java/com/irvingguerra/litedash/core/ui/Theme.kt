@@ -276,6 +276,8 @@ fun Card(
     val cheap = remember { lowMemoryDevice(context) }
     var m = modifier.then(if (plain) Modifier else Modifier.glassShadow(look, c.dark, Radius.card, cheap))
         .clip(shape).then(if (plain) Modifier else Modifier.skinSurface(look, c, shape))
+    // El borde va encima del relleno (por dentro de la orilla), del color de la interfaz o el elegido.
+    if (!plain && look.border != CardBorder.NONE) m = m.border(look.border.width.dp, look.borderColor ?: c.accent, shape)
     if (onClick != null) m = m.clickable(onClick = onClick)
     // Una vez por tema y piel, no en cada dibujo (un valor nuevo haría releer los colores a todo lo de adentro).
     val inner = remember(c, look.style, plain) { contentColors(c, look, plain) }

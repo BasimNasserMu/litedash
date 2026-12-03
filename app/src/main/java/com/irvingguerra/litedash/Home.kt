@@ -807,8 +807,8 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         ShownWallpaper(wallpaper)
         UnusedPageImages(d)
         val blurred = rememberWallpaperBackdrop(glass && calm, wallpaper) { d.prefs.wallpaperDim }
-        val homeLook = remember(d.prefs.cardStyle, d.prefs.cardOpacity, d.prefs.glassDepth, blurred, calm) {
-            CardLook(d.prefs.cardStyle, d.prefs.cardOpacity, blurred, calm, d.prefs.glassDepth)
+        val homeLook = remember(d.prefs.cardStyle, d.prefs.cardOpacity, d.prefs.glassDepth, blurred, calm, d.prefs.cardBorder, d.prefs.cardBorderColor) {
+            CardLook(d.prefs.cardStyle, d.prefs.cardOpacity, blurred, calm, d.prefs.glassDepth, d.prefs.cardBorder, d.prefs.cardBorderColor)
         }
         // El fondo de un Diseño que espera internet: se baja cuando haya red (también con Ajustes o un panel abierto).
         PendingDesignWallpaper(d.prefs)

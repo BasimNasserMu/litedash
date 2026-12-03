@@ -12,6 +12,11 @@
     <string name="cards_glass">Γυαλί</string>
     <string name="cards_opacity">Πόσο φαίνονται</string>
     <string name="cards_glass_help">Η ταπετσαρία σας φαίνεται θολή πίσω από κάθε κάρτα· πάνω σε χάρτη φόντου, ο χάρτης φαίνεται αχνός.</string>
+    <string name="cards_border">Περίγραμμα των widget</string>
+    <string name="cards_border_none">Χωρίς περίγραμμα</string>
+    <string name="cards_border_thin">Λεπτό</string>
+    <string name="cards_border_thick">Χοντρό</string>
+    <string name="cards_border_interface">Χρώμα διεπαφής</string>
     <string name="glass_depth">Πάχος γυαλιού</string>
     <string name="glass_depth_thin">Λεπτό</string>
     <string name="glass_depth_medium">Μεσαίο</string>

@@ -12,6 +12,11 @@
     <string name="cards_glass">Kính</string>
     <string name="cards_opacity">Mức hiển thị</string>
     <string name="cards_glass_help">Hình nền của bạn hiện mờ phía sau mỗi thẻ; trên nền bản đồ, bản đồ hiện dịu đi.</string>
+    <string name="cards_border">Viền tiện ích</string>
+    <string name="cards_border_none">Không viền</string>
+    <string name="cards_border_thin">Mỏng</string>
+    <string name="cards_border_thick">Dày</string>
+    <string name="cards_border_interface">Màu giao diện</string>
     <string name="glass_depth">Độ dày kính</string>
     <string name="glass_depth_thin">Mỏng</string>
     <string name="glass_depth_medium">Vừa</string>

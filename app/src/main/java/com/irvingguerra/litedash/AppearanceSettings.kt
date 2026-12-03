@@ -38,6 +38,7 @@ import com.irvingguerra.litedash.core.ui.Card
 import com.irvingguerra.litedash.core.ui.CardLook
 import com.irvingguerra.litedash.core.ui.CardStyle
 import com.irvingguerra.litedash.core.ui.DarkColors
+import com.irvingguerra.litedash.core.ui.CardBorder
 import com.irvingguerra.litedash.core.ui.GlassDepth
 import com.irvingguerra.litedash.core.ui.IconButton
 import com.irvingguerra.litedash.core.ui.Icons
@@ -168,8 +169,8 @@ private fun CardSettings(prefs: Preferences) {
     // La muestra es tu inicio de verdad: el pedazo de tu fondo que cae ahí (o el del tema) y una tarjeta con la misma
     // piel, que de vidrio lleva tu fondo desenfocado detrás, igual que los widgets.
     val backdrop = rememberWallpaperBackdrop(prefs.cardStyle == CardStyle.GLASS) { prefs.wallpaperDim }
-    val look = remember(prefs.cardStyle, prefs.cardOpacity, prefs.glassDepth, backdrop) {
-        CardLook(prefs.cardStyle, prefs.cardOpacity, backdrop, depth = prefs.glassDepth)
+    val look = remember(prefs.cardStyle, prefs.cardOpacity, prefs.glassDepth, backdrop, prefs.cardBorder, prefs.cardBorderColor) {
+        CardLook(prefs.cardStyle, prefs.cardOpacity, backdrop, depth = prefs.glassDepth, border = prefs.cardBorder, borderColor = prefs.cardBorderColor)
     }
     Box(Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(Radius.card)).background(c.background)) {
         HomeWallpaper(prefs, asInWindow = true)
@@ -201,6 +202,24 @@ private fun CardSettings(prefs: Preferences) {
             prefs.glassDepth,
             { prefs.glassDepth = it },
         )
+    }
+    // El borde de los widgets (#66): grosor y, con borde, su color (el de la interfaz o uno propio).
+    Label(stringResource(R.string.cards_border), Typography.label, c.textMuted)
+    Segmented(
+        listOf(
+            CardBorder.NONE to stringResource(R.string.cards_border_none),
+            CardBorder.THIN to stringResource(R.string.cards_border_thin),
+            CardBorder.THICK to stringResource(R.string.cards_border_thick),
+        ),
+        prefs.cardBorder,
+        { prefs.cardBorder = it },
+    )
+    if (prefs.cardBorder != CardBorder.NONE) {
+        val interfaceLabel = stringResource(R.string.cards_border_interface)
+        val leading = @Composable {
+            Swatch(prefs.cardBorderColor == null, SolidColor(c.accent), Modifier.semantics { contentDescription = interfaceLabel }) { prefs.cardBorderColor = null }
+        }
+        ColorPicker(prefs.cardBorderColor ?: Color.Unspecified, prefs::previewCardBorderColor, CARD_COLORS, leading) { prefs.cardBorderColor = it }
     }
     Label(stringResource(R.string.cards_themes), Typography.label, c.textMuted)
     val themeLabel = stringResource(R.string.factory_look)

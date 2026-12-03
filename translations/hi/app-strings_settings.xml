@@ -12,6 +12,11 @@
     <string name="cards_glass">ग्लास</string>
     <string name="cards_opacity">कितने दिखें</string>
     <string name="cards_glass_help">आपका वॉलपेपर हर कार्ड के पीछे धुंधला दिखता है; मैप बैकग्राउंड पर मैप हल्का दिखता है।</string>
+    <string name="cards_border">विजेट की बॉर्डर</string>
+    <string name="cards_border_none">कोई बॉर्डर नहीं</string>
+    <string name="cards_border_thin">पतली</string>
+    <string name="cards_border_thick">मोटी</string>
+    <string name="cards_border_interface">इंटरफ़ेस का रंग</string>
     <string name="glass_depth">काँच की मोटाई</string>
     <string name="glass_depth_thin">पतला</string>
     <string name="glass_depth_medium">मध्यम</string>

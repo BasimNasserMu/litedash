@@ -12,6 +12,11 @@
     <string name="cards_glass">Kaca</string>
     <string name="cards_opacity">Seberapa terlihat</string>
     <string name="cards_glass_help">Wallpaper Anda tampak buram di balik setiap kartu; di atas latar peta, peta tampak diredupkan.</string>
+    <string name="cards_border">Bingkai widget</string>
+    <string name="cards_border_none">Tanpa bingkai</string>
+    <string name="cards_border_thin">Tipis</string>
+    <string name="cards_border_thick">Tebal</string>
+    <string name="cards_border_interface">Warna antarmuka</string>
     <string name="glass_depth">Ketebalan kaca</string>
     <string name="glass_depth_thin">Tipis</string>
     <string name="glass_depth_medium">Sedang</string>

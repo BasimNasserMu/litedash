@@ -15,6 +15,11 @@
     <string name="cards_glass">Glass</string>
     <string name="cards_opacity">How visible</string>
     <string name="cards_glass_help">Your wallpaper shows blurred behind each card; over a map background, the map shows toned down.</string>
+    <string name="cards_border">Widget border</string>
+    <string name="cards_border_none">None</string>
+    <string name="cards_border_thin">Thin</string>
+    <string name="cards_border_thick">Thick</string>
+    <string name="cards_border_interface">Interface color</string>
     <string name="glass_depth">Glass thickness</string>
     <string name="glass_depth_thin">Thin</string>
     <string name="glass_depth_medium">Medium</string>
