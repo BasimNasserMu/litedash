@@ -3,7 +3,7 @@ package com.irvingguerra.litedash.feature.map
 import androidx.compose.runtime.Immutable
 
 /**
- * Hacia dónde mira el mapa (siempre plano; solo la guía se inclina). [NORTH] («Automático», de fábrica): al norte
+ * Hacia dónde mira el mapa plano (en 3D, [MapLook.tilted], siempre hacia donde vas). [NORTH] («Automático», de fábrica): al norte
  * detenido y hacia donde vas de viaje; [HEADING]: siempre hacia donde vas; [NORTH_UP]: siempre al norte.
  */
 enum class MapOrientation(val stored: String) { NORTH("north"), HEADING("heading"), NORTH_UP("north_up") }
@@ -35,6 +35,11 @@ data class MapLook(
     val custom: Int? = null,
     /** La ruta «fluye» (sus flechas avanzan); apagado, quietas. */
     val flow: Boolean = true,
+    /**
+     * Vista 3D: inclinado y hacia donde vas, con el zoom de la velocidad (la cámara de la guía, también sin ruta); se
+     * ignora [orientation]. Con una ruta a la vista o mirando un lugar, plano.
+     */
+    val tilted: Boolean = false,
 ) {
     /** ¿Se ve oscuro? Con [MapStyle.THEME], lo que diga el tema de LiteDash ([themeDark]). */
     fun dark(themeDark: Boolean) = when (style) {
@@ -50,6 +55,7 @@ data class MapLook(
         palette.takeIf { it != MapPalettes.FACTORY }?.let { "$PALETTE=${it.stored}" },
         custom?.let { "$CUSTOM=" + (it and 0xFFFFFF).toString(16).padStart(6, '0') },
         "$FLOW=off".takeIf { !flow },
+        "$VIEW=$TILT".takeIf { tilted },
     ).joinToString(";")
 
     /**
@@ -72,6 +78,8 @@ data class MapLook(
         private const val PALETTE = "palette"
         private const val CUSTOM = "color"
         private const val FLOW = "flow"
+        private const val VIEW = "view"
+        private const val TILT = "tilt"
 
         /** El grafito de las tarjetas de fábrica: «Como mi interfaz» sin color elegido. */
         private const val GRAPHITE = 0x1A1D22
@@ -85,6 +93,7 @@ data class MapLook(
                 palette = MapPalettes.entries.firstOrNull { it.stored == f[PALETTE] } ?: MapPalettes.FACTORY,
                 custom = f[CUSTOM]?.toIntOrNull(16)?.takeIf { it in 0..0xFFFFFF },
                 flow = f[FLOW] != "off",
+                tilted = f[VIEW] == TILT,
             )
         }
     }

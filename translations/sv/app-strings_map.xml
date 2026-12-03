@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Utseendet och offlinekartorna är desamma för alla dina kartor: ändra dem i Inställningar → Appar → Navigering.</string>
     <string name="map_orientation_help">Automatiskt: stillastående är norr uppåt; under färd pekar kartan dit du åker.</string>
+    <string name="map_view">Vy</string>
+    <string name="map_view_flat">Platt</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">I 3D lutar kartan och pekar dit du åker, som under navigering; den zoomar in eller ut efter din hastighet.</string>
     <string name="search_favorites_full">Du har max antal favoriter (%1$d): ta bort en för att lägga till en annan.</string>
     <string name="map_pack_search">Sök land eller län</string>
     <string name="map_pack_all_countries">Visa alla länder (%1$d)</string>

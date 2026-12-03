@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">外观和离线地图对你所有的地图都相同：可在“设置 → 应用 → 导航”中更改。</string>
     <string name="map_orientation_help">自动：停下时北朝上；行驶时地图朝向你的行驶方向。</string>
+    <string name="map_view">视图</string>
+    <string name="map_view_flat">平面</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">3D 模式下地图会倾斜并朝向你的行驶方向，和导航时一样；还会根据车速自动放大或缩小。</string>
     <string name="search_favorites_full">收藏已达上限（%1$d 个）：移除一个才能再添加。</string>
     <string name="map_pack_search">搜索国家或省份</string>
     <string name="map_pack_all_countries">查看全部国家 (%1$d)</string>

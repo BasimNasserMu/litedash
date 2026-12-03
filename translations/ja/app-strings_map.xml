@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">見た目とオフライン地図はすべての地図で共通です。設定 → アプリ → ナビ で変更できます。</string>
     <string name="map_orientation_help">自動：止まっているときは北が上、走行中は進行方向が上になります。</string>
+    <string name="map_view">表示</string>
+    <string name="map_view_flat">平面</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">3Dでは地図が傾き、ナビ中と同じく進行方向が上になります。速度に応じて拡大・縮小します。</string>
     <string name="search_favorites_full">お気に入りが上限（%1$d 件）です。追加するには1つ削除してください。</string>
     <string name="map_pack_search">国・都道府県を検索</string>
     <string name="map_pack_all_countries">すべての国を表示 (%1$d)</string>

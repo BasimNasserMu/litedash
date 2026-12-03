@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">A megjelenés és az offline térképek minden térképednél ugyanazok: a Beállítások → Alkalmazások → Navigáció menüben módosíthatod őket.</string>
     <string name="map_orientation_help">Automatikus: álló helyzetben észak van felül, menet közben a haladási irányba néz.</string>
+    <string name="map_view">Nézet</string>
+    <string name="map_view_flat">Sík</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">3D-ben a térkép dőlt, és a haladási irányba néz, mint navigáció közben; a sebességedtől függően közelít vagy távolít.</string>
     <string name="search_favorites_full">Elérted a kedvencek maximumát (%1$d): törölj egyet, hogy újat adhass hozzá.</string>
     <string name="map_pack_search">Ország vagy megye keresése</string>
     <string name="map_pack_all_countries">Összes ország (%1$d)</string>

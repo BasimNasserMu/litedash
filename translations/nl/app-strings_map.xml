@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Het uiterlijk en de offline kaarten zijn hetzelfde voor al je kaarten: wijzig ze in Instellingen → Apps → Navigatie.</string>
     <string name="map_orientation_help">Automatisch: stilstaand staat het noorden boven; onderweg kijkt de kaart waar je heen gaat.</string>
+    <string name="map_view">Weergave</string>
+    <string name="map_view_flat">Plat</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">In 3D staat de kaart schuin en kijkt waar je heen gaat, zoals tijdens navigatie; hij zoomt in of uit met je snelheid.</string>
     <string name="search_favorites_full">Je hebt het maximum aantal favorieten (%1$d): verwijder er een om een andere toe te voegen.</string>
     <string name="map_pack_search">Land of provincie zoeken</string>
     <string name="map_pack_all_countries">Alle landen tonen (%1$d)</string>

@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">लुक और ऑफ़लाइन मैप आपके सभी मैप के लिए एक जैसे हैं: इन्हें सेटिंग्स → ऐप्स → नेविगेशन में बदलें।</string>
     <string name="map_orientation_help">ऑटोमैटिक: रुकने पर उत्तर ऊपर; चलते समय मैप आपकी दिशा की ओर।</string>
+    <string name="map_view">व्यू</string>
+    <string name="map_view_flat">सपाट</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">3D में मैप झुका रहता है और आपकी दिशा की ओर रहता है, जैसे नेविगेशन में; आपकी स्पीड के हिसाब से ज़ूम इन या आउट होता है।</string>
     <string name="search_favorites_full">आपके पसंदीदा पूरे हो गए (%1$d): दूसरा जोड़ने के लिए एक हटाएँ।</string>
     <string name="map_pack_search">देश या राज्य खोजें</string>
     <string name="map_pack_all_countries">सभी देश देखें (%1$d)</string>

@@ -38,4 +38,14 @@ class MapLookTest {
         assertEquals(MapPalette.DAY, MapLook(palette = MapPalettes.CUSTOM).colors(themeDark = false, interfaceColor = null))
         assertEquals(null, MapLook.parse("palette=custom;color=zz").custom)
     }
+
+    @Test
+    fun the3dViewIsSavedAndReadBack() {
+        val look = MapLook(orientation = MapOrientation.HEADING, tilted = true)
+        assertEquals("orientation=heading;view=tilt", look.encode())
+        assertEquals(look, MapLook.parse(look.encode()))
+        // De fábrica plano: lo guardado antes de la 1.7 no cambia.
+        assertEquals(false, MapLook.parse("orientation=heading").tilted)
+        assertEquals("", MapLook().encode())
+    }
 }

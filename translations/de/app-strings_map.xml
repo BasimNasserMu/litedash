@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Aussehen und Offline-Karten gelten für alle deine Karten: ändere sie unter Einstellungen → Apps → Navigation.</string>
     <string name="map_orientation_help">Automatisch: im Stand ist Norden oben, während der Fahrt zeigt die Karte in Fahrtrichtung.</string>
+    <string name="map_view">Ansicht</string>
+    <string name="map_view_flat">Flach</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">In 3D ist die Karte geneigt und zeigt in Fahrtrichtung, wie bei der Navigation; sie zoomt je nach Tempo heran oder heraus.</string>
     <string name="search_favorites_full">Du hast die maximale Zahl an Favoriten (%1$d): entferne einen, um einen neuen hinzuzufügen.</string>
     <string name="map_pack_search">Land oder Bundesland suchen</string>
     <string name="map_pack_all_countries">Alle Länder anzeigen (%1$d)</string>

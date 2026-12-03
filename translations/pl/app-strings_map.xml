@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Wygląd i mapy offline są takie same dla wszystkich Twoich map: zmienisz je w Ustawienia → Aplikacje → Nawigacja.</string>
     <string name="map_orientation_help">Automatycznie: na postoju północ u góry; w trakcie jazdy mapa obraca się w kierunku jazdy.</string>
+    <string name="map_view">Widok</string>
+    <string name="map_view_flat">Płaski</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">W 3D mapa jest pochylona i zwrócona w kierunku jazdy, jak podczas nawigacji; przybliża się lub oddala zależnie od prędkości.</string>
     <string name="search_favorites_full">Masz maksymalną liczbę ulubionych (%1$d): usuń jedno, aby dodać kolejne.</string>
     <string name="map_pack_search">Szukaj kraju lub województwa</string>
     <string name="map_pack_all_countries">Pokaż wszystkie kraje (%1$d)</string>

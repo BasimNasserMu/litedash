@@ -10,6 +10,10 @@
     <string name="map_heading">Heading up</string>
     <string name="map_north_up">Always north</string>
     <string name="map_orientation_help">Automatic: north up when stopped; facing where you go while driving.</string>
+    <string name="map_view">View</string>
+    <string name="map_view_flat">Flat</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">In 3D the map is tilted and faces where you go, like in guidance; it zooms in or out with your speed.</string>
     <string name="map_zoom">Zoom</string>
     <string name="map_zoom_auto">Automatic</string>
     <string name="map_zoom_near">Near</string>

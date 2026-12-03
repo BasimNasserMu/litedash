@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">หน้าตาและแผนที่ออฟไลน์เหมือนกันสำหรับแผนที่ทั้งหมดของคุณ เปลี่ยนได้ใน การตั้งค่า → แอป → การนำทาง</string>
     <string name="map_orientation_help">อัตโนมัติ: เมื่อจอดอยู่ ทิศเหนืออยู่ด้านบน ขณะขับ แผนที่จะหันไปทางที่คุณไป</string>
+    <string name="map_view">มุมมอง</string>
+    <string name="map_view_flat">แบบราบ</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">ในโหมด 3D แผนที่จะเอียงและหันไปทางที่คุณไป เหมือนตอนนำทาง และซูมเข้าหรือออกตามความเร็วของคุณ</string>
     <string name="search_favorites_full">รายการโปรดเต็มแล้ว (%1$d): ลบออกหนึ่งรายการเพื่อเพิ่มรายการอื่น</string>
     <string name="map_pack_search">ค้นหาประเทศหรือจังหวัด</string>
     <string name="map_pack_all_countries">ดูทุกประเทศ (%1$d)</string>

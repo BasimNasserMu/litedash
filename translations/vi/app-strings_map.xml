@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Giao diện và bản đồ ngoại tuyến giống nhau cho mọi bản đồ của bạn: đổi trong Cài đặt → Ứng dụng → Dẫn đường.</string>
     <string name="map_orientation_help">Tự động: khi dừng, hướng bắc ở trên; khi đang đi, bản đồ hướng theo chiều bạn đi.</string>
+    <string name="map_view">Kiểu xem</string>
+    <string name="map_view_flat">Phẳng</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">Ở chế độ 3D, bản đồ nghiêng và hướng theo chiều bạn đi, như khi dẫn đường; bản đồ phóng to hoặc thu nhỏ theo tốc độ của bạn.</string>
     <string name="search_favorites_full">Bạn đã có số mục yêu thích tối đa (%1$d): bỏ một mục để thêm mục khác.</string>
     <string name="map_pack_search">Tìm quốc gia hoặc tỉnh</string>
     <string name="map_pack_all_countries">Xem tất cả quốc gia (%1$d)</string>

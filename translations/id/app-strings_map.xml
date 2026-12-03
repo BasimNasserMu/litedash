@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Tampilan dan peta offline sama untuk semua peta Anda: ubah di Setelan → Aplikasi → Navigasi.</string>
     <string name="map_orientation_help">Otomatis: saat berhenti, utara di atas; saat berkendara, peta menghadap arah Anda.</string>
+    <string name="map_view">Tampilan</string>
+    <string name="map_view_flat">Datar</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">Dalam 3D, peta miring dan menghadap arah Anda, seperti saat navigasi; peta memperbesar atau memperkecil sesuai kecepatan Anda.</string>
     <string name="search_favorites_full">Favorit Anda sudah maksimal (%1$d): hapus satu untuk menambah yang lain.</string>
     <string name="map_pack_search">Cari negara atau provinsi</string>
     <string name="map_pack_all_countries">Lihat semua negara (%1$d)</string>

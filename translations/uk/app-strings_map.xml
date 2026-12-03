@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Вигляд і офлайн-карти однакові для всіх твоїх карт: їх можна змінити в «Налаштування → Застосунки → Навігація».</string>
     <string name="map_orientation_help">Автоматично: на місці північ угорі; у русі карта дивиться за напрямком руху.</string>
+    <string name="map_view">Вигляд</string>
+    <string name="map_view_flat">Плоский</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">У 3D карта нахилена й дивиться за напрямком руху, як у навігації; вона наближається чи віддаляється залежно від швидкості.</string>
     <string name="search_favorites_full">Досягнуто максимуму обраного (%1$d): прибери одне місце, щоб додати інше.</string>
     <string name="map_pack_search">Знайти країну або область</string>
     <string name="map_pack_all_countries">Усі країни (%1$d)</string>

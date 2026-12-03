@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Вид и офлайн-карты одинаковы для всех твоих карт: их можно изменить в «Настройки → Приложения → Навигация».</string>
     <string name="map_orientation_help">Автоматически: на месте север сверху; в движении карта смотрит по ходу движения.</string>
+    <string name="map_view">Вид</string>
+    <string name="map_view_flat">Плоский</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">В 3D карта наклонена и смотрит по ходу движения, как в навигации; она приближается или отдаляется в зависимости от скорости.</string>
     <string name="search_favorites_full">Достигнут максимум избранного (%1$d): убери одно место, чтобы добавить другое.</string>
     <string name="map_pack_search">Найти страну или регион</string>
     <string name="map_pack_all_countries">Все страны (%1$d)</string>

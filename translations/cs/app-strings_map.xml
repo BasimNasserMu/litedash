@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Vzhled a offline mapy jsou stejné pro všechny tvé mapy: změníš je v Nastavení → Aplikace → Navigace.</string>
     <string name="map_orientation_help">Automaticky: v klidu sever nahoře; za jízdy ve směru jízdy.</string>
+    <string name="map_view">Zobrazení</string>
+    <string name="map_view_flat">Plochá</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">Ve 3D je mapa nakloněná a natočená ve směru jízdy jako při navigaci; přibližuje se a oddaluje podle vaší rychlosti.</string>
     <string name="search_favorites_full">Máš maximum oblíbených (%1$d): jedno odeber, abys mohl přidat další.</string>
     <string name="map_pack_search">Hledat zemi nebo kraj</string>
     <string name="map_pack_all_countries">Zobrazit všechny země (%1$d)</string>

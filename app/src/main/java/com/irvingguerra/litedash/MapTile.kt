@@ -479,9 +479,12 @@ private fun LiveMap(
             Label(stringResource(R.string.map_waiting), Typography.body, c.textMuted, maxLines = 2, modifier = Modifier.align(Alignment.Center).padding(16.dp))
             return@BoxWithConstraints
         }
+        // De viaje, la calle donde vas va debajo de tu flecha (estilo Tesla); detenido o con el mapa movido, abajo a la izquierda.
+        val streetUnder = overlay && camera.driving && centered && route == null && pin == null
         MapCanvas(
             store, position.latitude, position.longitude, d.trip.bearing, kmh, look, Modifier.fillMaxSize(), camera, navigating,
             active = active, onTap = onTap, pin = pin, onLongPress = onLongPress, route = route, fixedZoom = fixedZoom, focus = focus,
+            underArrow = if (streetUnder) camera.street?.let { { StreetPill(it) } } else null,
         )
         // Con la tarjeta de un lugar abajo a la izquierda, lo de aquí estorba (al cerrarla vuelve a ti).
         if (!overlay) return@BoxWithConstraints
@@ -495,8 +498,11 @@ private fun LiveMap(
             Modifier.align(Alignment.BottomStart).padding(start = 8.dp, end = 8.dp, bottom = if (narrow) 44.dp else 8.dp).widthIn(max = if (narrow) maxWidth else maxWidth * 0.55f),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            if (!centered) IconButton(Icons.recenter, camera::recenter, size = 44.dp, background = c.surface.copy(alpha = 0.9f), color = c.accent)
-            camera.street?.let { MapPill(Icons.location, it, c.text) }
+            // En 3D, también si lo pellizcaste (se soltó de ti) aunque el centro no se haya movido.
+            if (!centered || (look.tilted && !camera.following)) {
+                IconButton(Icons.recenter, camera::recenter, size = 44.dp, background = c.surface.copy(alpha = 0.9f), color = c.accent)
+            }
+            if (!streetUnder) camera.street?.let { MapPill(Icons.location, it, c.text) }
             // En línea con la fecha de la pantalla atrás no baja nada (HTTPS falla): se dice eso, aunque el mapa sea chico.
             val clockWrong = !offline && Https.clockLooksWrong()
             // Un mapa bajado que se ve sin sus calles (se usan las de las zonas o de internet): se dice y, si se puede, se bajan.
@@ -563,6 +569,8 @@ internal fun MapBackdrop(d: Dependencies, focus: Rect?, covered: Boolean, guide:
             active = !LocalHomeCovered.current && !covered, focus = view, interactive = false,
             navigation = guiding, turnAhead = onRoute && turnAhead(session.route, s),
             route = session?.route?.points, routeDone = s?.let { it.point + it.fraction } ?: 0f,
+            // De viaje y sin guía, la calle donde vas bajo tu flecha (guiando, la guía ya dice la calle).
+            underArrow = if (session == null && camera.driving) camera.street?.let { { StreetPill(it) } } else null,
         )
         if (!guiding && focus != null) Box(Modifier.offset(maxWidth * hole.left, maxHeight * hole.top).size(maxWidth * hole.width, maxHeight * hole.height)) {
             NextTurn(d, Modifier.align(Alignment.TopStart).padding(12.dp).widthIn(max = 420.dp))
@@ -651,6 +659,21 @@ private fun MapPill(icon: ImageVector, text: String, color: Color, maxLines: Int
         Label(text, Typography.small, color, maxLines = maxLines)
     }
 }
+
+/** La calle donde vas, debajo de tu flecha (de viaje): centrada, un poco más grande que las de la esquina. */
+@Composable
+private fun StreetPill(street: String) {
+    val c = LocalColors.current
+    Label(
+        street, Typography.body, c.text, maxLines = 1,
+        modifier = Modifier.widthIn(max = STREET_PILL_MAX)
+            .floatingGlass(LocalCardLook.current, c.dark, RoundedCornerShape(Radius.small), c.surface.copy(alpha = 0.9f))
+            .padding(horizontal = 12.dp, vertical = 5.dp),
+    )
+}
+
+/** Lo más ancha que va la calle bajo la flecha (un nombre largo se corta). */
+private val STREET_PILL_MAX = 320.dp
 
 /** Más bajo, el mapa no lleva la pastilla de en línea o sin conexión (estorba). */
 private val STATUS_HEIGHT = 220.dp
@@ -796,16 +819,29 @@ internal fun MapOfflineSettings(d: Dependencies, requestMap: () -> Unit) {
 }
 
 /**
- * La brújula de los mapas sin guía: un toque cambia entre «hacia donde vas» y «siempre al norte» para todos los mapas
- * (lo mismo que Ajustes → Navegación → Aspecto). Con «Automático» el primer toque pone «hacia donde vas».
+ * La brújula de los mapas sin guía, para todos los mapas (lo mismo que Ajustes → Navegación → Aspecto): cada toque pasa
+ * de «hacia donde vas» a la vista 3D, de 3D a «siempre al norte» (plano) y de ahí a «hacia donde vas». Con
+ * «Automático» el primer toque pone «hacia donde vas».
  */
 @Composable
 private fun MapCompass(d: Dependencies, look: MapLook, modifier: Modifier, size: Dp, background: Color) {
-    val heading = look.orientation == MapOrientation.HEADING
+    val heading = look.tilted || look.orientation == MapOrientation.HEADING
+    val next = when {
+        look.tilted -> look.copy(tilted = false, orientation = MapOrientation.NORTH_UP)
+        heading -> look.copy(tilted = true)
+        else -> look.copy(orientation = MapOrientation.HEADING)
+    }
     CompassButton(
         if (heading) -(d.trip.bearing ?: 0f) else 0f, northUp = !heading,
-        onClick = { applyMapLook(d, look.copy(orientation = if (heading) MapOrientation.NORTH_UP else MapOrientation.HEADING)) },
-        modifier = modifier, size = size, background = background,
+        onClick = { applyMapLook(d, next) },
+        modifier = modifier, size = size, background = background, tilted = look.tilted,
+        label = stringResource(
+            when {
+                look.tilted -> R.string.map_north_up
+                heading -> R.string.map_view_3d
+                else -> R.string.map_heading
+            },
+        ),
     )
 }
 
@@ -825,24 +861,33 @@ private val SETTINGS_PREVIEW_HEIGHT = 340.dp
 @Composable
 private fun MapLookOptions(look: MapLook, set: (MapLook) -> Unit) {
     val c = LocalColors.current
-    Label(stringResource(R.string.map_orientation), Typography.label, c.textMuted)
+    Label(stringResource(R.string.map_view), Typography.label, c.textMuted)
     Segmented(
-        listOf(
-            MapOrientation.NORTH to stringResource(R.string.map_north), MapOrientation.HEADING to stringResource(R.string.map_heading),
-            MapOrientation.NORTH_UP to stringResource(R.string.map_north_up),
-        ),
-        look.orientation, { set(look.copy(orientation = it)) },
+        listOf(false to stringResource(R.string.map_view_flat), true to stringResource(R.string.map_view_3d)),
+        look.tilted, { set(look.copy(tilted = it)) },
     )
-    if (look.orientation == MapOrientation.NORTH) Label(stringResource(R.string.map_orientation_help), Typography.small, c.textMuted)
-    Label(stringResource(R.string.map_zoom), Typography.label, c.textMuted)
-    Segmented(
-        listOf(
-            MapZoom.AUTO to stringResource(R.string.map_zoom_auto), MapZoom.NEAR to stringResource(R.string.map_zoom_near),
-            MapZoom.MID to stringResource(R.string.map_zoom_mid), MapZoom.FAR to stringResource(R.string.map_zoom_far),
-        ),
-        look.zoom, { set(look.copy(zoom = it)) },
-    )
-    Label(stringResource(R.string.map_zoom_help), Typography.small, c.textMuted)
+    // En 3D siempre va hacia donde vas y con el zoom de la velocidad: orientación y zoom son solo del mapa plano.
+    if (look.tilted) Label(stringResource(R.string.map_view_help), Typography.small, c.textMuted)
+    else {
+        Label(stringResource(R.string.map_orientation), Typography.label, c.textMuted)
+        Segmented(
+            listOf(
+                MapOrientation.NORTH to stringResource(R.string.map_north), MapOrientation.HEADING to stringResource(R.string.map_heading),
+                MapOrientation.NORTH_UP to stringResource(R.string.map_north_up),
+            ),
+            look.orientation, { set(look.copy(orientation = it)) },
+        )
+        if (look.orientation == MapOrientation.NORTH) Label(stringResource(R.string.map_orientation_help), Typography.small, c.textMuted)
+        Label(stringResource(R.string.map_zoom), Typography.label, c.textMuted)
+        Segmented(
+            listOf(
+                MapZoom.AUTO to stringResource(R.string.map_zoom_auto), MapZoom.NEAR to stringResource(R.string.map_zoom_near),
+                MapZoom.MID to stringResource(R.string.map_zoom_mid), MapZoom.FAR to stringResource(R.string.map_zoom_far),
+            ),
+            look.zoom, { set(look.copy(zoom = it)) },
+        )
+        Label(stringResource(R.string.map_zoom_help), Typography.small, c.textMuted)
+    }
     Label(stringResource(R.string.map_style), Typography.label, c.textMuted)
     Segmented(
         listOf(MapStyle.THEME to stringResource(R.string.map_style_theme), MapStyle.LIGHT to stringResource(R.string.map_style_light), MapStyle.DARK to stringResource(R.string.map_style_dark)),

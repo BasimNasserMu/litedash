@@ -14,6 +14,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -32,9 +33,13 @@ import com.irvingguerra.litedash.core.ui.LocalColors
 internal fun CompassButton(
     rotation: Float, northUp: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 44.dp,
     background: Color = LocalColors.current.surface.copy(alpha = 0.9f),
+    /** En la vista 3D: la aguja se ve acostada, como el mapa. */
+    tilted: Boolean = false,
+    /** Lo que hace el toque (para TalkBack); null = cambiar entre hacia donde vas y al norte. */
+    label: String? = null,
 ) {
     val c = LocalColors.current
-    val label = stringResource(if (northUp) R.string.map_heading else R.string.map_north_up)
+    val label = label ?: stringResource(if (northUp) R.string.map_heading else R.string.map_north_up)
     Box(
         modifier.size(size).floatingGlass(LocalCardLook.current, c.dark, CircleShape, background)
             .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
@@ -46,13 +51,16 @@ internal fun CompassButton(
         Canvas(Modifier.size(size * 0.62f)) {
             val w = this.size.minDimension
             val mid = Offset(w / 2, w / 2)
-            rotate(rotation, mid) {
+            scale(1f, if (tilted) TILTED_NEEDLE else 1f, mid) { rotate(rotation, mid) {
                 val half = w * 0.16f
                 drawPath(Path().apply { moveTo(mid.x, 0f); lineTo(mid.x + half, mid.y); lineTo(mid.x - half, mid.y); close() }, tip)
                 drawPath(Path().apply { moveTo(mid.x, w); lineTo(mid.x + half, mid.y); lineTo(mid.x - half, mid.y); close() }, tail)
-            }
+            } }
         }
     }
 }
 
 private val NEEDLE_RED = Color(0xFFE5484D)
+
+/** Cuánto se aplasta la aguja en 3D (como un disco visto de lado). */
+private const val TILTED_NEEDLE = 0.6f

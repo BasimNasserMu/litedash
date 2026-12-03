@@ -172,6 +172,10 @@
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Η εμφάνιση και οι χάρτες εκτός σύνδεσης είναι ίδιοι για όλους τους χάρτες σας: αλλάζουν στις Ρυθμίσεις → Εφαρμογές → Πλοήγηση.</string>
     <string name="map_orientation_help">Αυτόματα: σε στάση ο βορράς πάνω· εν κινήσει ο χάρτης κοιτά προς την κατεύθυνσή σας.</string>
+    <string name="map_view">Προβολή</string>
+    <string name="map_view_flat">Επίπεδη</string>
+    <string name="map_view_3d">3D</string>
+    <string name="map_view_help">Σε 3D ο χάρτης γέρνει και κοιτά προς την κατεύθυνσή σας, όπως στην πλοήγηση· μεγεθύνει ή σμικρύνει ανάλογα με την ταχύτητά σας.</string>
     <string name="search_favorites_full">Έχετε το μέγιστο των αγαπημένων (%1$d): αφαιρέστε ένα για να προσθέσετε άλλο.</string>
     <string name="map_pack_search">Αναζήτηση χώρας ή περιφέρειας</string>
     <string name="map_pack_all_countries">Όλες οι χώρες (%1$d)</string>
