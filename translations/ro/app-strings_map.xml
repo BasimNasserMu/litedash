@@ -198,4 +198,8 @@
     <string name="guide_view_car">Vedere mașină</string>
     <string name="guide_roundabout">La sensul giratoriu, ia ieșirea %1$d</string>
     <string name="guide_roundabout_onto">La sensul giratoriu, ia ieșirea %1$d spre %2$s</string>
+    <string name="map_you">Poziția ta</string>
+    <string name="map_you_arrow">Săgeată</string>
+    <string name="map_you_car">Mașina ta</string>
+    <string name="map_you_help">Mașina ta văzută din spate, iar harta se rotește în direcția în care mergi. Fără o mașină descărcată apare săgeata.</string>
 </resources>

@@ -196,4 +196,8 @@
     <string name="guide_view_car">차량 보기</string>
     <string name="guide_roundabout">회전교차로에서 %1$d번째 출구로 나가세요</string>
     <string name="guide_roundabout_onto">회전교차로에서 %1$d번째 출구로 나가 %2$s 방면</string>
+    <string name="map_you">내 위치</string>
+    <string name="map_you_arrow">화살표</string>
+    <string name="map_you_car">내 차</string>
+    <string name="map_you_help">내 차를 뒤에서 보여 주고, 지도가 진행 방향으로 돌아가요. 내려받은 차가 없으면 화살표가 나와요.</string>
 </resources>

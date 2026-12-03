@@ -40,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -108,8 +107,11 @@ private const val EDGE_UP = 1.15f
 private const val ANCHOR_FLAT = 0.6f
 private const val ANCHOR_TILTED = 0.82f
 
-/** De tu posición a lo que va debajo de la flecha ([MapCanvas] `underArrow`): la flecha y algo de aire. */
-private val UNDER_ARROW_GAP = 26.dp
+/** De la flecha (o tu auto) a lo que va debajo ([MapCanvas] `underArrow`): algo de aire. */
+private val UNDER_ARROW_GAP = 6.dp
+
+/** Lo que ocupa la flecha arriba y abajo de tu posición (sin su resplandor), en dp. */
+private const val ARROW_REACH_DP = 20f
 
 /** Plano (widget, fondo, en grande), el zoom automático va tantos niveles más lejos que lo más cerca de la fuente. */
 private const val FLAT_ZOOM_DROP = 2
@@ -751,7 +753,7 @@ fun MapCanvas(
             flow.floatValue = ((now - start) / 1e6 % FLOW_CYCLE_MS / FLOW_CYCLE_MS).toFloat()
         }
     }
-    val arrowAt = remember { mutableStateOf(Offset.Unspecified) }
+    val arrowAt = remember { mutableStateOf<Rect?>(null) }
     // Un toque: lo que diga [onTap] (en el widget, verlo en grande o abrir tu app de mapas).
     val tap = if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier
     val longPress by rememberUpdatedState(onLongPress)
@@ -792,8 +794,14 @@ fun MapCanvas(
                     val f = focus ?: WHOLE
                     val atX = size.width * f.center.x
                     val atY = size.height * (f.top + f.height * (ANCHOR_FLAT + (ANCHOR_TILTED - ANCHOR_FLAT) * tilt))
-                    // Dónde va tu flecha, para lo que va debajo (cambia solo con la inclinación o el hueco).
-                    if (underArrow != null) Offset(atX, atY).let { if (arrowAt.value != it) arrowAt.value = it }
+                    // Dónde va tu flecha (o tu auto) y lo que ocupa arriba y abajo, para lo que va debajo (cambia solo
+                    // con la inclinación o el hueco).
+                    if (underArrow != null) {
+                        // La flecha sin su resplandor; tu auto, como lo dibuja MapFrame.
+                        val you = if (marker == null) YouExtent(0f, ARROW_REACH_DP * density)
+                        else youExtent(marker, size.width * f.width, size.height * f.height, density)
+                        Rect(atX, atY - you.above, atX, atY + you.below).let { if (arrowAt.value != it) arrowAt.value = it }
+                    }
                     // Las teselas del nivel, agrandadas o achicadas con el zoom a medias; tu flecha y los nombres, no.
                     val ts = tilePx(density) * scale
                     val n = (1 shl zoom).toDouble()
@@ -821,11 +829,11 @@ fun MapCanvas(
                 val p = m.measure(cons.copy(minWidth = 0, minHeight = 0))
                 layout(p.width, p.height) {
                     val a = arrowAt.value
-                    if (a.isSpecified) {
+                    if (a != null) {
                         val gap = UNDER_ARROW_GAP.roundToPx()
-                        val below = a.y.roundToInt() + gap
-                        val y = if (below + p.height <= cons.maxHeight) below else a.y.roundToInt() - gap - p.height
-                        val x = (a.x.roundToInt() - p.width / 2).coerceIn(0, (cons.maxWidth - p.width).coerceAtLeast(0))
+                        val below = a.bottom.roundToInt() + gap
+                        val y = if (below + p.height <= cons.maxHeight) below else a.top.roundToInt() - gap - p.height
+                        val x = (a.left.roundToInt() - p.width / 2).coerceIn(0, (cons.maxWidth - p.width).coerceAtLeast(0))
                         p.place(x, y.coerceAtLeast(0))
                     }
                 }
@@ -851,15 +859,18 @@ fun MapCanvas(
     }
 }
 
-/** Lo que ocupa tu auto (o la flecha) alrededor de tu posición, en px: la mitad de lo ancho y lo que baja (con su sombra). */
-internal class YouExtent(val halfWidth: Float, val below: Float)
+/**
+ * Lo que ocupa tu auto (o la flecha) alrededor de tu posición, en px: la mitad de lo ancho, lo que baja (con su sombra)
+ * y lo que sube.
+ */
+internal class YouExtent(val halfWidth: Float, val below: Float, val above: Float = below)
 
 /** Las mismas medidas con que [MapFrame] dibuja tu auto ([marker]) en un hueco de [holeW] × [holeH] px, o la flecha. */
 internal fun youExtent(marker: ImageBitmap?, holeW: Float, holeH: Float, density: Float): YouExtent {
     if (marker == null || marker.width == 0) return YouExtent(ARROW_GLOW * density, ARROW_GLOW * density)
     val w = markerWidthDp(minOf(holeW, holeH) / density) * density
     val h = w * marker.height / marker.width
-    return YouExtent(w * 0.55f, h * MARKER_BELOW)
+    return YouExtent(w * 0.55f, h * MARKER_BELOW, h * MARKER_ABOVE)
 }
 
 /**
@@ -878,6 +889,9 @@ internal fun creditsCollide(
 
 /** Lo que baja tu auto desde tu posición, en fracción de su alto (la sombra llega a 0.22 + 0.36). */
 private const val MARKER_BELOW = 0.58f
+
+/** Lo que sube tu auto sobre tu posición, en fracción de su alto (como lo dibuja [MapFrame]). */
+private const val MARKER_ABOVE = 0.6f
 
 /** Todo el mapa: tú al centro a lo ancho. */
 private val WHOLE = Rect(0f, 0f, 1f, 1f)

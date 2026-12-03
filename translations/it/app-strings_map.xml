@@ -197,4 +197,8 @@
     <string name="guide_view_car">Vista auto</string>
     <string name="guide_roundabout">Alla rotonda, prendi l\'uscita %1$d</string>
     <string name="guide_roundabout_onto">Alla rotonda, prendi l\'uscita %1$d verso %2$s</string>
+    <string name="map_you">La tua posizione</string>
+    <string name="map_you_arrow">Freccia</string>
+    <string name="map_you_car">La tua auto</string>
+    <string name="map_you_help">La tua auto vista da dietro, e la mappa ruota verso dove vai. Senza un\'auto scaricata si usa la freccia.</string>
 </resources>

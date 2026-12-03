@@ -197,4 +197,8 @@
     <string name="guide_view_car">Araç görünümü</string>
     <string name="guide_roundabout">Dönel kavşakta %1$d. çıkışı kullanın</string>
     <string name="guide_roundabout_onto">Dönel kavşakta %1$d. çıkıştan %2$s yönüne çıkın</string>
+    <string name="map_you">Konumunuz</string>
+    <string name="map_you_arrow">Ok</string>
+    <string name="map_you_car">Arabanız</string>
+    <string name="map_you_help">Arabanız arkadan görünür ve harita gittiğiniz yöne döner. İndirilmiş bir araba yoksa ok gösterilir.</string>
 </resources>

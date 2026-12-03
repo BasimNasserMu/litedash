@@ -199,4 +199,8 @@
     <string name="guide_view_car">Вид с машиной</string>
     <string name="guide_roundabout">На кольце съезд %1$d</string>
     <string name="guide_roundabout_onto">На кольце съезд %1$d на %2$s</string>
+    <string name="map_you">Твоё положение</string>
+    <string name="map_you_arrow">Стрелка</string>
+    <string name="map_you_car">Твоя машина</string>
+    <string name="map_you_help">Твоя машина сзади, а карта поворачивается по ходу движения. Без загруженной машины показывается стрелка.</string>
 </resources>

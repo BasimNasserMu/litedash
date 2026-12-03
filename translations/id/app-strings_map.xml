@@ -196,4 +196,8 @@
     <string name="guide_view_car">Tampilan mobil</string>
     <string name="guide_roundabout">Di bundaran, ambil jalan keluar ke-%1$d</string>
     <string name="guide_roundabout_onto">Di bundaran, ambil jalan keluar ke-%1$d menuju %2$s</string>
+    <string name="map_you">Posisi Anda</string>
+    <string name="map_you_arrow">Panah</string>
+    <string name="map_you_car">Mobil Anda</string>
+    <string name="map_you_help">Mobil Anda terlihat dari belakang, dan peta berputar ke arah tujuan Anda. Tanpa mobil yang diunduh, panah yang dipakai.</string>
 </resources>

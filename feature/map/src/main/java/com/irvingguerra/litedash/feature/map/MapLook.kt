@@ -40,6 +40,8 @@ data class MapLook(
      * ignora [orientation]. Con una ruta a la vista o mirando un lugar, plano.
      */
     val tilted: Boolean = false,
+    /** Tu auto de espaldas en vez de la flecha (si hay un modelo bajado; si no, la flecha). El mapa gira hacia donde vas. */
+    val car: Boolean = false,
 ) {
     /** ¿Se ve oscuro? Con [MapStyle.THEME], lo que diga el tema de LiteDash ([themeDark]). */
     fun dark(themeDark: Boolean) = when (style) {
@@ -56,6 +58,7 @@ data class MapLook(
         custom?.let { "$CUSTOM=" + (it and 0xFFFFFF).toString(16).padStart(6, '0') },
         "$FLOW=off".takeIf { !flow },
         "$VIEW=$TILT".takeIf { tilted },
+        "$YOU=$CAR".takeIf { car },
     ).joinToString(";")
 
     /**
@@ -80,6 +83,8 @@ data class MapLook(
         private const val FLOW = "flow"
         private const val VIEW = "view"
         private const val TILT = "tilt"
+        private const val YOU = "you"
+        private const val CAR = "car"
 
         /** El grafito de las tarjetas de fábrica: «Como mi interfaz» sin color elegido. */
         private const val GRAPHITE = 0x1A1D22
@@ -94,6 +99,7 @@ data class MapLook(
                 custom = f[CUSTOM]?.toIntOrNull(16)?.takeIf { it in 0..0xFFFFFF },
                 flow = f[FLOW] != "off",
                 tilted = f[VIEW] == TILT,
+                car = f[YOU] == CAR,
             )
         }
     }

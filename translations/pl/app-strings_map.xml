@@ -199,4 +199,8 @@
     <string name="guide_view_car">Widok auta</string>
     <string name="guide_roundabout">Na rondzie zjedź %1$d. zjazdem</string>
     <string name="guide_roundabout_onto">Na rondzie zjedź %1$d. zjazdem w %2$s</string>
+    <string name="map_you">Twoja pozycja</string>
+    <string name="map_you_arrow">Strzałka</string>
+    <string name="map_you_car">Twoje auto</string>
+    <string name="map_you_help">Twoje auto widziane od tyłu, a mapa obraca się w kierunku jazdy. Bez pobranego auta widać strzałkę.</string>
 </resources>

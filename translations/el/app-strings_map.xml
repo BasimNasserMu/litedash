@@ -197,4 +197,8 @@
     <string name="guide_view_car">Προβολή αυτοκινήτου</string>
     <string name="guide_roundabout">Στον κυκλικό κόμβο, πάρτε την έξοδο %1$d</string>
     <string name="guide_roundabout_onto">Στον κυκλικό κόμβο, πάρτε την έξοδο %1$d προς %2$s</string>
+    <string name="map_you">Η θέση σας</string>
+    <string name="map_you_arrow">Βέλος</string>
+    <string name="map_you_car">Το αυτοκίνητό σας</string>
+    <string name="map_you_help">Το αυτοκίνητό σας από πίσω, και ο χάρτης γυρίζει προς την κατεύθυνσή σας. Χωρίς κατεβασμένο αυτοκίνητο εμφανίζεται το βέλος.</string>
 </resources>

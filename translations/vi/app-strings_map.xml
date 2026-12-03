@@ -196,4 +196,8 @@
     <string name="guide_view_car">Chế độ xe</string>
     <string name="guide_roundabout">Tại vòng xuyến, đi lối ra thứ %1$d</string>
     <string name="guide_roundabout_onto">Tại vòng xuyến, đi lối ra thứ %1$d vào %2$s</string>
+    <string name="map_you">Vị trí của bạn</string>
+    <string name="map_you_arrow">Mũi tên</string>
+    <string name="map_you_car">Xe của bạn</string>
+    <string name="map_you_help">Xe của bạn nhìn từ phía sau, và bản đồ xoay theo hướng bạn đi. Nếu chưa tải xe nào thì dùng mũi tên.</string>
 </resources>

@@ -199,4 +199,8 @@
     <string name="guide_view_car">Vue voiture</string>
     <string name="guide_roundabout">Au rond-point, prenez la sortie %1$d</string>
     <string name="guide_roundabout_onto">Au rond-point, prenez la sortie %1$d vers %2$s</string>
+    <string name="map_you">Votre position</string>
+    <string name="map_you_arrow">Flèche</string>
+    <string name="map_you_car">Votre voiture</string>
+    <string name="map_you_help">Votre voiture vue de derrière, et la carte tourne vers où vous allez. Sans voiture téléchargée, c\'est la flèche.</string>
 </resources>

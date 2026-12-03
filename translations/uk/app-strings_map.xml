@@ -199,4 +199,8 @@
     <string name="guide_view_car">Вигляд з авто</string>
     <string name="guide_roundabout">На колі з’їзд %1$d</string>
     <string name="guide_roundabout_onto">На колі з’їзд %1$d на %2$s</string>
+    <string name="map_you">Твоє положення</string>
+    <string name="map_you_arrow">Стрілка</string>
+    <string name="map_you_car">Твоє авто</string>
+    <string name="map_you_help">Твоє авто ззаду, а карта повертається за напрямком руху. Без завантаженого авто показується стрілка.</string>
 </resources>

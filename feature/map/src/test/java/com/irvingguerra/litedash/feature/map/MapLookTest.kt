@@ -48,4 +48,13 @@ class MapLookTest {
         assertEquals(false, MapLook.parse("orientation=heading").tilted)
         assertEquals("", MapLook().encode())
     }
+
+    @Test
+    fun yourCarIsSavedAndReadBack() {
+        val look = MapLook(car = true)
+        assertEquals("you=car", look.encode())
+        assertEquals(look, MapLook.parse(look.encode()))
+        // De fábrica la flecha: lo guardado antes de la 1.7 no cambia.
+        assertEquals(false, MapLook.parse("orientation=heading;view=tilt").car)
+    }
 }

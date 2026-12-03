@@ -481,9 +481,12 @@ private fun LiveMap(
         }
         // De viaje, la calle donde vas va debajo de tu flecha (estilo Tesla); detenido o con el mapa movido, abajo a la izquierda.
         val streetUnder = overlay && camera.driving && centered && route == null && pin == null
+        // Tu auto de espaldas en vez de la flecha, si lo pediste y hay uno bajado (si no, la flecha).
+        val marker = if (look.car) rememberRearMarker(d, d.cars.pkg(d.prefs.carModel)) else null
         MapCanvas(
             store, position.latitude, position.longitude, d.trip.bearing, kmh, look, Modifier.fillMaxSize(), camera, navigating,
             active = active, onTap = onTap, pin = pin, onLongPress = onLongPress, route = route, fixedZoom = fixedZoom, focus = focus,
+            marker = marker,
             underArrow = if (streetUnder) camera.street?.let { { StreetPill(it) } } else null,
         )
         // Con la tarjeta de un lugar abajo a la izquierda, lo de aquí estorba (al cerrarla vuelve a ti).
@@ -554,6 +557,8 @@ internal fun MapBackdrop(d: Dependencies, focus: Rect?, covered: Boolean, guide:
     val position = d.trip.position ?: return
     val kmh = d.bus.watch(Signal.SPEED)
     val navigating = d.navigation.instruction != null
+    // Tu auto en vez de la flecha; guiando, el fondo sigue con la flecha (Irving, 1.5.23: el auto ahí «se ve feo»).
+    val marker = if (look.car && !guiding) rememberRearMarker(d, d.cars.pkg(d.prefs.carModel)) else null
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val hole = focus ?: WHOLE_SCREEN
         val height = constraints.maxHeight.toFloat()
@@ -568,7 +573,7 @@ internal fun MapBackdrop(d: Dependencies, focus: Rect?, covered: Boolean, guide:
             if (guiding) youBearing(d, session, s) else d.trip.bearing, kmh, look, Modifier.fillMaxSize(), camera, navigating,
             active = !LocalHomeCovered.current && !covered, focus = view, interactive = false,
             navigation = guiding, turnAhead = onRoute && turnAhead(session.route, s),
-            route = session?.route?.points, routeDone = s?.let { it.point + it.fraction } ?: 0f,
+            route = session?.route?.points, routeDone = s?.let { it.point + it.fraction } ?: 0f, marker = marker,
             // De viaje y sin guía, la calle donde vas bajo tu flecha (guiando, la guía ya dice la calle).
             underArrow = if (session == null && camera.driving) camera.street?.let { { StreetPill(it) } } else null,
         )
@@ -888,6 +893,12 @@ private fun MapLookOptions(look: MapLook, set: (MapLook) -> Unit) {
         )
         Label(stringResource(R.string.map_zoom_help), Typography.small, c.textMuted)
     }
+    Label(stringResource(R.string.map_you), Typography.label, c.textMuted)
+    Segmented(
+        listOf(false to stringResource(R.string.map_you_arrow), true to stringResource(R.string.map_you_car)),
+        look.car, { set(look.copy(car = it)) },
+    )
+    if (look.car) Label(stringResource(R.string.map_you_help), Typography.small, c.textMuted)
     Label(stringResource(R.string.map_style), Typography.label, c.textMuted)
     Segmented(
         listOf(MapStyle.THEME to stringResource(R.string.map_style_theme), MapStyle.LIGHT to stringResource(R.string.map_style_light), MapStyle.DARK to stringResource(R.string.map_style_dark)),
