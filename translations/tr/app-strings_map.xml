@@ -211,4 +211,13 @@
     <string name="speed_alert_off">Asla</string>
     <string name="speed_alert_at">Sınırda</string>
     <string name="speed_limit_sign">Hız sınırı: %1$s</string>
+    <string name="road_alerts_title">Yol uyarıları</string>
+    <string name="road_alerts_help">Yol tarifi sırasında, indirdiğiniz haritalara göre rotanızda ileride olanları bildirir.</string>
+    <string name="road_alert_stop">Dur levhaları</string>
+    <string name="road_alert_bump">Hız kesiciler</string>
+    <string name="road_alert_camera">Hız kameraları</string>
+    <string name="road_alert_camera_help">Bazı ülkelerde hız kamerası uyarıları yasaktır: açmadan önce kontrol edin.</string>
+    <string name="road_alert_toll">Gişeler</string>
+    <string name="road_alert_stop_word">DUR</string>
+    <string name="road_alert_toll_word">GİŞE</string>
 </resources>

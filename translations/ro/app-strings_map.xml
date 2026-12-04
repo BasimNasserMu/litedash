@@ -212,4 +212,13 @@
     <string name="speed_alert_off">Niciodată</string>
     <string name="speed_alert_at">La limită</string>
     <string name="speed_limit_sign">Limită de viteză: %1$s</string>
+    <string name="road_alerts_title">Alerte pe drum</string>
+    <string name="road_alerts_help">În timpul navigării, te avertizează despre ce urmează pe traseu, din hărțile descărcate.</string>
+    <string name="road_alert_stop">Indicatoare STOP</string>
+    <string name="road_alert_bump">Limitatoare de viteză</string>
+    <string name="road_alert_camera">Radare</string>
+    <string name="road_alert_camera_help">În unele țări alertele de radar nu sunt permise: verifică înainte de a le activa.</string>
+    <string name="road_alert_toll">Puncte de taxare</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">TAXĂ</string>
 </resources>

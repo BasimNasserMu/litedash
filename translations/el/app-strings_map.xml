@@ -211,4 +211,13 @@
     <string name="speed_alert_off">Ποτέ</string>
     <string name="speed_alert_at">Στο όριο</string>
     <string name="speed_limit_sign">Όριο ταχύτητας: %1$s</string>
+    <string name="road_alerts_title">Ειδοποιήσεις στον δρόμο</string>
+    <string name="road_alerts_help">Κατά την πλοήγηση, προειδοποιεί για ό,τι έρχεται στη διαδρομή σου από τους χάρτες που κατέβασες.</string>
+    <string name="road_alert_stop">Πινακίδες STOP</string>
+    <string name="road_alert_bump">Σαμαράκια</string>
+    <string name="road_alert_camera">Κάμερες ταχύτητας</string>
+    <string name="road_alert_camera_help">Σε ορισμένες χώρες οι ειδοποιήσεις για κάμερες δεν επιτρέπονται: έλεγξε πριν το ενεργοποιήσεις.</string>
+    <string name="road_alert_toll">Διόδια</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">ΔΙΟΔΙΑ</string>
 </resources>

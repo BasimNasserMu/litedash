@@ -211,4 +211,13 @@
     <string name="speed_alert_off">Nooit</string>
     <string name="speed_alert_at">Bij de limiet</string>
     <string name="speed_limit_sign">Snelheidslimiet: %1$s</string>
+    <string name="road_alerts_title">Meldingen onderweg</string>
+    <string name="road_alerts_help">Waarschuwt tijdens het navigeren voor wat er op je route komt, op basis van je gedownloade kaarten.</string>
+    <string name="road_alert_stop">Stopborden</string>
+    <string name="road_alert_bump">Verkeersdrempels</string>
+    <string name="road_alert_camera">Flitspalen</string>
+    <string name="road_alert_camera_help">In sommige landen zijn flitspaalwaarschuwingen niet toegestaan: controleer dit voordat je het aanzet.</string>
+    <string name="road_alert_toll">Tolpoorten</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">TOL</string>
 </resources>

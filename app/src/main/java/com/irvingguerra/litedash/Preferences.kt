@@ -73,6 +73,10 @@ internal object PrefKeys {
     const val GUIDE_CAR_VIEW = "guide_car_view"
     const val SPEED_LIMIT = "speed_limit"
     const val SPEED_ALERT = "speed_alert"
+    const val ALERT_STOPS = "alert_stops"
+    const val ALERT_BUMPS = "alert_bumps"
+    const val ALERT_CAMERAS = "alert_cameras"
+    const val ALERT_TOLLS = "alert_tolls"
     const val MUSIC_APP = "music_app"
     const val DRIVER_NAME = "driver_name"
     const val HOME_ADDRESS = "home_address"
@@ -619,6 +623,12 @@ class Preferences(context: Context) {
 
     /** Cuándo el letrero se pone rojo: nombre de [com.irvingguerra.litedash.SpeedAlert]; null = de fábrica (+5). */
     var speedAlert by string(PrefKeys.SPEED_ALERT)
+
+    /** Avisos del camino en la guía (de tus mapas bajados): altos, topes y casetas de fábrica sí; radares no (su aviso es ilegal en algunos países). */
+    var alertStops by bool(PrefKeys.ALERT_STOPS, true)
+    var alertBumps by bool(PrefKeys.ALERT_BUMPS, true)
+    var alertCameras by bool(PrefKeys.ALERT_CAMERAS, false)
+    var alertTolls by bool(PrefKeys.ALERT_TOLLS, true)
 
     /** En el mapa de fondo del inicio: tu auto visto de atrás en vez de la flecha (de fábrica, la flecha). */
 

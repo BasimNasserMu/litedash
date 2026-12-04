@@ -211,4 +211,13 @@
     <string name="speed_alert_off">Aldrig</string>
     <string name="speed_alert_at">Vid gränsen</string>
     <string name="speed_limit_sign">Hastighetsgräns: %1$s</string>
+    <string name="road_alerts_title">Varningar på vägen</string>
+    <string name="road_alerts_help">Varnar under navigering för det som väntar på rutten, utifrån dina nedladdade kartor.</string>
+    <string name="road_alert_stop">Stoppskyltar</string>
+    <string name="road_alert_bump">Farthinder</string>
+    <string name="road_alert_camera">Fartkameror</string>
+    <string name="road_alert_camera_help">Varningar för fartkameror är inte tillåtna i vissa länder: kontrollera innan du slår på det.</string>
+    <string name="road_alert_toll">Betalstationer</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">AVGIFT</string>
 </resources>

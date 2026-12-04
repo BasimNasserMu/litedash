@@ -211,4 +211,13 @@
     <string name="speed_alert_off">कभी नहीं</string>
     <string name="speed_alert_at">सीमा पर</string>
     <string name="speed_limit_sign">गति सीमा: %1$s</string>
+    <string name="road_alerts_title">रास्ते की चेतावनियाँ</string>
+    <string name="road_alerts_help">नेविगेशन के दौरान, डाउनलोड किए गए मैप से आपके रास्ते में आगे आने वाली चीज़ों की चेतावनी देता है।</string>
+    <string name="road_alert_stop">स्टॉप संकेत</string>
+    <string name="road_alert_bump">स्पीड ब्रेकर</string>
+    <string name="road_alert_camera">स्पीड कैमरे</string>
+    <string name="road_alert_camera_help">कुछ देशों में स्पीड कैमरा की चेतावनी की अनुमति नहीं है: चालू करने से पहले जाँच लें।</string>
+    <string name="road_alert_toll">टोल प्लाज़ा</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">टोल</string>
 </resources>

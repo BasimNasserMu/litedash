@@ -213,4 +213,13 @@
     <string name="speed_alert_off">Jamais</string>
     <string name="speed_alert_at">À la limite</string>
     <string name="speed_limit_sign">Limitation de vitesse : %1$s</string>
+    <string name="road_alerts_title">Alertes sur la route</string>
+    <string name="road_alerts_help">Pendant le guidage, prévient de ce qui arrive sur votre itinéraire d\'après vos cartes téléchargées.</string>
+    <string name="road_alert_stop">Panneaux stop</string>
+    <string name="road_alert_bump">Dos-d\'âne</string>
+    <string name="road_alert_camera">Radars</string>
+    <string name="road_alert_camera_help">Les alertes radar sont interdites dans certains pays : vérifiez avant de les activer.</string>
+    <string name="road_alert_toll">Péages</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">PÉAGE</string>
 </resources>

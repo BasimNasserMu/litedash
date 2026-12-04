@@ -1,0 +1,224 @@
+package com.irvingguerra.litedash
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.irvingguerra.litedash.core.ui.Label
+import com.irvingguerra.litedash.core.ui.SwitchRow
+import com.irvingguerra.litedash.core.ui.Typography
+import com.irvingguerra.litedash.feature.map.AlertKind
+import com.irvingguerra.litedash.feature.map.RoadAlert
+import kotlin.math.cos
+import kotlin.math.sin
+
+/** Desde cuántos metros antes se avisa de cada cosa (un radar o una caseta, con más tiempo para frenar o tener cambio). */
+internal fun alertRangeM(kind: AlertKind): Double = when (kind) {
+    AlertKind.STOP -> 200.0
+    AlertKind.BUMP -> 250.0
+    AlertKind.CAMERA -> 600.0
+    AlertKind.TOLL -> 1000.0
+}
+
+/** El aviso se queda hasta pasar la marca por esto (el GPS va un poco atrás). */
+internal const val ALERT_PASSED_M = 15.0
+
+/**
+ * El siguiente aviso del camino que toca enseñar a [doneM] metros de la salida: el primero prendido ([on]) que no se ha
+ * pasado y ya está dentro de su distancia; con los metros que faltan. [alerts] van en orden.
+ */
+internal fun nextRoadAlert(alerts: List<RoadAlert>, doneM: Double, on: (AlertKind) -> Boolean): Pair<RoadAlert, Double>? {
+    var lo = 0
+    var hi = alerts.size
+    while (lo < hi) {
+        val mid = (lo + hi) ushr 1
+        if (alerts[mid].atM < doneM - ALERT_PASSED_M) lo = mid + 1 else hi = mid
+    }
+    for (i in lo until alerts.size) {
+        val a = alerts[i]
+        val ahead = a.atM - doneM
+        // En orden: el que sigue está aún más lejos que el rango más grande, ya no hay nada que enseñar.
+        if (ahead > MAX_RANGE_M) return null
+        if (on(a.kind) && ahead <= alertRangeM(a.kind)) return a to ahead
+    }
+    return null
+}
+
+private val MAX_RANGE_M = AlertKind.entries.maxOf(::alertRangeM)
+
+/** ¿Este aviso está prendido en Ajustes → Apps → Navegación → Guía? */
+internal fun Preferences.alertOn(kind: AlertKind): Boolean = when (kind) {
+    AlertKind.STOP -> alertStops
+    AlertKind.BUMP -> alertBumps
+    AlertKind.CAMERA -> alertCameras
+    AlertKind.TOLL -> alertTolls
+}
+
+/**
+ * El aviso de lo que viene en el camino guiando (alto, tope, radar o caseta), del tamaño del letrero del límite, con la
+ * distancia abajo. Nada sin guía, sin marcas en el mapa o si no hay nada cerca. No se anima.
+ */
+@Composable
+internal fun RoadAlertSign(d: Dependencies, size: Dp, modifier: Modifier = Modifier) {
+    val session = Driving.session ?: return
+    val s = session.state ?: return
+    if (s.offRoute || s.arrived) return
+    val (alert, ahead) = nextRoadAlert(session.route.alerts, s.doneM) { d.prefs.alertOn(it) } ?: return
+    val miles = d.prefs.units.miles
+    val name = stringResource(alertName(alert.kind))
+    val word = when (alert.kind) {
+        AlertKind.STOP -> stringResource(R.string.road_alert_stop_word)
+        AlertKind.TOLL -> stringResource(R.string.road_alert_toll_word)
+        else -> ""
+    }
+    val distance = distanceLabel(ahead.coerceAtLeast(0.0) / 1000, miles)
+    val americas = androidx.compose.ui.text.intl.Locale.current.region in AMERICAS
+    val measurer = rememberTextMeasurer()
+    Column(
+        modifier.semantics { contentDescription = "$name, $distance" },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Canvas(Modifier.size(size)) {
+            val w = this.size.width
+            when (alert.kind) {
+                AlertKind.STOP -> {
+                    drawPath(octagon(w), SIGN_RED)
+                    drawPath(octagon(w, w * 0.05f), Color.White, style = Stroke(w * 0.04f))
+                    val t = measurer.measure(word, TextStyle(color = Color.White, fontSize = (w * if (word.length > 4) 0.2f else 0.25f).toSp(), fontWeight = FontWeight.Bold))
+                    drawText(t, topLeft = Offset((w - t.size.width) / 2f, (w - t.size.height) / 2f))
+                }
+                AlertKind.BUMP -> {
+                    if (americas) warningDiamond(w) else warningTriangle(w)
+                    bump(w)
+                }
+                AlertKind.CAMERA -> {
+                    drawRoundRect(SIGN_BLUE, cornerRadius = CornerRadius(w * 0.16f))
+                    camera(w)
+                }
+                AlertKind.TOLL -> {
+                    drawRoundRect(SIGN_BLUE, cornerRadius = CornerRadius(w * 0.16f))
+                    val t = measurer.measure(word, TextStyle(color = Color.White, fontSize = (w * if (word.length > 5) 0.17f else 0.21f).toSp(), fontWeight = FontWeight.Bold))
+                    drawText(t, topLeft = Offset((w - t.size.width) / 2f, w * 0.62f - t.size.height / 2f))
+                    tollBarrier(w)
+                }
+            }
+        }
+        Label(
+            distance, Typography.label.copy(fontWeight = FontWeight.Bold), Color.White, maxLines = 1,
+            modifier = Modifier.background(Color.Black.copy(alpha = 0.72f), RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp),
+        )
+    }
+}
+
+/** El letrero del límite y, a su lado, el aviso de lo que viene (los dos abajo a la izquierda en la guía). */
+@Composable
+internal fun GuideSigns(d: Dependencies, size: Dp, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+        SpeedLimitSign(d, size)
+        RoadAlertSign(d, size)
+    }
+}
+
+private fun alertName(kind: AlertKind) = when (kind) {
+    AlertKind.STOP -> R.string.road_alert_stop
+    AlertKind.BUMP -> R.string.road_alert_bump
+    AlertKind.CAMERA -> R.string.road_alert_camera
+    AlertKind.TOLL -> R.string.road_alert_toll
+}
+
+/** Donde los avisos preventivos son rombos amarillos (en el resto, triángulos con borde rojo). */
+private val AMERICAS = setOf(
+    "MX", "US", "CA", "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "CO", "VE", "EC", "PE", "BO", "CL", "AR", "UY", "PY", "BR",
+    "DO", "PR", "CU", "AU",
+)
+
+private val SIGN_BLUE = Color(0xFF1F5FAD)
+private val SIGN_YELLOW = Color(0xFFF7C600)
+private val SIGN_RED = Color(0xFFD62828)
+
+private fun octagon(w: Float, inset: Float = 0f): Path = Path().apply {
+    val r = w / 2f - inset
+    val c = w / 2f
+    for (i in 0 until 8) {
+        val a = Math.toRadians(22.5 + 45.0 * i)
+        val x = c + r * cos(a).toFloat()
+        val y = c + r * sin(a).toFloat()
+        if (i == 0) moveTo(x, y) else lineTo(x, y)
+    }
+    close()
+}
+
+private fun DrawScope.warningDiamond(w: Float) {
+    val p = Path().apply { moveTo(w / 2f, 0f); lineTo(w, w / 2f); lineTo(w / 2f, w); lineTo(0f, w / 2f); close() }
+    drawPath(p, SIGN_YELLOW)
+    drawPath(p, Color.Black, style = Stroke(w * 0.04f, join = StrokeJoin.Round))
+}
+
+private fun DrawScope.warningTriangle(w: Float) {
+    val p = Path().apply { moveTo(w / 2f, w * 0.04f); lineTo(w * 0.98f, w * 0.9f); lineTo(w * 0.02f, w * 0.9f); close() }
+    drawPath(p, Color.White)
+    drawPath(p, SIGN_RED, style = Stroke(w * 0.09f, join = StrokeJoin.Round))
+}
+
+/** El tope: una loma sobre el piso. */
+private fun DrawScope.bump(w: Float) {
+    val base = w * 0.66f
+    drawLine(Color.Black, Offset(w * 0.27f, base), Offset(w * 0.73f, base), w * 0.05f, StrokeCap.Round)
+    val p = Path().apply { moveTo(w * 0.34f, base); cubicTo(w * 0.4f, w * 0.44f, w * 0.6f, w * 0.44f, w * 0.66f, base); close() }
+    drawPath(p, Color.Black)
+}
+
+/** La cámara del radar: cuerpo, lente y visera. */
+private fun DrawScope.camera(w: Float) {
+    drawRoundRect(Color.White, Offset(w * 0.2f, w * 0.34f), Size(w * 0.6f, w * 0.38f), CornerRadius(w * 0.06f))
+    drawRect(Color.White, Offset(w * 0.38f, w * 0.26f), Size(w * 0.24f, w * 0.1f))
+    drawCircle(SIGN_BLUE, w * 0.12f, Offset(w * 0.5f, w * 0.53f))
+    drawCircle(Color.White, w * 0.06f, Offset(w * 0.5f, w * 0.53f))
+}
+
+/** La pluma de la caseta, arriba de la palabra. */
+private fun DrawScope.tollBarrier(w: Float) {
+    drawLine(Color.White, Offset(w * 0.24f, w * 0.18f), Offset(w * 0.24f, w * 0.46f), w * 0.06f, StrokeCap.Round)
+    drawLine(Color.White, Offset(w * 0.24f, w * 0.26f), Offset(w * 0.8f, w * 0.26f), w * 0.07f, StrokeCap.Round)
+    for (i in 0 until 3) {
+        val x = w * (0.38f + 0.14f * i)
+        drawLine(SIGN_RED, Offset(x, w * 0.26f), Offset(x + w * 0.06f, w * 0.26f), w * 0.07f)
+    }
+}
+
+/** Ajustes → Apps → Navegación → Guía: qué avisos del camino se enseñan. */
+@Composable
+internal fun RoadAlertSettings(d: Dependencies) {
+    SettingsCard(stringResource(R.string.road_alerts_title), stringResource(R.string.road_alerts_help)) {
+        SwitchRow(stringResource(R.string.road_alert_stop), d.prefs.alertStops, { d.prefs.alertStops = it })
+        SwitchRow(stringResource(R.string.road_alert_bump), d.prefs.alertBumps, { d.prefs.alertBumps = it })
+        SwitchRow(stringResource(R.string.road_alert_toll), d.prefs.alertTolls, { d.prefs.alertTolls = it })
+        SwitchRow(stringResource(R.string.road_alert_camera), d.prefs.alertCameras, { d.prefs.alertCameras = it }, help = stringResource(R.string.road_alert_camera_help))
+    }
+}

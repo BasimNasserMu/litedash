@@ -213,4 +213,13 @@
     <string name="speed_alert_off">Ніколи</string>
     <string name="speed_alert_at">На межі</string>
     <string name="speed_limit_sign">Обмеження швидкості: %1$s</string>
+    <string name="road_alerts_title">Попередження в дорозі</string>
+    <string name="road_alerts_help">Під час навігації попереджає про те, що попереду на маршруті, за твоїми завантаженими мапами.</string>
+    <string name="road_alert_stop">Знаки «Стоп»</string>
+    <string name="road_alert_bump">Лежачі поліцейські</string>
+    <string name="road_alert_camera">Камери швидкості</string>
+    <string name="road_alert_camera_help">У деяких країнах попередження про камери заборонені: перевір перед увімкненням.</string>
+    <string name="road_alert_toll">Пункти оплати</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">ОПЛАТА</string>
 </resources>

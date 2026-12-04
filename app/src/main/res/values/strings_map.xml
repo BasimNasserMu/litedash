@@ -212,4 +212,13 @@
     <string name="speed_alert_off">Nunca</string>
     <string name="speed_alert_at">Al límite</string>
     <string name="speed_limit_sign">Límite de velocidad: %1$s</string>
+    <string name="road_alerts_title">Avisos en el camino</string>
+    <string name="road_alerts_help">Guiando, avisa lo que viene en tu ruta según tus mapas bajados.</string>
+    <string name="road_alert_stop">Altos</string>
+    <string name="road_alert_bump">Topes</string>
+    <string name="road_alert_camera">Radares de velocidad</string>
+    <string name="road_alert_camera_help">En algunos países avisar de radares no está permitido: revisa antes de prenderlo.</string>
+    <string name="road_alert_toll">Casetas de cobro</string>
+    <string name="road_alert_stop_word">ALTO</string>
+    <string name="road_alert_toll_word">CASETA</string>
 </resources>

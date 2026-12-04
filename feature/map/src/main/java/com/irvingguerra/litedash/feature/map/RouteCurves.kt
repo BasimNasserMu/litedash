@@ -115,5 +115,6 @@ internal fun Route.rounded(): Route {
         while (k < count - 1 && abs(source[k + 1] - s) <= abs(source[k] - s)) k++
         Maneuver(m.type, m.angle, m.road, k, meters[k], m.exit)
     }
-    return Route(curved, meters[count - 1], this.seconds, mainRoad, turns, meters, seconds, online, walkM, walkRest, limits.scaled(if (distanceM > 0) meters[count - 1] / distanceM else 1.0))
+    val scale = if (distanceM > 0) meters[count - 1] / distanceM else 1.0
+    return Route(curved, meters[count - 1], this.seconds, mainRoad, turns, meters, seconds, online, walkM, walkRest, limits.scaled(scale), alerts.map { it.copy(atM = it.atM * scale) })
 }

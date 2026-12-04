@@ -211,4 +211,13 @@
     <string name="speed_alert_off">Nie</string>
     <string name="speed_alert_at">Ab dem Limit</string>
     <string name="speed_limit_sign">Tempolimit: %1$s</string>
+    <string name="road_alerts_title">Hinweise unterwegs</string>
+    <string name="road_alerts_help">Warnt beim Navigieren vor dem, was auf deiner Route kommt, laut deinen heruntergeladenen Karten.</string>
+    <string name="road_alert_stop">Stoppschilder</string>
+    <string name="road_alert_bump">Bodenwellen</string>
+    <string name="road_alert_camera">Blitzer</string>
+    <string name="road_alert_camera_help">Blitzerwarnungen sind in manchen Ländern verboten: Prüfe das vor dem Einschalten.</string>
+    <string name="road_alert_toll">Mautstellen</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">MAUT</string>
 </resources>

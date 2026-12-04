@@ -213,4 +213,13 @@
     <string name="speed_alert_off">Nunca</string>
     <string name="speed_alert_at">No limite</string>
     <string name="speed_limit_sign">Limite de velocidade: %1$s</string>
+    <string name="road_alerts_title">Avisos na estrada</string>
+    <string name="road_alerts_help">Durante a navegação, avisa o que vem pela frente na sua rota, a partir dos mapas baixados.</string>
+    <string name="road_alert_stop">Placas de pare</string>
+    <string name="road_alert_bump">Lombadas</string>
+    <string name="road_alert_camera">Radares</string>
+    <string name="road_alert_camera_help">Em alguns países, avisos de radar não são permitidos: verifique antes de ativar.</string>
+    <string name="road_alert_toll">Pedágios</string>
+    <string name="road_alert_stop_word">PARE</string>
+    <string name="road_alert_toll_word">PEDÁGIO</string>
 </resources>

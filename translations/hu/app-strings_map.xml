@@ -211,4 +211,13 @@
     <string name="speed_alert_off">Soha</string>
     <string name="speed_alert_at">A korlátnál</string>
     <string name="speed_limit_sign">Sebességkorlát: %1$s</string>
+    <string name="road_alerts_title">Útközbeni figyelmeztetések</string>
+    <string name="road_alerts_help">Navigáció közben figyelmeztet arra, ami az útvonaladon következik, a letöltött térképeid alapján.</string>
+    <string name="road_alert_stop">STOP táblák</string>
+    <string name="road_alert_bump">Fekvőrendőrök</string>
+    <string name="road_alert_camera">Traffipaxok</string>
+    <string name="road_alert_camera_help">Egyes országokban a traffipax-figyelmeztetés nem engedélyezett: bekapcsolás előtt nézz utána.</string>
+    <string name="road_alert_toll">Fizetőkapuk</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">ÚTDÍJ</string>
 </resources>

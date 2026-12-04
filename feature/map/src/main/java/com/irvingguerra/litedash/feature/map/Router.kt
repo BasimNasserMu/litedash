@@ -23,12 +23,14 @@ class Route(
     val walkRest: Boolean = false,
     /** El límite de velocidad a lo largo de la ruta (de las calles bajadas; la ruta en línea no lo trae). */
     val limits: SpeedLimits = SpeedLimits.NONE,
+    /** Lo que hay en el camino (altos, topes, radares, casetas), en orden; de las calles bajadas con marcas. */
+    val alerts: List<RoadAlert> = emptyList(),
 ) {
     val pointCount get() = points.size / 2
 
     /** La misma ruta terminando a [m] metros del destino; [moved] = no termina en la calle más cercana a él. */
     internal fun walking(m: Double, moved: Boolean) =
-        Route(points, distanceM, seconds, mainRoad, maneuvers, atM, atS, online, m, moved || m >= WALK_REST_M, limits)
+        Route(points, distanceM, seconds, mainRoad, maneuvers, atM, atS, online, m, moved || m >= WALK_REST_M, limits, alerts)
 
     /** El rumbo con que sale la ruta (grados desde el norte; null si no se mueve): orienta el mapa antes de la primera lectura del GPS. */
     val startBearing: Float? get() {
@@ -41,6 +43,33 @@ class Route(
  * El límite de velocidad (km/h; 0 = la calle no lo dice) a lo largo de una ruta: desde [startsM] metros vale [kmh] hasta
  * el siguiente cambio. Sin cambios repetidos.
  */
+/** Qué hay en el camino: alto, tope (o reductor), radar de velocidad o caseta de cobro. */
+enum class AlertKind { STOP, BUMP, CAMERA, TOLL }
+
+/** Algo en el camino a [atM] metros de la salida de la ruta; [value] = la velocidad del radar (km/h, 0 = no dice). */
+data class RoadAlert(val atM: Double, val kind: AlertKind, val value: Int = 0) {
+    companion object {
+        /** El tipo de marca del LDM1 que se avisa (los semáforos, ceda el paso y salidas no). */
+        fun kindOf(type: Int): AlertKind? = when (type) {
+            2 -> AlertKind.STOP
+            4 -> AlertKind.BUMP
+            5 -> AlertKind.CAMERA
+            6, 8 -> AlertKind.TOLL
+            else -> null
+        }
+    }
+}
+
+/** El sentido de una marca de tramo (bits 6–7 del tipo): 1 = en el de su forma, 2 = al revés. */
+private const val SENSE_FORWARD = 1
+private const val SENSE_BACKWARD = 2
+
+/** La posición de una marca en su tramo va de 0 a esto. */
+private const val MARK_POS_MAX = 65535.0
+
+/** Lo que una marca puede pasarse del final de su parte de la ruta (redondeos): se pega al final. */
+private const val MARK_SLACK_M = 2.0
+
 class SpeedLimits private constructor(private val startsM: DoubleArray, private val kmh: IntArray) {
     /** El límite a [m] metros de la salida (0 = no se sabe). */
     fun at(m: Double): Int {
@@ -272,6 +301,7 @@ class Router internal constructor(
                     listOf(Maneuver(ManeuverType.DEPART, 0f, name, 0, 0.0), Maneuver(ManeuverType.ARRIVE, 0f, "", 1, d)),
                     doubleArrayOf(0.0, d), doubleArrayOf(0.0, d / aSpeed),
                     limits = SpeedLimits.of(doubleArrayOf(0.0), intArrayOf(graph.maxKmh(a.edge))),
+                    alerts = alerts(listOf(onlySeg(a, forward, aLen)), doubleArrayOf(0.0, d), d),
                 )
             }
         }
@@ -417,7 +447,9 @@ class Router internal constructor(
         val pts = PointList()
         // Los tramos de la ruta: dónde empieza cada uno (índice de punto), su tramo y su velocidad.
         val segs = ArrayList<Seg>()
-        segs += Seg(0, a.edge, -1)
+        val aRev = graph.halfReversed(a.half)
+        val aLen = graph.lengthM(a.edge)
+        segs += Seg(0, a.edge, -1, (v == a.to) != aRev, if (aRev) aLen - a.alongM else a.alongM)
         pts.add(e6(a.lat), e6(a.lon))
         // Lo que queda del tramo de salida, con sus curvas, hasta el primer cruce.
         partial(a, a.alongM, if (v == a.to) Double.MAX_VALUE else 0.0, pts)
@@ -433,7 +465,8 @@ class Router internal constructor(
         for (h in halves) {
             val e = graph.halfEdge(h)
             val t = graph.halfTarget(h)
-            segs += Seg(pts.size - 1, e, at)
+            val fwd = !graph.halfReversed(h)
+            segs += Seg(pts.size - 1, e, at, fwd, if (fwd) 0.0 else graph.lengthM(e))
             graph.addShape(e, at, t, graph.halfReversed(h), pts)
             val len = graph.lengthM(e)
             meters += len
@@ -444,7 +477,10 @@ class Router internal constructor(
         meters += last
         count(b.edge, last)
         // Del último cruce al destino, también con las curvas del tramo.
-        if (b.edge != segs.last().edge) segs += Seg(pts.size - 1, b.edge, end)
+        if (b.edge != segs.last().edge) {
+            val fwd = (end == b.from) != graph.halfReversed(b.half)
+            segs += Seg(pts.size - 1, b.edge, end, fwd, if (fwd) 0.0 else graph.lengthM(b.edge))
+        }
         partial(b, if (end == b.from) 0.0 else Double.MAX_VALUE, b.alongM, pts)
         pts.add(e6(b.lat), e6(b.lon))
         val main = byName.maxByOrNull { it.value }?.key.orEmpty()
@@ -464,11 +500,51 @@ class Router internal constructor(
         if (atS[n - 1] > 0) for (i in 0 until n) atS[i] *= seconds / atS[n - 1]
         // El límite de cada tramo desde donde empieza (en metros de la ruta, ya ajustados al total).
         val limits = SpeedLimits.of(DoubleArray(segs.size) { atM[segs[it].start.coerceIn(0, n - 1)] }, IntArray(segs.size) { graph.maxKmh(segs[it].edge) })
-        return Route(points, meters, seconds, main, maneuvers(points, segs, atM), atM, atS, limits = limits)
+        return Route(points, meters, seconds, main, maneuvers(points, segs, atM), atM, atS, limits = limits, alerts = alerts(segs, atM, meters))
     }
 
-    /** Un tramo de la ruta: empieza en el punto [start], es el tramo [edge] y se entra a él por el cruce [via] (-1 = la salida). */
-    private class Seg(val start: Int, val edge: Int, val via: Int)
+    /** La ruta que no sale del tramo de [a]: se recorre de [a] hacia su cruce de llegada si [toward]. */
+    private fun onlySeg(a: Snap, toward: Boolean, len: Double): Seg {
+        val rev = graph.halfReversed(a.half)
+        return Seg(0, a.edge, -1, toward != rev, if (rev) len - a.alongM else a.alongM)
+    }
+
+    /**
+     * Las marcas de los tramos y cruces de la ruta, en metros de la ruta: las de un tramo si van en el sentido en que se
+     * recorre y caen en la parte que se recorre; las de un cruce (sin sentido) al pasar por él, salvo los altos (en un
+     * cruce no se sabe para qué calle son).
+     */
+    private fun alerts(segs: List<Seg>, atM: DoubleArray, meters: Double): List<RoadAlert> {
+        if (!graph.hasMarks) return emptyList()
+        val n = atM.size
+        val out = ArrayList<RoadAlert>()
+        for ((k, s) in segs.withIndex()) {
+            val startM = atM[s.start.coerceIn(0, n - 1)]
+            val endM = if (k + 1 < segs.size) atM[segs[k + 1].start.coerceIn(0, n - 1)] else meters
+            val len = graph.lengthM(s.edge)
+            graph.marks(s.edge, edge = true) { pos, type, sense, value ->
+                if ((sense == SENSE_FORWARD && !s.forward) || (sense == SENSE_BACKWARD && s.forward)) return@marks
+                val m = pos / MARK_POS_MAX * len
+                val ahead = if (s.forward) m - s.entryM else s.entryM - m
+                if (ahead < 0) return@marks
+                val at = startM + ahead
+                if (at > endM + MARK_SLACK_M) return@marks
+                RoadAlert.kindOf(type)?.let { out += RoadAlert(at.coerceAtMost(endM), it, value) }
+            }
+            if (s.via >= 0) graph.marks(s.via, edge = false) { _, type, _, value ->
+                RoadAlert.kindOf(type)?.takeIf { it != AlertKind.STOP }?.let { out += RoadAlert(startM, it, value) }
+            }
+        }
+        out.sortBy { it.atM }
+        return out
+    }
+
+    /**
+     * Un tramo de la ruta: empieza en el punto [start], es el tramo [edge] y se entra a él por el cruce [via] (-1 = la
+     * salida). [forward] = se recorre en el sentido en que se guardó su forma; [entryM] = dónde se entra, en metros desde
+     * el origen de su forma.
+     */
+    private class Seg(val start: Int, val edge: Int, val via: Int, val forward: Boolean = true, val entryM: Double = 0.0)
 
     /**
      * Las vueltas de la ruta: la salida, cada cruce donde se da vuelta (o se sigue derecho a otra calle habiendo más

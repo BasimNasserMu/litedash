@@ -241,13 +241,16 @@ internal fun GuideView(
             modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(gap)
                 .onSizeChanged { bottomH = it.height + with(density) { gap.roundToPx() } },
         )
-        // El límite de la calle, arriba de la llegada.
-        SpeedLimitSign(
+        // El límite de la calle y lo que viene en el camino, arriba de la llegada.
+        GuideSigns(
             d, if (compact) LIMIT_SIGN_SMALL else LIMIT_SIGN,
-            Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { bottomH.toDp() }),
+            Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { bottomH.toDp() } + CREDITS_CLEARANCE),
         )
     }
 }
+
+/** Lo que mide el crédito del mapa (abajo a la izquierda, arriba de la llegada): los letreros van arriba de él. */
+private val CREDITS_CLEARANCE = 30.dp
 
 /** Termina la guía («Terminar»: no pregunta nada). */
 internal val endGuide: () -> Unit = { Driving.session = null }
@@ -613,7 +616,7 @@ internal fun GuideCards(d: Dependencies, session: DriveSession, modifier: Modifi
                     onBottom(arrivalH)
                 },
         )
-        SpeedLimitSign(d, LIMIT_SIGN_SMALL, Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { arrivalH.toDp() }))
+        GuideSigns(d, LIMIT_SIGN_SMALL, Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { arrivalH.toDp() } + CREDITS_CLEARANCE))
     }
 }
 

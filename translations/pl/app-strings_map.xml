@@ -213,4 +213,13 @@
     <string name="speed_alert_off">Nigdy</string>
     <string name="speed_alert_at">Przy limicie</string>
     <string name="speed_limit_sign">Ograniczenie prędkości: %1$s</string>
+    <string name="road_alerts_title">Ostrzeżenia na trasie</string>
+    <string name="road_alerts_help">Podczas nawigacji ostrzega o tym, co czeka na trasie, na podstawie pobranych map.</string>
+    <string name="road_alert_stop">Znaki STOP</string>
+    <string name="road_alert_bump">Progi zwalniające</string>
+    <string name="road_alert_camera">Fotoradary</string>
+    <string name="road_alert_camera_help">W niektórych krajach ostrzeżenia o fotoradarach są niedozwolone: sprawdź przed włączeniem.</string>
+    <string name="road_alert_toll">Bramki na autostradzie</string>
+    <string name="road_alert_stop_word">STOP</string>
+    <string name="road_alert_toll_word">OPŁATA</string>
 </resources>

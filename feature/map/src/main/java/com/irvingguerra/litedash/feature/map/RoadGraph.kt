@@ -44,6 +44,47 @@ class RoadGraph private constructor(private val channel: FileChannel, private va
     /** ¿Trae con qué dibujar las calles (mapa del formato nuevo, sin calles en el `.pmtiles`)? */
     val drawable = oLong > 0 && oFar > 0 && oExtra > 0
 
+    /** Las marcas del camino (LDM1: altos, topes, radares, casetas…): cuántas y dónde; 0 en un LDM0 o si no caben. */
+    private val markCount: Int
+    private val oMarks: Int
+
+    init {
+        val ldm1 = buf.get(3) == '1'.code.toByte()
+        val n = if (ldm1) buf.getInt(68) else 0
+        val o = if (ldm1) buf.getInt(80) else 0
+        val fits = n > 0 && o > 0 && o.toLong() + MARK.toLong() * n <= buf.capacity()
+        markCount = if (fits) n else 0
+        oMarks = if (fits) o else 0
+    }
+
+    /** ¿Trae marcas del camino? */
+    val hasMarks: Boolean get() = markCount > 0
+
+    /**
+     * Las marcas del tramo [target] (con [edge]) o del cruce [target]: [block] recibe la posición a lo largo del tramo
+     * (0 = su origen, 65535 = su final; 0 en un cruce), el tipo, el sentido (0 cualquiera, 1 ida, 2 vuelta, contra la
+     * forma del tramo) y el valor (km/h de un radar). Búsqueda binaria: están ordenadas por destino.
+     */
+    fun marks(target: Int, edge: Boolean, block: (pos: Int, type: Int, sense: Int, value: Int) -> Unit) {
+        if (markCount == 0 || target < 0) return
+        val key = if (edge) target.toLong() or 0x80000000L else target.toLong()
+        var lo = 0
+        var hi = markCount
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (markDest(mid) < key) lo = mid + 1 else hi = mid
+        }
+        var i = lo
+        while (i < markCount && markDest(i) == key) {
+            val at = oMarks + MARK * i
+            val kind = buf.get(at + 6).toInt() and 0xFF
+            block(buf.getShort(at + 4).toInt() and 0xFFFF, kind and 0x3F, kind ushr 6, buf.get(at + 7).toInt() and 0xFF)
+            i++
+        }
+    }
+
+    private fun markDest(i: Int) = buf.getInt(oMarks + MARK * i).toLong() and 0xFFFFFFFFL
+
     override fun close() = channel.close()
 
     /** Latitud y longitud del cruce [v] (millonésimas de grado). */
@@ -364,6 +405,7 @@ class RoadGraph private constructor(private val channel: FileChannel, private va
         private const val HALF = 9
         private const val EDGE = 14
         private const val TURN = 13
+        private const val MARK = 12
         private const val CELL = 0.01
         internal const val M_PER_DEG = 111_195.0
         private const val SNAP_MAX_M = 2_000.0
