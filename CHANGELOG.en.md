@@ -3,6 +3,13 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.8.3] - 2026-12-04
+
+### Fixed
+- **Bluetooth OBD on screens with unstable Bluetooth:** if the screen's Bluetooth keeps turning off and on by itself,
+  LiteDash stops reconnecting the adapter every time and waits a few minutes, so it doesn't get in the way of your
+  phone's Bluetooth. "Connect" in the Workshop still tries right away.
+
 ## [1.8.2] - 2026-12-04
 
 ### New

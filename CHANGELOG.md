@@ -4,6 +4,13 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.8.3] - 2026-12-04
+
+### Arreglado
+- **OBD por Bluetooth en pantallas con el Bluetooth inestable:** si el Bluetooth de la pantalla se apaga y prende solo
+  varias veces seguidas, LiteDash deja de reconectar el adaptador en cada vuelta y espera unos minutos, para no
+  estorbarle al Bluetooth del celular. «Conectar» en el Taller sigue intentando al momento.
+
 ## [1.8.2] - 2026-12-04
 
 ### Nuevo
