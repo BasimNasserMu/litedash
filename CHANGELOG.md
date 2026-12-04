@@ -4,6 +4,16 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.9.0] - 2026-12-04
+
+### Agregado
+- **Guía completa con tus mapas bajados:** al guiar sale el **límite de velocidad** de la calle (se pone rojo si vas más
+  rápido; eliges cuánto margen), y los **avisos del camino**: altos, topes, radares de velocidad y casetas de cobro, con
+  su distancia. Los radares vienen apagados (en algunos países avisar de ellos no está permitido).
+- **Guía por voz:** dice las vueltas («En 300 metros, gira a la derecha»), la llegada y los avisos del camino con la voz
+  de tu pantalla, bajando la música mientras habla. Se apaga en Ajustes → Apps → Navegación → Guía, donde también están
+  el límite y los avisos. Pedido en #83.
+
 ## [1.8.5] - 2026-12-04
 
 ### Agregado

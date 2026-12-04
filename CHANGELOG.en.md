@@ -3,6 +3,16 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.9.0] - 2026-12-04
+
+### Added
+- **Full guidance with your downloaded maps:** while guiding you see the street's **speed limit** (it turns red if you go
+  faster; you choose the margin) and **road alerts**: stop signs, speed bumps, speed cameras and toll booths, with their
+  distance. Speed cameras are off by default (in some countries warning about them is not allowed).
+- **Voice guidance:** says the turns ("In 300 meters, turn right"), the arrival and the road alerts with your screen's
+  voice, lowering the music while it talks. Turn it off in Settings → Apps → Navigation → Guidance, where the limit and
+  the alerts are too. Requested in #83.
+
 ## [1.8.5] - 2026-12-04
 
 ### Added
