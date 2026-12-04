@@ -459,11 +459,17 @@ internal fun rememberBluetoothAsk(): ManagedActivityResultLauncher<Intent, Activ
     }
 }
 
-/** Pide prender el Bluetooth con el diálogo de Android; la pantalla que no lo tiene abre sus ajustes de Bluetooth. */
+/**
+ * Pide prender el Bluetooth con el diálogo de Android; la pantalla que no lo tiene, o que no deja abrirlo
+ * (SecurityException al lanzarlo, cierre de Play en startActivityForResult, 10414899, API 34), abre sus ajustes de
+ * Bluetooth.
+ */
 internal fun requestBluetoothOn(context: Context, launcher: ManagedActivityResultLauncher<Intent, ActivityResult>) {
     try {
         launcher.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
     } catch (_: ActivityNotFoundException) {
+        openSystemScreen(context, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+    } catch (_: SecurityException) {
         openSystemScreen(context, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
     }
 }

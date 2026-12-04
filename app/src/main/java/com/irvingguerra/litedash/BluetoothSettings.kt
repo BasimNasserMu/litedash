@@ -256,6 +256,10 @@ private fun DiscoverableButton() {
         } catch (e: ActivityNotFoundException) {
             Log.w(TAG, "sin ventana para hacerse visible", e)
             openSystemScreen(context, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+        } catch (e: SecurityException) {
+            // Como al pedir prenderlo (requestBluetoothOn): la pantalla no deja abrir esa ventana.
+            Log.w(TAG, "sin permiso para hacerse visible", e)
+            openSystemScreen(context, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
         }
     }
     val askAdvertise = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
