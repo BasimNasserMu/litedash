@@ -4,6 +4,21 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.8.2] - 2026-12-04
+
+### Nuevo
+- **Volumen a la vista:** widget Volumen con la barra de la música siempre en el inicio; se toca o se arrastra, y con el
+  volumen por tecla quedan + y −. Elige si lleva + y −, si el número va al inicio o al final y el grosor de la barra;
+  cabe en una fila o una columna. Basado en la propuesta de @pabsan-0 (#76).
+
+### Arreglado
+- **Rutas a zonas peatonales:** la ruta a un lugar en zona peatonal (como Bellas Artes) ya te lleva a la calle más
+  cercana y te dice que sigas a pie, en vez de «No encontramos un camino».
+- **Cierres del reproductor de música:** al tocar el aviso con LiteDash cerrada y al elegir carpeta en pantallas con
+  Android 8.
+- **Prender el Bluetooth:** si la pantalla no deja abrir la ventana para prenderlo, se abren sus ajustes en vez de
+  cerrarse la app.
+
 ## [1.8.1] - 2026-12-04
 
 ### Nuevo

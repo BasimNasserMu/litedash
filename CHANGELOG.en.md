@@ -3,6 +3,20 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.8.2] - 2026-12-04
+
+### New
+- **Volume at a glance:** a Volume widget keeps the music volume bar on the home screen; tap or drag it, and screens with
+  key-only volume get + and −. Choose whether it shows + and −, puts the number at the start or the end, and how thick
+  the bar is; it fits in a single row or column. Based on the proposal by @pabsan-0 (#76).
+
+### Fixed
+- **Routes to pedestrian areas:** routes to places in pedestrian areas (like Bellas Artes) now take you to the closest
+  street and tell you to walk the rest, instead of "No route found".
+- **Music player crashes:** tapping the notification while LiteDash was closed, and picking a folder on Android 8 screens.
+- **Turning Bluetooth on:** if the screen doesn't allow the window to turn it on, its settings open instead of the app
+  closing.
+
 ## [1.8.1] - 2026-12-04
 
 ### New
