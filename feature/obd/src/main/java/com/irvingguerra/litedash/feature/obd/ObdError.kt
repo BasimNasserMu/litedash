@@ -154,7 +154,26 @@ internal object ObdTiming {
     /** Llantas de fábrica: búsquedas por conexión y la espera entre ellas (el módulo puede tardar en despertar). */
     const val TIRE_SEARCHES = 3
     const val TIRE_SEARCH_GAP_MS = 5 * 60_000L
+    /**
+     * Bluetooth inestable (reporte 002D43, ac8227l): si el Bluetooth de la pantalla se apaga [FLAKY_OFFS] veces en
+     * [FLAKY_WINDOW_MS], los reintentos solos esperan [FLAKY_PAUSE_MS] y no se reconecta al prenderse: reconectar en
+     * cada vuelta golpea la pila mientras se cae y le estorba al Bluetooth del celular. «Conectar» sigue intentando ya.
+     */
+    const val FLAKY_OFFS = 4
+    const val FLAKY_WINDOW_MS = 10 * 60_000L
+    const val FLAKY_PAUSE_MS = 5 * 60_000L
 }
+
+/**
+ * ¿El Bluetooth de la pantalla está inestable? [offs] = cuándo se apagó (reloj de arranque), [now] = ahora: al menos
+ * [ObdTiming.FLAKY_OFFS] apagones en los últimos [ObdTiming.FLAKY_WINDOW_MS]. Un apagón al apagar el auto no cuenta como
+ * inestable; varios seguidos sí. Se cura solo: pasada la ventana sin apagones vuelve a la política normal.
+ */
+internal fun bluetoothFlaky(offs: Collection<Long>, now: Long): Boolean =
+    offs.count { now - it in 0 until ObdTiming.FLAKY_WINDOW_MS } >= ObdTiming.FLAKY_OFFS
+
+/** Lo que se espera para reintentar: lo de [retryDelay], pero con el Bluetooth inestable al menos [ObdTiming.FLAKY_PAUSE_MS]. */
+internal fun flakyDelay(normal: Long, flaky: Boolean): Long = if (flaky) maxOf(normal, ObdTiming.FLAKY_PAUSE_MS) else normal
 
 /**
  * Si el auto parece apagado: ningún PID dio dato en [ObdTiming.CAR_SILENT_MS] ([ObdRepository.carSilent]). Solo cuenta

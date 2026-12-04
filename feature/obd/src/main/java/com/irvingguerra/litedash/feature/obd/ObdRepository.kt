@@ -56,6 +56,8 @@ sealed interface ObdTarget {
     val name: String
     /** Cómo se guarda y cómo sale en el reporte (fijo: en la release R8 cambia los nombres de las clases). */
     val key: String
+    /** Va por el Bluetooth de Android de la pantalla (clásico o LE). */
+    val overBluetooth: Boolean get() = this is Bluetooth || this is Ble
     data class Bluetooth(val address: String, override val name: String) : ObdTarget {
         override val key get() = "bt"
     }
@@ -161,6 +163,8 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
     private var connectedOnAttempt = 0
     /** Se mantiene conectado ([keep]) hasta que el usuario lo corte o apague el módulo ([disconnect]). */
     private var kept = false
+    /** Cuándo se apagó el Bluetooth de la pantalla mientras se usaba por Bluetooth (reloj de arranque; con candado). */
+    private val bluetoothOffs = ArrayDeque<Long>()
     /** Dejar de escuchar el encendido del Bluetooth de la pantalla ([watchBluetooth]). */
     private var unwatchBluetooth: (() -> Unit)? = null
     /** Dejar de escuchar que se enchufe el cable elegido ([watchUsbAttach]). */
@@ -362,6 +366,8 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
         val t = attempting ?: target
         if (t == null || !kept || state != ObdState.ERROR) return
         if (errorKind?.retry != true) return
+        // Con el Bluetooth inestable se respeta la pausa (volver a la vista no debe golpear la pila otra vez).
+        if (t.overBluetooth && flaky()) return
         retryJob?.cancel()
         retryJob = null
         // Sin reiniciar la cuenta: si sigue sin contestar, la espera sigue creciendo.
@@ -470,7 +476,10 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
         tires = null
         unwatchUsbDetach()
         bus.clear(Source.OBD)
-        val wait = retryDelay(kind, dropped, retries, kept) ?: return
+        val normal = retryDelay(kind, dropped, retries, kept) ?: return
+        val unstable = t.overBluetooth && flaky()
+        val wait = flakyDelay(normal, unstable)
+        if (unstable) note("bluetooth inestable: siguiente intento en ${wait / 1000} s")
         retries++
         retryJob = scope.launch(Dispatchers.Main) {
             delay(wait)
@@ -548,8 +557,12 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
         if (unwatchBluetooth != null) return
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
-                if (i.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR) != BluetoothAdapter.STATE_ON) return
+                val s = i.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR)
+                if (s == BluetoothAdapter.STATE_OFF) return bluetoothWentOff()
+                if (s != BluetoothAdapter.STATE_ON) return
                 if (!kept || state != ObdState.ERROR || errorKind != ObdError.BLUETOOTH_OFF) return
+                // Inestable: no se reconecta al prender; el reintento con pausa de [fail] sigue programado.
+                if (flaky()) return note("bluetooth prendió (inestable: sin reconectar ya)")
                 note("bluetooth prendió")
                 retryJob?.cancel()
                 retryJob = scope.launch(Dispatchers.Main) {
@@ -568,6 +581,21 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
         }
         unwatchBluetooth = { context.unregisterReceiver(receiver) }
     }
+
+    /** Anota el apagón del Bluetooth de la pantalla (solo mientras se mantiene por Bluetooth) para [flaky]. */
+    private fun bluetoothWentOff() {
+        if (!kept || (attempting ?: target)?.overBluetooth != true) return
+        val now = SystemClock.elapsedRealtime()
+        val before = flaky(now)
+        synchronized(bluetoothOffs) {
+            bluetoothOffs.addLast(now)
+            while (bluetoothOffs.size > ObdTiming.FLAKY_OFFS * 4) bluetoothOffs.removeFirst()
+        }
+        note("bluetooth se apagó")
+        if (!before && flaky(now)) note("bluetooth inestable: ${ObdTiming.FLAKY_OFFS} apagones en ${ObdTiming.FLAKY_WINDOW_MS / 60_000} min, reintentos con pausa")
+    }
+
+    private fun flaky(now: Long = SystemClock.elapsedRealtime()): Boolean = synchronized(bluetoothOffs) { bluetoothFlaky(bluetoothOffs.toList(), now) }
 
     /** El Bluetooth de Android de la pantalla está encendido (sin él no hay ni clásico ni LE). */
     private fun bluetoothOn(): Boolean =
@@ -717,7 +745,8 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
             "resincronizó=${elm?.resyncs ?: 0}, sin datos del auto=${if (carSilent) "sí" else "no"}, " +
             "error=$error, conectó en el intento=$connectedOnAttempt, reintentos=$retries, se mantiene=${if (kept) "sí" else "no"}, " +
             "bluetooth de Android=${context.getSystemService(BluetoothManager::class.java)?.adapter?.state ?: "no hay"} (12 = encendido), " +
-            "socket=${(target as? ObdTarget.Bluetooth)?.let(::rememberedSocket)?.key ?: "-"}, eventos=$log"
+            "socket=${(target as? ObdTarget.Bluetooth)?.let(::rememberedSocket)?.key ?: "-"}, " +
+            "apagones del bluetooth (10 min)=${synchronized(bluetoothOffs) { bluetoothOffs.count { SystemClock.elapsedRealtime() - it < ObdTiming.FLAKY_WINDOW_MS } }}, eventos=$log"
     }
 
     /**
