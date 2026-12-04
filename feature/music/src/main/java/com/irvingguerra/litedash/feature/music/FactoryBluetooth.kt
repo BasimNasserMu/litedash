@@ -226,7 +226,28 @@ internal object YfTechBluetooth : FactoryBluetoothKind(
     "yftech", HeadUnit.GENERIC, BrandBluetooth("com.yftech.service.bluetooth", HeadUnit.GENERIC, music = false),
 )
 
-internal object NwdBluetooth : FactoryBluetoothKind("nwd", HeadUnit.NWD, BrandBluetooth("com.nwd.bt.music", HeadUnit.NWD))
+/**
+ * NWD (Allwinner T3): su servicio de Bluetooth `com.bt.bc03` avisa la canción del celular (`ACTION_AVRCP_MUSIC_ID3`) y el
+ * play/pausa por avisos `com.bt.*`, sin paquete. Documentado por CleanLauncher (@jhontandazo008); sin probar en una NWD real.
+ */
+internal object NwdBluetooth : FactoryBluetoothKind("nwd", HeadUnit.NWD, BrandBluetooth("com.nwd.bt.music", HeadUnit.NWD)) {
+    const val ID3 = "com.bt.ACTION_AVRCP_MUSIC_ID3"
+    const val PLAY = "com.bt.ACTION_BT_MUSIC_PLAY"
+    const val PAUSE = "com.bt.ACTION_BT_MUSIC_PAUSE"
+
+    override val broadcasts = listOf(ID3, PLAY, PAUSE)
+
+    override fun readBroadcast(action: String, extras: Map<String, Any?>): BroadcastMeta? = when (action) {
+        ID3 -> BroadcastMeta(
+            title = extras.text("extra_avrcp_id3_title"),
+            artist = extras.text("extra_avrcp_id3_artist"),
+            playing = null, pkg = null, bluetooth = true,
+        )
+        PLAY -> BroadcastMeta(title = null, artist = null, playing = true, pkg = null, bluetooth = true)
+        PAUSE -> BroadcastMeta(title = null, artist = null, playing = false, pkg = null, bluetooth = true)
+        else -> null
+    }
+}
 
 internal object JancarBluetooth : FactoryBluetoothKind("jancar", HeadUnit.JANCAR, BrandBluetooth("com.jancar.bluetooth", HeadUnit.JANCAR))
 

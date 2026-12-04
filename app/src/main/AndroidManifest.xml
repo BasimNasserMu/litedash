@@ -166,6 +166,7 @@
                 <action android:name="com.carboy.action.ACC_ON" />
                 <action android:name="com.qf.action.ACC_ON" />
                 <action android:name="autochips.intent.action.QB_POWERON" />
+                <action android:name="com.nwd.action.ACTION_MCU_STATE_CHANGE" />
             </intent-filter>
         </receiver>
 

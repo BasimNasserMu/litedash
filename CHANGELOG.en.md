@@ -3,6 +3,14 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.8.4] - 2026-12-04
+
+### Added
+- **NWD screens (Allwinner T3):** "When is it night?" → Car headlights works without learning, using the screen's own
+  headlight signal; "Open LiteDash on startup" also reacts to these screens turning on (and doesn't open when they
+  turn off); the Music widget shows the song, artist and play state from the factory Bluetooth. Signal names taken
+  from CleanLauncher (@jhontandazo008), with credit.
+
 ## [1.8.3] - 2026-12-04
 
 ### Fixed

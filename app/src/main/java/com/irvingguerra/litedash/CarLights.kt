@@ -1,6 +1,9 @@
 package com.irvingguerra.litedash
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.database.ContentObserver
 import android.hardware.Sensor
 import android.hardware.SensorManager
@@ -23,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.irvingguerra.litedash.core.ui.Button
 import com.irvingguerra.litedash.core.ui.Label
@@ -115,16 +119,31 @@ private const val BRIGHTNESS_STEP = 10
 internal fun brightnessIsTheSignal(key: String?, on: String?): Boolean =
     key == BRIGHTNESS_KEY && on != null && (on.startsWith("max:") || on.startsWith("min:"))
 
-/** ¿El valor de ahora ([current]) es el de los faros prendidos ([on], lo guardado al aprender: exacto, "max:N" o "min:N")? */
+/** ¿El valor de ahora ([current]) es el de los faros prendidos ([on], lo guardado al aprender: exacto, "max:N" o "min:N"; o "bit:N" de fábrica)? */
 internal fun lightsAreOn(on: String, current: String?): Boolean {
     val limit = on.substringAfter(':', "").toIntOrNull()
     val now = current?.toIntOrNull()
     return when {
+        limit != null && on.startsWith("bit:") -> now != null && now and limit != 0
         limit != null && on.startsWith("max:") -> now != null && now <= limit
         limit != null && on.startsWith("min:") -> now != null && now >= limit
         else -> current == on
     }
 }
+
+/**
+ * Los faros de fábrica de las pantallas NWD (Allwinner T3): el MCU escribe `mcu_no_source_device_state` y su bit `0x2` es
+ * la iluminación (ILL). Documentado por CleanLauncher (@jhontandazo008). Solo se usa si la persona no aprendió sus luces.
+ */
+internal val NWD_LIGHTS = LightsKey("system", "mcu_no_source_device_state")
+internal const val NWD_LIGHTS_ON = "bit:2"
+/** El aviso de faros del MCU NWD: byte [NWD_ILL_EXTRA] ≠ 0 = prendidos. */
+private const val NWD_ILL = "com.nwd.ACTION_ILL_STATE_CHANGE"
+private const val NWD_ILL_EXTRA = "extra_ill_state"
+
+/** Las luces de fábrica de esta pantalla, si las trae (hoy solo NWD); una consulta a Ajustes. */
+private fun factoryLights(context: Context): Pair<LightsKey, String>? =
+    NWD_LIGHTS.takeIf { it.read(context)?.toIntOrNull() != null }?.let { it to NWD_LIGHTS_ON }
 
 /** Si el ajuste [name] (sin la tabla) suena a los faros. */
 internal fun soundsLikeLights(name: String) = LIGHT_WORDS.containsMatchIn(name) && !isNoise(name)
@@ -155,8 +174,11 @@ internal fun snapshotSettings(context: Context): Map<String, String> {
 @Composable
 fun rememberLightsNight(prefs: Preferences): Boolean? {
     val context = LocalContext.current
-    val key = remember(prefs.lightsKey) { LightsKey.fromStored(prefs.lightsKey) } ?: return null
-    val on = prefs.lightsOnValue ?: return null
+    val learned = remember(prefs.lightsKey) { LightsKey.fromStored(prefs.lightsKey) }
+    // Sin luces aprendidas, las de fábrica de la pantalla (NWD), si las trae: cero pasos para la persona.
+    val factory = remember(learned) { if (learned == null) factoryLights(context) else null }
+    val key = learned ?: factory?.first ?: return null
+    val on = (if (learned != null) prefs.lightsOnValue else factory?.second) ?: return null
     var night by remember(key, on) { mutableStateOf(lightsAreOn(on, key.read(context))) }
     DisposableEffect(key, on) {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -165,8 +187,18 @@ fun rememberLightsNight(prefs: Preferences): Boolean? {
             }
         }
         context.contentResolver.registerContentObserver(key.uri(), false, observer)
+        // NWD: el MCU también avisa los faros (a veces escribe el ajuste sin avisar al observador).
+        val ill = if (key == NWD_LIGHTS) object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
+                (i.extras?.get(NWD_ILL_EXTRA) as? Number)?.let { night = it.toInt() != 0 }
+            }
+        } else null
+        ill?.let { ContextCompat.registerReceiver(context, it, IntentFilter(NWD_ILL), ContextCompat.RECEIVER_EXPORTED) }
         night = lightsAreOn(on, key.read(context))
-        onDispose { context.contentResolver.unregisterContentObserver(observer) }
+        onDispose {
+            context.contentResolver.unregisterContentObserver(observer)
+            ill?.let { runCatching { context.unregisterReceiver(it) } }
+        }
     }
     // Algunas ROM escriben el ajuste sin avisar al observador: se vuelve a leer al regresar al frente.
     LifecycleStartEffect(key, on) {
@@ -263,7 +295,7 @@ fun LightsSettings(prefs: Preferences) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when (val s = step) {
             LearnStep.Idle -> {
-                if (key != null) {
+                if (night != null) {
                     Label(
                         stringResource(if (night == true) R.string.lights_now_on else R.string.lights_now_off),
                         Typography.body, if (night == true) c.accent else c.textMuted,
@@ -360,6 +392,6 @@ internal fun lightsReport(context: Context, learned: String?, theme: ThemeMode, 
     val rows = listOf("system", "global", "secure").joinToString { t -> "$t ${all.keys.count { it.startsWith("$t/") }}" }
     // El ajuste aprendido va aquí y no en pantalla (es una clave interna de la pantalla).
     return "Sensor de luz: ${sensor?.name ?: "no"}\nLuces: ${found.joinToString().ifEmpty { "—" }}\n" +
-        "Luces aprendidas: ${learned ?: "no"}\nAprender: ${lastLearn ?: "sin intentar"}\n" +
+        "Luces aprendidas: ${learned ?: "no"}; de fábrica (NWD): ${NWD_LIGHTS.read(context) ?: "no"}\nAprender: ${lastLearn ?: "sin intentar"}\n" +
         "Tema: ${theme.stored}, noche por: ${night.stored}\nAjustes leídos: $rows"
 }

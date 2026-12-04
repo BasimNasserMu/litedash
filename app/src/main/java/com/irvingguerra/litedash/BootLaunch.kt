@@ -37,6 +37,8 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
         if (action !in BootLaunch.ACTIONS) return
+        // NWD avisa prendido Y apagado con la misma acción: solo cuenta el prendido.
+        if (action == BootLaunch.NWD_MCU_STATE && !BootLaunch.nwdAccOn(intent.extras?.get(BootLaunch.NWD_MCU_EXTRA))) return
         val app = context.applicationContext
         if (!BootLaunch.enabled(app)) return
         val log = app.getSharedPreferences(BootLaunch.LOG, Context.MODE_PRIVATE)
@@ -116,7 +118,18 @@ object BootLaunch {
         "com.cayboy.action.ACC_ON", "com.carboy.action.ACC_ON",                                // Microntek/HCT
         "com.qf.action.ACC_ON",                                                                // QF / TS10
         "autochips.intent.action.QB_POWERON",                                                  // Autochips/Jancar
+        NWD_MCU_STATE,                                                                         // NWD (solo con 1 = prendido)
     )
+
+    /**
+     * El MCU de las pantallas NWD (Allwinner T3) avisa el encendido y el apagado del auto con esta acción y el byte
+     * [NWD_MCU_EXTRA]: 1 = prendido, 3 = apagado. Documentado por CleanLauncher (@jhontandazo008).
+     */
+    const val NWD_MCU_STATE = "com.nwd.action.ACTION_MCU_STATE_CHANGE"
+    const val NWD_MCU_EXTRA = "extra_mcu_state"
+
+    /** ¿El aviso NWD dice prendido? Llega como byte (o int en otras versiones). */
+    internal fun nwdAccOn(value: Any?): Boolean = (value as? Number)?.toInt() == 1
 
     // El receptor en tiempo de ejecución (null = no registrado). Sin BOOT_COMPLETED: ese llega antes de que haya proceso.
     private var live: BootReceiver? = null

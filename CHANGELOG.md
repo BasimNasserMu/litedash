@@ -4,6 +4,14 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.8.4] - 2026-12-04
+
+### Agregado
+- **Pantallas NWD (Allwinner T3):** «¿Cuándo es de noche?» → Faros del auto funciona sin aprender, con la señal de faros
+  de la pantalla; «Abrir LiteDash al encender» también responde al encendido de estas pantallas (y no se abre al
+  apagar); el widget Música muestra la canción, el artista y si suena del Bluetooth de fábrica. Nombres de las señales
+  tomados de CleanLauncher (@jhontandazo008), con crédito.
+
 ## [1.8.3] - 2026-12-04
 
 ### Arreglado
