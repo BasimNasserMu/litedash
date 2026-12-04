@@ -169,6 +169,7 @@
     <string name="guide_uturn">U dönüşü yapın</string>
     <string name="guide_arrive">Hedefinize varacaksınız</string>
     <string name="guide_arrive_at">Varış: %1$s</string>
+    <string name="guide_walk_rest">Arabayla en yakın nokta; gerisi yürüyerek</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Görünüm ve çevrimdışı haritalar tüm haritalarınız için aynıdır: Ayarlar → Uygulamalar → Gezinme’den değiştirilir.</string>
     <string name="map_orientation_help">Otomatik: dururken kuzey yukarıda; yolculukta harita gittiğiniz yöne bakar.</string>

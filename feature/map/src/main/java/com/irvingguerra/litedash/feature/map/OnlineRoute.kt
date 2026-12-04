@@ -339,7 +339,9 @@ internal fun parseOsrm(json: String): Route? {
         maneuvers += Maneuver(type, angle, road, point, atM[point], exit)
     }
     val main = byName.maxByOrNull { it.value }?.key.orEmpty()
-    return Route(points, distance, duration, main, maneuvers, atM, atS, online = true)
+    // Lo que el servidor movió el destino para llegar a una calle (lo que queda a pie).
+    val walk = o.optJSONArray("waypoints")?.let { it.optJSONObject(it.length() - 1) }?.optDouble("distance")?.takeUnless { it.isNaN() } ?: 0.0
+    return Route(points, distance, duration, main, maneuvers, atM, atS, online = true).walking(walk, moved = false)
 }
 
 /** Entre dos puntos seguidos de la ruta en línea, al menos esto (m); los de las vueltas se quedan siempre. */

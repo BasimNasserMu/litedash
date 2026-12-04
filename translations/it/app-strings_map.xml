@@ -169,6 +169,7 @@
     <string name="guide_uturn">Fai inversione a U</string>
     <string name="guide_arrive">Arrivi a destinazione</string>
     <string name="guide_arrive_at">Arrivi: %1$s</string>
+    <string name="guide_walk_rest">Il più vicino in auto; prosegui a piedi</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">L\'aspetto e le mappe offline sono gli stessi per tutte le tue mappe: si cambiano in Impostazioni → App → Navigazione.</string>
     <string name="map_orientation_help">Automatico: da fermo il nord è in alto; in viaggio la mappa guarda dove vai.</string>

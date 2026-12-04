@@ -287,6 +287,57 @@ class RouterTest {
         assertNear(105.0, Router(graph).route(inside[0], (LON0 + 2_500) / 1e6, inside[0], (LON0 + 3_500) / 1e6).getOrThrow().distanceM)
     }
 
+    /**
+     * Una avenida de doble sentido y, ~110 m al norte, un callejón de un solo sentido que solo SALE a ella (la salida de
+     * un estacionamiento junto a una zona peatonal, como Bellas Artes en la CDMX): sin vueltas a él, aunque se conecta.
+     * [exitOnly] = false: al revés, solo ENTRA (un callejón sin salida para autos).
+     */
+    private fun alleyNet(exitOnly: Boolean): RoadGraph {
+        val pts = listOf(
+            intArrayOf(LAT0, LON0), intArrayOf(LAT0, LON0 + 4_000), intArrayOf(LAT0, LON0 + 8_000),
+            intArrayOf(LAT0 + 2_000, LON0 + 2_000), intArrayOf(LAT0 + 2_000, LON0 + 4_000),
+        )
+        val list = listOf(
+            Edge(0, 1, name = "Avenida"), Edge(1, 2, name = "Avenida"),
+            // Del fondo del callejón (3) a su boca (4) y de ahí a la avenida (1).
+            Edge(3, 4, cls = 14, oneway = if (exitOnly) 1 else -1), Edge(4, 1, cls = 14, oneway = if (exitOnly) 1 else -1),
+        )
+        val file = tmp.newFile()
+        LdmWriter.write(file, pts, list, emptyList())
+        return RoadGraph.open(file)!!.also { opened += it }
+    }
+
+    @Test
+    fun destinationOnAnExitOnlyAlleyEndsOnTheNearestReachableStreet() {
+        // «No encontramos un camino» a Bellas Artes (PLAN_ESCENA §8): el destino se pegaba a un tramo al que no se entra.
+        val graph = alleyNet(exitOnly = true)
+        val alley = doubleArrayOf((LAT0 + 2_300) / 1e6, (LON0 + 3_000) / 1e6)
+        val street = doubleArrayOf(LAT0 / 1e6, (LON0 + 7_000) / 1e6)
+        val r = Router(graph).route(street[0], street[1], alley[0], alley[1]).getOrThrow()
+        // Termina en la avenida, lo más cerca del destino, y la guía dice que el resto es a pie.
+        assertEquals(LAT0, r.points[r.points.size - 2])
+        assertTrue(r.walkRest)
+        assertNear(distM(LAT0 / 1e6, alley[1], alley[0], alley[1]), r.walkM, 0.1)
+        // Al revés sí se sale por el callejón (sin cambio): la salida es el punto en él.
+        val back = Router(graph).route(alley[0], alley[1], street[0], street[1]).getOrThrow()
+        assertEquals(LAT0 + 2_000, back.points[0])
+        assertFalse(back.walkRest)
+    }
+
+    @Test
+    fun startOnADeadEndAlleyLeavesFromTheNearestStreet() {
+        // Callejón que solo entra: desde ahí no hay salida en auto, se sale de la avenida.
+        val graph = alleyNet(exitOnly = false)
+        val alley = doubleArrayOf((LAT0 + 2_300) / 1e6, (LON0 + 3_000) / 1e6)
+        val street = doubleArrayOf(LAT0 / 1e6, (LON0 + 7_000) / 1e6)
+        val r = Router(graph).route(alley[0], alley[1], street[0], street[1]).getOrThrow()
+        assertEquals(LAT0, r.points[0])
+        // Ir hacia él sí entra (sin cambio).
+        val to = Router(graph).route(street[0], street[1], alley[0], alley[1]).getOrThrow()
+        assertEquals(LAT0 + 2_000, to.points[to.points.size - 2])
+        assertFalse(to.walkRest)
+    }
+
     @Test
     fun farFromStreetsIsOffRoad() {
         val net = build()

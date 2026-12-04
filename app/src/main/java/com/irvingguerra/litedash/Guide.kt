@@ -461,10 +461,12 @@ private fun guideStatus(session: DriveSession): Int? {
 private fun nextManeuver(session: DriveSession, s: GuidanceState): Maneuver =
     if (s.arrived) session.route.maneuvers.last() else session.route.maneuvers[s.next]
 
-/** «Llegaste» o «Llegaste a <lugar>». */
+/** «Llegaste» o «Llegaste a <lugar>»; si el último tramo es a pie (zona peatonal), que sigas a pie. */
 @Composable
-private fun arrivedText(to: SearchHit): String =
-    to.name.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.guide_arrived_to, it) } ?: stringResource(R.string.guide_arrived)
+private fun arrivedText(session: DriveSession): String = when {
+    session.route.walkRest -> stringResource(R.string.guide_walk_rest)
+    else -> session.to.name.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.guide_arrived_to, it) } ?: stringResource(R.string.guide_arrived)
+}
 
 /**
  * La próxima vuelta: flecha, a cuánto y qué hacer; con [then], abajo «Luego» con la siguiente. Al llegar, «Llegaste».
@@ -486,20 +488,20 @@ private fun TurnCard(d: Dependencies, session: DriveSession, compact: Boolean, t
             status != null -> Label(stringResource(status), title, maxLines = 2)
             s!!.arrived -> {
                 ArrowBox(nextManeuver(session, s), arrow)
-                Label(arrivedText(session.to), title, maxLines = 2, modifier = Modifier.padding(start = 14.dp))
+                Label(arrivedText(session), title, maxLines = 2, modifier = Modifier.padding(start = 14.dp))
             }
             else -> {
                 val m = nextManeuver(session, s)
                 ArrowBox(m, arrow)
                 Column(Modifier.padding(start = if (compact) 12.dp else 14.dp)) {
                     Label(distanceLabel(s.toNextM / 1000, d.prefs.units.miles), Typography.clock.copy(fontSize = if (backdrop) 22.sp else if (compact) 26.sp else 30.sp), maxLines = 1)
-                    Label(maneuverText(m, session.to), if (backdrop) Typography.small else Typography.body, maxLines = if (compact && !backdrop) 1 else 2)
+                    Label(maneuverText(m, session), if (backdrop) Typography.small else Typography.body, maxLines = if (compact && !backdrop) 1 else 2)
                     val next = s.then?.let { session.route.maneuvers[it] }
                     if (then && next != null && next.type != ManeuverType.ARRIVE) {
                         Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Label(stringResource(R.string.guide_then), Typography.small, c.textMuted, maxLines = 1)
                             ManeuverArrow(next, 16.dp, c.textMuted, Modifier.padding(horizontal = 6.dp))
-                            Label(next.road.ifEmpty { maneuverText(next, session.to) }, Typography.small, c.textMuted, maxLines = 1)
+                            Label(next.road.ifEmpty { maneuverText(next, session) }, Typography.small, c.textMuted, maxLines = 1)
                         }
                     }
                 }
@@ -630,10 +632,10 @@ internal fun GuidePill(d: Dependencies, session: DriveSession, onClick: () -> Un
         } else {
             val m = nextManeuver(session, s!!)
             ArrowBox(m, PILL_ARROW, Radius.small)
-            if (s.arrived) Label(arrivedText(session.to), Typography.body, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+            if (s.arrived) Label(arrivedText(session), Typography.body, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             else {
                 Label(distanceLabel(s.toNextM / 1000, d.prefs.units.miles), Typography.subtitle.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
-                Label(m.road.ifEmpty { maneuverText(m, session.to) }, Typography.body, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                Label(m.road.ifEmpty { maneuverText(m, session) }, Typography.body, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             }
         }
         val left = s?.leftS ?: session.route.seconds
@@ -713,7 +715,8 @@ internal fun ManeuverArrow(m: Maneuver, side: Dp, color: Color, modifier: Modifi
 
 /** Qué hacer en una vuelta, en palabras ("Gira a la izquierda hacia Av. Insurgentes"). */
 @Composable
-internal fun maneuverText(m: Maneuver, to: SearchHit): String {
+internal fun maneuverText(m: Maneuver, session: DriveSession): String {
+    val to = session.to
     val road = m.road
     val plainId: Int
     val ontoId: Int
@@ -733,7 +736,10 @@ internal fun maneuverText(m: Maneuver, to: SearchHit): String {
             plainId = ids.first
             ontoId = ids.second
         }
-        ManeuverType.ARRIVE -> return to.name.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.guide_arrive_at, it) } ?: stringResource(R.string.guide_arrive)
+        ManeuverType.ARRIVE -> return when {
+            session.route.walkRest -> stringResource(R.string.guide_walk_rest)
+            else -> to.name.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.guide_arrive_at, it) } ?: stringResource(R.string.guide_arrive)
+        }
         else -> {
             val ids = TURN_TEXTS.getValue(m.type)
             plainId = ids.first

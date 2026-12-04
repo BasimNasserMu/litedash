@@ -169,6 +169,7 @@
     <string name="guide_uturn">Развернись</string>
     <string name="guide_arrive">Ты прибудешь в пункт назначения</string>
     <string name="guide_arrive_at">Пункт назначения: %1$s</string>
+    <string name="guide_walk_rest">Ближе всего на машине; дальше пешком</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Вид и офлайн-карты одинаковы для всех твоих карт: их можно изменить в «Настройки → Приложения → Навигация».</string>
     <string name="map_orientation_help">Автоматически: на месте север сверху; в движении карта смотрит по ходу движения.</string>
