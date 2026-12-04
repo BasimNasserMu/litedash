@@ -122,3 +122,8 @@ El control de la radio FM de las pantallas NWD y Hengchen (`feature/music/.../Nw
 la información de [OpenRadioFM](https://github.com/kapi21/OpenRadioFM) (Apache-2.0) y de
 [Radio+](https://github.com/edman01/radio-plus-open) (MIT). *NWD and Hengchen FM radio control is based on
 information from OpenRadioFM (Apache-2.0) and Radio+ (MIT).*
+
+Los faros, el encendido y la canción del Bluetooth de las pantallas NWD (`CarLights.kt`, `BootLaunch.kt`,
+`FactoryBluetooth.kt`) usan los nombres de señales que documentó [CleanLauncher](https://github.com/jhontandazo008/CleanLauncher)
+de Jhon Jairo; el código es nuestro. *NWD headlights, power-on and Bluetooth song signals follow the names documented
+by CleanLauncher; the code is our own.*
