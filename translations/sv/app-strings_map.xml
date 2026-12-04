@@ -203,4 +203,12 @@
     <string name="map_you_car">Din bil</string>
     <string name="map_you_help">Din bil sedd bakifrån, och kartan vrids dit du åker. Utan en nedladdad bil visas pilen.</string>
     <string name="map_guide_zoom">Zoom vid vägledning</string>
+    <string name="guide_tab">Vägledning</string>
+    <string name="speed_limit_title">Hastighetsgräns</string>
+    <string name="speed_limit_help">Gränsen på gatan du kör på, från dina offlinekartor. Alla gator har ingen.</string>
+    <string name="speed_limit_show">Visa gränsen</string>
+    <string name="speed_alert_title">Blir röd när du kör för fort</string>
+    <string name="speed_alert_off">Aldrig</string>
+    <string name="speed_alert_at">Vid gränsen</string>
+    <string name="speed_limit_sign">Hastighetsgräns: %1$s</string>
 </resources>

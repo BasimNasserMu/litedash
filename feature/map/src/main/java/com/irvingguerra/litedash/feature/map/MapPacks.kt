@@ -1169,6 +1169,22 @@ class MapPacks private constructor(private val app: Context) {
         }
     }
 
+    /**
+     * La calle por la que vas en ([lat], [lon]) según tus mapas bajados, para su límite de velocidad ([roadMatch]); null = no
+     * hay calles bajadas ahí o no se sabe cuál es. Fuera del hilo principal. Con [headingDeg] (vas andando) solo cuenta una
+     * calle que va hacia donde vas: así no se toma la lateral ni la calle que cruza.
+     */
+    fun roadAt(lat: Double, lon: Double, headingDeg: Float?): RoadHere? {
+        val pack = installed.firstOrNull { it.routesSha.isNotEmpty() && it.contains(lat, lon) } ?: return null
+        if (!File(dir, "${pack.id}.ldm").isFile) return null
+        val graph = synchronized(openLock) { graphOf(pack.id, retry = false) } ?: return null
+        return try {
+            roadMatch(graph, lat, lon, headingDeg)?.let { RoadHere(pack.id, it.edge, graph.maxKmh(it.edge)) }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     /** Suelta el ruteador (memoria) al cerrar el mapa en grande; fuera del hilo principal (puede estar calculando). */
     fun releaseRouter() {
         scope.launch { synchronized(routeLock) { releaseRouterNow() } }

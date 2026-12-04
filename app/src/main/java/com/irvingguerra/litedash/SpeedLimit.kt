@@ -1,0 +1,229 @@
+package com.irvingguerra.litedash
+
+import android.os.SystemClock
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.irvingguerra.litedash.core.vehicle.Signal
+import com.irvingguerra.litedash.core.vehicle.watch
+import com.irvingguerra.litedash.feature.map.MapPacks
+import com.irvingguerra.litedash.feature.map.RoadHere
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
+
+/**
+ * El límite de velocidad de la calle por la que vas (km/h; null = no se sabe), uno para toda la app. Lo pone
+ * [SpeedLimitEngine] y lo enseña [SpeedLimitSign].
+ */
+internal object RoadLimit {
+    var kmh by mutableStateOf<Int?>(null)
+        private set
+
+    private val filter = LimitFilter()
+
+    /** Lo que dice la ruta (sobre ella se sabe por qué calle vas: sin dudas). */
+    fun fromRoute(limit: Int) {
+        filter.reset(limit)
+        kmh = limit.takeIf { it > 0 }
+    }
+
+    /** Lo que se halló en las calles bajadas (null = ninguna calle ahí). */
+    fun heard(road: RoadHere?) {
+        kmh = filter.next(road?.edge, road?.limitKmh)
+    }
+
+    fun clear() {
+        filter.reset(0)
+        kmh = null
+    }
+}
+
+/**
+ * Para que el letrero no brinque: un límite nuevo se cree a la segunda lectura que lo confirma (o al momento si es la misma
+ * calle) y se quita tras [MISSES] lecturas sin calle.
+ */
+internal class LimitFilter {
+    private var shown = 0
+    private var edge = -1
+    private var candidate = 0
+    private var misses = 0
+
+    fun reset(limit: Int) {
+        shown = limit
+        edge = -1
+        candidate = 0
+        misses = 0
+    }
+
+    /** La lectura de ahora: el tramo ([road], null = ninguno) y su límite; da el límite a enseñar (null = ninguno). */
+    fun next(road: Int?, limit: Int?): Int? {
+        if (road == null || limit == null) {
+            if (++misses >= MISSES) shown = 0
+            candidate = 0
+            return shown.takeIf { it > 0 }
+        }
+        misses = 0
+        if (road == edge || limit == shown || limit == candidate || shown == 0) {
+            shown = limit
+            candidate = 0
+        } else {
+            candidate = limit
+        }
+        edge = road
+        return shown.takeIf { it > 0 }
+    }
+
+    private companion object {
+        const val MISSES = 3
+    }
+}
+
+/**
+ * Busca el límite de la calle por la que vas con cada lectura del GPS (no prende el GPS: solo escucha mientras alguien lo
+ * usa). Guiando sobre la ruta, el de la ruta; si no, en tus mapas bajados (a lo más una vez por segundo). Detenido (sin
+ * rumbo) se queda el último: en un cruce la calle más cercana puede ser la otra. Con «Mostrar el límite» apagado, nada.
+ */
+@Composable
+internal fun SpeedLimitEngine(d: Dependencies) {
+    val on = d.prefs.speedLimit
+    val context = LocalContext.current
+    val packs = remember(context) { MapPacks.get(context) }
+    val last = remember { longArrayOf(0L) }
+    val p = d.trip.position
+    LaunchedEffect(on, p) {
+        if (!on) return@LaunchedEffect RoadLimit.clear()
+        p ?: return@LaunchedEffect
+        val session = Driving.session
+        val s = session?.state
+        if (s != null && !s.offRoute && session.route.limits.known) return@LaunchedEffect RoadLimit.fromRoute(session.route.limits.at(s.doneM))
+        val now = SystemClock.elapsedRealtime()
+        if (now - last[0] < LOOK_GAP_MS) return@LaunchedEffect
+        last[0] = now
+        val speed = if (p.hasSpeed()) p.speed else null
+        val heading = reliableHeading(d.trip.bearing, speed, (SystemClock.elapsedRealtimeNanos() - p.elapsedRealtimeNanos) / 1_000_000)
+        if (heading == null && RoadLimit.kmh != null) return@LaunchedEffect
+        if (packs.installed.none { it.contains(p.latitude, p.longitude) }) return@LaunchedEffect RoadLimit.heard(null)
+        RoadLimit.heard(withContext(Dispatchers.IO) { packs.roadAt(p.latitude, p.longitude, heading) })
+    }
+}
+
+/** Cada cuánto se busca la calle (las lecturas del GPS llegan cada segundo o más seguido). */
+private const val LOOK_GAP_MS = 1_000L
+
+/** Cuánto te pasas del límite antes de que el letrero se ponga rojo (o nunca). Se guarda su nombre. */
+internal enum class SpeedAlert(val kmh: Int, val mph: Int) {
+    OFF(-1, -1), AT(0, 0), SMALL(5, 3), BIG(10, 6);
+
+    companion object {
+        fun of(stored: String?) = entries.firstOrNull { it.name == stored } ?: SMALL
+    }
+}
+
+/** El límite en las unidades que se enseñan (mph redondeado al entero: en OSM vienen de 5 en 5). */
+internal fun limitShown(limitKmh: Int, miles: Boolean): Int = if (miles) (limitKmh / KM_PER_MILE).roundToInt() else limitKmh
+
+/** ¿Vas más rápido que el límite más lo que dice [alert]? Todo en las unidades que se enseñan. */
+internal fun overLimit(speedKmh: Float?, limitKmh: Int, alert: SpeedAlert, miles: Boolean): Boolean {
+    if (speedKmh == null || limitKmh <= 0 || alert == SpeedAlert.OFF) return false
+    val speed = speedKmh.toMiles(miles)
+    return speed > limitShown(limitKmh, miles) + (if (miles) alert.mph else alert.kmh) + OVER_MARGIN
+}
+
+/** Medio km/h (o mph) de gracia: el velocímetro redondea y «50» no debe salir rojo en un límite de 50. */
+private const val OVER_MARGIN = 0.5f
+
+/**
+ * El letrero del límite de velocidad, de [size]: redondo con aro rojo (en EUA, el rectangular «SPEED LIMIT»); rojo con
+ * el número en blanco si vas más rápido (sin animarse). Nada si no se sabe el límite o si está apagado.
+ */
+@Composable
+internal fun SpeedLimitSign(d: Dependencies, size: Dp, modifier: Modifier = Modifier) {
+    val limit = RoadLimit.kmh ?: return
+    if (!d.prefs.speedLimit) return
+    val miles = d.prefs.units.miles
+    val kmh = d.bus.watch(Signal.SPEED)
+    val over = overLimit(kmh, limit, SpeedAlert.of(d.prefs.speedAlert), miles)
+    val shown = limitShown(limit, miles)
+    val us = miles && androidx.compose.ui.text.intl.Locale.current.region in US_SIGN_COUNTRIES
+    val label = stringResource(R.string.speed_limit_sign, stringResource(R.string.value_with_unit, shown.toString(), speedUnit(miles)))
+    val measurer = rememberTextMeasurer()
+    Canvas(modifier.size(size, if (us) size * US_SIGN_ASPECT else size).semantics { contentDescription = label }) {
+        val w = this.size.width
+        val ink = if (over) Color.White else Color.Black
+        val face = if (over) SIGN_RED else Color.White
+        val text = shown.toString()
+        if (us) {
+            val corner = CornerRadius(w * 0.12f)
+            val h = this.size.height
+            drawRoundRect(face, cornerRadius = corner)
+            val inset = w * 0.06f
+            drawRoundRect(ink, Offset(inset, inset), Size(w - 2 * inset, h - 2 * inset), CornerRadius(w * 0.08f), style = Stroke(w * 0.035f))
+            val small = measurer.measure("SPEED\nLIMIT", TextStyle(color = ink, fontSize = (w * 0.15f).toSp(), fontWeight = FontWeight.Bold, lineHeight = (w * 0.16f).toSp()))
+            drawText(small, topLeft = Offset((w - small.size.width) / 2f, h * 0.1f))
+            val big = measurer.measure(text, TextStyle(color = ink, fontSize = (w * if (text.length > 2) 0.34f else 0.42f).toSp(), fontWeight = FontWeight.Bold))
+            drawText(big, topLeft = Offset((w - big.size.width) / 2f, h * 0.88f - big.size.height))
+        } else {
+            val ring = w * 0.11f
+            drawCircle(face)
+            drawCircle(SIGN_RED, radius = w / 2f - ring / 2f, style = Stroke(ring))
+            val big = measurer.measure(text, TextStyle(color = ink, fontSize = (w * if (text.length > 2) 0.32f else 0.4f).toSp(), fontWeight = FontWeight.Bold))
+            drawText(big, topLeft = Offset((w - big.size.width) / 2f, (w - big.size.height) / 2f))
+        }
+    }
+}
+
+/** Dónde el letrero es el rectangular blanco («SPEED LIMIT»), con millas. */
+private val US_SIGN_COUNTRIES = setOf("US", "PR")
+
+private val SIGN_RED = Color(0xFFD62828)
+
+/** El letrero de EUA es más alto que ancho: alto = ancho × esto. */
+private const val US_SIGN_ASPECT = 1.2f
+
+/** El letrero en la guía y el mapa en grande; en tarjetas compactas y el widget, el chico. */
+internal val LIMIT_SIGN = 60.dp
+internal val LIMIT_SIGN_SMALL = 46.dp
+
+/** Ajustes → Apps → Navegación → Guía: el letrero del límite y cuándo se pone rojo. */
+@Composable
+internal fun GuideSettings(d: Dependencies) {
+    SettingsCard(stringResource(R.string.speed_limit_title), stringResource(R.string.speed_limit_help)) {
+        com.irvingguerra.litedash.core.ui.SwitchRow(stringResource(R.string.speed_limit_show), d.prefs.speedLimit, { d.prefs.speedLimit = it })
+        if (d.prefs.speedLimit) {
+            val miles = d.prefs.units.miles
+            val unit = speedUnit(miles)
+            com.irvingguerra.litedash.core.ui.Label(stringResource(R.string.speed_alert_title), com.irvingguerra.litedash.core.ui.Typography.label, com.irvingguerra.litedash.core.ui.LocalColors.current.textMuted)
+            val options = SpeedAlert.entries.map {
+                it to when (it) {
+                    SpeedAlert.OFF -> stringResource(R.string.speed_alert_off)
+                    SpeedAlert.AT -> stringResource(R.string.speed_alert_at)
+                    else -> "+" + stringResource(R.string.value_with_unit, (if (miles) it.mph else it.kmh).toString(), unit)
+                }
+            }
+            com.irvingguerra.litedash.core.ui.Segmented(options, SpeedAlert.of(d.prefs.speedAlert), { d.prefs.speedAlert = it.name }, Modifier.fillMaxWidth(), check = true)
+        }
+    }
+}

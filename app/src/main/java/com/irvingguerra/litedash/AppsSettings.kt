@@ -66,9 +66,10 @@ private fun NavigationSettings(d: Dependencies, requestMap: () -> Unit) {
     }
     // «Aspecto del mapa», no «Mapa de LiteDash»: ese nombre es la opción de arriba, y estas pestañas valen en los dos
     // modos (el widget Mapa siempre lo dibuja LiteDash).
-    when (tabs(listOf(R.string.map_tab_style, R.string.map_offline), NAVIGATION_TABS)) {
+    when (tabs(listOf(R.string.map_tab_style, R.string.map_offline, R.string.guide_tab), NAVIGATION_TABS)) {
         LOOK_TAB -> SettingsCard(help = stringResource(R.string.map_look_help)) { MapLookSettings(d) }
-        else -> SettingsCard { MapOfflineSettings(d, requestMap) }
+        OFFLINE_TAB -> SettingsCard { MapOfflineSettings(d, requestMap) }
+        else -> GuideSettings(d)
     }
 }
 
@@ -81,7 +82,7 @@ private const val APPS_TABS = "apps"
 /** Las del mapa propio en Apps → Navegación (Aspecto del mapa, Sin conexión). */
 private const val NAVIGATION_TABS = "navigation"
 
-/** El aspecto del mapa, la primera de [NAVIGATION_TABS]; Sin conexión, la segunda. */
+/** El aspecto del mapa, la primera de [NAVIGATION_TABS]; Sin conexión, la segunda; Guía, la tercera. */
 private const val LOOK_TAB = 0
 private const val OFFLINE_TAB = 1
 

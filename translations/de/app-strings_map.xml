@@ -203,4 +203,12 @@
     <string name="map_you_car">Dein Auto</string>
     <string name="map_you_help">Dein Auto von hinten, und die Karte dreht sich in Fahrtrichtung. Ohne heruntergeladenes Auto erscheint der Pfeil.</string>
     <string name="map_guide_zoom">Zoom beim Navigieren</string>
+    <string name="guide_tab">Navigation</string>
+    <string name="speed_limit_title">Tempolimit</string>
+    <string name="speed_limit_help">Das Limit der Straße, auf der du fährst, aus deinen Offline-Karten. Nicht jede Straße hat eins.</string>
+    <string name="speed_limit_show">Limit anzeigen</string>
+    <string name="speed_alert_title">Wird rot beim Überschreiten</string>
+    <string name="speed_alert_off">Nie</string>
+    <string name="speed_alert_at">Ab dem Limit</string>
+    <string name="speed_limit_sign">Tempolimit: %1$s</string>
 </resources>

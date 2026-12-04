@@ -205,4 +205,12 @@
     <string name="map_you_car">Seu carro</string>
     <string name="map_you_help">Seu carro visto de trás, e o mapa gira para onde você vai. Sem um carro baixado, fica a seta.</string>
     <string name="map_guide_zoom">Zoom ao navegar</string>
+    <string name="guide_tab">Navegação</string>
+    <string name="speed_limit_title">Limite de velocidade</string>
+    <string name="speed_limit_help">O limite da rua em que você está, dos seus mapas offline. Nem toda rua tem.</string>
+    <string name="speed_limit_show">Mostrar o limite</string>
+    <string name="speed_alert_title">Fica vermelho ao passar</string>
+    <string name="speed_alert_off">Nunca</string>
+    <string name="speed_alert_at">No limite</string>
+    <string name="speed_limit_sign">Limite de velocidade: %1$s</string>
 </resources>

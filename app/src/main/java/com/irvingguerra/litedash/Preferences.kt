@@ -71,6 +71,8 @@ internal object PrefKeys {
     const val MAP_LOOK = "map_look"
     const val GUIDE_MAP_NORTH = "guide_map_north"
     const val GUIDE_CAR_VIEW = "guide_car_view"
+    const val SPEED_LIMIT = "speed_limit"
+    const val SPEED_ALERT = "speed_alert"
     const val MUSIC_APP = "music_app"
     const val DRIVER_NAME = "driver_name"
     const val HOME_ADDRESS = "home_address"
@@ -611,6 +613,12 @@ class Preferences(context: Context) {
 
     /** Navegando en un mapa grande (widget o en grande): la vista Auto (tu auto de espaldas) en vez de la Flecha. */
     var guideCarView by bool(PrefKeys.GUIDE_CAR_VIEW, false)
+
+    /** El letrero del límite de velocidad de la calle (de tus mapas bajados) en la guía y el mapa. */
+    var speedLimit by bool(PrefKeys.SPEED_LIMIT, true)
+
+    /** Cuándo el letrero se pone rojo: nombre de [com.irvingguerra.litedash.SpeedAlert]; null = de fábrica (+5). */
+    var speedAlert by string(PrefKeys.SPEED_ALERT)
 
     /** En el mapa de fondo del inicio: tu auto visto de atrás en vez de la flecha (de fábrica, la flecha). */
 

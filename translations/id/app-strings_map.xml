@@ -202,4 +202,12 @@
     <string name="map_you_car">Mobil Anda</string>
     <string name="map_you_help">Mobil Anda terlihat dari belakang, dan peta berputar ke arah tujuan Anda. Tanpa mobil yang diunduh, panah yang dipakai.</string>
     <string name="map_guide_zoom">Zoom saat navigasi</string>
+    <string name="guide_tab">Navigasi</string>
+    <string name="speed_limit_title">Batas kecepatan</string>
+    <string name="speed_limit_help">Batas jalan yang Anda lalui, dari peta offline Anda. Tidak semua jalan punya.</string>
+    <string name="speed_limit_show">Tampilkan batas</string>
+    <string name="speed_alert_title">Jadi merah saat melewati batas</string>
+    <string name="speed_alert_off">Tidak pernah</string>
+    <string name="speed_alert_at">Di batas</string>
+    <string name="speed_limit_sign">Batas kecepatan: %1$s</string>
 </resources>

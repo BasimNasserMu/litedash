@@ -6,6 +6,7 @@ import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sqrt
 
@@ -213,7 +214,8 @@ class RoadGraph private constructor(private val channel: FileChannel, private va
                             val seg = sqrt(len2)
                             if (d < bestD) {
                                 bestD = d
-                                best = Snap(h, v, t, e, along + f * seg, ay + f * (by - ay), ax + f * (bx - ax), d)
+                                val dir = Math.toDegrees(atan2(dx, dy)).toFloat()
+                                best = Snap(h, v, t, e, along + f * seg, ay + f * (by - ay), ax + f * (bx - ax), d, (dir + 360f) % 360f)
                             }
                             along += seg
                         }
@@ -239,7 +241,7 @@ class RoadGraph private constructor(private val channel: FileChannel, private va
             // Siempre desde el cruce de menor número: dos puntos del mismo tramo quedan medidos igual.
             if (s.from <= s.to) s.copy(alongM = along) else {
                 val twin = (firstHalf(s.to) until firstHalf(s.to + 1)).firstOrNull { halfEdge(it) == s.edge && halfTarget(it) == s.from }
-                if (twin == null) s.copy(alongM = along) else s.copy(half = twin, from = s.to, to = s.from, alongM = total - along)
+                if (twin == null) s.copy(alongM = along) else s.copy(half = twin, from = s.to, to = s.from, alongM = total - along, bearing = (s.bearing + 180f) % 360f)
             }
         }
     }
@@ -497,6 +499,8 @@ private class VarintReader(private val buf: ByteBuffer, var pos: Int) {
  */
 data class Snap(
     val half: Int, val from: Int, val to: Int, val edge: Int, val alongM: Double, val lat: Double, val lon: Double, val offM: Double,
+    /** Hacia dónde va la calle en ese punto, de [from] a [to] (grados desde el norte). */
+    val bearing: Float = 0f,
 )
 
 /** Pares (lat, lon) de enteros que crece sin crear objetos por punto. */

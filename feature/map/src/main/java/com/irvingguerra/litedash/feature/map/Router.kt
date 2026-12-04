@@ -21,17 +21,57 @@ class Route(
     val walkM: Double = 0.0,
     /** ¿El último tramo es a pie? El destino queda lejos de la calle ([WALK_REST_M]) o no se entra en auto a la más cercana. */
     val walkRest: Boolean = false,
+    /** El límite de velocidad a lo largo de la ruta (de las calles bajadas; la ruta en línea no lo trae). */
+    val limits: SpeedLimits = SpeedLimits.NONE,
 ) {
     val pointCount get() = points.size / 2
 
     /** La misma ruta terminando a [m] metros del destino; [moved] = no termina en la calle más cercana a él. */
     internal fun walking(m: Double, moved: Boolean) =
-        Route(points, distanceM, seconds, mainRoad, maneuvers, atM, atS, online, m, moved || m >= WALK_REST_M)
+        Route(points, distanceM, seconds, mainRoad, maneuvers, atM, atS, online, m, moved || m >= WALK_REST_M, limits)
 
     /** El rumbo con que sale la ruta (grados desde el norte; null si no se mueve): orienta el mapa antes de la primera lectura del GPS. */
     val startBearing: Float? get() {
         for (j in 1 until pointCount) if (flatMeters(points, 0, j) > 5.0) return bearing(points, 0, j).toFloat()
         return null
+    }
+}
+
+/**
+ * El límite de velocidad (km/h; 0 = la calle no lo dice) a lo largo de una ruta: desde [startsM] metros vale [kmh] hasta
+ * el siguiente cambio. Sin cambios repetidos.
+ */
+class SpeedLimits private constructor(private val startsM: DoubleArray, private val kmh: IntArray) {
+    /** El límite a [m] metros de la salida (0 = no se sabe). */
+    fun at(m: Double): Int {
+        if (kmh.isEmpty()) return 0
+        var lo = 0
+        var hi = startsM.size - 1
+        while (lo < hi) {
+            val mid = (lo + hi + 1) / 2
+            if (startsM[mid] <= m) lo = mid else hi = mid - 1
+        }
+        return kmh[lo]
+    }
+
+    val known: Boolean get() = kmh.any { it > 0 }
+
+    /** Lo mismo con las distancias multiplicadas por [k] (la ruta con las esquinas redondeadas es un poco más corta). */
+    internal fun scaled(k: Double) = if (kmh.isEmpty() || k == 1.0) this else SpeedLimits(DoubleArray(startsM.size) { startsM[it] * k }, kmh)
+
+    companion object {
+        val NONE = SpeedLimits(DoubleArray(0), IntArray(0))
+
+        /** Junta los tramos seguidos con el mismo límite. */
+        fun of(startsM: DoubleArray, kmh: IntArray): SpeedLimits {
+            val s = ArrayList<Double>()
+            val k = ArrayList<Int>()
+            for (i in kmh.indices) if (k.isEmpty() || k.last() != kmh[i]) {
+                s += if (k.isEmpty()) 0.0 else startsM[i]
+                k += kmh[i]
+            }
+            return if (k.none { it > 0 }) NONE else SpeedLimits(s.toDoubleArray(), k.toIntArray())
+        }
     }
 }
 
@@ -231,6 +271,7 @@ class Router internal constructor(
                     pts.toArray(), d, d / aSpeed, name,
                     listOf(Maneuver(ManeuverType.DEPART, 0f, name, 0, 0.0), Maneuver(ManeuverType.ARRIVE, 0f, "", 1, d)),
                     doubleArrayOf(0.0, d), doubleArrayOf(0.0, d / aSpeed),
+                    limits = SpeedLimits.of(doubleArrayOf(0.0), intArrayOf(graph.maxKmh(a.edge))),
                 )
             }
         }
@@ -421,7 +462,9 @@ class Router internal constructor(
         }
         if (atM[n - 1] > 0) for (i in 0 until n) atM[i] *= meters / atM[n - 1]
         if (atS[n - 1] > 0) for (i in 0 until n) atS[i] *= seconds / atS[n - 1]
-        return Route(points, meters, seconds, main, maneuvers(points, segs, atM), atM, atS)
+        // El límite de cada tramo desde donde empieza (en metros de la ruta, ya ajustados al total).
+        val limits = SpeedLimits.of(DoubleArray(segs.size) { atM[segs[it].start.coerceIn(0, n - 1)] }, IntArray(segs.size) { graph.maxKmh(segs[it].edge) })
+        return Route(points, meters, seconds, main, maneuvers(points, segs, atM), atM, atS, limits = limits)
     }
 
     /** Un tramo de la ruta: empieza en el punto [start], es el tramo [edge] y se entra a él por el cruce [via] (-1 = la salida). */

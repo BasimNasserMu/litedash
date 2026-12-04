@@ -203,4 +203,12 @@
     <string name="map_you_car">Az autód</string>
     <string name="map_you_help">Az autód hátulról, és a térkép a haladási irányba fordul. Letöltött autó nélkül a nyíl látszik.</string>
     <string name="map_guide_zoom">Nagyítás navigáláskor</string>
+    <string name="guide_tab">Navigáció</string>
+    <string name="speed_limit_title">Sebességkorlát</string>
+    <string name="speed_limit_help">Az utca korlátja, amelyen haladsz, az offline térképeidből. Nem minden utcának van.</string>
+    <string name="speed_limit_show">Korlát mutatása</string>
+    <string name="speed_alert_title">Pirosra vált túllépéskor</string>
+    <string name="speed_alert_off">Soha</string>
+    <string name="speed_alert_at">A korlátnál</string>
+    <string name="speed_limit_sign">Sebességkorlát: %1$s</string>
 </resources>

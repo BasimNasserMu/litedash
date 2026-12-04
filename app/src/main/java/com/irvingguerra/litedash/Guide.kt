@@ -241,6 +241,11 @@ internal fun GuideView(
             modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(gap)
                 .onSizeChanged { bottomH = it.height + with(density) { gap.roundToPx() } },
         )
+        // El límite de la calle, arriba de la llegada.
+        SpeedLimitSign(
+            d, if (compact) LIMIT_SIGN_SMALL else LIMIT_SIGN,
+            Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { bottomH.toDp() }),
+        )
     }
 }
 
@@ -598,12 +603,17 @@ internal fun GuideCards(d: Dependencies, session: DriveSession, modifier: Modifi
         val compact = maxHeight < COMPACT_CARDS_HEIGHT
         val gap = if (compact) 8.dp else 12.dp
         val density = LocalDensity.current
+        var arrivalH by remember { mutableIntStateOf(0) }
         TurnCard(d, session, compact, then = !compact, modifier = Modifier.align(Alignment.TopStart).padding(gap).widthIn(max = TURN_MAX_WIDTH), backdrop = true)
         ArrivalCard(
             d, session, compact, progress = !compact, onEnd = endGuide,
             modifier = Modifier.align(Alignment.BottomStart).padding(gap).widthIn(max = TURN_MAX_WIDTH).fillMaxWidth()
-                .onSizeChanged { onBottom(it.height + with(density) { gap.roundToPx() }) },
+                .onSizeChanged {
+                    arrivalH = it.height + with(density) { gap.roundToPx() }
+                    onBottom(arrivalH)
+                },
         )
+        SpeedLimitSign(d, LIMIT_SIGN_SMALL, Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { arrivalH.toDp() }))
     }
 }
 

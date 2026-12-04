@@ -205,4 +205,12 @@
     <string name="map_you_car">Votre voiture</string>
     <string name="map_you_help">Votre voiture vue de derrière, et la carte tourne vers où vous allez. Sans voiture téléchargée, c\'est la flèche.</string>
     <string name="map_guide_zoom">Zoom pendant le guidage</string>
+    <string name="guide_tab">Guidage</string>
+    <string name="speed_limit_title">Limitation de vitesse</string>
+    <string name="speed_limit_help">La limite de la rue où vous êtes, d\'après vos cartes hors ligne. Toutes les rues n\'en ont pas.</string>
+    <string name="speed_limit_show">Afficher la limite</string>
+    <string name="speed_alert_title">Devient rouge en cas de dépassement</string>
+    <string name="speed_alert_off">Jamais</string>
+    <string name="speed_alert_at">À la limite</string>
+    <string name="speed_limit_sign">Limitation de vitesse : %1$s</string>
 </resources>

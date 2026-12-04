@@ -203,4 +203,12 @@
     <string name="map_you_car">Je auto</string>
     <string name="map_you_help">Je auto van achteren gezien, en de kaart draait mee waar je heen gaat. Zonder gedownloade auto zie je de pijl.</string>
     <string name="map_guide_zoom">Zoom tijdens navigatie</string>
+    <string name="guide_tab">Navigatie</string>
+    <string name="speed_limit_title">Snelheidslimiet</string>
+    <string name="speed_limit_help">De limiet van de straat waar je rijdt, uit je offline kaarten. Niet elke straat heeft er een.</string>
+    <string name="speed_limit_show">Limiet tonen</string>
+    <string name="speed_alert_title">Wordt rood als je te hard rijdt</string>
+    <string name="speed_alert_off">Nooit</string>
+    <string name="speed_alert_at">Bij de limiet</string>
+    <string name="speed_limit_sign">Snelheidslimiet: %1$s</string>
 </resources>

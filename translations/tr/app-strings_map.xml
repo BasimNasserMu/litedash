@@ -203,4 +203,12 @@
     <string name="map_you_car">Arabanız</string>
     <string name="map_you_help">Arabanız arkadan görünür ve harita gittiğiniz yöne döner. İndirilmiş bir araba yoksa ok gösterilir.</string>
     <string name="map_guide_zoom">Yol tarifinde yakınlaştırma</string>
+    <string name="guide_tab">Yol tarifi</string>
+    <string name="speed_limit_title">Hız sınırı</string>
+    <string name="speed_limit_help">Bulunduğunuz caddenin sınırı, çevrimdışı haritalarınızdan. Her caddede yoktur.</string>
+    <string name="speed_limit_show">Sınırı göster</string>
+    <string name="speed_alert_title">Aşınca kırmızı olur</string>
+    <string name="speed_alert_off">Asla</string>
+    <string name="speed_alert_at">Sınırda</string>
+    <string name="speed_limit_sign">Hız sınırı: %1$s</string>
 </resources>

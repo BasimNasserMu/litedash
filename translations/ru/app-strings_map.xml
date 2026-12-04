@@ -205,4 +205,12 @@
     <string name="map_you_car">Твоя машина</string>
     <string name="map_you_help">Твоя машина сзади, а карта поворачивается по ходу движения. Без загруженной машины показывается стрелка.</string>
     <string name="map_guide_zoom">Масштаб при навигации</string>
+    <string name="guide_tab">Навигация</string>
+    <string name="speed_limit_title">Ограничение скорости</string>
+    <string name="speed_limit_help">Ограничение на улице, где ты едешь, из офлайн-карт. Оно есть не на каждой улице.</string>
+    <string name="speed_limit_show">Показывать ограничение</string>
+    <string name="speed_alert_title">Краснеет при превышении</string>
+    <string name="speed_alert_off">Никогда</string>
+    <string name="speed_alert_at">На пределе</string>
+    <string name="speed_limit_sign">Ограничение скорости: %1$s</string>
 </resources>

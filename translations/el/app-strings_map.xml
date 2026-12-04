@@ -203,4 +203,12 @@
     <string name="map_you_car">Το αυτοκίνητό σας</string>
     <string name="map_you_help">Το αυτοκίνητό σας από πίσω, και ο χάρτης γυρίζει προς την κατεύθυνσή σας. Χωρίς κατεβασμένο αυτοκίνητο εμφανίζεται το βέλος.</string>
     <string name="map_guide_zoom">Ζουμ κατά την πλοήγηση</string>
+    <string name="guide_tab">Πλοήγηση</string>
+    <string name="speed_limit_title">Όριο ταχύτητας</string>
+    <string name="speed_limit_help">Το όριο του δρόμου όπου βρίσκεστε, από τους χάρτες εκτός σύνδεσης. Δεν έχουν όλοι οι δρόμοι.</string>
+    <string name="speed_limit_show">Εμφάνιση ορίου</string>
+    <string name="speed_alert_title">Γίνεται κόκκινο όταν το ξεπερνάτε</string>
+    <string name="speed_alert_off">Ποτέ</string>
+    <string name="speed_alert_at">Στο όριο</string>
+    <string name="speed_limit_sign">Όριο ταχύτητας: %1$s</string>
 </resources>

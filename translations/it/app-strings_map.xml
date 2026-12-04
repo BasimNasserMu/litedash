@@ -203,4 +203,12 @@
     <string name="map_you_car">La tua auto</string>
     <string name="map_you_help">La tua auto vista da dietro, e la mappa ruota verso dove vai. Senza un\'auto scaricata si usa la freccia.</string>
     <string name="map_guide_zoom">Zoom durante la guida</string>
+    <string name="guide_tab">Navigazione</string>
+    <string name="speed_limit_title">Limite di velocità</string>
+    <string name="speed_limit_help">Il limite della strada in cui sei, dalle tue mappe offline. Non tutte le strade ce l\'hanno.</string>
+    <string name="speed_limit_show">Mostra il limite</string>
+    <string name="speed_alert_title">Diventa rosso se lo superi</string>
+    <string name="speed_alert_off">Mai</string>
+    <string name="speed_alert_at">Al limite</string>
+    <string name="speed_limit_sign">Limite di velocità: %1$s</string>
 </resources>

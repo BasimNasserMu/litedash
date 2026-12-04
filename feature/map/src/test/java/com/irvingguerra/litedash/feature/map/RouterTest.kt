@@ -325,6 +325,17 @@ class RouterTest {
     }
 
     @Test
+    fun roundedRouteKeepsTheWalkToTheDestination() {
+        // Desde la 1.8.2 la ruta redondeada (la que usa la app) perdía walkM y walkRest: nunca salía «sigue a pie».
+        val graph = alleyNet(exitOnly = true)
+        val alley = doubleArrayOf((LAT0 + 2_300) / 1e6, (LON0 + 3_000) / 1e6)
+        val r = Router(graph).route(LAT0 / 1e6, (LON0 + 7_000) / 1e6, alley[0], alley[1]).getOrThrow()
+        val round = r.rounded()
+        assertTrue(round.walkRest)
+        assertEquals(r.walkM, round.walkM, 0.01)
+    }
+
+    @Test
     fun startOnADeadEndAlleyLeavesFromTheNearestStreet() {
         // Callejón que solo entra: desde ahí no hay salida en auto, se sale de la avenida.
         val graph = alleyNet(exitOnly = false)

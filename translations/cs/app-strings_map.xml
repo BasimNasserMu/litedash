@@ -205,4 +205,12 @@
     <string name="map_you_car">Tvoje auto</string>
     <string name="map_you_help">Tvoje auto zezadu a mapa se otáčí ve směru jízdy. Bez staženého auta se ukáže šipka.</string>
     <string name="map_guide_zoom">Přiblížení při navigaci</string>
+    <string name="guide_tab">Navigace</string>
+    <string name="speed_limit_title">Rychlostní limit</string>
+    <string name="speed_limit_help">Limit ulice, po které jedeš, z tvých offline map. Ne každá ulice ho má.</string>
+    <string name="speed_limit_show">Zobrazit limit</string>
+    <string name="speed_alert_title">Zčervená při překročení</string>
+    <string name="speed_alert_off">Nikdy</string>
+    <string name="speed_alert_at">Na limitu</string>
+    <string name="speed_limit_sign">Rychlostní limit: %1$s</string>
 </resources>

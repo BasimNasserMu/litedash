@@ -1081,6 +1081,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
 
         // La guía trabaja aquí, una vez, aunque ningún mapa la enseñe.
         session?.let { key(it) { GuideEngine(d, it) } }
+        SpeedLimitEngine(d)
 
         val big = bigTile
         if (carLayer.shown && panel == null && big != null) {

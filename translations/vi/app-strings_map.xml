@@ -202,4 +202,12 @@
     <string name="map_you_car">Xe của bạn</string>
     <string name="map_you_help">Xe của bạn nhìn từ phía sau, và bản đồ xoay theo hướng bạn đi. Nếu chưa tải xe nào thì dùng mũi tên.</string>
     <string name="map_guide_zoom">Thu phóng khi dẫn đường</string>
+    <string name="guide_tab">Dẫn đường</string>
+    <string name="speed_limit_title">Giới hạn tốc độ</string>
+    <string name="speed_limit_help">Giới hạn của con đường bạn đang đi, từ bản đồ ngoại tuyến. Không phải đường nào cũng có.</string>
+    <string name="speed_limit_show">Hiện giới hạn</string>
+    <string name="speed_alert_title">Chuyển đỏ khi vượt</string>
+    <string name="speed_alert_off">Không bao giờ</string>
+    <string name="speed_alert_at">Ngay giới hạn</string>
+    <string name="speed_limit_sign">Giới hạn tốc độ: %1$s</string>
 </resources>

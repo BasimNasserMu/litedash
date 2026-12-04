@@ -203,4 +203,12 @@
     <string name="map_you_car">Your car</string>
     <string name="map_you_help">Your car seen from behind, and the map turns to where you are going. Without a downloaded car, the arrow is used.</string>
     <string name="map_guide_zoom">Zoom while guiding</string>
+    <string name="guide_tab">Guidance</string>
+    <string name="speed_limit_title">Speed limit</string>
+    <string name="speed_limit_help">The limit of the street you are on, from your offline maps. Not every street has one.</string>
+    <string name="speed_limit_show">Show the limit</string>
+    <string name="speed_alert_title">Turns red when you go over</string>
+    <string name="speed_alert_off">Never</string>
+    <string name="speed_alert_at">At the limit</string>
+    <string name="speed_limit_sign">Speed limit: %1$s</string>
 </resources>

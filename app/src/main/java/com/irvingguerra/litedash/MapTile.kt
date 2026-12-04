@@ -456,6 +456,9 @@ private val PLACES_HEIGHT = 170.dp
 /** Lo que ocupan los créditos de OpenStreetMap abajo a la derecha (obligatorios: nada los tapa). */
 private val ATTRIBUTION_CLEARANCE = 56.dp
 
+/** Desde este alto el mapa lleva el letrero del límite grande. */
+private val BIG_SIGN_HEIGHT = 420.dp
+
 /**
  * El mapa con el GPS y las teselas corriendo solo mientras se ve (el widget, en grande y la vista previa)
  * y nada lo tapa ([LocalHomeCovered]). Con [tileId], las teselas son las de ese widget y, salvo con [ownCamera]
@@ -508,11 +511,14 @@ private fun LiveMap(
         val narrow = maxWidth < NARROW_MAP
         val tall = maxHeight >= STATUS_HEIGHT
         val showStatus = tall && !narrow
+        val bigSign = maxHeight >= BIG_SIGN_HEIGHT
         Column(
             Modifier.align(Alignment.BottomStart).padding(start = 8.dp, end = 8.dp, bottom = if (narrow) 44.dp else 8.dp).widthIn(max = if (narrow) maxWidth else maxWidth * 0.55f),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             // En 3D, también si lo pellizcaste (se soltó de ti) aunque el centro no se haya movido.
+            // El límite de la calle, arriba de lo demás (si cabe).
+            if (tall) SpeedLimitSign(d, if (bigSign) LIMIT_SIGN else LIMIT_SIGN_SMALL)
             if (!centered || (look.tilted && !camera.following)) {
                 IconButton(Icons.recenter, camera::recenter, size = 44.dp, background = c.surface.copy(alpha = 0.9f), color = c.accent)
             }
@@ -590,6 +596,7 @@ internal fun MapBackdrop(d: Dependencies, focus: Rect?, covered: Boolean, guide:
         )
         if (!guiding && focus != null) Box(Modifier.offset(maxWidth * hole.left, maxHeight * hole.top).size(maxWidth * hole.width, maxHeight * hole.height)) {
             NextTurn(d, Modifier.align(Alignment.TopStart).padding(12.dp).widthIn(max = 420.dp))
+            SpeedLimitSign(d, LIMIT_SIGN_SMALL, Modifier.align(Alignment.BottomStart).padding(12.dp))
         }
     }
 }

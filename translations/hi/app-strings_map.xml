@@ -203,4 +203,12 @@
     <string name="map_you_car">आपकी कार</string>
     <string name="map_you_help">आपकी कार पीछे से दिखती है, और मैप आपकी दिशा की ओर घूमता है। कोई कार डाउनलोड न हो तो तीर दिखता है।</string>
     <string name="map_guide_zoom">नेविगेशन के समय ज़ूम</string>
+    <string name="guide_tab">नेविगेशन</string>
+    <string name="speed_limit_title">गति सीमा</string>
+    <string name="speed_limit_help">आप जिस सड़क पर हैं उसकी सीमा, आपके ऑफ़लाइन मैप से। हर सड़क की सीमा नहीं होती।</string>
+    <string name="speed_limit_show">सीमा दिखाएँ</string>
+    <string name="speed_alert_title">सीमा पार करने पर लाल हो</string>
+    <string name="speed_alert_off">कभी नहीं</string>
+    <string name="speed_alert_at">सीमा पर</string>
+    <string name="speed_limit_sign">गति सीमा: %1$s</string>
 </resources>
