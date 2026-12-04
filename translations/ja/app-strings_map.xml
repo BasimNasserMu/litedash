@@ -200,4 +200,5 @@
     <string name="map_you_arrow">矢印</string>
     <string name="map_you_car">あなたの車</string>
     <string name="map_you_help">あなたの車を後ろから表示し、地図は進行方向に回転します。車をダウンロードしていない場合は矢印になります。</string>
+    <string name="map_guide_zoom">ナビ中のズーム</string>
 </resources>

@@ -201,4 +201,5 @@
     <string name="map_you_arrow">Arrow</string>
     <string name="map_you_car">Your car</string>
     <string name="map_you_help">Your car seen from behind, and the map turns to where you are going. Without a downloaded car, the arrow is used.</string>
+    <string name="map_guide_zoom">Zoom while guiding</string>
 </resources>

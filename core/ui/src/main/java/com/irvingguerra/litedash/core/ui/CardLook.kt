@@ -178,6 +178,10 @@ internal fun frost(dark: Boolean) = if (dark) 0.04f else 0.07f
 /** Lo lechoso del esmerilado: bastante más blanco que la escarcha del cristal (el mate de los íconos de iOS). */
 internal fun frostedMilk(dark: Boolean) = if (dark) 0.11f else 0.32f
 
+/** Sobre el mapa de fondo el esmerilado no tiene desenfoque: lo mate sale de más leche y de este humo mínimo (#77). */
+internal fun frostedMapMilk(dark: Boolean) = if (dark) 0.16f else 0.45f
+internal const val FROSTED_MAP_SMOKE = 0.84f
+
 /**
  * El velo que lleva tu fondo detrás de un cristal para que el texto se lea: el de siempre ([base]) y, si tu imagen es
  * muy clara (tema oscuro) o muy oscura (tema claro) en alguna parte, lo que haga falta. [extreme] = esa parte;
@@ -250,10 +254,18 @@ fun Modifier.skinSurface(look: CardLook, c: Colors, shape: Shape, floor: Float =
     val fill = glassFill(look, floor)
     // Sobre el mapa de fondo, el mismo cristal pero ahumado con el color del fondo, que se vuelve el de la tarjeta
     // conforme se llena.
-    val tint = if (look.clear) c.surface.copy(alpha = fill) else lerp(c.background.copy(alpha = smokeAlpha(c)), c.surface, fill)
+    // Esmerilado sobre el mapa (se mueve y no se puede desenfocar): más humo y más leche, así el mapa solo se adivina
+    // detrás, como tras un vidrio mate; antes se veía igual que el vidrio (#77).
+    val overMap = frosted && look.backdrop == null && !look.clear
+    val smoke = if (overMap) maxOf(smokeAlpha(c), FROSTED_MAP_SMOKE) else smokeAlpha(c)
+    val tint = if (look.clear) c.surface.copy(alpha = fill) else lerp(c.background.copy(alpha = smoke), c.surface, fill)
     val through = 1f - fill
     // Esmerilado: una capa lechosa pareja (el mate) y solo una orilla fina de luz.
-    val milk = if (frosted) frostedMilk(c.dark) else frost(c.dark)
+    val milk = when {
+        overMap -> frostedMapMilk(c.dark)
+        frosted -> frostedMilk(c.dark)
+        else -> frost(c.dark)
+    }
     return m.background(Color.White.copy(alpha = milk * through))
         .background(tint)
         // Sobre tu fondo o sobre el mapa (el inicio), la luz entera: ahí el cristal es lo que se luce.

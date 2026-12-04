@@ -36,7 +36,7 @@ interface TileSource {
     val maxZoom: Int get() = MAX_ZOOM
 
     /** La tesela que hay que bajar para mostrar [key] (las vectoriales llegan hasta el zoom 14). */
-    fun origin(key: Long): Long = key
+    fun origin(key: Long): Long = withoutDrop(key)
 
     /** Su dirección; null = por ahora no se puede (sin red para saber la versión de los datos). */
     fun url(origin: Long): String?
@@ -148,18 +148,22 @@ class VectorTiles(
     private fun render(tile: VectorTile, key: Long, origin: Long): ImageBitmap {
         val z = keyZ(key)
         val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.RGB_565)
-        drawMinimal(Canvas(bitmap), tile, 1 shl (z - keyZ(origin)), pieceX(key, origin), pieceY(key, origin), z)
+        drawMinimal(Canvas(bitmap), tile, 1 shl (z - keyZ(origin)), pieceX(key, origin), pieceY(key, origin), z, keyDrop(key))
         return bitmap.asImageBitmap()
     }
 
-    /** La parte ([sx], [sy]) de 1/[sub] de la tesela, con grosores de calle según el zoom [z]. */
-    private fun drawMinimal(canvas: Canvas, t: VectorTile, sub: Int, sx: Int, sy: Int, z: Int) {
+    /**
+     * La parte ([sx], [sy]) de 1/[sub] de la tesela, con grosores de calle según el zoom [z]. [drop] = es lo lejano del mapa
+     * inclinado de [z] + [drop]: se verá 2^[drop] veces más grande, así que sus calles van con el grosor de ese zoom entre
+     * 2^[drop] (antes iban con el de [z] y lo lejano se veía más ancho que lo cercano: #75).
+     */
+    private fun drawMinimal(canvas: Canvas, t: VectorTile, sub: Int, sx: Int, sy: Int, z: Int, drop: Int = 0) {
         canvas.drawColor(palette.land)
         val scale = sizePx.toFloat() * sub / t.extent
         canvas.translate(-sx * sizePx.toFloat(), -sy * sizePx.toFloat())
         canvas.scale(scale, scale)
         // Grosor en px de pantalla → en unidades de la tesela; un poco más delgado al alejarse.
-        val zoomFactor = 2.0.pow(0.7 * (z - 16)).toFloat().coerceIn(0.35f, 4.5f)
+        val zoomFactor = mapRoadFactor(z, drop)
         // Solo lo que toca este pedazo (más el grosor de la calle más ancha): del 17 son 64 pedazos por tesela.
         val window = t.extent.toFloat() / sub
         // A escala real: el grosor de la calle normal en este zoom (px de pantalla), del mismo tamaño que tu auto.
@@ -314,9 +318,16 @@ class VectorTiles(
 }
 
 /** La tesela que hay que leer para dibujar [key]: la misma hasta el zoom de los datos; más cerca, la del 14 que la contiene. */
+/**
+ * Cuánto se ensancha el grosor de mapa (fijo en pantalla) en el zoom [z]: un poco más delgado al alejarse. Con [drop], el de
+ * [z] + [drop] entre 2^[drop] (lo lejano del mapa inclinado se dibuja en un zoom menor y luego se amplía).
+ */
+internal fun mapRoadFactor(z: Int, drop: Int = 0): Float =
+    2.0.pow(0.7 * (z + drop - 16)).toFloat().coerceIn(0.35f, 4.5f) / (1 shl drop)
+
 internal fun dataOrigin(key: Long): Long {
     val z = keyZ(key)
-    if (z <= DATA_ZOOM) return key
+    if (z <= DATA_ZOOM) return withoutDrop(key)
     val shift = z - DATA_ZOOM
     return tileKey(DATA_ZOOM, keyX(key) shr shift, keyY(key) shr shift)
 }

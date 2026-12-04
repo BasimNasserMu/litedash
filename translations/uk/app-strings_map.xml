@@ -203,4 +203,5 @@
     <string name="map_you_arrow">Стрілка</string>
     <string name="map_you_car">Твоє авто</string>
     <string name="map_you_help">Твоє авто ззаду, а карта повертається за напрямком руху. Без завантаженого авто показується стрілка.</string>
+    <string name="map_guide_zoom">Масштаб під час навігації</string>
 </resources>

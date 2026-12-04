@@ -201,4 +201,5 @@
     <string name="map_you_arrow">Pil</string>
     <string name="map_you_car">Din bil</string>
     <string name="map_you_help">Din bil sedd bakifrån, och kartan vrids dit du åker. Utan en nedladdad bil visas pilen.</string>
+    <string name="map_guide_zoom">Zoom vid vägledning</string>
 </resources>

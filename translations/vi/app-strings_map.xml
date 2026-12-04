@@ -200,4 +200,5 @@
     <string name="map_you_arrow">Mũi tên</string>
     <string name="map_you_car">Xe của bạn</string>
     <string name="map_you_help">Xe của bạn nhìn từ phía sau, và bản đồ xoay theo hướng bạn đi. Nếu chưa tải xe nào thì dùng mũi tên.</string>
+    <string name="map_guide_zoom">Thu phóng khi dẫn đường</string>
 </resources>

@@ -57,4 +57,13 @@ class MapLookTest {
         // De fábrica la flecha: lo guardado antes de la 1.7 no cambia.
         assertEquals(false, MapLook.parse("orientation=heading;view=tilt").car)
     }
+
+    /** #70: «Zoom al guiar» se guarda y se lee; Cerca (lo de siempre) no se escribe. */
+    @Test
+    fun issue70_guideZoomIsSavedAndReadBack() {
+        assertEquals("", MapLook(guideZoom = GuideZoom.NEAR).encode())
+        assertEquals("guide=far", MapLook(guideZoom = GuideZoom.FAR).encode())
+        assertEquals(GuideZoom.MID, MapLook.parse("you=car;guide=mid").guideZoom)
+        assertEquals(GuideZoom.NEAR, MapLook.parse("guide=raro").guideZoom)
+    }
 }

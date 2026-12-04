@@ -224,7 +224,9 @@ internal fun GuideView(
                     label = stringResource(if (session.overview) R.string.guide_follow else R.string.guide_overview),
                 )
             }
-            if (big && !carView && !session.overview) {
+            // Con tu auto en vez de la flecha el mapa siempre mira hacia donde vas: sin brújula (#78).
+            val youCar = MapLook.parse(d.prefs.mapLook.orEmpty()).car && d.cars.pkg(d.prefs.carModel) != null
+            if (big && !carView && !session.overview && !youCar) {
                 val heading = !d.prefs.guideMapNorth
                 val s = session.state
                 CompassButton(
@@ -279,6 +281,8 @@ private fun ArrowView(
             return@BoxWithConstraints
         }
         val onRoute = s != null && !s.offRoute
+        // «Tu posición: Tu auto» también guiando (#78): tu auto de espaldas en vez de la flecha (en «Ver ruta», la flecha).
+        val marker = if (look.car) rememberRearMarker(d, d.cars.pkg(d.prefs.carModel)) else null
         MapCanvas(
             store, if (onRoute) s.lat else position.latitude, if (onRoute) s.lon else position.longitude,
             youBearing(d, session, s), kmh, look, Modifier.fillMaxSize(), camera,
@@ -286,7 +290,7 @@ private fun ArrowView(
             active = active, onTap = onTap,
             turnAhead = onRoute && turnAhead(session.route, s),
             route = session.route.points, routeDone = s?.let { it.point + it.fraction } ?: 0f,
-            focus = view,
+            focus = view, marker = marker,
         )
     }
 }

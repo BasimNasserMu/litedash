@@ -200,4 +200,5 @@
     <string name="map_you_arrow">Panah</string>
     <string name="map_you_car">Mobil Anda</string>
     <string name="map_you_help">Mobil Anda terlihat dari belakang, dan peta berputar ke arah tujuan Anda. Tanpa mobil yang diunduh, panah yang dipakai.</string>
+    <string name="map_guide_zoom">Zoom saat navigasi</string>
 </resources>

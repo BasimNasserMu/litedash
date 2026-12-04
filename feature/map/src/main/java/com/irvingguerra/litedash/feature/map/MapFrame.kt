@@ -669,7 +669,7 @@ internal class TilePlan {
             val ay = Math.floorDiv(ty, 1 shl drop)
             val n = 1 shl dz
             if (ay < 0 || ay >= n) continue
-            val k = tileKey(dz, Math.floorMod(ax, n), ay)
+            val k = tileKey(dz, Math.floorMod(ax, n), ay, drop)
             if (picked(k)) continue
             if (candidates == cz.size) growCandidates()
             cz[candidates] = dz

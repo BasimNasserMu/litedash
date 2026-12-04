@@ -4,6 +4,21 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.8.1] - 2026-12-04
+
+### Nuevo
+- **Zoom al guiar:** en Ajustes → Apps → Navegación → Aspecto del mapa eliges Cerca (como antes), Medio o Lejos para ver
+  más adelante mientras te guía; vale para el widget Mapa, el mapa en grande y el mapa de fondo (#70).
+
+### Cambiado
+- **Tu auto también al guiar:** con «Tu auto» elegido, tu auto sale en el widget Mapa y en el mapa en grande mientras te
+  guía (en el mapa de fondo sigue la flecha) (#78).
+- **Esmerilado sobre el mapa de fondo:** ahora se ve mate; antes casi no se distinguía del vidrio (#77).
+
+### Arreglado
+- **Calles a lo lejos en el mapa inclinado:** ya no se ven más anchas ni «brincan» al acercarte; conservan su grosor
+  hasta el horizonte (#75).
+
 ## [1.8.0] - 2026-12-03
 
 Del celular a la pantalla, sin proyectar nada.

@@ -201,4 +201,5 @@
     <string name="map_you_arrow">Pfeil</string>
     <string name="map_you_car">Dein Auto</string>
     <string name="map_you_help">Dein Auto von hinten, und die Karte dreht sich in Fahrtrichtung. Ohne heruntergeladenes Auto erscheint der Pfeil.</string>
+    <string name="map_guide_zoom">Zoom beim Navigieren</string>
 </resources>

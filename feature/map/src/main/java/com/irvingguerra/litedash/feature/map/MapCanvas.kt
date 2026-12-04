@@ -615,7 +615,9 @@ fun MapCanvas(
     val northUp = look.orientation == MapOrientation.NORTH_UP && youMarker == null && !tilted3d
     val navGoal by rememberUpdatedState(
         if (!navFollow) null
-        else navZoomFor(kmh, driveZoom, turnAhead, northUp) to if (northUp) 0f else if (turnAhead) NAV_TURN_TILT else 1f,
+        // Guiando, lo lejos que se pidió en «Zoom al guiar» (#70); la vista de tu auto a escala real, siempre igual.
+        else navZoomFor(kmh, driveZoom, turnAhead, northUp) - (if (navigation && !carView) look.guideZoom.drop else 0) to
+            if (northUp) 0f else if (turnAhead) NAV_TURN_TILT else 1f,
     )
     LaunchedEffect(navFollow, active) {
         if (!navFollow || !active) return@LaunchedEffect

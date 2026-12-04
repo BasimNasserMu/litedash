@@ -145,4 +145,21 @@ class MapMathTest {
         assertEquals(listOf("a", "b"), tilesToTrim(files, max = 100, target = 60))
         assertEquals(listOf("a"), tilesToTrim(files, max = 100, target = 90))
     }
+
+    /** #75: lo lejano del mapa inclinado (un zoom menor que luego se amplía) lleva calles igual de anchas que lo cercano. */
+    @Test
+    fun issue75_farTilesOfTheTiltedMapKeepTheRoadWidth() {
+        val k = tileKey(15, 1234, 5678, drop = 2)
+        assertEquals(15, keyZ(k))
+        assertEquals(1234, keyX(k))
+        assertEquals(5678, keyY(k))
+        assertEquals(2, keyDrop(k))
+        assertEquals(tileKey(15, 1234, 5678), withoutDrop(k))
+        assertEquals(tileKey(14, 617, 2839), dataOrigin(k))
+        assertEquals(tileKey(13, 10, 20), dataOrigin(tileKey(13, 10, 20, drop = 1)))
+        // En pantalla (bitmap × 2^drop) mide lo mismo que la tesela del zoom del mapa.
+        for (zoom in 13..19) for (drop in 1..2) {
+            assertEquals(mapRoadFactor(zoom), mapRoadFactor(zoom - drop, drop) * (1 shl drop), 1e-4f)
+        }
+    }
 }

@@ -89,6 +89,7 @@ import com.irvingguerra.litedash.feature.dashboard.TileTypes
 import com.irvingguerra.litedash.feature.map.IndexState
 import com.irvingguerra.litedash.feature.map.MapCamera
 import com.irvingguerra.litedash.feature.map.MapCanvas
+import com.irvingguerra.litedash.feature.map.GuideZoom
 import com.irvingguerra.litedash.feature.map.MapLook
 import com.irvingguerra.litedash.feature.map.MapOrientation
 import com.irvingguerra.litedash.feature.map.MapPalettes
@@ -927,6 +928,14 @@ private fun MapLookOptions(look: MapLook, set: (MapLook) -> Unit) {
         look.car, { set(look.copy(car = it)) },
     )
     if (look.car) Label(stringResource(R.string.map_you_help), Typography.small, c.textMuted)
+    Label(stringResource(R.string.map_guide_zoom), Typography.label, c.textMuted)
+    Segmented(
+        listOf(
+            GuideZoom.NEAR to stringResource(R.string.map_zoom_near), GuideZoom.MID to stringResource(R.string.map_zoom_mid),
+            GuideZoom.FAR to stringResource(R.string.map_zoom_far),
+        ),
+        look.guideZoom, { set(look.copy(guideZoom = it)) },
+    )
     Label(stringResource(R.string.map_style), Typography.label, c.textMuted)
     Segmented(
         listOf(MapStyle.THEME to stringResource(R.string.map_style_theme), MapStyle.LIGHT to stringResource(R.string.map_style_light), MapStyle.DARK to stringResource(R.string.map_style_dark)),

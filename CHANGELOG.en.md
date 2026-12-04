@@ -3,6 +3,21 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.8.1] - 2026-12-04
+
+### New
+- **Zoom while guiding:** in Settings → Apps → Navigation → Map look pick Near (as before), Medium or Far to see further
+  ahead while guiding; it applies to the Map widget, the full-screen map and the map background (#70).
+
+### Changed
+- **Your car while guiding too:** with "Your car" chosen, your car shows in the Map widget and the full-screen map while
+  guiding (the map background keeps the arrow) (#78).
+- **Frosted over the map background:** it's now matte; before it looked almost the same as Glass (#77).
+
+### Fixed
+- **Far streets on the tilted map:** they no longer look wider or "snap" as you get closer; they keep their width up to
+  the horizon (#75).
+
 ## [1.8.0] - 2026-12-03
 
 From your phone to the screen, without casting anything.

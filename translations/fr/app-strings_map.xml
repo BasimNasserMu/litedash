@@ -203,4 +203,5 @@
     <string name="map_you_arrow">Flèche</string>
     <string name="map_you_car">Votre voiture</string>
     <string name="map_you_help">Votre voiture vue de derrière, et la carte tourne vers où vous allez. Sans voiture téléchargée, c\'est la flèche.</string>
+    <string name="map_guide_zoom">Zoom pendant le guidage</string>
 </resources>

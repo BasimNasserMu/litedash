@@ -124,10 +124,20 @@ fun tileResponse(code: Int): TileResponse = when (code) {
     else -> TileResponse.FAILED
 }
 
-/** Una tesela en un solo número (z hasta 24, x e y hasta 2^25). */
-fun tileKey(z: Int, x: Int, y: Int): Long = (z.toLong() shl 50) or (x.toLong() shl 25) or y.toLong()
+/**
+ * Una tesela en un solo número (z hasta 24, x e y hasta 2^25). [drop] = cuántos zooms abajo del mapa está (lo lejano del
+ * mapa inclinado, 0–3): la misma tesela se dibuja con calles más delgadas cuando es lo lejano de un zoom mayor (#75).
+ */
+fun tileKey(z: Int, x: Int, y: Int, drop: Int = 0): Long =
+    (drop.toLong() shl DROP_SHIFT) or (z.toLong() shl 50) or (x.toLong() shl 25) or y.toLong()
 
-fun keyZ(key: Long) = (key ushr 50).toInt()
+fun keyZ(key: Long) = ((key ushr 50) and 0x1F).toInt()
+fun keyDrop(key: Long) = ((key ushr DROP_SHIFT) and 0x3).toInt()
+
+/** La misma tesela sin la marca de lejanía (lo que se baja y lo que se lee no cambian con ella). */
+fun withoutDrop(key: Long) = key and (0x3L shl DROP_SHIFT).inv()
+
+private const val DROP_SHIFT = 56
 fun keyX(key: Long) = ((key ushr 25) and 0x1FFFFFF).toInt()
 fun keyY(key: Long) = (key and 0x1FFFFFF).toInt()
 

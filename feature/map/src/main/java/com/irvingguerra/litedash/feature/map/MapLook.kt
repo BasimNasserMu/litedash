@@ -11,6 +11,9 @@ enum class MapOrientation(val stored: String) { NORTH("north"), HEADING("heading
 /** Automático (cerca: unas calles) o fijo (cerca = calles, lejos = colonias). */
 enum class MapZoom(val stored: String, val level: Int?) { AUTO("auto", null), NEAR("near", 17), MID("mid", 16), FAR("far", 15) }
 
+/** Qué tan lejos se ve guiando: [drop] niveles más lejos que la cámara de la guía (Cerca = la de siempre; #70). */
+enum class GuideZoom(val stored: String, val drop: Int) { NEAR("near", 0), MID("mid", 1), FAR("far", 2) }
+
 /** Los colores: como el tema de LiteDash (día y noche), o siempre claros u oscuros. */
 enum class MapStyle(val stored: String) { THEME("theme"), LIGHT("light"), DARK("dark") }
 
@@ -42,6 +45,8 @@ data class MapLook(
     val tilted: Boolean = false,
     /** Tu auto de espaldas en vez de la flecha (si hay un modelo bajado; si no, la flecha). El mapa gira hacia donde vas. */
     val car: Boolean = false,
+    /** Guiando (widget, en grande y de fondo): Cerca (de fábrica), Medio o Lejos. */
+    val guideZoom: GuideZoom = GuideZoom.NEAR,
 ) {
     /** ¿Se ve oscuro? Con [MapStyle.THEME], lo que diga el tema de LiteDash ([themeDark]). */
     fun dark(themeDark: Boolean) = when (style) {
@@ -59,6 +64,7 @@ data class MapLook(
         "$FLOW=off".takeIf { !flow },
         "$VIEW=$TILT".takeIf { tilted },
         "$YOU=$CAR".takeIf { car },
+        guideZoom.takeIf { it != GuideZoom.NEAR }?.let { "$GUIDE=${it.stored}" },
     ).joinToString(";")
 
     /**
@@ -85,6 +91,7 @@ data class MapLook(
         private const val TILT = "tilt"
         private const val YOU = "you"
         private const val CAR = "car"
+        private const val GUIDE = "guide"
 
         /** El grafito de las tarjetas de fábrica: «Como mi interfaz» sin color elegido. */
         private const val GRAPHITE = 0x1A1D22
@@ -100,6 +107,7 @@ data class MapLook(
                 flow = f[FLOW] != "off",
                 tilted = f[VIEW] == TILT,
                 car = f[YOU] == CAR,
+                guideZoom = GuideZoom.entries.firstOrNull { it.stored == f[GUIDE] } ?: GuideZoom.NEAR,
             )
         }
     }

@@ -200,4 +200,5 @@
     <string name="map_you_arrow">ลูกศร</string>
     <string name="map_you_car">รถของคุณ</string>
     <string name="map_you_help">เห็นรถของคุณจากด้านหลัง และแผนที่หมุนไปทางที่คุณไป ถ้ายังไม่ได้ดาวน์โหลดรถจะแสดงเป็นลูกศร</string>
+    <string name="map_guide_zoom">การซูมขณะนำทาง</string>
 </resources>

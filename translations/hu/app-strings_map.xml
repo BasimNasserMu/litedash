@@ -201,4 +201,5 @@
     <string name="map_you_arrow">Nyíl</string>
     <string name="map_you_car">Az autód</string>
     <string name="map_you_help">Az autód hátulról, és a térkép a haladási irányba fordul. Letöltött autó nélkül a nyíl látszik.</string>
+    <string name="map_guide_zoom">Nagyítás navigáláskor</string>
 </resources>
