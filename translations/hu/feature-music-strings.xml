@@ -34,6 +34,7 @@
     <string name="recipe_plain">Így is működik</string>
     <string name="recipe_tw_source8">A kijelző Bluetooth-bemenete</string>
     <string name="recipe_fyt_toggle">Átváltja a kijelző forrását</string>
+    <string name="recipe_nwd_app_bt">A kijelzőt Bluetooth-zenére váltja</string>
     <string name="recipe_profile">Közvetlen rádióvezérlés</string>
     <string name="recipe_open_bluetooth">Megnyitja a Bluetooth alkalmazást, majd visszatér</string>
     <string name="recipe_open_radio">Megnyitja a rádióalkalmazást, majd visszatér</string>

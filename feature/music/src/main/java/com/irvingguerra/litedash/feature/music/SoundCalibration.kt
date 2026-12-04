@@ -252,7 +252,7 @@ internal abstract class BluetoothRecipe(val id: String) {
 
 /** Las recetas de Bluetooth por id (el orden lo pone el perfil: [FactoryBluetoothKind.recipes]). */
 internal fun bluetoothRecipes(host: SoundHost): Map<String, BluetoothRecipe> =
-    listOf(object : BluetoothRecipe(Recipes.PLAIN) {}, TopWaySource8(host), FytToggle(host), OpenFactory(host)).associateBy { it.id }
+    listOf(object : BluetoothRecipe(Recipes.PLAIN) {}, TopWaySource8(host), FytToggle(host), NwdAppBluetooth(host), OpenFactory(host)).associateBy { it.id }
 
 /**
  * TopWay con Bluetooth de chip propio (`com.tw.bt`): la música del celular llega al chip, pero el MCU no la pasa a
@@ -345,6 +345,57 @@ private class FytToggle(private val host: SoundHost) : BluetoothRecipe(Recipes.F
     }
 
     private val replay = Runnable { host.avrcpPlay() }
+}
+
+/**
+ * NWD: lo que hace su app de música Bluetooth al entrar (documentado por CleanLauncher, @jhontandazo008): avisa al
+ * kernel que entra la app 15 (`APP_IN_OUT` 15/1/0) y, 500 ms después, quita el silencio que la radio le pone al
+ * amplificador (`A2DP_UNMUTE`). Pedir solo la fuente elige la del teléfono y deja el amplificador callado. Solo con el
+ * servicio de Bluetooth NWD instalado ([NwdBluetoothLink.PACKAGE]) y una vez mientras siga aplicada; si la radio tomó la
+ * salida ([sourceTaken]) se vuelve a mandar. Sin probar en una NWD real.
+ */
+private class NwdAppBluetooth(private val host: SoundHost) : BluetoothRecipe(Recipes.NWD_APP_BT) {
+    private val installed by lazy { host.context.hasPackage(NwdBluetoothLink.PACKAGE) }
+    private var sent = false
+
+    override fun available() = installed
+
+    override fun apply(): Long {
+        if (sent) return VERIFY_MS
+        sent = true
+        runCatching {
+            host.context.sendBroadcast(
+                Intent(NWD_APP_IN_OUT).putExtra("extra_app_id", NWD_APP_BT_MUSIC)
+                    .putExtra("extra_app_operation", 1).putExtra("extra_app_event", 0),
+            )
+        }.onFailure { host.log("nwd bluetooth: APP_IN_OUT falló (${it.javaClass.simpleName})") }
+        host.main.removeCallbacks(unmute)
+        host.main.postDelayed(unmute, NWD_UNMUTE_MS)
+        host.log("nwd bluetooth: entra la app 15")
+        return NWD_UNMUTE_MS + VERIFY_MS
+    }
+
+    private val unmute = Runnable {
+        runCatching { host.context.sendBroadcast(Intent(NWD_A2DP_UNMUTE)) }
+            .onFailure { host.log("nwd bluetooth: A2DP_UNMUTE falló (${it.javaClass.simpleName})") }
+    }
+
+    override fun release() {
+        sent = false
+        host.main.removeCallbacks(unmute)
+    }
+
+    override fun sourceTaken() {
+        sent = false
+    }
+
+    private companion object {
+        const val NWD_APP_IN_OUT = "com.nwd.action.ACTION_APP_IN_OUT"
+        const val NWD_A2DP_UNMUTE = "com.bt.ACTION_A2DP_UNMUTE"
+        /** El id de la app de música Bluetooth para el kernel NWD; otro id calla el amplificador. */
+        const val NWD_APP_BT_MUSIC = 15
+        const val NWD_UNMUTE_MS = 500L
+    }
 }
 
 /**

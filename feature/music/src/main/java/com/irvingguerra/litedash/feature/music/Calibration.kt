@@ -13,6 +13,8 @@ internal object Recipes {
     const val TW_SOURCE8 = "tw.source8"
     /** FYT: alternar la fuente con el servicio de su app de Bluetooth y volver a dar play. */
     const val FYT_TOGGLE = "fyt.toggle"
+    /** NWD: avisar que entra la app de música Bluetooth (id 15) y quitar el silencio del amplificador. */
+    const val NWD_APP_BT = "nwd.appbt"
     /** Abrir la app de fábrica (Bluetooth o radio) y regresar a LiteDash. */
     const val OPEN_FACTORY = "open.factory"
     /** Radio: el perfil de su marca, sin abrir la app. */
@@ -20,10 +22,10 @@ internal object Recipes {
     /** Nada funcionó. */
     const val FAILED = "failed"
 
-    val BLUETOOTH = setOf(PLAIN, TW_SOURCE8, FYT_TOGGLE, OPEN_FACTORY, FAILED)
+    val BLUETOOTH = setOf(PLAIN, TW_SOURCE8, FYT_TOGGLE, NWD_APP_BT, OPEN_FACTORY, FAILED)
     val RADIO = setOf(PROFILE, OPEN_FACTORY, FAILED)
     /** Las de una marca (no "sin hacer nada" ni abrir su app). */
-    val BRAND = setOf(TW_SOURCE8, FYT_TOGGLE)
+    val BRAND = setOf(TW_SOURCE8, FYT_TOGGLE, NWD_APP_BT)
 }
 
 /** Quién confirmó la receta guardada; [key] es lo que se guarda. */

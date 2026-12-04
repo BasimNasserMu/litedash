@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.database.ContentObserver
 import android.location.LocationManager
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -14,6 +15,9 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -105,9 +109,11 @@ private fun Context.listen(receiver: BroadcastReceiver, action: String) =
 fun Volume(buttonSize: Dp, vertical: Boolean = false) {
     val c = LocalColors.current
     val volume = rememberVolumeLevel()
-    val level = volume.level
-    val max = volume.max
+    val level = volume.shown
+    val max = volume.shownMax
     val fixed = volume.fixed
+    // Por tecla no hay nivel que leer, salvo en NWD con el volumen de su MCU (solo se ve, no se arrastra).
+    val known = volume.known
     var open by remember { mutableStateOf(false) }
     // Cada cambio reinicia la cuenta para cerrarse.
     var touched by remember { mutableIntStateOf(0) }
@@ -147,7 +153,7 @@ fun Volume(buttonSize: Dp, vertical: Boolean = false) {
     ) {
         Icon(Icons.volume, c.text, buttonSize * 0.45f)
         // El nivel en chico, en la esquina de la bocina (no con volumen fijo).
-        if (!fixed) Label(
+        if (known) Label(
             level.toString(),
             Typography.small.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
             c.textMuted,
@@ -189,10 +195,10 @@ fun Volume(buttonSize: Dp, vertical: Boolean = false) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 IconButton(Icons.plus, { adjust(AudioManager.ADJUST_RAISE) }, size = 48.dp)
-                if (!fixed) {
+                if (known) {
                     VolumeBar(
                         level.toFloat() / max, ::set, horizontal = false, thickness = 14.dp, label = label,
-                        modifier = Modifier.width(48.dp).height(VOLUME_BAR_LENGTH),
+                        modifier = Modifier.width(48.dp).height(VOLUME_BAR_LENGTH), enabled = !fixed,
                     )
                     Label(level.toString(), Typography.subtitle, maxLines = 1, modifier = Modifier.padding(vertical = 4.dp))
                 }
@@ -213,12 +219,29 @@ private class VolumeLevel(context: Context) {
     val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
     var level by mutableIntStateOf(audio.getStreamVolume(AudioManager.STREAM_MUSIC))
     var fixed by mutableStateOf(SystemVolume.byKeyNow(app))
+    /** Pantalla NWD: el volumen que se oye lo lleva su MCU ([McuVolume]); null = no se sabe. */
+    var nwd by mutableStateOf(SystemVolume.nwdNow())
+    private var mcu by mutableStateOf<McuVolume?>(null)
+
+    /** Lo que se enseña: el del MCU si se sabe, si no el de Android. */
+    val shown: Int get() = mcu?.level ?: level
+    val shownMax: Int get() = mcu?.max ?: max
+    /** Hay un nivel que enseñar (por tecla solo si el MCU lo dice). */
+    val known: Boolean get() = !fixed || mcu != null
+
+    private val main = Handler(Looper.getMainLooper())
+    private val reread = Runnable { refresh() }
 
     fun refresh() {
         level = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
+        if (nwd) mcu = McuVolume.read(app)
     }
 
-    fun adjust(direction: Int) = SystemVolume.adjust(app, direction)
+    fun adjust(direction: Int) {
+        SystemVolume.adjust(app, direction)
+        // La tecla va en otro hilo y el MCU tarda en anotar el nivel: se vuelve a leer (como CleanLauncher).
+        if (nwd) for (ms in MCU_REREAD_MS) main.postDelayed(reread, ms)
+    }
 
     fun set(fraction: Float) {
         val target = (fraction * max + 0.5f).toInt().coerceIn(0, max)
@@ -233,19 +256,37 @@ private fun rememberVolumeLevel(): VolumeLevel {
     val context = LocalContext.current
     val volume = remember(context) { VolumeLevel(context) }
     val covered = LocalHomeCovered.current
-    LifecycleStartEffect(volume, covered) {
+    LifecycleStartEffect(volume, covered, volume.nwd) {
         if (covered) return@LifecycleStartEffect onStopOrDispose {}
         volume.refresh()
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) = volume.refresh()
         }
         context.listen(receiver, VOLUME_CHANGED)
-        onStopOrDispose { context.unregisterReceiver(receiver) }
+        // NWD: su MCU avisa por sus propios avisos (de otras apps) y anota el nivel en los ajustes del sistema.
+        val nwd = volume.nwd
+        val observer = if (!nwd) null else object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = volume.refresh()
+        }
+        if (observer != null) {
+            runCatching { context.contentResolver.registerContentObserver(Settings.System.getUriFor(McuVolume.LEVEL), false, observer) }
+            ContextCompat.registerReceiver(
+                context, receiver, IntentFilter().apply { McuVolume.ACTIONS.forEach(::addAction) }, ContextCompat.RECEIVER_EXPORTED,
+            )
+        }
+        onStopOrDispose {
+            context.unregisterReceiver(receiver)
+            if (observer != null) context.contentResolver.unregisterContentObserver(observer)
+        }
     }
     // Por tecla (volumen fijo o pantalla NWD): solo + y −, sin barra ni número. La familia de la pantalla se busca
     // una vez y fuera del hilo principal; mientras, lo que ya se sepa.
     val fixed by produceState(SystemVolume.byKeyNow(context)) { value = withContext(Dispatchers.IO) { SystemVolume.byKey(context) } }
-    LaunchedEffect(fixed) { volume.fixed = fixed }
+    LaunchedEffect(fixed) {
+        volume.fixed = fixed
+        volume.nwd = SystemVolume.nwdNow()
+        volume.refresh()
+    }
     return volume
 }
 
@@ -256,8 +297,8 @@ private fun rememberVolumeLevel(): VolumeLevel {
 @Composable
 fun VolumeTile(data: String, editing: Boolean) {
     val volume = rememberVolumeLevel()
-    val level = volume.level
-    val max = volume.max
+    val level = volume.shown
+    val max = volume.shownMax
     val up = stringResource(R.string.wheel_volume_up)
     val down = stringResource(R.string.wheel_volume_down)
     val label = stringResource(R.string.bar_item_volume)
@@ -280,9 +321,12 @@ fun VolumeTile(data: String, editing: Boolean) {
         val buttonsFit = if (horizontal) innerW >= 96.dp else innerH >= 112.dp
         val numberFit = if (horizontal) innerW >= 64.dp else innerH >= 64.dp
         val showButtons = (buttons || volume.fixed) && buttonsFit
-        // Con el volumen por tecla y sin lugar para botones, el número es lo único que puede quedar.
-        val showNumber = numberFit && (if (volume.fixed) !showButtons else number != WidgetFlags.NUMBER_OFF)
-        val showBar = !volume.fixed
+        // Con el volumen por tecla y sin lugar para botones, el número es lo único que puede quedar (sin nivel del MCU,
+        // ni eso: no hay qué enseñar).
+        val showNumber = numberFit && (if (!volume.known) false else if (volume.fixed && !showButtons) true else number != WidgetFlags.NUMBER_OFF)
+        val showBar = volume.known
+        // El del MCU solo se ve: no se arrastra.
+        val drag = !editing && !volume.fixed
         val buttonSize = minOf(44.dp, if (horizontal) innerH else innerW)
         Box(Modifier.fillMaxSize().padding(pad)) {
             if (horizontal) Row(
@@ -294,7 +338,7 @@ fun VolumeTile(data: String, editing: Boolean) {
                 if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
                 if (showBar) VolumeBar(
                     level.toFloat() / max, volume::set, horizontal = true, thickness = barThickness, label = label,
-                    modifier = Modifier.weight(1f).fillMaxHeight(), enabled = !editing,
+                    modifier = Modifier.weight(1f).fillMaxHeight(), enabled = drag,
                 )
                 if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
                 if (showButtons) IconButton(Icons.plus, { volume.adjust(AudioManager.ADJUST_RAISE) }, size = buttonSize, label = up)
@@ -307,7 +351,7 @@ fun VolumeTile(data: String, editing: Boolean) {
                 if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
                 if (showBar) VolumeBar(
                     level.toFloat() / max, volume::set, horizontal = false, thickness = barThickness, label = label,
-                    modifier = Modifier.weight(1f).fillMaxWidth(), enabled = !editing,
+                    modifier = Modifier.weight(1f).fillMaxWidth(), enabled = drag,
                 )
                 if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
                 if (showButtons) IconButton(Icons.minus, { volume.adjust(AudioManager.ADJUST_LOWER) }, size = buttonSize, label = down)
@@ -439,6 +483,9 @@ object SystemVolume {
         return fixed || family
     }
 
+    /** Pantalla NWD (ya buscada por [byKey]); false si aún no se sabe. */
+    fun nwdNow(): Boolean = nwd == true
+
     /** [byKey] sin bloquear: si la familia aún no se sabe, solo el volumen fijo. */
     fun byKeyNow(context: Context): Boolean = context.getSystemService(AudioManager::class.java).isVolumeFixed || nwd == true
 
@@ -511,6 +558,34 @@ internal fun volumeKey(direction: Int, byKey: Boolean, before: Int, after: Int):
 
 /** El sistema lo manda al cambiar cualquier volumen; no está en el SDK público. */
 private const val VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+/** Cuándo volver a leer el volumen del MCU tras apretar + o −. */
+private val MCU_REREAD_MS = longArrayOf(60, 250, 600)
+
+/**
+ * El volumen de las pantallas NWD: lo lleva su MCU, no Android, y lo anota en los ajustes del sistema
+ * (`mcu_system_volume` de `mcu_max_volume`; nombres documentados por CleanLauncher, @jhontandazo008). Solo se lee: se
+ * cambia con la tecla, como siempre. Sin el ajuste (otra NWD, o no lo anota) es null y todo queda como antes.
+ */
+internal data class McuVolume(val level: Int, val max: Int) {
+    companion object {
+        const val LEVEL = "mcu_system_volume"
+        private const val MAX = "mcu_max_volume"
+        private const val DEFAULT_MAX = 40
+        val ACTIONS = listOf("com.nwd.action.ACTION_VOLUME_STATE_CHANGE", "com.nwd.android.ACTION_OS_VOLUME_STATE_CHANGE")
+
+        fun read(context: Context): McuVolume? = runCatching {
+            val r = context.contentResolver
+            of(Settings.System.getString(r, LEVEL), Settings.System.getString(r, MAX))
+        }.getOrNull()
+
+        /** De lo que dicen los ajustes; null si no hay nivel o no es un número. */
+        fun of(level: String?, max: String?): McuVolume? {
+            val l = level?.trim()?.toIntOrNull() ?: return null
+            val m = max?.trim()?.toIntOrNull()?.takeIf { it > 0 } ?: DEFAULT_MAX
+            return McuVolume(l.coerceIn(0, m), m)
+        }
+    }
+}
 
 /**
  * Wi-Fi o datos, audio Bluetooth conectado y ubicación encendida, en la barra de arriba.

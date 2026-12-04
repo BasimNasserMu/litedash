@@ -34,6 +34,7 @@
     <string name="recipe_plain">그대로 작동해요</string>
     <string name="recipe_tw_source8">화면의 Bluetooth 입력</string>
     <string name="recipe_fyt_toggle">화면의 소스를 전환해요</string>
+    <string name="recipe_nwd_app_bt">화면을 블루투스 음악으로 전환해요</string>
     <string name="recipe_profile">라디오 직접 제어</string>
     <string name="recipe_open_bluetooth">Bluetooth 앱을 열었다가 돌아와요</string>
     <string name="recipe_open_radio">라디오 앱을 열었다가 돌아와요</string>

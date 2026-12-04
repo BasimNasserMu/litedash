@@ -34,6 +34,7 @@
     <string name="recipe_plain">Działa bez zmian</string>
     <string name="recipe_tw_source8">Wejście Bluetooth ekranu</string>
     <string name="recipe_fyt_toggle">Przełącza źródło ekranu</string>
+    <string name="recipe_nwd_app_bt">Przełącza ekran na muzykę Bluetooth</string>
     <string name="recipe_profile">Bezpośrednie sterowanie radiem</string>
     <string name="recipe_open_bluetooth">Otwiera aplikację Bluetooth i wraca</string>
     <string name="recipe_open_radio">Otwiera aplikację radia i wraca</string>

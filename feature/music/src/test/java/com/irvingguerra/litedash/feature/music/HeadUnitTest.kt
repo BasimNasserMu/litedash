@@ -48,7 +48,7 @@ class HeadUnitTest {
     fun brandRecipeFirstThenNothingThenOpeningTheApp() {
         assertEquals(listOf(Recipes.TW_SOURCE8, Recipes.PLAIN, Recipes.OPEN_FACTORY), HeadUnit.TOPWAY.bluetoothRecipes)
         assertEquals(listOf(Recipes.FYT_TOGGLE, Recipes.PLAIN, Recipes.OPEN_FACTORY), HeadUnit.FYT.bluetoothRecipes)
-        assertEquals(listOf(Recipes.PLAIN, Recipes.OPEN_FACTORY), HeadUnit.NWD.bluetoothRecipes)
+        assertEquals(listOf(Recipes.NWD_APP_BT, Recipes.PLAIN, Recipes.OPEN_FACTORY), HeadUnit.NWD.bluetoothRecipes)
         assertTrue(HeadUnit.TOPWAY.trustsSignal && HeadUnit.FYT.trustsSignal && !HeadUnit.NWD.trustsSignal)
     }
 

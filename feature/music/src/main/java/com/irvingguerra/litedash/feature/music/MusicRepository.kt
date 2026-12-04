@@ -47,6 +47,8 @@ private const val KEY_PREFERRED_MOVED = "preferred_moved"
 private const val KEY_BT_FIXED = "bt_link_fixed"
 
 /** Lo que se espera tras irse el celular antes de regresar el método: Android cierra y reabre Connect a ratos. */
+/** Una vez cada 30 s a lo más se le pide la canción al servicio de Bluetooth NWD. */
+private const val NWD_SONG_GAP_MS = 30_000L
 private const val PHONE_LEFT_MS = 20_000L
 /** Lo que se espera la carátula que el celular anunció antes de buscarla por título y artista. */
 private const val PHONE_ART_WAIT_MS = 3_000L
@@ -272,6 +274,17 @@ class MusicRepository(internal val context: Context) {
     /** El perfil de Bluetooth de fábrica de esta pantalla ([FactoryBluetoothKind]; sin uno de marca, el genérico). */
     internal val bluetoothKind: FactoryBluetoothKind by lazy { FactoryBluetoothKind.forFamily(headUnit) }
 
+    /** NWD: el servicio de Bluetooth de la pantalla para play, pausa y canción ([NwdBluetoothLink]); null en otras familias. */
+    internal val nwdBluetooth: NwdBluetoothLink? by lazy { NwdBluetoothLink.of(context, headUnit, ::trace) }
+
+    /**
+     * El ecualizador del amplificador de una pantalla NWD (Ajustes → Apps → Música); null en las demás. La primera vez
+     * consulta al instalador: no en el hilo principal.
+     */
+    val equalizer: NwdEqualizer? by lazy {
+        if (headUnit == HeadUnit.NWD && context.hasPackage(NwdEqualizer.PACKAGE)) NwdEqualizer(context, ::trace) else null
+    }
+
     /**
      * La app de Bluetooth de marca sin receptor del botón de play ni servicio de música (se pregunta en otro hilo al
      * aparecer la música y al enlazar otra); null = tiene por dónde o no hay. Ver [phoneOnly].
@@ -308,8 +321,10 @@ class MusicRepository(internal val context: Context) {
         factoryThread.execute {
             bluetoothService
             headUnit
+            nwdBluetooth
             val pkg = bluetoothApp()?.takeIf { it != avrcpPackage && sourceOf(it) == SourceKind.BLUETOOTH }
-            val silent = pkg?.takeIf { isSilent(it) }
+            // En NWD el servicio de Bluetooth recibe play aunque su app no tenga receptor.
+            val silent = pkg?.takeIf { nwdBluetooth == null && isSilent(it) }
             pkg?.let { keyReceiver(it); appLabel(it) }
             listOfNotNull(preferred, radioApp?.takeUnless(::isOwn)).forEach { keyReceiver(it); appLabel(it) }
             mainHandler.post {
@@ -482,7 +497,19 @@ class MusicRepository(internal val context: Context) {
             val was = lens.heardPlaying
             lens.heard(meta)
             if (!fm && meta.bluetooth) phoneStarted(was, meta.playing)
+            // NWD: suena el celular y no se sabe qué: se le pide la canción a su servicio (contesta con su aviso).
+            if (!fm && meta.bluetooth && meta.playing == true && !lens.heardTitle) askNwdSong()
         }
+    }
+
+    /** Cuándo se pidió la canción al servicio de Bluetooth NWD; su aviso de play se repite mientras suena. */
+    private var nwdSongAskedAt = -NWD_SONG_GAP_MS
+
+    private fun askNwdSong() {
+        val now = SystemClock.elapsedRealtime()
+        if (now - nwdSongAskedAt < NWD_SONG_GAP_MS) return
+        nwdSongAskedAt = now
+        nwdBluetooth?.askSong()
     }
 
     // —— Radio de fábrica: su perfil ([FactoryRadio]) ——
@@ -678,6 +705,8 @@ class MusicRepository(internal val context: Context) {
         private var heard: BroadcastMeta? = null
         /** Lo último que dijo un aviso sobre si suena (sin importar hace cuánto); null = nada. */
         internal val heardPlaying: Boolean? get() = heard?.playing
+        /** Lo último avisado trae canción. */
+        internal val heardTitle: Boolean get() = heard?.title != null
         private var heardAt = 0L
 
         /** Cuándo avisó [pkg] (o su perfil) que suena, si es reciente; null si no. Una de las señales para callar la radio. */

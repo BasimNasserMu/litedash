@@ -34,6 +34,7 @@
     <string name="recipe_plain">そのまま動作</string>
     <string name="recipe_tw_source8">画面の Bluetooth 入力</string>
     <string name="recipe_fyt_toggle">画面のソースを切り替え</string>
+    <string name="recipe_nwd_app_bt">画面をBluetooth音楽に切り替え</string>
     <string name="recipe_profile">ラジオを直接操作</string>
     <string name="recipe_open_bluetooth">Bluetooth アプリを開いて戻る</string>
     <string name="recipe_open_radio">ラジオアプリを開いて戻る</string>

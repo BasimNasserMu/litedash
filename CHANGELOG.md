@@ -4,6 +4,15 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.8.5] - 2026-12-04
+
+### Agregado
+- **Pantallas NWD (Allwinner T3), más completas:** play, pausa, siguiente y anterior del Bluetooth de fábrica sin abrir
+  su app, y LiteDash le pide la canción si llega sin título; «Calibrar el sonido» prueba primero pasar la pantalla a
+  música Bluetooth; el volumen de la barra y del widget Volumen muestra el del amplificador de la pantalla; y en
+  Ajustes → Apps → Música, **Ecualizador** del amplificador (ajuste de fábrica, graves, medios, agudos, loudness,
+  balance y fader). Códigos tomados de CleanLauncher (@jhontandazo008), con crédito.
+
 ## [1.8.4] - 2026-12-04
 
 ### Agregado

@@ -34,6 +34,7 @@
     <string name="recipe_plain">Λειτουργεί ως έχει</string>
     <string name="recipe_tw_source8">Είσοδος Bluetooth της οθόνης</string>
     <string name="recipe_fyt_toggle">Αλλάζει την πηγή της οθόνης</string>
+    <string name="recipe_nwd_app_bt">Γυρίζει την οθόνη σε μουσική Bluetooth</string>
     <string name="recipe_profile">Άμεσος έλεγχος ραδιοφώνου</string>
     <string name="recipe_open_bluetooth">Ανοίγει την εφαρμογή Bluetooth και επιστρέφει</string>
     <string name="recipe_open_radio">Ανοίγει την εφαρμογή ραδιοφώνου και επιστρέφει</string>

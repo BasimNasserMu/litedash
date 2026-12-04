@@ -34,6 +34,7 @@
     <string name="recipe_plain">Funguje tak, jak je</string>
     <string name="recipe_tw_source8">Bluetooth vstup displeje</string>
     <string name="recipe_fyt_toggle">Přepne zdroj displeje</string>
+    <string name="recipe_nwd_app_bt">Přepne displej na hudbu přes Bluetooth</string>
     <string name="recipe_profile">Přímé ovládání rádia</string>
     <string name="recipe_open_bluetooth">Otevře aplikaci Bluetooth a vrátí se</string>
     <string name="recipe_open_radio">Otevře aplikaci rádia a vrátí se</string>

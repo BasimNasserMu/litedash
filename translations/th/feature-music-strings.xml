@@ -34,6 +34,7 @@
     <string name="recipe_plain">ใช้ได้ตามปกติ</string>
     <string name="recipe_tw_source8">อินพุต Bluetooth ของหน้าจอ</string>
     <string name="recipe_fyt_toggle">สลับแหล่งเสียงของหน้าจอ</string>
+    <string name="recipe_nwd_app_bt">สลับหน้าจอไปที่เพลงบลูทูธ</string>
     <string name="recipe_profile">ควบคุมวิทยุโดยตรง</string>
     <string name="recipe_open_bluetooth">เปิดแอป Bluetooth แล้วกลับมา</string>
     <string name="recipe_open_radio">เปิดแอปวิทยุแล้วกลับมา</string>

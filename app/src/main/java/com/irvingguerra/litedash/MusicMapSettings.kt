@@ -101,6 +101,8 @@ fun MusicModeSettings(d: Dependencies) {
         }
         MusicMode.APP -> SettingsCard(stringResource(R.string.music_app_title)) { MusicSettings(d) }
     }
+    // El ecualizador del amplificador vale para todo lo que suena: en cualquier método (solo pantallas NWD).
+    EqualizerCard(d)
 }
 
 /**

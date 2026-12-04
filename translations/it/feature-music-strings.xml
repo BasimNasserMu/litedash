@@ -34,6 +34,7 @@
     <string name="recipe_plain">Funziona così com\'è</string>
     <string name="recipe_tw_source8">Ingresso Bluetooth dello schermo</string>
     <string name="recipe_fyt_toggle">Cambia la sorgente dello schermo</string>
+    <string name="recipe_nwd_app_bt">Porta lo schermo sulla musica Bluetooth</string>
     <string name="recipe_profile">Controllo diretto della radio</string>
     <string name="recipe_open_bluetooth">Apre l\'app Bluetooth e torna</string>
     <string name="recipe_open_radio">Apre l\'app radio e torna</string>

@@ -68,6 +68,7 @@ fun recipeLabel(piece: SoundPiece, id: String?): String = stringResource(
         Recipes.PLAIN -> R.string.recipe_plain
         Recipes.TW_SOURCE8 -> R.string.recipe_tw_source8
         Recipes.FYT_TOGGLE -> R.string.recipe_fyt_toggle
+        Recipes.NWD_APP_BT -> R.string.recipe_nwd_app_bt
         Recipes.PROFILE -> R.string.recipe_profile
         Recipes.OPEN_FACTORY -> if (piece == SoundPiece.MUSIC) R.string.recipe_open_bluetooth else R.string.recipe_open_radio
         else -> R.string.recipe_failed

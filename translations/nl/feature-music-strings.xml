@@ -34,6 +34,7 @@
     <string name="recipe_plain">Werkt zoals het is</string>
     <string name="recipe_tw_source8">Bluetooth-ingang van het scherm</string>
     <string name="recipe_fyt_toggle">Wisselt de bron van het scherm</string>
+    <string name="recipe_nwd_app_bt">Zet het scherm op Bluetooth-muziek</string>
     <string name="recipe_profile">Directe radiobediening</string>
     <string name="recipe_open_bluetooth">Opent de Bluetooth-app en komt terug</string>
     <string name="recipe_open_radio">Opent de radio-app en komt terug</string>

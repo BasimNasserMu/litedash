@@ -694,6 +694,24 @@
     <string name="bt_forget_question">¿Olvidar %1$s?</string>
     <string name="bt_forget_message">Para volver a usarlo tendrás que emparejarlo otra vez.</string>
     <!-- Exportar la app de Bluetooth de fábrica para soporte (Ajustes → Apps → Música → Bluetooth). -->
+    <string name="eq_title">Ecualizador</string>
+    <string name="eq_help">El del amplificador de tu pantalla: vale para todo lo que suena.</string>
+    <string name="eq_preset_custom">Personalizado</string>
+    <string name="eq_preset_standard">Estándar</string>
+    <string name="eq_preset_pop">Pop</string>
+    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_classical">Clásica</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_dance">Dance</string>
+    <string name="eq_preset_movie">Película</string>
+    <string name="eq_preset_hall">Sala</string>
+    <string name="eq_bass">Graves</string>
+    <string name="eq_mid">Medios</string>
+    <string name="eq_treble">Agudos</string>
+    <string name="eq_loudness">Loudness</string>
+    <string name="eq_loudness_help">Más graves y agudos con el volumen bajo</string>
+    <string name="eq_balance">Balance (izquierda / derecha)</string>
+    <string name="eq_fader">Fader (atrás / adelante)</string>
     <string name="bt_export">Exportar la app de Bluetooth</string>
     <string name="bt_export_help">Si tu pantalla no muestra la música del celular, mándanos este archivo a support@litedash.dev para agregarla.</string>
     <string name="bt_export_button">Exportar</string>

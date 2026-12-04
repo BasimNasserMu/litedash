@@ -79,6 +79,11 @@ internal fun MusicRepository.play(lens: Lens, onIdle: () -> Unit = {}) {
             silent = silent,
         ),
     )
+    if (!radioLens && s?.phone != true && throughNwdBluetooth(pkg, Command.PLAY)) {
+        quietRadio(pkg)
+        lens.assume(pkg ?: return, true)
+        return calibrateBluetooth()
+    }
     if (silent) {
         // Nada por dónde darle play: la música se pone desde el celular. Solo que la pantalla deje pasar su sonido.
         trace("play $pkg: sin receptor, sesión ni servicio (se controla desde el celular)")
@@ -129,6 +134,10 @@ internal fun MusicRepository.pause(lens: Lens) {
         radioClaimedAt = null
     }
     val pkg = target(lens)
+    if (!radioLens && s?.phone != true && throughNwdBluetooth(pkg, Command.PAUSE)) {
+        lens.assume(pkg ?: return, false)
+        return
+    }
     val plan = pausePlan(
         Target(
             radio = radioLens,
@@ -151,6 +160,7 @@ internal fun MusicRepository.pause(lens: Lens) {
 internal fun MusicRepository.skip(lens: Lens, forward: Boolean) {
     val action = if (forward) PlaybackState.ACTION_SKIP_TO_NEXT else PlaybackState.ACTION_SKIP_TO_PREVIOUS
     val pkg = target(lens)
+    if (lens !== radio && lens.song?.phone != true && throughNwdBluetooth(pkg, if (forward) Command.NEXT else Command.PREVIOUS)) return
     val plan = skipPlan(
         Target(
             radio = lens === radio,
@@ -164,6 +174,18 @@ internal fun MusicRepository.skip(lens: Lens, forward: Boolean) {
         ),
     )
     deliver(pkg, lens, if (forward) Command.NEXT else Command.PREVIOUS, plan.route)
+}
+
+/**
+ * NWD: la música del celular por el servicio de Bluetooth de la pantalla ([NwdBluetoothLink]), sin abrir su app. Solo con
+ * la app de Bluetooth de fábrica (nunca el Bluetooth de Android). True = se mandó por ahí.
+ */
+private fun MusicRepository.throughNwdBluetooth(pkg: String?, command: Command): Boolean {
+    if (pkg == null || pkg == avrcpPackage || sourceOf(pkg) != SourceKind.BLUETOOTH) return false
+    val link = nwdBluetooth ?: return false
+    link.music(command)
+    trace("${command.label} $pkg: servicio bluetooth nwd")
+    return true
 }
 
 /**

@@ -230,7 +230,11 @@ internal object YfTechBluetooth : FactoryBluetoothKind(
  * NWD (Allwinner T3): su servicio de Bluetooth `com.bt.bc03` avisa la canción del celular (`ACTION_AVRCP_MUSIC_ID3`) y el
  * play/pausa por avisos `com.bt.*`, sin paquete. Documentado por CleanLauncher (@jhontandazo008); sin probar en una NWD real.
  */
-internal object NwdBluetooth : FactoryBluetoothKind("nwd", HeadUnit.NWD, BrandBluetooth("com.nwd.bt.music", HeadUnit.NWD)) {
+internal object NwdBluetooth : FactoryBluetoothKind(
+    "nwd", HeadUnit.NWD,
+    BrandBluetooth("com.nwd.bt.music", HeadUnit.NWD),
+    own = listOf(Recipes.NWD_APP_BT),
+) {
     const val ID3 = "com.bt.ACTION_AVRCP_MUSIC_ID3"
     const val PLAY = "com.bt.ACTION_BT_MUSIC_PLAY"
     const val PAUSE = "com.bt.ACTION_BT_MUSIC_PAUSE"

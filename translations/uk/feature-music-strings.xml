@@ -34,6 +34,7 @@
     <string name="recipe_plain">Працює як є</string>
     <string name="recipe_tw_source8">Вхід Bluetooth екрана</string>
     <string name="recipe_fyt_toggle">Перемикає джерело екрана</string>
+    <string name="recipe_nwd_app_bt">Перемикає екран на музику Bluetooth</string>
     <string name="recipe_profile">Пряме керування радіо</string>
     <string name="recipe_open_bluetooth">Відкриває застосунок Bluetooth і повертається</string>
     <string name="recipe_open_radio">Відкриває застосунок радіо і повертається</string>

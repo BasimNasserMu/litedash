@@ -3,6 +3,15 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.8.5] - 2026-12-04
+
+### Added
+- **NWD screens (Allwinner T3), more complete:** play, pause, next and previous on the factory Bluetooth without opening
+  its app, and LiteDash asks for the song when it arrives without a title; "Calibrate sound" first tries switching the
+  screen to Bluetooth music; the volume in the bar and the Volume widget shows the screen amplifier's level; and in
+  Settings → Apps → Music, an **Equalizer** for the amplifier (preset, bass, mid, treble, loudness, balance and
+  fader). Codes taken from CleanLauncher (@jhontandazo008), with credit.
+
 ## [1.8.4] - 2026-12-04
 
 ### Added

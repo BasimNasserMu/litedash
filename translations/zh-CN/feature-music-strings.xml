@@ -34,6 +34,7 @@
     <string name="recipe_plain">直接可用</string>
     <string name="recipe_tw_source8">屏幕的 Bluetooth 输入</string>
     <string name="recipe_fyt_toggle">切换屏幕的音源</string>
+    <string name="recipe_nwd_app_bt">将屏幕切换到蓝牙音乐</string>
     <string name="recipe_profile">直接控制收音机</string>
     <string name="recipe_open_bluetooth">打开 Bluetooth 应用后返回</string>
     <string name="recipe_open_radio">打开收音机应用后返回</string>
