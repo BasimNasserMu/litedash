@@ -106,6 +106,12 @@ object Player {
     /** Canciones sin carátula incrustada: no se vuelve a abrir el archivo cada vez que suenan. */
     private val noArt = HashSet<String>()
 
+    /**
+     * Ya se llamó [init]. Android puede arrancar el proceso solo para [PlaybackService] (un botón del aviso que quedó
+     * de antes): ahí aún no hay contexto ni nada sonando.
+     */
+    internal val ready get() = ::app.isInitialized
+
     /** Llamar una vez (lo hace el app al arrancar): guarda el contexto y conecta el botón de aleatorio. */
     fun init(context: Context) {
         app = context.applicationContext

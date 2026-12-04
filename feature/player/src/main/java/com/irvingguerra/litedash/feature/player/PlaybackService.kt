@@ -56,15 +56,21 @@ class PlaybackService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        when (intent?.action) {
-            ACTION_TOGGLE -> Player.toggle()
-            ACTION_NEXT -> Player.next()
-            ACTION_PREVIOUS -> Player.previous()
+        when (orderOf(intent?.action, Player.ready)) {
+            Order.TOGGLE -> Player.toggle()
+            Order.NEXT -> Player.next()
+            Order.PREVIOUS -> Player.previous()
             // Quitaron el aviso: [Player.stop] ya para el servicio; no se vuelve a pintar.
-            ACTION_STOP -> {
+            Order.STOP -> {
                 Player.stop()
                 return START_NOT_STICKY
             }
+            // Proceso nuevo sin reproductor: no suena nada; se van el servicio y el aviso viejo.
+            Order.DISMISS -> {
+                stop(this)
+                return START_NOT_STICKY
+            }
+            Order.NONE -> Unit
         }
         // Arrancado con startForegroundService: Android exige startForeground aunque ya no haya
         // nada que tocar (si no, cierra la app); en ese caso se quita enseguida.
@@ -206,6 +212,25 @@ class PlaybackService : Service() {
             runCatching { context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID) }
         }
     }
+}
+
+/** Qué hace el servicio con lo que le llega del aviso. */
+internal enum class Order { TOGGLE, NEXT, PREVIOUS, STOP, DISMISS, NONE }
+
+/**
+ * La orden de [action]. Sin [Player.init] ([playerReady] falso: Android arrancó el proceso solo para el servicio, desde
+ * un botón del aviso que quedó de antes) cualquier botón solo quita el aviso: antes `Player.stop` cerraba la app con
+ * «lateinit property app has not been initialized» (Play, PlaybackService.onStartCommand / Player.abandonFocus,
+ * 10501899 y 10502699).
+ */
+internal fun orderOf(action: String?, playerReady: Boolean): Order = when {
+    action == null -> Order.NONE
+    !playerReady -> Order.DISMISS
+    action == ACTION_TOGGLE -> Order.TOGGLE
+    action == ACTION_NEXT -> Order.NEXT
+    action == ACTION_PREVIOUS -> Order.PREVIOUS
+    action == ACTION_STOP -> Order.STOP
+    else -> Order.NONE
 }
 
 /** Abrir LiteDash desde el aviso o la sesión; se arma una vez (solo en el hilo principal). */
