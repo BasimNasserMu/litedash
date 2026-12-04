@@ -3,6 +3,17 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.8.0] - 2026-12-03
+
+From your phone to the screen, without casting anything.
+
+### New
+- **Send a place from your phone:** in Google Maps, Waze, WhatsApp or any app tap Share → LiteDash Connect and the screen
+  opens the map with the route ready to Go, even if you're in another app. If the phone isn't connected, it's sent when
+  it connects (needs LiteDash Connect 1.1.0).
+- **Your next Google Maps or Waze turn on the screen:** if you navigate on your phone, the arrow, distance and
+  instruction show up in the Map widget (with Connect's notification access).
+
 ## [1.7.1] - 2026-12-03
 
 ### Changed

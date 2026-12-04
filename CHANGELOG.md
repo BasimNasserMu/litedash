@@ -4,6 +4,17 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.8.0] - 2026-12-03
+
+Del celular a la pantalla, sin proyectar nada.
+
+### Nuevo
+- **Manda un lugar desde tu celular:** en Google Maps, Waze, WhatsApp o cualquier app toca Compartir → LiteDash Connect y
+  la pantalla abre el mapa con la ruta lista para «Ir», aunque estés en otra app. Si el celular no está conectado, se
+  manda al conectarse (necesita LiteDash Connect 1.1.0).
+- **La siguiente vuelta de Google Maps o Waze en la pantalla:** si navegas con el celular, la flecha, la distancia y la
+  indicación salen en el widget Mapa (con el acceso a notificaciones de Connect).
+
 ## [1.7.1] - 2026-12-03
 
 ### Cambiado
