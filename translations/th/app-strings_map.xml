@@ -169,6 +169,7 @@
     <string name="guide_uturn">กลับรถ</string>
     <string name="guide_arrive">คุณจะถึงจุดหมาย</string>
     <string name="guide_arrive_at">คุณจะถึง %1$s</string>
+    <string name="guide_walk_rest">ใกล้ที่สุดที่รถเข้าได้ เดินต่อที่เหลือ</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">หน้าตาและแผนที่ออฟไลน์เหมือนกันสำหรับแผนที่ทั้งหมดของคุณ เปลี่ยนได้ใน การตั้งค่า → แอป → การนำทาง</string>
     <string name="map_orientation_help">อัตโนมัติ: เมื่อจอดอยู่ ทิศเหนืออยู่ด้านบน ขณะขับ แผนที่จะหันไปทางที่คุณไป</string>

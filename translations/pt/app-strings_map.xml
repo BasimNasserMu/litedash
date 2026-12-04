@@ -171,6 +171,7 @@
     <string name="guide_uturn">Faça um retorno</string>
     <string name="guide_arrive">Você chega ao seu destino</string>
     <string name="guide_arrive_at">Você chega a %1$s</string>
+    <string name="guide_walk_rest">O mais perto de carro; siga a pé</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">A aparência e os mapas offline são os mesmos para todos os seus mapas: mude-os em Configurações → Apps → Navegação.</string>
     <string name="map_orientation_help">Automático: parado, norte para cima; em viagem, o mapa aponta para onde você vai.</string>

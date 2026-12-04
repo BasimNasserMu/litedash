@@ -169,6 +169,7 @@
     <string name="guide_uturn">유턴하세요</string>
     <string name="guide_arrive">목적지에 도착해요</string>
     <string name="guide_arrive_at">%1$s에 도착해요</string>
+    <string name="guide_walk_rest">차로 갈 수 있는 가장 가까운 곳. 나머지는 걸어서</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">모양과 오프라인 지도는 모든 지도에 똑같이 적용돼요. 설정 → 앱 → 내비게이션에서 바꾸세요.</string>
     <string name="map_orientation_help">자동: 멈춰 있을 땐 북쪽이 위, 달리는 중엔 진행 방향이 위로 와요.</string>

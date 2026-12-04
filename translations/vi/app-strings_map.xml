@@ -169,6 +169,7 @@
     <string name="guide_uturn">Quay đầu xe</string>
     <string name="guide_arrive">Bạn sẽ đến nơi</string>
     <string name="guide_arrive_at">Bạn sẽ đến %1$s</string>
+    <string name="guide_walk_rest">Gần nhất bằng ô tô; đi bộ phần còn lại</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Giao diện và bản đồ ngoại tuyến giống nhau cho mọi bản đồ của bạn: đổi trong Cài đặt → Ứng dụng → Dẫn đường.</string>
     <string name="map_orientation_help">Tự động: khi dừng, hướng bắc ở trên; khi đang đi, bản đồ hướng theo chiều bạn đi.</string>

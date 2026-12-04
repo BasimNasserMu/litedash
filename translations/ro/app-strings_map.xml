@@ -169,6 +169,7 @@
     <string name="guide_uturn">Întoarce</string>
     <string name="guide_arrive">Ajungi la destinație</string>
     <string name="guide_arrive_at">Ajungi: %1$s</string>
+    <string name="guide_walk_rest">Cel mai aproape cu mașina; restul pe jos</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Aspectul și hărțile offline sunt aceleași pentru toate hărțile tale: le schimbi în Setări → Aplicații → Navigație.</string>
     <string name="map_orientation_help">Automat: oprit, nordul e sus; în mers, harta privește în direcția în care mergi.</string>

@@ -187,6 +187,7 @@
     <string name="guide_uturn">Da vuelta en U</string>
     <string name="guide_arrive">Llegas a tu destino</string>
     <string name="guide_arrive_at">Llegas a %1$s</string>
+    <string name="guide_walk_rest">Lo más cerca en auto; sigue a pie</string>
     <string name="search_ft">%1$d ft</string>
     <string name="route_online">En línea</string>
     <string name="route_online_credit">Rutas: OSRM · FOSSGIS</string>

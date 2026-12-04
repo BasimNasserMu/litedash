@@ -169,6 +169,7 @@
     <string name="guide_uturn">掉头</string>
     <string name="guide_arrive">即将到达目的地</string>
     <string name="guide_arrive_at">即将到达%1$s</string>
+    <string name="guide_walk_rest">驾车可达的最近处；剩下的步行</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">外观和离线地图对你所有的地图都相同：可在“设置 → 应用 → 导航”中更改。</string>
     <string name="map_orientation_help">自动：停下时北朝上；行驶时地图朝向你的行驶方向。</string>

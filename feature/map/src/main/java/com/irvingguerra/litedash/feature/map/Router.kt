@@ -17,8 +17,16 @@ class Route(
     val atM: DoubleArray = DoubleArray(0),
     val atS: DoubleArray = DoubleArray(0),
     val online: Boolean = false,
+    /** Metros en línea recta de donde termina la ruta al destino (lo que queda a pie: zona peatonal, lejos de la calle). */
+    val walkM: Double = 0.0,
+    /** ¿El último tramo es a pie? El destino queda lejos de la calle ([WALK_REST_M]) o no se entra en auto a la más cercana. */
+    val walkRest: Boolean = false,
 ) {
     val pointCount get() = points.size / 2
+
+    /** La misma ruta terminando a [m] metros del destino; [moved] = no termina en la calle más cercana a él. */
+    internal fun walking(m: Double, moved: Boolean) =
+        Route(points, distanceM, seconds, mainRoad, maneuvers, atM, atS, online, m, moved || m >= WALK_REST_M)
 
     /** El rumbo con que sale la ruta (grados desde el norte; null si no se mueve): orienta el mapa antes de la primera lectura del GPS. */
     val startBearing: Float? get() {
@@ -26,6 +34,9 @@ class Route(
         return null
     }
 }
+
+/** Desde cuántos metros entre el final de la ruta y el destino la guía dice que el resto es a pie. */
+private const val WALK_REST_M = 80.0
 
 /** Por qué no salió una ruta. [TOO_BIG] = no cabe en la memoria de esta pantalla (un estado muy grande o un viaje muy largo). */
 enum class RouteError { FROM_OFF_ROAD, TO_OFF_ROAD, NO_PATH, TOO_BIG }
@@ -72,6 +83,7 @@ class Router internal constructor(
     fun route(fromLat: Double, fromLon: Double, toLat: Double, toLon: Double, headingDeg: Float? = null): Result<Route> = try {
         var a = graph.snap(fromLat, fromLon) ?: throw RouteException(RouteError.FROM_OFF_ROAD)
         var b = graph.snap(toLat, toLon) ?: throw RouteException(RouteError.TO_OFF_ROAD)
+        val nearestB = b.edge
         // Un punto pegado a una isla (calles sin salida para autos: un fraccionamiento cuyas entradas son privadas) no
         // tiene camino: se pega a la calle más cercana (≤ [ISLAND_SNAP_M]) fuera de ella. Si los dos están en la misma
         // isla se quedan; si cada uno en la suya, solo se mueve el de la más chica.
@@ -82,7 +94,29 @@ class Router internal constructor(
             if (moveA) a = graph.snap(fromLat, fromLon, ISLAND_SNAP_M, islandA) ?: a
             else if (islandB != null) b = graph.snap(toLat, toLon, ISLAND_SNAP_M, islandB) ?: b
         }
-        search(a, b, headingDeg)?.let { Result.success(it) } ?: Result.failure(RouteException(RouteError.NO_PATH))
+        var found = search(a, b, headingDeg)
+        // Sin camino porque el destino (o la salida) cayó en un tramo al que no se entra en auto (un callejón de salida de
+        // un estacionamiento, una calle peatonal de un solo sentido): se pega a la calle más cercana (≤ [ISLAND_SNAP_M])
+        // fuera de ese rincón y el último tramo es a pie ([Route.walkM]). Bellas Artes en la CDMX, un punto de Neza.
+        val skipA = HashSet<Int>()
+        val skipB = HashSet<Int>()
+        var tries = 0
+        while (found == null && tries++ < RESNAP_TRIES) {
+            // Si los dos parecen encerrados (una red chica), se mueve el del rincón más chico.
+            val stuckB = trapped(b, forward = false)
+            val stuckA = trapped(a, forward = true)
+            if (stuckB != null && (stuckA == null || stuckB.size <= stuckA.size)) {
+                skipB += stuckB
+                b = graph.snap(toLat, toLon, ISLAND_SNAP_M, skipB) ?: break
+            } else if (stuckA != null) {
+                skipA += stuckA
+                a = graph.snap(fromLat, fromLon, ISLAND_SNAP_M, skipA) ?: break
+            } else {
+                break
+            }
+            found = search(a, b, headingDeg)
+        }
+        found?.let { Result.success(it.walking(b.offM, b.edge != nearestB)) } ?: Result.failure(RouteException(RouteError.NO_PATH))
     } catch (e: RouteException) {
         Result.failure(e)
     } catch (_: OutOfMemoryError) {
@@ -106,6 +140,39 @@ class Router internal constructor(
             for (h in graph.firstHalf(v) until graph.firstHalf(v + 1)) {
                 edges += graph.halfEdge(h)
                 val t = graph.halfTarget(h)
+                if (seen.add(t)) {
+                    if (seen.size > ISLAND_MAX) return null
+                    queue += t
+                }
+            }
+        }
+        return edges
+    }
+
+    /**
+     * Los tramos del rincón donde cayó [s] respetando sentidos: con [forward], lo que se alcanza al salir de él; si no, de
+     * dónde se puede llegar a él. Si son a lo más [ISLAND_MAX] cruces, el rincón está cerrado (no hay salida o no hay
+     * entrada en auto); null = se conecta con el resto. No mira las vueltas prohibidas.
+     */
+    private fun trapped(s: Snap, forward: Boolean): Set<Int>? {
+        val back = twin(s)
+        // Por dónde se sale del tramo (hacia adelante) o desde dónde se entra a él (hacia atrás): mismo cruce, misma mitad.
+        val seen = HashSet<Int>()
+        if (graph.canLeave(s.half)) seen += if (forward) s.to else s.from
+        if (back >= 0 && graph.canLeave(back)) seen += if (forward) s.from else s.to
+        val queue = ArrayDeque(seen)
+        val edges = hashSetOf(s.edge)
+        while (queue.isNotEmpty()) {
+            val v = queue.removeFirst()
+            for (h in graph.firstHalf(v) until graph.firstHalf(v + 1)) {
+                val t = graph.halfTarget(h)
+                val e = graph.halfEdge(h)
+                // Hacia adelante: salir de v por h. Hacia atrás: venir de t a v por el mismo tramo.
+                val ok = if (forward) graph.canLeave(h) else (graph.firstHalf(t) until graph.firstHalf(t + 1)).any {
+                    graph.halfEdge(it) == e && graph.halfTarget(it) == v && graph.canLeave(it)
+                }
+                if (!ok) continue
+                edges += e
                 if (seen.add(t)) {
                     if (seen.size > ISLAND_MAX) return null
                     queue += t
@@ -465,6 +532,8 @@ class Router internal constructor(
         private const val ISLAND_MAX = 1_000
         /** Hasta dónde se busca la calle que sí conecta al salir de una isla (metros). */
         private const val ISLAND_SNAP_M = 600.0
+        /** Cuántas veces se vuelve a pegar el destino o la salida fuera de un rincón sin entrada o sin salida ([trapped]). */
+        private const val RESNAP_TRIES = 4
 
         /** Lugares iniciales de la tabla de llegadas a cruces con vueltas guardadas (son pocas). */
         private const val TURN_START = 1 shl 8

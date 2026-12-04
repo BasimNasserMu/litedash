@@ -169,6 +169,7 @@
     <string name="guide_uturn">Wenden</string>
     <string name="guide_arrive">Du erreichst dein Ziel</string>
     <string name="guide_arrive_at">Du erreichst: %1$s</string>
+    <string name="guide_walk_rest">So nah wie mit dem Auto möglich; den Rest zu Fuß</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Aussehen und Offline-Karten gelten für alle deine Karten: ändere sie unter Einstellungen → Apps → Navigation.</string>
     <string name="map_orientation_help">Automatisch: im Stand ist Norden oben, während der Fahrt zeigt die Karte in Fahrtrichtung.</string>

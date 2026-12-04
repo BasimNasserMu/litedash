@@ -169,6 +169,7 @@
     <string name="guide_uturn">Otoč se do protisměru</string>
     <string name="guide_arrive">Dorazíš do cíle</string>
     <string name="guide_arrive_at">Dorazíš do cíle: %1$s</string>
+    <string name="guide_walk_rest">Nejblíž autem; zbytek pěšky</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Vzhled a offline mapy jsou stejné pro všechny tvé mapy: změníš je v Nastavení → Aplikace → Navigace.</string>
     <string name="map_orientation_help">Automaticky: v klidu sever nahoře; za jízdy ve směru jízdy.</string>

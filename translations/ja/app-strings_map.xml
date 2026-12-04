@@ -169,6 +169,7 @@
     <string name="guide_uturn">Uターンしてください</string>
     <string name="guide_arrive">目的地に到着します</string>
     <string name="guide_arrive_at">%1$sに到着します</string>
+    <string name="guide_walk_rest">車で行ける最寄り地点。残りは徒歩で</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">見た目とオフライン地図はすべての地図で共通です。設定 → アプリ → ナビ で変更できます。</string>
     <string name="map_orientation_help">自動：止まっているときは北が上、走行中は進行方向が上になります。</string>

@@ -169,6 +169,7 @@
     <string name="guide_uturn">Keer om</string>
     <string name="guide_arrive">Je komt aan op je bestemming</string>
     <string name="guide_arrive_at">Je komt aan: %1$s</string>
+    <string name="guide_walk_rest">Zo dichtbij als met de auto kan; loop de rest</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Het uiterlijk en de offline kaarten zijn hetzelfde voor al je kaarten: wijzig ze in Instellingen → Apps → Navigatie.</string>
     <string name="map_orientation_help">Automatisch: stilstaand staat het noorden boven; onderweg kijkt de kaart waar je heen gaat.</string>

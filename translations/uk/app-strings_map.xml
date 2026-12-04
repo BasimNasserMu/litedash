@@ -169,6 +169,7 @@
     <string name="guide_uturn">Розвернися</string>
     <string name="guide_arrive">Ти прибудеш до пункту призначення</string>
     <string name="guide_arrive_at">Пункт призначення: %1$s</string>
+    <string name="guide_walk_rest">Найближче автом; далі пішки</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">Вигляд і офлайн-карти однакові для всіх твоїх карт: їх можна змінити в «Налаштування → Застосунки → Навігація».</string>
     <string name="map_orientation_help">Автоматично: на місці північ угорі; у русі карта дивиться за напрямком руху.</string>

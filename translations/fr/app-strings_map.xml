@@ -171,6 +171,7 @@
     <string name="guide_uturn">Faites demi-tour</string>
     <string name="guide_arrive">Vous arrivez à destination</string>
     <string name="guide_arrive_at">Vous arrivez : %1$s</string>
+    <string name="guide_walk_rest">Au plus près en voiture ; finissez à pied</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">L\'aspect et les cartes hors ligne sont les mêmes pour toutes vos cartes : modifiez-les dans Paramètres → Applis → Navigation.</string>
     <string name="map_orientation_help">Automatique : à l\'arrêt, le nord en haut ; en roulant, la carte suit votre direction.</string>

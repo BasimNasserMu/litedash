@@ -169,6 +169,7 @@
     <string name="guide_uturn">यू-टर्न लें</string>
     <string name="guide_arrive">आप अपनी मंज़िल पर पहुँचेंगे</string>
     <string name="guide_arrive_at">आप %1$s पहुँचेंगे</string>
+    <string name="guide_walk_rest">कार से सबसे नज़दीक; बाकी पैदल चलें</string>
     <string name="search_ft">%1$d ft</string>
     <string name="map_customize_help">लुक और ऑफ़लाइन मैप आपके सभी मैप के लिए एक जैसे हैं: इन्हें सेटिंग्स → ऐप्स → नेविगेशन में बदलें।</string>
     <string name="map_orientation_help">ऑटोमैटिक: रुकने पर उत्तर ऊपर; चलते समय मैप आपकी दिशा की ओर।</string>
