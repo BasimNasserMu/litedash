@@ -77,6 +77,7 @@ internal object PrefKeys {
     const val ALERT_BUMPS = "alert_bumps"
     const val ALERT_CAMERAS = "alert_cameras"
     const val ALERT_TOLLS = "alert_tolls"
+    const val VOICE_GUIDE = "voice_guide"
     const val MUSIC_APP = "music_app"
     const val DRIVER_NAME = "driver_name"
     const val HOME_ADDRESS = "home_address"
@@ -629,6 +630,9 @@ class Preferences(context: Context) {
     var alertBumps by bool(PrefKeys.ALERT_BUMPS, true)
     var alertCameras by bool(PrefKeys.ALERT_CAMERAS, false)
     var alertTolls by bool(PrefKeys.ALERT_TOLLS, true)
+
+    /** La guía dice las vueltas, la llegada y los avisos con la voz de la pantalla (de fábrica sí). */
+    var voiceGuide by bool(PrefKeys.VOICE_GUIDE, true)
 
     /** En el mapa de fondo del inicio: tu auto visto de atrás en vez de la flecha (de fábrica, la flecha). */
 

@@ -219,4 +219,15 @@
     <string name="road_alert_toll">요금소</string>
     <string name="road_alert_stop_word">정지</string>
     <string name="road_alert_toll_word">요금소</string>
+    <string name="voice_guide">음성 안내</string>
+    <string name="voice_guide_help">화면의 음성으로 회전, 도착, 도로 알림을 알려 주며 말하는 동안 음악 소리를 줄입니다.</string>
+    <string name="voice_guide_on">안내 중 음성 사용</string>
+    <string name="voice_in_m">%1$d미터 앞</string>
+    <string name="voice_in_km">%1$s킬로미터 앞</string>
+    <string name="voice_in_ft">%1$d피트 앞</string>
+    <string name="voice_in_mi">%1$s마일 앞</string>
+    <string name="voice_alert_stop">전방에 정지 표지판이 있습니다</string>
+    <string name="voice_alert_bump">전방에 과속방지턱이 있습니다</string>
+    <string name="voice_alert_camera">전방에 과속 단속 카메라가 있습니다</string>
+    <string name="voice_alert_toll">전방에 요금소가 있습니다</string>
 </resources>

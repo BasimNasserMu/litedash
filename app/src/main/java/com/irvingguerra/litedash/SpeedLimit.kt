@@ -207,7 +207,7 @@ private const val US_SIGN_ASPECT = 1.2f
 internal val LIMIT_SIGN = 60.dp
 internal val LIMIT_SIGN_SMALL = 46.dp
 
-/** Ajustes → Apps → Navegación → Guía: el letrero del límite, cuándo se pone rojo y los avisos del camino. */
+/** Ajustes → Apps → Navegación → Guía: el letrero del límite, cuándo se pone rojo, la voz y los avisos del camino. */
 @Composable
 internal fun GuideSettings(d: Dependencies) {
     SettingsCard(stringResource(R.string.speed_limit_title), stringResource(R.string.speed_limit_help)) {
@@ -225,6 +225,9 @@ internal fun GuideSettings(d: Dependencies) {
             }
             com.irvingguerra.litedash.core.ui.Segmented(options, SpeedAlert.of(d.prefs.speedAlert), { d.prefs.speedAlert = it.name }, Modifier.fillMaxWidth(), check = true)
         }
+    }
+    SettingsCard(stringResource(R.string.voice_guide), stringResource(R.string.voice_guide_help)) {
+        com.irvingguerra.litedash.core.ui.SwitchRow(stringResource(R.string.voice_guide_on), d.prefs.voiceGuide, { d.prefs.voiceGuide = it })
     }
     RoadAlertSettings(d)
 }

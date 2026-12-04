@@ -219,4 +219,15 @@
     <string name="road_alert_toll">Trạm thu phí</string>
     <string name="road_alert_stop_word">STOP</string>
     <string name="road_alert_toll_word">THU PHÍ</string>
+    <string name="voice_guide">Hướng dẫn bằng giọng nói</string>
+    <string name="voice_guide_help">Đọc các ngã rẽ, lúc đến nơi và cảnh báo trên đường bằng giọng của màn hình, đồng thời giảm nhạc khi đang nói.</string>
+    <string name="voice_guide_on">Nói khi dẫn đường</string>
+    <string name="voice_in_m">Sau %1$d mét nữa</string>
+    <string name="voice_in_km">Sau %1$s ki-lô-mét nữa</string>
+    <string name="voice_in_ft">Sau %1$d feet nữa</string>
+    <string name="voice_in_mi">Sau %1$s dặm nữa</string>
+    <string name="voice_alert_stop">Phía trước có biển dừng</string>
+    <string name="voice_alert_bump">Phía trước có gờ giảm tốc</string>
+    <string name="voice_alert_camera">Phía trước có camera tốc độ</string>
+    <string name="voice_alert_toll">Phía trước có trạm thu phí</string>
 </resources>

@@ -471,7 +471,7 @@ private fun nextManeuver(session: DriveSession, s: GuidanceState): Maneuver =
 
 /** «Llegaste» o «Llegaste a <lugar>»; si el último tramo es a pie (zona peatonal), que sigas a pie. */
 @Composable
-private fun arrivedText(session: DriveSession): String = when {
+internal fun arrivedText(session: DriveSession): String = when {
     session.route.walkRest -> stringResource(R.string.guide_walk_rest)
     else -> session.to.name.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.guide_arrived_to, it) } ?: stringResource(R.string.guide_arrived)
 }

@@ -221,4 +221,15 @@
     <string name="road_alert_toll">Puncte de taxare</string>
     <string name="road_alert_stop_word">STOP</string>
     <string name="road_alert_toll_word">TAXĂ</string>
+    <string name="voice_guide">Ghidare vocală</string>
+    <string name="voice_guide_help">Anunță virajele, sosirea și avertizările de pe drum cu vocea ecranului tău, dând muzica mai încet cât timp vorbește.</string>
+    <string name="voice_guide_on">Vorbește în timpul ghidării</string>
+    <string name="voice_in_m">Peste %1$d metri</string>
+    <string name="voice_in_km">Peste %1$s kilometri</string>
+    <string name="voice_in_ft">Peste %1$d picioare</string>
+    <string name="voice_in_mi">Peste %1$s mile</string>
+    <string name="voice_alert_stop">Indicator STOP în față</string>
+    <string name="voice_alert_bump">Limitator de viteză în față</string>
+    <string name="voice_alert_camera">Radar în față</string>
+    <string name="voice_alert_toll">Punct de taxare în față</string>
 </resources>

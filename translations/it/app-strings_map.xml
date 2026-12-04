@@ -220,4 +220,15 @@
     <string name="road_alert_toll">Caselli</string>
     <string name="road_alert_stop_word">STOP</string>
     <string name="road_alert_toll_word">CASELLO</string>
+    <string name="voice_guide">Guida vocale</string>
+    <string name="voice_guide_help">Annuncia le svolte, l\'arrivo e gli avvisi lungo la strada con la voce del tuo schermo, abbassando la musica mentre parla.</string>
+    <string name="voice_guide_on">Parla durante la guida</string>
+    <string name="voice_in_m">Tra %1$d metri</string>
+    <string name="voice_in_km">Tra %1$s chilometri</string>
+    <string name="voice_in_ft">Tra %1$d piedi</string>
+    <string name="voice_in_mi">Tra %1$s miglia</string>
+    <string name="voice_alert_stop">Stop più avanti</string>
+    <string name="voice_alert_bump">Dosso più avanti</string>
+    <string name="voice_alert_camera">Autovelox più avanti</string>
+    <string name="voice_alert_toll">Casello più avanti</string>
 </resources>

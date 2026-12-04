@@ -222,4 +222,15 @@
     <string name="road_alert_toll">Bramki na autostradzie</string>
     <string name="road_alert_stop_word">STOP</string>
     <string name="road_alert_toll_word">OPŁATA</string>
+    <string name="voice_guide">Wskazówki głosowe</string>
+    <string name="voice_guide_help">Głosem twojego ekranu podaje skręty, dojazd i ostrzeżenia na drodze, ściszając muzykę, gdy mówi.</string>
+    <string name="voice_guide_on">Mów podczas nawigacji</string>
+    <string name="voice_in_m">Za %1$d metrów</string>
+    <string name="voice_in_km">Za %1$s kilometra</string>
+    <string name="voice_in_ft">Za %1$d stóp</string>
+    <string name="voice_in_mi">Za %1$s mili</string>
+    <string name="voice_alert_stop">Uwaga, znak STOP</string>
+    <string name="voice_alert_bump">Uwaga, próg zwalniający</string>
+    <string name="voice_alert_camera">Uwaga, fotoradar</string>
+    <string name="voice_alert_toll">Uwaga, bramka na autostradzie</string>
 </resources>

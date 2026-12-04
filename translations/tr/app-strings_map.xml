@@ -220,4 +220,15 @@
     <string name="road_alert_toll">Gişeler</string>
     <string name="road_alert_stop_word">DUR</string>
     <string name="road_alert_toll_word">GİŞE</string>
+    <string name="voice_guide">Sesli yönlendirme</string>
+    <string name="voice_guide_help">Dönüşleri, varışı ve yol uyarılarını ekranının sesiyle söyler, konuşurken müziğin sesini kısar.</string>
+    <string name="voice_guide_on">Yönlendirirken konuş</string>
+    <string name="voice_in_m">%1$d metre sonra</string>
+    <string name="voice_in_km">%1$s kilometre sonra</string>
+    <string name="voice_in_ft">%1$d fit sonra</string>
+    <string name="voice_in_mi">%1$s mil sonra</string>
+    <string name="voice_alert_stop">İleride dur levhası var</string>
+    <string name="voice_alert_bump">İleride hız kesici var</string>
+    <string name="voice_alert_camera">İleride hız kamerası var</string>
+    <string name="voice_alert_toll">İleride gişe var</string>
 </resources>

@@ -222,4 +222,15 @@
     <string name="road_alert_toll">Pedágios</string>
     <string name="road_alert_stop_word">PARE</string>
     <string name="road_alert_toll_word">PEDÁGIO</string>
+    <string name="voice_guide">Orientação por voz</string>
+    <string name="voice_guide_help">Fala as curvas, a chegada e os avisos da estrada com a voz da sua tela, abaixando a música enquanto fala.</string>
+    <string name="voice_guide_on">Falar durante a navegação</string>
+    <string name="voice_in_m">Em %1$d metros</string>
+    <string name="voice_in_km">Em %1$s quilômetros</string>
+    <string name="voice_in_ft">Em %1$d pés</string>
+    <string name="voice_in_mi">Em %1$s milhas</string>
+    <string name="voice_alert_stop">Placa de pare à frente</string>
+    <string name="voice_alert_bump">Lombada à frente</string>
+    <string name="voice_alert_camera">Radar à frente</string>
+    <string name="voice_alert_toll">Pedágio à frente</string>
 </resources>

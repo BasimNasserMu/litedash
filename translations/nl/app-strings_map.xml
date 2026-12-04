@@ -220,4 +220,15 @@
     <string name="road_alert_toll">Tolpoorten</string>
     <string name="road_alert_stop_word">STOP</string>
     <string name="road_alert_toll_word">TOL</string>
+    <string name="voice_guide">Gesproken begeleiding</string>
+    <string name="voice_guide_help">Spreekt de afslagen, de aankomst en de meldingen onderweg uit met de stem van je scherm en zet de muziek zachter terwijl hij praat.</string>
+    <string name="voice_guide_on">Spreken tijdens navigatie</string>
+    <string name="voice_in_m">Over %1$d meter</string>
+    <string name="voice_in_km">Over %1$s kilometer</string>
+    <string name="voice_in_ft">Over %1$d voet</string>
+    <string name="voice_in_mi">Over %1$s mijl</string>
+    <string name="voice_alert_stop">Let op, stopbord</string>
+    <string name="voice_alert_bump">Let op, verkeersdrempel</string>
+    <string name="voice_alert_camera">Let op, flitspaal</string>
+    <string name="voice_alert_toll">Let op, tolpoort</string>
 </resources>

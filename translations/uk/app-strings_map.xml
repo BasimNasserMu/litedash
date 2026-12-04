@@ -222,4 +222,15 @@
     <string name="road_alert_toll">Пункти оплати</string>
     <string name="road_alert_stop_word">STOP</string>
     <string name="road_alert_toll_word">ОПЛАТА</string>
+    <string name="voice_guide">Голосові підказки</string>
+    <string name="voice_guide_help">Голосом вашого екрана повідомляє про повороти, прибуття та попередження на дорозі, притишуючи музику, поки говорить.</string>
+    <string name="voice_guide_on">Говорити під час ведення</string>
+    <string name="voice_in_m">Через %1$d метрів</string>
+    <string name="voice_in_km">Через %1$s кілометра</string>
+    <string name="voice_in_ft">Через %1$d футів</string>
+    <string name="voice_in_mi">Через %1$s милі</string>
+    <string name="voice_alert_stop">Попереду знак «Стоп»</string>
+    <string name="voice_alert_bump">Попереду лежачий поліцейський</string>
+    <string name="voice_alert_camera">Попереду камера швидкості</string>
+    <string name="voice_alert_toll">Попереду пункт оплати</string>
 </resources>

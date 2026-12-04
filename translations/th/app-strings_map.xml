@@ -219,4 +219,15 @@
     <string name="road_alert_toll">ด่านเก็บเงิน</string>
     <string name="road_alert_stop_word">หยุด</string>
     <string name="road_alert_toll_word">ด่าน</string>
+    <string name="voice_guide">นำทางด้วยเสียง</string>
+    <string name="voice_guide_help">บอกจุดเลี้ยว การถึงปลายทาง และการแจ้งเตือนบนถนนด้วยเสียงของหน้าจอ พร้อมลดเสียงเพลงขณะพูด</string>
+    <string name="voice_guide_on">พูดระหว่างนำทาง</string>
+    <string name="voice_in_m">อีก %1$d เมตร</string>
+    <string name="voice_in_km">อีก %1$s กิโลเมตร</string>
+    <string name="voice_in_ft">อีก %1$d ฟุต</string>
+    <string name="voice_in_mi">อีก %1$s ไมล์</string>
+    <string name="voice_alert_stop">ข้างหน้ามีป้ายหยุด</string>
+    <string name="voice_alert_bump">ข้างหน้ามีเนินชะลอความเร็ว</string>
+    <string name="voice_alert_camera">ข้างหน้ามีกล้องจับความเร็ว</string>
+    <string name="voice_alert_toll">ข้างหน้ามีด่านเก็บเงิน</string>
 </resources>
