@@ -666,6 +666,17 @@
     <string name="sys_home">홈 화면</string>
     <string name="tile_radio">라디오</string>
     <string name="tile_radio_help">화면의 라디오(FM) 또는 인터넷 라디오 중 설정에서 고른 것. 탭하면 크게 열려요</string>
+    <string name="tile_volume">볼륨</string>
+    <string name="tile_volume_help">음악 볼륨 막대를 항상 표시합니다. 탭하거나 끌어서 조절하세요</string>
+    <string name="option_volume_buttons">+ 및 − 버튼</string>
+    <string name="option_volume_number">볼륨 숫자</string>
+    <string name="option_volume_number_start">앞쪽</string>
+    <string name="option_volume_number_end">뒤쪽</string>
+    <string name="option_volume_number_off">숫자 없음</string>
+    <string name="option_volume_bar">막대 두께</string>
+    <string name="option_volume_bar_thin">얇게</string>
+    <string name="option_volume_bar_normal">보통</string>
+    <string name="option_volume_bar_thick">두껍게</string>
     <string name="radio_mode_title">라디오 재생 방식</string>
     <string name="radio_mode_help">하나를 고르세요: 라디오 위젯에서 재생돼요. 바꾸면 다른 하나는 정지돼요.</string>
     <string name="radio_fm_app">화면의 라디오</string>

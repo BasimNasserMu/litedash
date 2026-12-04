@@ -671,6 +671,17 @@
     <string name="sys_home">Kezdőképernyő</string>
     <string name="tile_radio">Rádió</string>
     <string name="tile_radio_help">A kijelző rádiója (FM) vagy az internetes rádió, amelyiket a Beállításokban választod; koppints a nagy nézethez</string>
+    <string name="tile_volume">Hangerő</string>
+    <string name="tile_volume_help">A zene hangerősávja, mindig látható; koppints rá vagy húzd</string>
+    <string name="option_volume_buttons">+ és − gomb</string>
+    <string name="option_volume_number">Hangerő száma</string>
+    <string name="option_volume_number_start">Az elején</string>
+    <string name="option_volume_number_end">A végén</string>
+    <string name="option_volume_number_off">Szám nélkül</string>
+    <string name="option_volume_bar">Sáv vastagsága</string>
+    <string name="option_volume_bar_thin">Vékony</string>
+    <string name="option_volume_bar_normal">Normál</string>
+    <string name="option_volume_bar_thick">Vastag</string>
     <string name="radio_mode_title">Rádióhallgatás ezzel</string>
     <string name="radio_mode_help">Válassz egyet: ez szól a Rádió widgeten. Váltáskor a másik leáll.</string>
     <string name="radio_fm_app">A kijelző rádiója</string>

@@ -669,6 +669,17 @@
     <string name="sys_home">Écran d\'accueil</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">La radio de votre écran (FM) ou la radio internet, selon votre choix dans Paramètres ; touchez pour l\'afficher en grand</string>
+    <string name="tile_volume">Volume</string>
+    <string name="tile_volume_help">La barre de volume de la musique, toujours visible ; touchez-la ou faites-la glisser</string>
+    <string name="option_volume_buttons">Boutons + et −</string>
+    <string name="option_volume_number">Chiffre du volume</string>
+    <string name="option_volume_number_start">Au début</string>
+    <string name="option_volume_number_end">À la fin</string>
+    <string name="option_volume_number_off">Sans chiffre</string>
+    <string name="option_volume_bar">Épaisseur de la barre</string>
+    <string name="option_volume_bar_thin">Fine</string>
+    <string name="option_volume_bar_normal">Normale</string>
+    <string name="option_volume_bar_thick">Épaisse</string>
     <string name="radio_mode_title">Écouter la radio avec</string>
     <string name="radio_mode_help">Choisissez-en une : c\'est elle qui joue dans le widget Radio. En changer arrête l\'autre.</string>
     <string name="radio_fm_app">Radio de votre écran</string>

@@ -671,6 +671,17 @@
     <string name="sys_home">Startskärm</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">Skärmens radio (FM) eller internetradio, det du väljer i Inställningar; tryck för att öppna stort</string>
+    <string name="tile_volume">Volym</string>
+    <string name="tile_volume_help">Musikens volymreglage, alltid synligt; tryck eller dra</string>
+    <string name="option_volume_buttons">Knappar + och −</string>
+    <string name="option_volume_number">Volymsiffra</string>
+    <string name="option_volume_number_start">I början</string>
+    <string name="option_volume_number_end">I slutet</string>
+    <string name="option_volume_number_off">Utan siffra</string>
+    <string name="option_volume_bar">Reglagets tjocklek</string>
+    <string name="option_volume_bar_thin">Tunn</string>
+    <string name="option_volume_bar_normal">Normal</string>
+    <string name="option_volume_bar_thick">Tjock</string>
     <string name="radio_mode_title">Lyssna på radio med</string>
     <string name="radio_mode_help">Välj en: det är den som spelas i Radio-widgeten. Byter du stoppas den andra.</string>
     <string name="radio_fm_app">Skärmens radio</string>

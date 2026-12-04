@@ -671,6 +671,17 @@
     <string name="sys_home">Αρχική οθόνη</string>
     <string name="tile_radio">Ραδιόφωνο</string>
     <string name="tile_radio_help">Το ραδιόφωνο της οθόνης σας (FM) ή ραδιόφωνο internet, ό,τι επιλέξετε στις Ρυθμίσεις· πατήστε για μεγάλη προβολή</string>
+    <string name="tile_volume">Ένταση</string>
+    <string name="tile_volume_help">Η μπάρα έντασης της μουσικής, πάντα σε θέα· πάτησε ή σύρε την</string>
+    <string name="option_volume_buttons">Κουμπιά + και −</string>
+    <string name="option_volume_number">Αριθμός έντασης</string>
+    <string name="option_volume_number_start">Στην αρχή</string>
+    <string name="option_volume_number_end">Στο τέλος</string>
+    <string name="option_volume_number_off">Χωρίς αριθμό</string>
+    <string name="option_volume_bar">Πάχος μπάρας</string>
+    <string name="option_volume_bar_thin">Λεπτή</string>
+    <string name="option_volume_bar_normal">Κανονική</string>
+    <string name="option_volume_bar_thick">Χοντρή</string>
     <string name="radio_mode_title">Ακρόαση ραδιοφώνου με</string>
     <string name="radio_mode_help">Επιλέξτε ένα: αυτό παίζει στο widget Ραδιόφωνο. Η αλλαγή σταματά το άλλο.</string>
     <string name="radio_fm_app">Το ραδιόφωνο της οθόνης σας</string>

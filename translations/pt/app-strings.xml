@@ -673,6 +673,17 @@
     <string name="sys_home">Tela inicial</string>
     <string name="tile_radio">Rádio</string>
     <string name="tile_radio_help">O rádio da sua tela (FM) ou pela internet, o que você escolher em Configurações; um toque abre em tela cheia</string>
+    <string name="tile_volume">Volume</string>
+    <string name="tile_volume_help">A barra de volume da música, sempre à vista; toque ou arraste</string>
+    <string name="option_volume_buttons">Botões + e −</string>
+    <string name="option_volume_number">Número do volume</string>
+    <string name="option_volume_number_start">No início</string>
+    <string name="option_volume_number_end">No fim</string>
+    <string name="option_volume_number_off">Sem número</string>
+    <string name="option_volume_bar">Espessura da barra</string>
+    <string name="option_volume_bar_thin">Fina</string>
+    <string name="option_volume_bar_normal">Normal</string>
+    <string name="option_volume_bar_thick">Grossa</string>
     <string name="radio_mode_title">Ouvir rádio com</string>
     <string name="radio_mode_help">Escolha um: é o que toca no widget Rádio. Ao trocar, o outro para.</string>
     <string name="radio_fm_app">Rádio da sua tela</string>

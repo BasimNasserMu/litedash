@@ -666,6 +666,17 @@
     <string name="sys_home">ホーム画面</string>
     <string name="tile_radio">ラジオ</string>
     <string name="tile_radio_help">画面のラジオ（FM）またはインターネットラジオ（設定で選択）。タップで大きく表示</string>
+    <string name="tile_volume">音量</string>
+    <string name="tile_volume_help">音楽の音量バーをいつも表示。タップまたはドラッグ</string>
+    <string name="option_volume_buttons">＋と−のボタン</string>
+    <string name="option_volume_number">音量の数字</string>
+    <string name="option_volume_number_start">始めに</string>
+    <string name="option_volume_number_end">終わりに</string>
+    <string name="option_volume_number_off">数字なし</string>
+    <string name="option_volume_bar">バーの太さ</string>
+    <string name="option_volume_bar_thin">細い</string>
+    <string name="option_volume_bar_normal">標準</string>
+    <string name="option_volume_bar_thick">太い</string>
     <string name="radio_mode_title">ラジオの再生元</string>
     <string name="radio_mode_help">1つ選んでください。ラジオウィジェットで再生されます。切り替えるともう一方は停止します。</string>
     <string name="radio_fm_app">画面のラジオ</string>

@@ -671,6 +671,17 @@
     <string name="sys_home">Ana ekran</string>
     <string name="tile_radio">Radyo</string>
     <string name="tile_radio_help">Ünitenizin radyosu (FM) veya ayarlarda seçtiğiniz internet radyosu; büyütmek için dokunun</string>
+    <string name="tile_volume">Ses</string>
+    <string name="tile_volume_help">Müziğin ses çubuğu, hep görünür; dokunun veya sürükleyin</string>
+    <string name="option_volume_buttons">+ ve − düğmeleri</string>
+    <string name="option_volume_number">Ses numarası</string>
+    <string name="option_volume_number_start">Başta</string>
+    <string name="option_volume_number_end">Sonda</string>
+    <string name="option_volume_number_off">Numarasız</string>
+    <string name="option_volume_bar">Çubuk kalınlığı</string>
+    <string name="option_volume_bar_thin">İnce</string>
+    <string name="option_volume_bar_normal">Normal</string>
+    <string name="option_volume_bar_thick">Kalın</string>
     <string name="radio_mode_title">Radyoyu şununla dinle</string>
     <string name="radio_mode_help">Birini seçin: Radyo widget’ında çalan budur. Değiştirmek diğerini durdurur.</string>
     <string name="radio_fm_app">Ünitenizin radyosu</string>

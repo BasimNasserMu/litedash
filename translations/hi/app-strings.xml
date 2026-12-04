@@ -668,6 +668,17 @@
     <string name="sys_home">होम स्क्रीन</string>
     <string name="tile_radio">रेडियो</string>
     <string name="tile_radio_help">आपकी स्क्रीन का रेडियो (FM) या इंटरनेट रेडियो, जो सेटिंग्स में चुनें; बड़ा खोलने के लिए टैप करें</string>
+    <string name="tile_volume">वॉल्यूम</string>
+    <string name="tile_volume_help">संगीत की वॉल्यूम पट्टी, हमेशा सामने; टैप करें या खींचें</string>
+    <string name="option_volume_buttons">+ और − बटन</string>
+    <string name="option_volume_number">वॉल्यूम संख्या</string>
+    <string name="option_volume_number_start">शुरू में</string>
+    <string name="option_volume_number_end">अंत में</string>
+    <string name="option_volume_number_off">बिना संख्या</string>
+    <string name="option_volume_bar">पट्टी की मोटाई</string>
+    <string name="option_volume_bar_thin">पतली</string>
+    <string name="option_volume_bar_normal">सामान्य</string>
+    <string name="option_volume_bar_thick">मोटी</string>
     <string name="radio_mode_title">रेडियो किससे सुनें</string>
     <string name="radio_mode_help">एक चुनें: यही रेडियो विजेट में बजता है। बदलने पर दूसरा रुक जाता है।</string>
     <string name="radio_fm_app">आपकी स्क्रीन का रेडियो</string>

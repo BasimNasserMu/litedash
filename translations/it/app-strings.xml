@@ -671,6 +671,17 @@
     <string name="sys_home">Schermata Home</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">La radio del tuo schermo (FM) o la radio via internet, quella che scegli in Impostazioni; tocca per aprirla in grande</string>
+    <string name="tile_volume">Volume</string>
+    <string name="tile_volume_help">La barra del volume della musica, sempre a vista; toccala o trascinala</string>
+    <string name="option_volume_buttons">Pulsanti + e −</string>
+    <string name="option_volume_number">Numero del volume</string>
+    <string name="option_volume_number_start">All\'inizio</string>
+    <string name="option_volume_number_end">Alla fine</string>
+    <string name="option_volume_number_off">Senza numero</string>
+    <string name="option_volume_bar">Spessore della barra</string>
+    <string name="option_volume_bar_thin">Sottile</string>
+    <string name="option_volume_bar_normal">Normale</string>
+    <string name="option_volume_bar_thick">Spessa</string>
     <string name="radio_mode_title">Ascolta la radio con</string>
     <string name="radio_mode_help">Scegline una: è quella che suona nel widget Radio. Cambiando, l\'altra si ferma.</string>
     <string name="radio_fm_app">La radio del tuo schermo</string>

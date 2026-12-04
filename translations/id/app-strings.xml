@@ -666,6 +666,17 @@
     <string name="sys_home">Layar utama</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">Radio layar Anda (FM) atau radio internet, sesuai pilihan Anda di Setelan; ketuk untuk membukanya besar</string>
+    <string name="tile_volume">Volume</string>
+    <string name="tile_volume_help">Bilah volume musik, selalu terlihat; ketuk atau geser</string>
+    <string name="option_volume_buttons">Tombol + dan −</string>
+    <string name="option_volume_number">Angka volume</string>
+    <string name="option_volume_number_start">Di awal</string>
+    <string name="option_volume_number_end">Di akhir</string>
+    <string name="option_volume_number_off">Tanpa angka</string>
+    <string name="option_volume_bar">Tebal bilah</string>
+    <string name="option_volume_bar_thin">Tipis</string>
+    <string name="option_volume_bar_normal">Normal</string>
+    <string name="option_volume_bar_thick">Tebal</string>
     <string name="radio_mode_title">Dengarkan radio dengan</string>
     <string name="radio_mode_help">Pilih satu: itulah yang diputar di widget Radio. Mengganti akan menghentikan yang lain.</string>
     <string name="radio_fm_app">Radio layar Anda</string>

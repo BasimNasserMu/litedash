@@ -681,6 +681,17 @@
     <string name="sys_home">Головний екран</string>
     <string name="tile_radio">Радіо</string>
     <string name="tile_radio_help">Радіо екрана (FM) або інтернет-радіо — що вибереш у налаштуваннях; натисни, щоб відкрити на весь екран</string>
+    <string name="tile_volume">Гучність</string>
+    <string name="tile_volume_help">Смуга гучності музики завжди на виду; торкніться або потягніть</string>
+    <string name="option_volume_buttons">Кнопки + і −</string>
+    <string name="option_volume_number">Число гучності</string>
+    <string name="option_volume_number_start">На початку</string>
+    <string name="option_volume_number_end">В кінці</string>
+    <string name="option_volume_number_off">Без числа</string>
+    <string name="option_volume_bar">Товщина смуги</string>
+    <string name="option_volume_bar_thin">Тонка</string>
+    <string name="option_volume_bar_normal">Звичайна</string>
+    <string name="option_volume_bar_thick">Товста</string>
     <string name="radio_mode_title">Слухати радіо через</string>
     <string name="radio_mode_help">Вибери одне: воно й грає у віджеті «Радіо». Під час перемикання інше зупиняється.</string>
     <string name="radio_fm_app">Радіо екрана</string>
