@@ -235,10 +235,13 @@ private fun TabsWithFolder(tabs: @Composable () -> Unit, name: @Composable () ->
     Layout({ Box { tabs() }; Box { name() }; Box { buttons() } }) { (t, n, b), constraints ->
         val gap = 10.dp.roundToPx()
         val max = constraints.maxWidth
-        val oneLine = t.maxIntrinsicWidth(Constraints.Infinity) + n.maxIntrinsicWidth(Constraints.Infinity) +
-            b.maxIntrinsicWidth(Constraints.Infinity) + 2 * gap <= max
         val loose = Constraints(maxWidth = max)
+        // Los botones se miden (no se les pregunta su ancho): con el explorador de carpetas abierto llevan una
+        // cuadrícula perezosa, que no admite medidas intrínsecas (cierre de Play «Asking for intrinsic measurements of
+        // SubcomposeLayout», TabsWithFolder.measure, 10502699, API 27). Su ancho medido es el mismo si caben.
         val bp = b.measure(loose)
+        val oneLine = t.maxIntrinsicWidth(Constraints.Infinity) + n.maxIntrinsicWidth(Constraints.Infinity) +
+            bp.width + 2 * gap <= max
         val tp = t.measure(loose)
         val room = max - bp.width - gap - if (oneLine) tp.width + gap else 0
         val np = n.measure(Constraints(maxWidth = room.coerceAtLeast(0)))
