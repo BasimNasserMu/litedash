@@ -33,8 +33,17 @@ data class TurnInstruction(
  * mientras algo la usa ([use]/[release]); no guarda nada.
  */
 class NavigationRepository(private val context: Context, private val listens: (String) -> Boolean) {
-    var instruction by mutableStateOf<TurnInstruction?>(null)
-        private set
+    /** La vuelta del aviso de una app que navega en la pantalla. */
+    private var local by mutableStateOf<TurnInstruction?>(null)
+
+    /**
+     * La vuelta que manda el celular por LiteDash Connect (Maps o Waze navegando en el celular, PROTOCOLO_LINK.md §5m);
+     * null = no navega o no está conectado. Se ve aunque nada escuche los avisos de la pantalla.
+     */
+    var phone by mutableStateOf<TurnInstruction?>(null)
+
+    /** La que se ve: la de una app que navega en la pantalla gana a la del celular. */
+    val instruction: TurnInstruction? get() = local ?: phone
 
     private var users = 0
 
@@ -46,7 +55,7 @@ class NavigationRepository(private val context: Context, private val listens: (S
 
     fun release() {
         users = (users - 1).coerceAtLeast(0)
-        if (users == 0) instruction = null
+        if (users == 0) local = null
     }
 
     fun posted(notification: StatusBarNotification) {
@@ -60,8 +69,8 @@ class NavigationRepository(private val context: Context, private val listens: (S
         val detail = e.getCharSequence(Notification.EXTRA_SUB_TEXT)?.toString().orEmpty()
         // Waze y Maps repiten el aviso a cada rato con lo mismo: si no cambió, ni se carga
         // la flecha (es un bitmap) ni se avisa a la pantalla.
-        if (instruction?.says(notification.key, title, text, detail) == true) return
-        instruction = TurnInstruction(
+        if (local?.says(notification.key, title, text, detail) == true) return
+        local = TurnInstruction(
             key = notification.key,
             title = title,
             text = text,
@@ -71,7 +80,7 @@ class NavigationRepository(private val context: Context, private val listens: (S
     }
 
     fun removed(notification: StatusBarNotification) {
-        if (instruction?.key == notification.key) instruction = null
+        if (local?.key == notification.key) local = null
     }
 
     private fun arrow(n: Notification): Bitmap? = runCatching {

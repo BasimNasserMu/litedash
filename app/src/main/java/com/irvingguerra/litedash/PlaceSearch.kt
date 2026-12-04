@@ -117,6 +117,9 @@ internal enum class OnlineState { IDLE, LOADING, DONE, FAILED }
  */
 internal object PlaceRequests {
     var place by mutableStateOf<SearchHit?>(null)
+
+    /** Con [place]: calcular la ruta de una vez (un lugar que mandó el celular por Connect). */
+    var route by mutableStateOf(false)
     var query by mutableStateOf<String?>(null)
     var focus by mutableStateOf(false)
 
@@ -127,6 +130,7 @@ internal object PlaceRequests {
     fun fromGeo(uri: Uri?): Boolean {
         // Lo de otras apps no es confiable: se lee sin decodificar (un "%26" no parte la búsqueda) y se recorta.
         val geo = uri?.takeIf { it.scheme.equals("geo", true) }?.let { parseGeo(it.encodedSchemeSpecificPart.orEmpty()) } ?: return false
+        route = false
         if (geo.place != null) place = geo.place else query = geo.query
         return true
     }
@@ -134,6 +138,7 @@ internal object PlaceRequests {
     /** Casa o Trabajo en el mapa de LiteDash: guardado como coordenadas va directo al lugar; como texto, al buscador. */
     fun fromAddress(address: String) {
         val geo = parseGeo("0,0?q=" + Uri.encode(address)) ?: return
+        route = false
         if (geo.place != null) place = geo.place else query = geo.query
     }
 }

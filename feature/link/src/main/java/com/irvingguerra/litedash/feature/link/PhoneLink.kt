@@ -167,6 +167,16 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
      */
     var onPackage: ((id: String, kind: String, file: File?) -> Unit)? = null
 
+    /** El celular compartió un lugar (`place`, §5l), ya revisado; en el hilo principal. */
+    var onPlace: ((PhonePlace) -> Unit)? = null
+
+    /**
+     * La siguiente vuelta de la app de navegación del celular (`turn`, §5m); null = ya no navega o se desconectó. En el
+     * hilo principal.
+     */
+    var onTurn: ((PhoneTurn?) -> Unit)? = null
+    private var turn: PhoneTurn? = null
+
     /** El celular pide el diagnóstico de la pantalla (`report`, §5h) con el id de su reporte; en el hilo principal. */
     var onReport: ((String) -> Unit)? = null
 
@@ -196,6 +206,10 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
             wantsCar = false
             wantsState = false
             wantsLook = false
+            if (turn != null) {
+                turn = null
+                onTurn?.invoke(null)
+            }
         }
         onLink?.invoke(on)
     }
@@ -796,6 +810,13 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         onMusic?.invoke(next)
     }
 
+    /** Llegó la vuelta del celular (ya en el hilo principal). */
+    private fun turned(from: Attempt, next: PhoneTurn?) {
+        if (attempt !== from) return
+        turn = next
+        onTurn?.invoke(next)
+    }
+
     /** El celular dijo por dónde sale su sonido: la canción a la vista se vuelve a publicar (lleva el aviso). */
     private fun heardSound(from: Attempt, route: String, why: String) {
         if (attempt !== from) return
@@ -898,6 +919,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         @Volatile var cancelled = false
         @Volatile private var socket: Socket? = null
         private val music = MusicReader()
+        private val turns = TurnReader()
         /** El paquete que manda el celular: el orden se revisa y se escribe aquí, en el hilo de la conexión. */
         private val parts = PackageParts()
         // La carpeta se pide al llegar la primera parte (en este hilo): leer cacheDir toca el disco.
@@ -1172,6 +1194,11 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                             main.post { if (attempt === this) onSetWall?.invoke(id, bytes, sha, page) }
                         }
                     }
+                    "place" -> PhonePlace.parse(message)?.let { place -> main.post { if (attempt === this) onPlace?.invoke(place) } }
+                    "turn" -> {
+                        val next = turns.heard(message)
+                        main.post { turned(this, next) }
+                    }
                     "history" -> {
                         val since = message.optLong("since").coerceAtLeast(0)
                         main.post { if (attempt === this) onHistory?.invoke(since) }
@@ -1286,8 +1313,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         /** Lo más que pesa una foto de fondo (el celular la manda reducida: unos cientos de KB). */
         const val WALL_MAX_BYTES = 3L * 1024 * 1024
         private val SHA_HEX = Regex("[0-9a-f]{64}")
-        /** Lo que entiende esta pantalla (§5, §5b, §5e–§5k). */
-        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history", CAP_LOOK, KIND_WALL)
+        /** Lo que entiende esta pantalla (§5, §5b, §5e–§5m). */
+        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history", CAP_LOOK, KIND_WALL, "place", "turn")
         /** El id de un reporte del celular: 32 hex. */
         private val REPORT_ID = Regex("[0-9a-f]{32}")
         /** El diagnóstico que se le pasa al celular para su reporte. */

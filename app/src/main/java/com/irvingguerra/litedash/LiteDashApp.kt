@@ -54,6 +54,7 @@ class LiteDashApp : Application() {
             wirePhoneHistory(link) { dependencies }
             wirePhoneLook(link, this) { dependencies }
             wirePhoneWall(link, this) { dependencies }
+            wirePhoneNavigation(link, this) { dependencies }
             // Si ya hay una ventana a la vista (lo normal: lo crea onResume), el enlace lo sabe desde el principio.
             if (MainActivity.anyVisible) link.visible(true)
         }

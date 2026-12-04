@@ -238,10 +238,16 @@ fun MapExpanded(
     // Con la guía: el buscador a la vista ([browsing], con la lupa o un lugar de otra app) o la navegación.
     val session = Driving.session
     var browsing by remember { mutableStateOf(false) }
-    // Lo que llegó de otra app (geo:) o de la lupa del widget.
+    // Un lugar del celular: su ruta se pide en cuanto se elige (más abajo, donde vive la ruta).
+    var routeTo by remember { mutableStateOf<SearchHit?>(null) }
+    // Lo que llegó de otra app (geo:), del celular o de la lupa del widget.
     LaunchedEffect(PlaceRequests.place, PlaceRequests.query, PlaceRequests.focus) {
         if (PlaceRequests.pending) browsing = true
-        PlaceRequests.place?.let { pick(it) }
+        PlaceRequests.place?.let {
+            pick(it)
+            if (PlaceRequests.route) routeTo = it
+        }
+        PlaceRequests.route = false
         PlaceRequests.query?.let {
             search.type(it.take(QUERY_MAX))
             focus.requestFocus()
@@ -255,6 +261,10 @@ fun MapExpanded(
     // La ruta al lugar elegido (al tocar «Ruta»); se suelta al cambiar de lugar.
     var routing by remember { mutableStateOf<RouteRequest?>(null) }
     if (routing != null && routing?.to != selected) routing = null
+    LaunchedEffect(routeTo) {
+        routeTo?.takeIf { it == search.selected }?.let { routing = RouteRequest(it) }
+        routeTo = null
+    }
     routing?.let { RunRoute(d, it) }
     val route = routing?.route
     val unselect = {
