@@ -681,6 +681,17 @@
     <string name="sys_home">Ekran główny</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">Radio ekranu (FM) lub radio internetowe, zależnie od wyboru w Ustawieniach; dotknij, by otworzyć w dużym widoku</string>
+    <string name="tile_volume">Głośność</string>
+    <string name="tile_volume_help">Pasek głośności muzyki, zawsze na widoku; dotknij lub przeciągnij</string>
+    <string name="option_volume_buttons">Przyciski + i −</string>
+    <string name="option_volume_number">Liczba głośności</string>
+    <string name="option_volume_number_start">Na początku</string>
+    <string name="option_volume_number_end">Na końcu</string>
+    <string name="option_volume_number_off">Bez liczby</string>
+    <string name="option_volume_bar">Grubość paska</string>
+    <string name="option_volume_bar_thin">Cienki</string>
+    <string name="option_volume_bar_normal">Normalny</string>
+    <string name="option_volume_bar_thick">Gruby</string>
     <string name="radio_mode_title">Słuchaj radia przez</string>
     <string name="radio_mode_help">Wybierz jedno: to gra w widżecie Radio. Przełączenie zatrzymuje drugie.</string>
     <string name="radio_fm_app">Radio ekranu</string>

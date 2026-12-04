@@ -39,11 +39,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.draw.clip
@@ -79,6 +83,7 @@ import com.irvingguerra.litedash.core.ui.IconButton
 import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
+import com.irvingguerra.litedash.core.ui.TilePadding
 import com.irvingguerra.litedash.core.ui.Typography
 import com.irvingguerra.litedash.feature.music.FactoryAudio
 import androidx.compose.ui.semantics.contentDescription
@@ -99,31 +104,18 @@ private fun Context.listen(receiver: BroadcastReceiver, action: String) =
 @Composable
 fun Volume(buttonSize: Dp, vertical: Boolean = false) {
     val c = LocalColors.current
-    val context = LocalContext.current
-    val audio = remember { context.getSystemService(AudioManager::class.java) }
-    val max = remember { audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) }
-    var level by remember { mutableIntStateOf(audio.getStreamVolume(AudioManager.STREAM_MUSIC)) }
+    val volume = rememberVolumeLevel()
+    val level = volume.level
+    val max = volume.max
+    val fixed = volume.fixed
     var open by remember { mutableStateOf(false) }
     // Cada cambio reinicia la cuenta para cerrarse.
     var touched by remember { mutableIntStateOf(0) }
-    // Con el inicio tapado (estacionado, el auto en grande) no escucha: al destaparse se pone al día.
+    // Con el inicio tapado (estacionado, el auto en grande) no se ve: la barra flotante se cierra.
     val covered = LocalHomeCovered.current
-    LifecycleStartEffect(audio, covered) {
-        if (covered) {
-            open = false
-            return@LifecycleStartEffect onStopOrDispose {}
-        }
-        level = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, i: Intent) {
-                level = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
-            }
-        }
-        context.listen(receiver, VOLUME_CHANGED)
-        onStopOrDispose {
-            context.unregisterReceiver(receiver)
-            open = false
-        }
+    LifecycleStartEffect(covered) {
+        if (covered) open = false
+        onStopOrDispose { open = false }
     }
     LaunchedEffect(open, touched) {
         if (open) {
@@ -134,18 +126,12 @@ fun Volume(buttonSize: Dp, vertical: Boolean = false) {
     // El cambio se hace en otro hilo; el nivel de verdad llega por el aviso del sistema.
     fun adjust(direction: Int) {
         touched++
-        SystemVolume.adjust(context, direction)
+        volume.adjust(direction)
     }
     fun set(fraction: Float) {
         touched++
-        val target = (fraction * max + 0.5f).toInt().coerceIn(0, max)
-        if (target == level) return
-        SystemVolume.set(context, target)
-        level = target
+        volume.set(fraction)
     }
-    // Por tecla (volumen fijo o pantalla NWD): solo + y −, sin barra ni número. La familia de la pantalla se busca
-    // una vez y fuera del hilo principal; mientras, lo que ya se sepa.
-    val fixed by produceState(SystemVolume.byKeyNow(context)) { value = withContext(Dispatchers.IO) { SystemVolume.byKey(context) } }
     val label = stringResource(R.string.bar_item_volume)
     // Dónde está la bocina en la ventana: de ahí se acomoda la barra flotante.
     var anchor by remember { mutableStateOf(Rect.Zero) }
@@ -204,10 +190,127 @@ fun Volume(buttonSize: Dp, vertical: Boolean = false) {
             ) {
                 IconButton(Icons.plus, { adjust(AudioManager.ADJUST_RAISE) }, size = 48.dp)
                 if (!fixed) {
-                    VolumeBar(level.toFloat() / max, ::set)
+                    VolumeBar(
+                        level.toFloat() / max, ::set, horizontal = false, thickness = 14.dp, label = label,
+                        modifier = Modifier.width(48.dp).height(VOLUME_BAR_LENGTH),
+                    )
                     Label(level.toString(), Typography.subtitle, maxLines = 1, modifier = Modifier.padding(vertical = 4.dp))
                 }
                 IconButton(Icons.minus, { adjust(AudioManager.ADJUST_LOWER) }, size = 48.dp)
+            }
+        }
+    }
+}
+
+/**
+ * El nivel de la música que comparten la barra y el widget. Escucha los cambios del sistema solo mientras el
+ * inicio se ve; con el volumen por tecla ([SystemVolume.byKey]) no hay barra.
+ */
+@Stable
+private class VolumeLevel(context: Context) {
+    private val app = context.applicationContext
+    private val audio = app.getSystemService(AudioManager::class.java)
+    val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+    var level by mutableIntStateOf(audio.getStreamVolume(AudioManager.STREAM_MUSIC))
+    var fixed by mutableStateOf(SystemVolume.byKeyNow(app))
+
+    fun refresh() {
+        level = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
+    }
+
+    fun adjust(direction: Int) = SystemVolume.adjust(app, direction)
+
+    fun set(fraction: Float) {
+        val target = (fraction * max + 0.5f).toInt().coerceIn(0, max)
+        if (target == level) return
+        SystemVolume.set(app, target)
+        level = target
+    }
+}
+
+@Composable
+private fun rememberVolumeLevel(): VolumeLevel {
+    val context = LocalContext.current
+    val volume = remember(context) { VolumeLevel(context) }
+    val covered = LocalHomeCovered.current
+    LifecycleStartEffect(volume, covered) {
+        if (covered) return@LifecycleStartEffect onStopOrDispose {}
+        volume.refresh()
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) = volume.refresh()
+        }
+        context.listen(receiver, VOLUME_CHANGED)
+        onStopOrDispose { context.unregisterReceiver(receiver) }
+    }
+    // Por tecla (volumen fijo o pantalla NWD): solo + y −, sin barra ni número. La familia de la pantalla se busca
+    // una vez y fuera del hilo principal; mientras, lo que ya se sepa.
+    val fixed by produceState(SystemVolume.byKeyNow(context)) { value = withContext(Dispatchers.IO) { SystemVolume.byKey(context) } }
+    LaunchedEffect(fixed) { volume.fixed = fixed }
+    return volume
+}
+
+/**
+ * El widget Volumen: la barra de la música siempre a la vista, acostada o de pie según lo que mida.
+ * Con el volumen por tecla solo quedan + y −, como en la barra. Acomodando el inicio ([editing]) no se toca.
+ */
+@Composable
+fun VolumeTile(data: String, editing: Boolean) {
+    val volume = rememberVolumeLevel()
+    val level = volume.level
+    val max = volume.max
+    val up = stringResource(R.string.wheel_volume_up)
+    val down = stringResource(R.string.wheel_volume_down)
+    val label = stringResource(R.string.bar_item_volume)
+    val buttons = WidgetFlags.on(data, WidgetFlags.BUTTONS)
+    val number = WidgetFlags.value(data, WidgetFlags.NUMBER)
+        ?.takeIf { it == WidgetFlags.NUMBER_START || it == WidgetFlags.NUMBER_END || it == WidgetFlags.NUMBER_OFF }
+        ?: WidgetFlags.NUMBER_END
+    val thickness = when (WidgetFlags.value(data, WidgetFlags.BAR)) {
+        WidgetFlags.BAR_THIN -> 8.dp
+        WidgetFlags.BAR_THICK -> 22.dp
+        else -> 14.dp
+    }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // En una fila o una columna el aire de siempre se come la barra: ahí va más pegada a la orilla.
+        val pad = if (minOf(maxWidth, maxHeight) < 48.dp) 2.dp else TilePadding
+        val horizontal = maxWidth >= maxHeight
+        val innerW = maxWidth - pad * 2
+        val innerH = maxHeight - pad * 2
+        val barThickness = minOf(thickness, (if (horizontal) innerH else innerW) - 2.dp).coerceAtLeast(4.dp)
+        val buttonsFit = if (horizontal) innerW >= 96.dp else innerH >= 112.dp
+        val numberFit = if (horizontal) innerW >= 64.dp else innerH >= 64.dp
+        val showButtons = (buttons || volume.fixed) && buttonsFit
+        // Con el volumen por tecla y sin lugar para botones, el número es lo único que puede quedar.
+        val showNumber = numberFit && (if (volume.fixed) !showButtons else number != WidgetFlags.NUMBER_OFF)
+        val showBar = !volume.fixed
+        val buttonSize = minOf(44.dp, if (horizontal) innerH else innerW)
+        Box(Modifier.fillMaxSize().padding(pad)) {
+            if (horizontal) Row(
+                Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            ) {
+                if (showButtons) IconButton(Icons.minus, { volume.adjust(AudioManager.ADJUST_LOWER) }, size = buttonSize, label = down)
+                if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                if (showBar) VolumeBar(
+                    level.toFloat() / max, volume::set, horizontal = true, thickness = barThickness, label = label,
+                    modifier = Modifier.weight(1f).fillMaxHeight(), enabled = !editing,
+                )
+                if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                if (showButtons) IconButton(Icons.plus, { volume.adjust(AudioManager.ADJUST_RAISE) }, size = buttonSize, label = up)
+            } else Column(
+                Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            ) {
+                if (showButtons) IconButton(Icons.plus, { volume.adjust(AudioManager.ADJUST_RAISE) }, size = buttonSize, label = up)
+                if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                if (showBar) VolumeBar(
+                    level.toFloat() / max, volume::set, horizontal = false, thickness = barThickness, label = label,
+                    modifier = Modifier.weight(1f).fillMaxWidth(), enabled = !editing,
+                )
+                if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                if (showButtons) IconButton(Icons.minus, { volume.adjust(AudioManager.ADJUST_LOWER) }, size = buttonSize, label = down)
             }
         }
     }
@@ -218,35 +321,91 @@ private object WholeWindow : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize) = IntOffset.Zero
 }
 
-/** La barra del volumen: se toca o se arrastra a cualquier punto; lleno = [fraction]. */
+/** Posición de [offset] en una barra de [length]: de izquierda a derecha o, de pie, de abajo hacia arriba. */
+internal fun volumeFraction(offset: Float, length: Int, horizontal: Boolean): Float {
+    val f = offset / length.coerceAtLeast(1)
+    return (if (horizontal) f else 1f - f).coerceIn(0f, 1f)
+}
+
+/**
+ * Un toque o arrastre sobre la barra del volumen. El primer contacto NO cambia nada (#76: al dejar presionado para
+ * acomodar el inicio, el volumen saltaba de 15 a 9): cambia al soltar un toque corto o al empezar a arrastrar de
+ * verdad (más allá de [slop]). Si otro gesto se queda con el dedo (dejar presionado consume los eventos), se cancela.
+ */
+internal class VolumeTouch(private val slop: Float, private val start: Offset) {
+    var dragging = false
+        private set
+    private var cancelled = false
+
+    /** El dedo se movió a [position]: true si ya arrastra y el volumen debe seguirlo. */
+    fun move(position: Offset, consumed: Boolean): Boolean {
+        if (cancelled) return false
+        if (!dragging) {
+            if (consumed) {
+                cancelled = true
+                return false
+            }
+            if ((position - start).getDistance() <= slop) return false
+            dragging = true
+        }
+        return true
+    }
+
+    /** El dedo se levantó: true si fue un toque corto que debe poner el volumen donde se tocó. */
+    fun up(consumed: Boolean): Boolean = !cancelled && !dragging && !consumed
+}
+
+/** La barra del volumen: se toca o se arrastra a cualquier punto; lleno = [fraction]. Con [enabled] en false no se toca. */
 @Composable
-private fun VolumeBar(fraction: Float, onChange: (Float) -> Unit) {
+private fun VolumeBar(
+    fraction: Float, onChange: (Float) -> Unit, horizontal: Boolean, thickness: Dp, label: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true,
+) {
     val c = LocalColors.current
     val change by rememberUpdatedState(onChange)
-    fun at(offset: Offset, size: IntSize) = 1f - offset.y / size.height.coerceAtLeast(1)
+    fun at(position: Offset, size: IntSize) =
+        volumeFraction(if (horizontal) position.x else position.y, if (horizontal) size.width else size.height, horizontal)
     Canvas(
-        Modifier.width(48.dp).height(VOLUME_BAR_LENGTH)
-            .pointerInput(Unit) {
-                awaitEachGesture {
-                    val down = awaitFirstDown()
-                    change(at(down.position, size).coerceIn(0f, 1f))
-                    while (true) {
-                        val move = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                        if (!move.pressed) break
-                        move.consume()
-                        change(at(move.position, size).coerceIn(0f, 1f))
+        modifier
+            .semantics { contentDescription = label }
+            .then(
+                if (!enabled) Modifier else Modifier.pointerInput(horizontal) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        val touch = VolumeTouch(viewConfiguration.touchSlop, down.position)
+                        while (true) {
+                            val move = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                            if (!move.pressed) {
+                                if (touch.up(move.isConsumed)) change(at(move.position, size))
+                                break
+                            }
+                            if (touch.move(move.position, move.isConsumed)) {
+                                move.consume()
+                                change(at(move.position, size))
+                            }
+                        }
                     }
-                }
-            },
+                },
+            ),
     ) {
-        // Como la de iOS: una píldora ancha que se llena desde abajo.
-        val thick = 14.dp.toPx()
-        val x = size.width / 2
-        val top = thick / 2
-        val bottom = size.height - thick / 2
-        val y = bottom - (bottom - top) * fraction.coerceIn(0f, 1f)
-        drawLine(c.line, Offset(x, top), Offset(x, bottom), thick, StrokeCap.Round)
-        drawLine(c.primary, Offset(x, y), Offset(x, bottom), thick, StrokeCap.Round)
+        val thick = thickness.toPx()
+        val f = fraction.coerceIn(0f, 1f)
+        if (horizontal) {
+            val y = size.height / 2
+            val left = thick / 2
+            val right = size.width - thick / 2
+            val x = left + (right - left) * f
+            drawLine(c.line, Offset(left, y), Offset(right, y), thick, StrokeCap.Round)
+            drawLine(c.primary, Offset(left, y), Offset(x, y), thick, StrokeCap.Round)
+        } else {
+            // Como la de iOS: una píldora ancha que se llena desde abajo.
+            val x = size.width / 2
+            val top = thick / 2
+            val bottom = size.height - thick / 2
+            val y = bottom - (bottom - top) * f
+            drawLine(c.line, Offset(x, top), Offset(x, bottom), thick, StrokeCap.Round)
+            drawLine(c.primary, Offset(x, y), Offset(x, bottom), thick, StrokeCap.Round)
+        }
     }
 }
 

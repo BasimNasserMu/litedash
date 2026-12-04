@@ -681,6 +681,17 @@
     <string name="sys_home">Plocha</string>
     <string name="tile_radio">Rádio</string>
     <string name="tile_radio_help">Rádio tvého displeje (FM) nebo internetové rádio, podle toho, co vybereš v Nastavení; klepnutím otevřeš ve velkém</string>
+    <string name="tile_volume">Hlasitost</string>
+    <string name="tile_volume_help">Lišta hlasitosti hudby, vždy na očích; klepněte nebo táhněte</string>
+    <string name="option_volume_buttons">Tlačítka + a −</string>
+    <string name="option_volume_number">Číslo hlasitosti</string>
+    <string name="option_volume_number_start">Na začátku</string>
+    <string name="option_volume_number_end">Na konci</string>
+    <string name="option_volume_number_off">Bez čísla</string>
+    <string name="option_volume_bar">Tloušťka lišty</string>
+    <string name="option_volume_bar_thin">Tenká</string>
+    <string name="option_volume_bar_normal">Normální</string>
+    <string name="option_volume_bar_thick">Silná</string>
     <string name="radio_mode_title">Poslouchat rádio přes</string>
     <string name="radio_mode_help">Vyber jedno: to hraje ve widgetu Rádio. Přepnutí zastaví to druhé.</string>
     <string name="radio_fm_app">Rádio tvého displeje</string>

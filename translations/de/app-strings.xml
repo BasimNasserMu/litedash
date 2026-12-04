@@ -671,6 +671,17 @@
     <string name="sys_home">Startbildschirm</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">Das Radio deines Displays (FM) oder Internetradio, je nach Wahl in den Einstellungen; tippen für die große Ansicht</string>
+    <string name="tile_volume">Lautstärke</string>
+    <string name="tile_volume_help">Die Lautstärkeleiste der Musik, immer sichtbar; tippen oder ziehen</string>
+    <string name="option_volume_buttons">Tasten + und −</string>
+    <string name="option_volume_number">Lautstärkezahl</string>
+    <string name="option_volume_number_start">Am Anfang</string>
+    <string name="option_volume_number_end">Am Ende</string>
+    <string name="option_volume_number_off">Ohne Zahl</string>
+    <string name="option_volume_bar">Dicke der Leiste</string>
+    <string name="option_volume_bar_thin">Dünn</string>
+    <string name="option_volume_bar_normal">Normal</string>
+    <string name="option_volume_bar_thick">Dick</string>
     <string name="radio_mode_title">Radio hören mit</string>
     <string name="radio_mode_help">Wähle eins: das spielt im Radio-Widget. Beim Wechsel stoppt das andere.</string>
     <string name="radio_fm_app">Radio deines Displays</string>

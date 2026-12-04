@@ -663,6 +663,17 @@
     <string name="sys_home">หน้าจอหลัก</string>
     <string name="tile_radio">วิทยุ</string>
     <string name="tile_radio_help">วิทยุของหน้าจอ (FM) หรือวิทยุอินเทอร์เน็ต ตามที่เลือกในการตั้งค่า แตะเพื่อเปิดจอใหญ่</string>
+    <string name="tile_volume">ระดับเสียง</string>
+    <string name="tile_volume_help">แถบระดับเสียงเพลง แสดงตลอด แตะหรือลาก</string>
+    <string name="option_volume_buttons">ปุ่ม + และ −</string>
+    <string name="option_volume_number">ตัวเลขระดับเสียง</string>
+    <string name="option_volume_number_start">ที่ต้น</string>
+    <string name="option_volume_number_end">ที่ท้าย</string>
+    <string name="option_volume_number_off">ไม่มีตัวเลข</string>
+    <string name="option_volume_bar">ความหนาของแถบ</string>
+    <string name="option_volume_bar_thin">บาง</string>
+    <string name="option_volume_bar_normal">ปกติ</string>
+    <string name="option_volume_bar_thick">หนา</string>
     <string name="radio_mode_title">ฟังวิทยุด้วย</string>
     <string name="radio_mode_help">เลือกหนึ่งอย่าง: สิ่งที่เล่นในวิดเจ็ตวิทยุ การสลับจะหยุดอีกอย่าง</string>
     <string name="radio_fm_app">วิทยุของหน้าจอ</string>

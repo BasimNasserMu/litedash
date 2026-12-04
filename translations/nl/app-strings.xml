@@ -671,6 +671,17 @@
     <string name="sys_home">Startscherm</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">De radio van je scherm (FM) of internetradio, wat je in Instellingen kiest; tik om hem groot te openen</string>
+    <string name="tile_volume">Volume</string>
+    <string name="tile_volume_help">De volumebalk van de muziek, altijd in beeld; tik of sleep</string>
+    <string name="option_volume_buttons">Knoppen + en −</string>
+    <string name="option_volume_number">Volumegetal</string>
+    <string name="option_volume_number_start">Aan het begin</string>
+    <string name="option_volume_number_end">Aan het eind</string>
+    <string name="option_volume_number_off">Zonder getal</string>
+    <string name="option_volume_bar">Dikte van de balk</string>
+    <string name="option_volume_bar_thin">Dun</string>
+    <string name="option_volume_bar_normal">Normaal</string>
+    <string name="option_volume_bar_thick">Dik</string>
     <string name="radio_mode_title">Radio luisteren met</string>
     <string name="radio_mode_help">Kies er een: dat speelt in de Radio-widget. Wisselen stopt de andere.</string>
     <string name="radio_fm_app">Radio van je scherm</string>

@@ -666,6 +666,17 @@
     <string name="sys_home">Màn hình chính</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">Radio của màn hình (FM) hoặc radio internet, tùy bạn chọn trong Cài đặt; nhấn để mở lớn</string>
+    <string name="tile_volume">Âm lượng</string>
+    <string name="tile_volume_help">Thanh âm lượng nhạc, luôn hiển thị; chạm hoặc kéo</string>
+    <string name="option_volume_buttons">Nút + và −</string>
+    <string name="option_volume_number">Số âm lượng</string>
+    <string name="option_volume_number_start">Ở đầu</string>
+    <string name="option_volume_number_end">Ở cuối</string>
+    <string name="option_volume_number_off">Không có số</string>
+    <string name="option_volume_bar">Độ dày thanh</string>
+    <string name="option_volume_bar_thin">Mỏng</string>
+    <string name="option_volume_bar_normal">Thường</string>
+    <string name="option_volume_bar_thick">Dày</string>
     <string name="radio_mode_title">Nghe radio bằng</string>
     <string name="radio_mode_help">Chọn một: đó là thứ phát trong tiện ích Radio. Chuyển đổi sẽ dừng cái còn lại.</string>
     <string name="radio_fm_app">Radio của màn hình</string>

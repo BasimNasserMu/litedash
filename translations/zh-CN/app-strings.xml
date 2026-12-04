@@ -666,6 +666,17 @@
     <string name="sys_home">主屏幕</string>
     <string name="tile_radio">收音机</string>
     <string name="tile_radio_help">屏幕自带收音机（FM）或网络电台，以设置中的选择为准；点按放大</string>
+    <string name="tile_volume">音量</string>
+    <string name="tile_volume_help">音乐音量条，始终可见；点按或拖动</string>
+    <string name="option_volume_buttons">+ 和 − 按钮</string>
+    <string name="option_volume_number">音量数字</string>
+    <string name="option_volume_number_start">在开头</string>
+    <string name="option_volume_number_end">在末尾</string>
+    <string name="option_volume_number_off">不显示数字</string>
+    <string name="option_volume_bar">音量条粗细</string>
+    <string name="option_volume_bar_thin">细</string>
+    <string name="option_volume_bar_normal">正常</string>
+    <string name="option_volume_bar_thick">粗</string>
     <string name="radio_mode_title">收听电台使用</string>
     <string name="radio_mode_help">选一种：收音机小组件播放的就是它。切换会停止另一种。</string>
     <string name="radio_fm_app">屏幕自带收音机</string>

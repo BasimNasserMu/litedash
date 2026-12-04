@@ -676,6 +676,17 @@
     <string name="sys_home">Ecran principal</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_radio_help">Radioul ecranului (FM) sau radioul pe internet, pe care îl alegi în Setări; atinge ca să-l deschizi mare</string>
+    <string name="tile_volume">Volum</string>
+    <string name="tile_volume_help">Bara de volum a muzicii, mereu la vedere; atinge sau trage</string>
+    <string name="option_volume_buttons">Butoane + și −</string>
+    <string name="option_volume_number">Numărul volumului</string>
+    <string name="option_volume_number_start">La început</string>
+    <string name="option_volume_number_end">La sfârșit</string>
+    <string name="option_volume_number_off">Fără număr</string>
+    <string name="option_volume_bar">Grosimea barei</string>
+    <string name="option_volume_bar_thin">Subțire</string>
+    <string name="option_volume_bar_normal">Normală</string>
+    <string name="option_volume_bar_thick">Groasă</string>
     <string name="radio_mode_title">Ascultă radio cu</string>
     <string name="radio_mode_help">Alege unul: e ce se redă în widgetul Radio. Schimbarea îl oprește pe celălalt.</string>
     <string name="radio_fm_app">Radioul ecranului</string>
