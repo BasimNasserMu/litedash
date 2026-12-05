@@ -24,6 +24,8 @@ class FactoryBluetoothTest {
         Triple("com.nwd.bt.music", HeadUnit.NWD, true),
         Triple("com.jancar.bluetooth", HeadUnit.JANCAR, true),
         Triple("com.reglink.apps.bluetooth", HeadUnit.REGLINK, true),
+        // QF se suma en la 1.9.2, al final: ninguna marca de antes cambia de lugar.
+        Triple("com.qf.bluetooth", HeadUnit.QF, true),
     )
 
     @Test

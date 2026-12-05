@@ -27,6 +27,7 @@ internal enum class HeadUnit(
     JANCAR("jancar"),
     REGLINK("reglink"),
     CLINKWAY("clinkway"),
+    QF("qf"),
     GENERIC("generic"),
     ;
 

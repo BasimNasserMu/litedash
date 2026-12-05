@@ -57,7 +57,7 @@ data class BroadcastMeta(
             "com.autochips.bluetooth.MUSIC_INFO", "com.autochips.bt.music.id3",
             "com.nwd.action.ACTION_BT_MUSIC_ID3",
             AutochipsBluetooth.MEDIA, AutochipsBluetooth.PLAYBACK, ClinkwayBluetooth.INFO, ClinkwayBluetooth.STATE,
-            NwdBluetooth.ID3, NwdBluetooth.PLAY, NwdBluetooth.PAUSE,
+            NwdBluetooth.ID3, NwdBluetooth.PLAY, NwdBluetooth.PAUSE, QfBluetooth.INFO,
         )
 
         /** Lee un aviso; null si no dice nada útil (ni canción ni estado). */

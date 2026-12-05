@@ -127,3 +127,7 @@ Los faros, el encendido y la canción del Bluetooth de las pantallas NWD (`CarLi
 `FactoryBluetooth.kt`) usan los nombres de señales que documentó [CleanLauncher](https://github.com/jhontandazo008/CleanLauncher)
 de Jhon Jairo; el código es nuestro. *NWD headlights, power-on and Bluetooth song signals follow the names documented
 by CleanLauncher; the code is our own.*
+
+La música del Bluetooth de las pantallas QF (`QfBluetoothLink.kt`, `FactoryBluetooth.kt`) usa el protocolo que documentó
+[Astra H Launcher](https://github.com/Koretion/Astra-H-Launcher) (GPL-3.0); el código es nuestro. *QF Bluetooth music
+follows the protocol documented by Astra H Launcher (GPL-3.0); the code is our own.*

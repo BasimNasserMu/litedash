@@ -278,6 +278,9 @@ class MusicRepository(internal val context: Context) {
     internal val nwdBluetooth: NwdBluetoothLink? by lazy { NwdBluetoothLink.of(context, headUnit, ::trace) }
 
     /** TopWay con `com.tw.bt`: sus botones de música como teclas al MCU ([TopWayBluetoothKeys], #68). */
+    /** QF: órdenes a su app de Bluetooth por aviso ([QfBluetoothLink]); null en otras familias. */
+    internal val qfBluetooth: QfBluetoothLink? by lazy { QfBluetoothLink.of(context, headUnit, ::trace) }
+
     internal val topWayKeys by lazy { TopWayBluetoothKeys(store, factoryThread, ::trace) }
 
     /**
@@ -325,9 +328,10 @@ class MusicRepository(internal val context: Context) {
             bluetoothService
             headUnit
             nwdBluetooth
+            qfBluetooth
             val pkg = bluetoothApp()?.takeIf { it != avrcpPackage && sourceOf(it) == SourceKind.BLUETOOTH }
-            // En NWD el servicio de Bluetooth recibe play aunque su app no tenga receptor.
-            val silent = pkg?.takeIf { nwdBluetooth == null && isSilent(it) }
+            // En NWD el servicio de Bluetooth recibe play aunque su app no tenga receptor; en QF, su aviso.
+            val silent = pkg?.takeIf { nwdBluetooth == null && qfBluetooth == null && isSilent(it) }
             pkg?.let { keyReceiver(it); appLabel(it) }
             listOfNotNull(preferred, radioApp?.takeUnless(::isOwn)).forEach { keyReceiver(it); appLabel(it) }
             mainHandler.post {

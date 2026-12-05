@@ -89,6 +89,9 @@ internal fun launchIntent(context: Context, pkg: String, bluetooth: Boolean = fa
     val pm = context.packageManager
     val default = runCatching { pm.getLaunchIntentForPackage(pkg) }.getOrNull()
     if (!bluetooth) return default
+    bluetoothScreenOf(pkg)?.let { ComponentName(pkg, it) }?.takeIf { screen ->
+        runCatching { pm.getActivityInfo(screen, 0).let { it.exported && it.enabled } }.getOrDefault(false)
+    }?.let { return Intent(Intent.ACTION_MAIN).setComponent(it) }
     val list = launchActivities(context, pkg)
     if (list.size < 2) return default
     val i = pickMusicActivity(list.map { it.activityInfo.name }) { list[it].loadLabel(pm) }
@@ -100,6 +103,15 @@ internal fun launchIntent(context: Context, pkg: String, bluetooth: Boolean = fa
  * Apps de fábrica que traen la radio y el Bluetooth juntos y en el cajón solo ponen el Bluetooth: la pantalla de su
  * radio. Sin esto, «play» en Radio abría la del Bluetooth (issue #58: 8227L con `com.ts.MainUI`). Solo esa familia.
  */
+/**
+ * Apps de Bluetooth de fábrica cuya pantalla de la música no es la de inicio: se abre esa (QF, como Astra H Launcher).
+ * Solo si existe y se puede abrir desde fuera; si no, como siempre.
+ */
+private val BLUETOOTH_SCREENS = mapOf(QfBluetoothLink.PACKAGE to "com.qf.bluetooth.MusicActivity")
+
+/** La pantalla de la música del Bluetooth [pkg], si es una de [BLUETOOTH_SCREENS]; null = se abre como cualquiera. */
+internal fun bluetoothScreenOf(pkg: String): String? = BLUETOOTH_SCREENS[pkg]
+
 private val RADIO_SCREENS = mapOf("com.ts.MainUI" to "com.ts.main.radio.RadioMainActivity")
 
 /** La pantalla de la radio dentro de [pkg], si es una app de las de [RADIO_SCREENS]; null = se abre como cualquiera. */

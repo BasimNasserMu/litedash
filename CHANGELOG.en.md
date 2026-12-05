@@ -3,6 +3,13 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.9.2] - 2026-12-04
+
+### Added
+- **QF screens (TS10 and similar, `com.qf.bluetooth`):** the Music widget shows your phone's song from the factory
+  Bluetooth, and play, pause, next and previous control it without opening its app; "Open app" goes straight to its
+  music screen. Using the protocol documented by [Astra H Launcher](https://github.com/Koretion/Astra-H-Launcher).
+
 ## [1.9.1] - 2026-12-04
 
 ### Added
