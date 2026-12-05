@@ -4,6 +4,16 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.9.1] - 2026-12-04
+
+### Agregado
+- **Pitido al pasarte del límite (opcional):** uno cuando el letrero se pone rojo y otro cada 5 segundos si vas 5 km/h
+  más arriba. Viene apagado; se prende en Ajustes → Apps → Navegación → Guía → Límite de velocidad.
+
+### Arreglado
+- **Pantallas TopWay con Bluetooth de chip propio (`com.tw.bt`):** play, pausa, siguiente y anterior del widget Música
+  ya controlan la música del celular (antes se veía la canción pero los botones no hacían nada). #68.
+
 ## [1.9.0] - 2026-12-04
 
 ### Agregado

@@ -3,6 +3,16 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.9.1] - 2026-12-04
+
+### Added
+- **Beep when you go over the limit (optional):** one beep when the sign turns red, and another every 5 seconds if you
+  go 5 km/h (3 mph) over that. Off by default; turn it on in Settings → Apps → Navigation → Guidance → Speed limit.
+
+### Fixed
+- **TopWay screens with their own Bluetooth chip (`com.tw.bt`):** play, pause, next and previous in the Music widget now
+  control your phone's music (before, the song showed but the buttons did nothing). #68.
+
 ## [1.9.0] - 2026-12-04
 
 ### Added
