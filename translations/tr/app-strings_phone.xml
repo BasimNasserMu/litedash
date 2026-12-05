@@ -53,4 +53,15 @@
     <string name="phone_job_unexpected">Ünite o dosyayı istemedi</string>
     <string name="phone_job_busy">Ünite başka bir şey indiriyor; birazdan tekrar deneyin</string>
     <string name="phone_job_install_failed">Ünite yükleyemedi</string>
+    <string name="tile_phone_screen">Telefon ekranı</string>
+    <string name="tile_phone_screen_help">Telefonunuzdakiler, LiteDash Connect ile. Yalnızca görüntüleme</string>
+    <string name="phone_screen_pair">Telefonunuzu Ayarlar → Telefon’dan eşleştirin</string>
+    <string name="phone_screen_offline">Telefonunuzda LiteDash Connect’i açın</string>
+    <string name="phone_screen_update">Burada görmek için LiteDash Connect’i güncelleyin</string>
+    <string name="phone_screen_start">LiteDash Connect’te “Show”a dokunun</string>
+    <string name="phone_screen_loading">Bağlanılıyor…</string>
+    <string name="phone_screen_notice">Harita ve müzik için kullanın</string>
+    <string name="option_phone_screen_view">Görüntü</string>
+    <string name="option_phone_screen_fit">Tamamı</string>
+    <string name="option_phone_screen_fill">Widget’ı doldur</string>
 </resources>

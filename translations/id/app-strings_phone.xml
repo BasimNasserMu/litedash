@@ -52,4 +52,15 @@
     <string name="phone_job_unexpected">Layar tidak meminta berkas itu</string>
     <string name="phone_job_busy">Layar sedang mengunduh hal lain; coba lagi sebentar lagi</string>
     <string name="phone_job_install_failed">Layar tidak bisa memasangnya</string>
+    <string name="tile_phone_screen">Layar ponsel</string>
+    <string name="tile_phone_screen_help">Isi layar ponsel Anda, lewat LiteDash Connect. Hanya untuk dilihat</string>
+    <string name="phone_screen_pair">Hubungkan ponsel Anda di Setelan → Ponsel</string>
+    <string name="phone_screen_offline">Buka LiteDash Connect di ponsel Anda</string>
+    <string name="phone_screen_update">Perbarui LiteDash Connect untuk melihatnya di sini</string>
+    <string name="phone_screen_start">Ketuk “Show” di LiteDash Connect</string>
+    <string name="phone_screen_loading">Menghubungkan…</string>
+    <string name="phone_screen_notice">Gunakan untuk peta dan musik</string>
+    <string name="option_phone_screen_view">Gambar</string>
+    <string name="option_phone_screen_fit">Utuh</string>
+    <string name="option_phone_screen_fill">Penuhi widget</string>
 </resources>

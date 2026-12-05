@@ -177,6 +177,17 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     var onTurn: ((PhoneTurn?) -> Unit)? = null
     private var turn: PhoneTurn? = null
 
+    /**
+     * El celular proyecta su pantalla (`proj`, §5n): el tamaño del video y, si Android lo dice, la app. null = no
+     * proyecta o no hay conexión. Para verla: [watchProjection] y [PhoneMirror].
+     */
+    var projection by mutableStateOf<PhoneProjection?>(null)
+        private set
+
+    /** El celular conectado sabe proyectar su pantalla (declaró `project`, LiteDash Connect 1.2.0+). */
+    var canProject by mutableStateOf(false)
+        private set
+
     /** El celular pide el diagnóstico de la pantalla (`report`, §5h) con el id de su reporte; en el hilo principal. */
     var onReport: ((String) -> Unit)? = null
 
@@ -206,6 +217,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
             wantsCar = false
             wantsState = false
             wantsLook = false
+            canProject = false
+            projection = null
             if (turn != null) {
                 turn = null
                 onTurn?.invoke(null)
@@ -264,6 +277,26 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /** El aspecto de la pantalla (§5j), si el celular lo pidió; [look] trae todo menos `t`. */
     fun sendLook(look: JSONObject) {
         session?.takeIf { it.look }?.let { send(it, look.put("t", "look")) }
+    }
+
+    /**
+     * Si la pantalla mira la proyección (`projWatch`, §5n): [max] lado largo en px, [fps] tope y [key] pide un cuadro
+     * clave ya. Con [on] falso el celular deja de codificar.
+     */
+    fun watchProjection(on: Boolean, max: Int = 0, fps: Int = 0, key: Boolean = false) {
+        val open = session?.takeIf { it.project } ?: return
+        val message = JSONObject().put("t", "projWatch").put("on", on)
+        if (on) message.put("max", max.coerceIn(PROJECT_MIN, PROJECT_MAX)).put("fps", fps.coerceIn(PROJECT_FPS_MIN, PROJECT_FPS_MAX)).put("key", key)
+        send(open, message)
+    }
+
+    /**
+     * Abre la conexión de video con el celular (§5n) a la dirección de la sesión y por su misma red; null sin sesión
+     * que proyecte. Los cuadros llegan en el hilo del video.
+     */
+    internal fun openVideo(onFrame: (VideoReader.Frame) -> Unit, onEnd: (String?) -> Unit): PhoneVideo? {
+        val open = session?.takeIf { it.project && projection != null } ?: return null
+        return PhoneVideo(open.key, open.screen, open.address, open.bind, onFrame, onEnd).also { it.start() }
     }
 
     /** Cómo le fue a la foto [id] que mandó el celular (§5k): puesta de fondo o no. */
@@ -433,7 +466,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         "última dirección=${store.getString(LAST_ADDRESS, null) ?: "—"}, " +
         "faro=${beaconed ?: if (earFailed) "sin puerto" else "—"}, " +
         "redes=${lastNeighbors.ifEmpty { "—" }}, encontrado por=${lastFound ?: "—"}, reintentos=${schedule.retries}, error=${lastError ?: "—"}, " +
-        "sonido=${phoneSound?.route ?: "—"}, música=${when { session?.music != true -> "no" ; musicBlocked -> "sin permiso"; song == null -> "nada"; song?.playing == true -> "suena"; else -> "en pausa" }}"
+        "sonido=${phoneSound?.route ?: "—"}, música=${when { session?.music != true -> "no" ; musicBlocked -> "sin permiso"; song == null -> "nada"; song?.playing == true -> "suena"; else -> "en pausa" }}" +
+        ", proyección=${when { !canProject -> "no"; projection == null -> "apagada"; else -> "${projection?.width}×${projection?.height}" }} (${PhoneMirror.summary()})"
 
     private fun yes(value: Boolean) = if (value) "sí" else "no"
 
@@ -792,11 +826,13 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         sync()
     }
 
-    private fun heard(from: Attempt, name: String, version: String, car: Boolean, state: Boolean, look: Boolean) {
+    private fun heard(from: Attempt, name: String, version: String, car: Boolean, state: Boolean, look: Boolean, project: Boolean) {
         if (attempt !== from) return
         wantsCar = car
         wantsState = state
         wantsLook = look
+        canProject = project
+        if (!project) projection = null
         phoneName = name
         phoneApp = version
         store.edit().putString(PHONE_NAME, name).putString(PHONE_APP, version).apply()
@@ -855,7 +891,15 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /** El intento vinculó con el código: no hay canal todavía, el siguiente saludo ya usa la llave nueva. */
     private class CodePaired : IOException("vinculado con el código")
 
-    private class Session(private val socket: Socket, private val channel: SecureChannel) {
+    private class Session(
+        private val socket: Socket,
+        private val channel: SecureChannel,
+        /** Dirección, llave e id de pantalla de esta conexión: la de video (§5n) va igual y por la misma red ([bind]). */
+        val address: String,
+        val key: ByteArray,
+        val screen: String,
+        val bind: (Socket) -> Unit,
+    ) {
         private val output = socket.getOutputStream()
         private val writing = ReentrantLock()
         /** El celular declaró la música en su `info`. */
@@ -868,6 +912,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         @Volatile var state = false
         /** El celular declaró el aspecto de la pantalla ([CAP_LOOK]). */
         @Volatile var look = false
+        /** El celular sabe proyectar su pantalla ([CAP_PROJECT]). */
+        @Volatile var project = false
 
         fun send(message: JSONObject) {
             writing.lock()
@@ -976,7 +1022,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                 open.connect(InetSocketAddress(host, port), CONNECT_MS)
                 val reader = LineReader(BufferedInputStream(open.getInputStream()))
                 val channel = greet(open, reader, address)
-                val ready = Session(open, channel)
+                val ready = Session(open, channel, address, key, id) { video -> bind(video, host) }
                 ready.send(
                     JSONObject().put("t", "info").put("role", "screen").put("app", info.app).put("car", info.car)
                         .put("carId", info.carId).put("screen", info.screen).put("caps", JSONArray(SCREEN_CAPS)),
@@ -1050,29 +1096,18 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
             return found.toList()
         }
 
-        /** Una línea en claro (solo en el saludo). */
-        private fun writePlain(open: Socket, message: JSONObject) {
-            open.getOutputStream().run {
-                write((message.toString() + "\n").toByteArray(Charsets.UTF_8))
-                flush()
-            }
-        }
-
         /** El saludo: cada lado prueba que tiene la llave. Regresa el canal cifrado o lanza. */
         private fun greet(open: Socket, reader: LineReader, address: String): SecureChannel {
             open.soTimeout = HELLO_MS
             val deadline = SystemClock.elapsedRealtime() + HELLO_MS
             val nc = ByteArray(LinkProtocol.NONCE_BYTES).also(random::nextBytes)
-            writePlain(open, JSONObject().put("t", "hello").put("v", LinkProtocol.VERSION).put("id", id).put("nc", Base64.encode(nc)))
+            LinkHello.writePlain(open, LinkHello.hello(id, nc))
             val answer = JSONObject(reader.readLine(LinkProtocol.HELLO_LINE_MAX) ?: throw IOException("el celular no conoce esta pantalla"))
             if (answer.optString("t") == "error") throw IOException("el celular contestó: ${answer.optString("code")}")
             if (answer.optString("t") == "pair" && pin != null) pairByCode(open, reader, answer, pin, address)
-            if (answer.optString("t") != "hello" || answer.optInt("v") != LinkProtocol.VERSION) throw IOException("saludo desconocido")
-            val ns = Base64.decode(answer.getString("ns"))
-            if (ns.size != LinkProtocol.NONCE_BYTES) throw IOException("saludo desconocido")
-            if (!LinkProtocol.sameMac(LinkProtocol.phoneMac(key, nc, ns), Base64.decode(answer.getString("mac")))) throw IOException("la llave no coincide")
+            val ns = LinkHello.check(answer, key, nc)
             if (SystemClock.elapsedRealtime() > deadline) throw IOException("saludo lento")
-            writePlain(open, JSONObject().put("t", "auth").put("mac", Base64.encode(LinkProtocol.screenMac(key, nc, ns))))
+            LinkHello.auth(open, key, nc, ns)
             return SecureChannel(LinkProtocol.screenToPhoneKey(key, nc, ns), LinkProtocol.phoneToScreenKey(key, nc, ns))
         }
 
@@ -1089,7 +1124,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                 val screen = LinkProtocol.pairLabel(info.screen, car = false)
                 val keys = side.keys(Base64.decode(first.getString("pa")), LinkProtocol.pairBound(car, screen))
                     ?: throw IOException("código: saludo inválido")
-                writePlain(
+                LinkHello.writePlain(
                     open,
                     JSONObject().put("t", "pair").put("pb", Base64.encode(side.share))
                         .put("mac", Base64.encode(keys.screenProof)).put("n", car).put("s", screen),
@@ -1168,7 +1203,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                         ready.car = CAP_CAR in caps
                         ready.state = CAP_STATE in caps
                         ready.look = CAP_LOOK in caps
-                        main.post { heard(this, name, version, ready.car, ready.state, ready.look) }
+                        ready.project = CAP_PROJECT in caps
+                        main.post { heard(this, name, version, ready.car, ready.state, ready.look, ready.project) }
                     }
                     "setCar" -> {
                         val edit = CarEdit.parse(message)
@@ -1198,6 +1234,10 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                     "turn" -> {
                         val next = turns.heard(message)
                         main.post { turned(this, next) }
+                    }
+                    "proj" -> {
+                        val next = PhoneProjection.parse(message)
+                        main.post { if (attempt === this) projection = next }
                     }
                     "history" -> {
                         val since = message.optLong("since").coerceAtLeast(0)
@@ -1308,13 +1348,18 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         private const val CAP_CAR = "car"
         private const val CAP_STATE = "state"
         private const val CAP_LOOK = "look"
+        private const val CAP_PROJECT = "project"
+        private const val PROJECT_MIN = 320
+        private const val PROJECT_MAX = 1920
+        private const val PROJECT_FPS_MIN = 10
+        private const val PROJECT_FPS_MAX = 30
         /** El `kind` de las partes `pkg` de una foto de fondo (§5k). */
         const val KIND_WALL = "wall"
         /** Lo más que pesa una foto de fondo (el celular la manda reducida: unos cientos de KB). */
         const val WALL_MAX_BYTES = 3L * 1024 * 1024
         private val SHA_HEX = Regex("[0-9a-f]{64}")
         /** Lo que entiende esta pantalla (§5, §5b, §5e–§5m). */
-        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history", CAP_LOOK, KIND_WALL, "place", "turn")
+        private val SCREEN_CAPS = listOf(CAP_MUSIC, "carEdit", "carPkg", CAP_STATE, "report", "history", CAP_LOOK, KIND_WALL, "place", "turn", CAP_PROJECT)
         /** El id de un reporte del celular: 32 hex. */
         private val REPORT_ID = Regex("[0-9a-f]{32}")
         /** El diagnóstico que se le pasa al celular para su reporte. */

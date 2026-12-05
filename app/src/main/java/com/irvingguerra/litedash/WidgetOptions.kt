@@ -67,6 +67,11 @@ object WidgetFlags {
     const val BAR_NORMAL = "normal"
     const val BAR_THICK = "thick"
 
+    /** Pantalla del celular: el video completo con franjas o llenando el widget (recorta). */
+    const val PICTURE = "picture"
+    const val PICTURE_FIT = "fit"
+    const val PICTURE_FILL = "fill"
+
     fun on(data: String, key: String) = data.split(';').none { it == "$key=off" }
 
     fun set(data: String, key: String, on: Boolean): String =
@@ -95,7 +100,7 @@ fun clockWeather(d: Dependencies, data: String): WeatherRepository? =
 /** Los tipos que se personalizan aquí (los demás tienen su propio panel: medidores, mapa, imagen, auto). */
 val WIDGET_OPTIONS = setOf(
     TileTypes.CLOCK, TileTypes.WEATHER, TileTypes.TRIP, TileTypes.TIRES, TileTypes.WORKSHOP, TileTypes.MUSIC,
-    TileTypes.RADIO, TileTypes.VOLUME, TileTypes.APP, TileTypes.PHONE,
+    TileTypes.RADIO, TileTypes.VOLUME, TileTypes.APP, TileTypes.PHONE, TileTypes.PHONE_SCREEN,
 )
 
 /**
@@ -235,6 +240,17 @@ private fun WidgetOptionRows(d: Dependencies, tile: Tile, apps: List<App>, onPic
                 ),
                 WidgetFlags.value(tile.data, WidgetFlags.BAR) ?: WidgetFlags.BAR_NORMAL,
                 { d.dashboard.setData(tile.id, WidgetFlags.put(tile.data, WidgetFlags.BAR, it)) },
+            )
+        }
+        TileTypes.PHONE_SCREEN -> {
+            Label(stringResource(R.string.option_phone_screen_view), Typography.label, c.textMuted)
+            Segmented(
+                listOf(
+                    WidgetFlags.PICTURE_FIT to stringResource(R.string.option_phone_screen_fit),
+                    WidgetFlags.PICTURE_FILL to stringResource(R.string.option_phone_screen_fill),
+                ),
+                WidgetFlags.value(tile.data, WidgetFlags.PICTURE) ?: WidgetFlags.PICTURE_FIT,
+                { d.dashboard.setData(tile.id, WidgetFlags.put(tile.data, WidgetFlags.PICTURE, it)) },
             )
         }
         TileTypes.APP -> {

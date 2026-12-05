@@ -55,4 +55,15 @@
     <string name="phone_job_unexpected">L\'écran n\'a pas demandé ce fichier</string>
     <string name="phone_job_busy">L\'écran télécharge autre chose ; réessayez dans un instant</string>
     <string name="phone_job_install_failed">L\'écran n\'a pas pu l\'installer</string>
+    <string name="tile_phone_screen">Écran du téléphone</string>
+    <string name="tile_phone_screen_help">Ce qui est sur votre téléphone, via LiteDash Connect. Lecture seule</string>
+    <string name="phone_screen_pair">Associez votre téléphone dans Paramètres → Téléphone</string>
+    <string name="phone_screen_offline">Ouvrez LiteDash Connect sur votre téléphone</string>
+    <string name="phone_screen_update">Mettez à jour LiteDash Connect pour le voir ici</string>
+    <string name="phone_screen_start">Touchez « Show » dans LiteDash Connect</string>
+    <string name="phone_screen_loading">Connexion…</string>
+    <string name="phone_screen_notice">Utilisez-le pour les cartes et la musique</string>
+    <string name="option_phone_screen_view">Image</string>
+    <string name="option_phone_screen_fit">Entière</string>
+    <string name="option_phone_screen_fill">Remplir le widget</string>
 </resources>

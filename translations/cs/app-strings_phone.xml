@@ -55,4 +55,15 @@
     <string name="phone_job_unexpected">Displej o ten soubor nežádal</string>
     <string name="phone_job_busy">Displej stahuje něco jiného; zkus to za chvíli</string>
     <string name="phone_job_install_failed">Displej to nedokázal nainstalovat</string>
+    <string name="tile_phone_screen">Obrazovka telefonu</string>
+    <string name="tile_phone_screen_help">Co je na tvém telefonu, přes LiteDash Connect. Jen ke sledování</string>
+    <string name="phone_screen_pair">Propoj telefon v Nastavení → Telefon</string>
+    <string name="phone_screen_offline">Otevři LiteDash Connect v telefonu</string>
+    <string name="phone_screen_update">Aktualizuj LiteDash Connect, abys ji viděl tady</string>
+    <string name="phone_screen_start">V LiteDash Connect klepni na „Show“</string>
+    <string name="phone_screen_loading">Připojuji…</string>
+    <string name="phone_screen_notice">Používej ji pro mapy a hudbu</string>
+    <string name="option_phone_screen_view">Obraz</string>
+    <string name="option_phone_screen_fit">Celá</string>
+    <string name="option_phone_screen_fill">Vyplnit widget</string>
 </resources>

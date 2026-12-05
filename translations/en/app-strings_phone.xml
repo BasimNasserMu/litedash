@@ -55,4 +55,15 @@
     <string name="phone_job_unexpected">The screen didn\'t ask for that file</string>
     <string name="phone_job_busy">The screen is downloading something else; try again in a moment</string>
     <string name="phone_job_install_failed">The screen couldn\'t install it</string>
+    <string name="tile_phone_screen">Phone screen</string>
+    <string name="tile_phone_screen_help">What\'s on your phone, through LiteDash Connect. View only</string>
+    <string name="phone_screen_pair">Link your phone in Settings → Phone</string>
+    <string name="phone_screen_offline">Open LiteDash Connect on your phone</string>
+    <string name="phone_screen_update">Update LiteDash Connect to see it here</string>
+    <string name="phone_screen_start">Tap Show in LiteDash Connect</string>
+    <string name="phone_screen_loading">Connecting…</string>
+    <string name="phone_screen_notice">Use it for maps and music</string>
+    <string name="option_phone_screen_view">Picture</string>
+    <string name="option_phone_screen_fit">Whole</string>
+    <string name="option_phone_screen_fill">Fill the widget</string>
 </resources>

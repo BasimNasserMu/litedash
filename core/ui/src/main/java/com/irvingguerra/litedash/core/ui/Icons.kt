@@ -64,6 +64,8 @@ object Icons {
     val bell = icon("M6 16v-5a6 6 0 0 1 12 0v5l2 2h-16z M10 21h4")
     /** Celular conectado (Android Auto / CarPlay): sin logos ajenos. */
     val phoneCar = icon("M6 3h6a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1 -1.5 1.5h-6a1.5 1.5 0 0 1 -1.5 -1.5v-15a1.5 1.5 0 0 1 1.5 -1.5z M8 18h2 M16.5 9.5a3.5 3.5 0 0 1 0 5 M19 7a7 7 0 0 1 0 10")
+    // Un celular de pie: la pantalla del celular.
+    val mobile = icon("M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2z M11 18h2")
     // Motor (como la luz de "check engine"): el Taller del escáner OBD.
     val engine = icon("M3 10v6 M3 13h2 M5 9h2l1 -2h5l1 2h3l2 2h2v6h-2l-2 2h-8l-2 -3h-2z M9 4h4 M11 4v3")
     val speed = icon("M4.5 17a8.5 8.5 0 1 1 15 0 M12 14l3.5 -4.5 M12 14h.01")

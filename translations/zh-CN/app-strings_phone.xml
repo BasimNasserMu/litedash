@@ -52,4 +52,15 @@
     <string name="phone_job_unexpected">屏幕并没有请求这个文件</string>
     <string name="phone_job_busy">屏幕正在下载其他内容，请稍后重试</string>
     <string name="phone_job_install_failed">屏幕无法安装</string>
+    <string name="tile_phone_screen">手机屏幕</string>
+    <string name="tile_phone_screen_help">通过 LiteDash Connect 显示手机上的内容。仅供查看</string>
+    <string name="phone_screen_pair">请在“设置 → 手机”中关联你的手机</string>
+    <string name="phone_screen_offline">在手机上打开 LiteDash Connect</string>
+    <string name="phone_screen_update">更新 LiteDash Connect 才能在这里查看</string>
+    <string name="phone_screen_start">在 LiteDash Connect 中点按“Show”</string>
+    <string name="phone_screen_loading">正在连接…</string>
+    <string name="phone_screen_notice">用于地图和音乐</string>
+    <string name="option_phone_screen_view">画面</string>
+    <string name="option_phone_screen_fit">完整</string>
+    <string name="option_phone_screen_fill">填满小组件</string>
 </resources>

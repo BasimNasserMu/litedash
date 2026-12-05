@@ -53,4 +53,15 @@
     <string name="phone_job_unexpected">Lo schermo non ha chiesto quel file</string>
     <string name="phone_job_busy">Lo schermo sta scaricando altro; riprova tra poco</string>
     <string name="phone_job_install_failed">Lo schermo non è riuscito a installarlo</string>
+    <string name="tile_phone_screen">Schermo del telefono</string>
+    <string name="tile_phone_screen_help">Ciò che c\'è sul tuo telefono, tramite LiteDash Connect. Solo da guardare</string>
+    <string name="phone_screen_pair">Collega il telefono in Impostazioni → Telefono</string>
+    <string name="phone_screen_offline">Apri LiteDash Connect sul telefono</string>
+    <string name="phone_screen_update">Aggiorna LiteDash Connect per vederlo qui</string>
+    <string name="phone_screen_start">Tocca “Show” in LiteDash Connect</string>
+    <string name="phone_screen_loading">Connessione…</string>
+    <string name="phone_screen_notice">Usalo per mappe e musica</string>
+    <string name="option_phone_screen_view">Immagine</string>
+    <string name="option_phone_screen_fit">Intera</string>
+    <string name="option_phone_screen_fill">Riempi il widget</string>
 </resources>

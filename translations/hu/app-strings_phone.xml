@@ -53,4 +53,15 @@
     <string name="phone_job_unexpected">A kijelző nem kérte ezt a fájlt</string>
     <string name="phone_job_busy">A kijelző mást tölt le; próbáld újra egy pillanat múlva</string>
     <string name="phone_job_install_failed">A kijelző nem tudta telepíteni</string>
+    <string name="tile_phone_screen">Telefon képernyője</string>
+    <string name="tile_phone_screen_help">Ami a telefonodon van, a LiteDash Connecten át. Csak nézésre</string>
+    <string name="phone_screen_pair">Párosítsd a telefonod itt: Beállítások → Telefon</string>
+    <string name="phone_screen_offline">Nyisd meg a LiteDash Connectet a telefonodon</string>
+    <string name="phone_screen_update">Frissítsd a LiteDash Connectet, hogy itt lásd</string>
+    <string name="phone_screen_start">Koppints a „Show” gombra a LiteDash Connectben</string>
+    <string name="phone_screen_loading">Csatlakozás…</string>
+    <string name="phone_screen_notice">Térképhez és zenéhez használd</string>
+    <string name="option_phone_screen_view">Kép</string>
+    <string name="option_phone_screen_fit">Teljes</string>
+    <string name="option_phone_screen_fill">Widget kitöltése</string>
 </resources>

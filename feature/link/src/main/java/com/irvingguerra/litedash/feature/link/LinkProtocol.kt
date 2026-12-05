@@ -1,5 +1,7 @@
 package com.irvingguerra.litedash.feature.link
 
+import java.io.DataInputStream
+import java.io.EOFException
 import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
@@ -53,6 +55,9 @@ internal object LinkProtocol {
 
     /** Llave de sesión del celular a la pantalla. */
     fun phoneToScreenKey(key: ByteArray, nc: ByteArray, ns: ByteArray) = hmac(key, "LD-LINK-1 s2c", nc, ns)
+
+    /** Llave de la conexión de video (§5n), solo celular → pantalla. */
+    fun videoKey(key: ByteArray, nc: ByteArray, ns: ByteArray) = hmac(key, "LD-LINK-1 vid", nc, ns)
 
     /**
      * ¿Es [text] el faro de un celular con esta llave? (PROTOCOLO_LINK.md §1b:
@@ -146,6 +151,46 @@ internal class SecureChannel(sendKey: ByteArray, receiveKey: ByteArray) {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(mode, key, GCMParameterSpec(128, nonce))
         return cipher.doFinal(data)
+    }
+}
+
+/**
+ * Lee la conexión de video (§5n): `u32 L` + AES-256-GCM de `tipo + pts µs + datos`, con el contador de [SecureChannel].
+ * Un cuadro que no descifra o pasa de [VIDEO_MAX_FRAME] lanza y la conexión se cierra.
+ */
+internal class VideoReader(private val input: DataInputStream, key: ByteArray) {
+    class Frame(val type: Int, val pts: Long, val data: ByteArray)
+
+    private val key = SecretKeySpec(key, "AES")
+    private var received = 0L
+
+    /** El siguiente cuadro; null si el celular cerró limpio entre cuadros. */
+    fun next(): Frame? {
+        val length = try {
+            input.readInt()
+        } catch (_: EOFException) {
+            return null
+        }
+        if (length < 16 + 9 || length > VIDEO_MAX_FRAME) throw IOException("cuadro de $length bytes")
+        val sealed = ByteArray(length)
+        input.readFully(sealed)
+        val nonce = ByteArray(12)
+        val counter = received++
+        for (i in 0 until 8) nonce[11 - i] = (counter ushr (8 * i)).toByte()
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, nonce))
+        val text = cipher.doFinal(sealed)
+        var pts = 0L
+        for (i in 1..8) pts = (pts shl 8) or (text[i].toLong() and 0xFF)
+        return Frame(text[0].toInt() and 0xFF, pts, text.copyOfRange(9, text.size))
+    }
+
+    companion object {
+        const val VIDEO_MAX_FRAME = 2 * 1024 * 1024
+        const val FORMAT = 1
+        const val CONFIG = 2
+        const val KEY = 3
+        const val DELTA = 4
     }
 }
 

@@ -209,6 +209,8 @@ object TileTypes {
     const val MAP = "map"
     const val CLOCK = "clock"
     const val PHONE = "phone"
+    /** Lo que proyecta LiteDash Connect desde el celular, solo para ver (PROTOCOLO_LINK §5n). */
+    const val PHONE_SCREEN = "phoneScreen"
     const val WEATHER = "weather"
     const val TRIP = "trip"
     const val SPEEDOMETER = "speedometer"
