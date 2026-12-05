@@ -8,6 +8,7 @@ import android.media.session.PlaybackState
 import android.os.Bundle
 import android.service.notification.StatusBarNotification
 import androidx.core.os.BundleCompat
+import com.acloud.newinterface.MusicBean
 
 /** Sonando o cargando. */
 internal fun MediaController.busy(): Boolean = when (playbackState?.state) {
@@ -24,13 +25,20 @@ internal fun MediaController.busy(): Boolean = when (playbackState?.state) {
 internal fun Bundle?.toMap(): Map<String, Any?> {
     val b = this ?: return emptyMap()
     return runCatching {
-        b.keySet().associateWith {
+        val map = b.keySet().associateWith {
             when (val v = b.get(it)) {
                 is MediaMetadata -> AndroidAvrcpBluetooth.METADATA_KEYS.associateWith { k -> v.getString(k) }
                 is PlaybackState -> v.state
                 else -> v
             }
         }
+        // El reproductor NWD: su aviso no dice de qué app es, y si no trae el título o el artista sueltos, los de su canción.
+        val bean = map.values.firstNotNullOfOrNull { it as? MusicBean } ?: return@runCatching map
+        map + listOfNotNull(
+            ("package" to MusicBean.PLAYER).takeIf { "package" !in map },
+            ("track" to bean.title).takeIf { "track" !in map },
+            ("artist" to bean.artist).takeIf { "artist" !in map },
+        )
     }.getOrDefault(emptyMap())
 }
 

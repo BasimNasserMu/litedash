@@ -10,3 +10,7 @@
     public static int e(...);
     public static boolean isLoggable(java.lang.String, int);
 }
+
+# La canción del reproductor de fábrica NWD viene en sus avisos con este nombre de clase: sin ella no se lee ningún extra.
+-keepnames class com.acloud.newinterface.MusicBean
+-keepclassmembers class com.acloud.newinterface.MusicBean { public static final ** CREATOR; }
