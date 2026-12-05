@@ -142,6 +142,9 @@ internal class TopWayRadio(onState: (BroadcastMeta) -> Unit, private val trace: 
         trace("topway bluetooth: suelta")
     }
 
+    /** Una tecla de música al MCU ([musicKeyCode]), como la sesión de `com.tw.bt` (#68): el MCU la pasa a la fuente que suena. */
+    fun musicKey(code: Int) = write(KEY, 1, code)
+
     /** La "actividad" va con write de dos números (como la radio de fábrica); si no existe, con tres. */
     private fun activity(value: Int) {
         val u = util ?: return
@@ -179,6 +182,15 @@ internal class TopWayRadio(onState: (BroadcastMeta) -> Unit, private val trace: 
         const val SOURCE_BT = 8
         private const val RELEASE = 0x80
         private const val BAND_AM = 2
+        /** Las teclas que el MCU pasa a la fuente que suena (`com.tw.bt` las manda así desde su sesión). */
+        private const val KEY = 513
+
+        /** El código de tecla de cada orden (de la sesión de `com.tw.bt`, #68): play y pausa son la misma tecla. */
+        internal fun musicKeyCode(command: Command): Int = when (command) {
+            Command.PLAY, Command.PAUSE -> 20
+            Command.NEXT -> 19
+            Command.PREVIOUS -> 21
+        }
 
         /** La pantalla trae el enlace de TopWay. */
         val available: Boolean by lazy { runCatching { Class.forName(CLASS) }.isSuccess }

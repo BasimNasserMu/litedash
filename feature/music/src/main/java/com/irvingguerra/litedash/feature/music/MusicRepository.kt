@@ -277,6 +277,9 @@ class MusicRepository(internal val context: Context) {
     /** NWD: el servicio de Bluetooth de la pantalla para play, pausa y canción ([NwdBluetoothLink]); null en otras familias. */
     internal val nwdBluetooth: NwdBluetoothLink? by lazy { NwdBluetoothLink.of(context, headUnit, ::trace) }
 
+    /** TopWay con `com.tw.bt`: sus botones de música como teclas al MCU ([TopWayBluetoothKeys], #68). */
+    internal val topWayKeys by lazy { TopWayBluetoothKeys(store, factoryThread, ::trace) }
+
     /**
      * El ecualizador del amplificador de una pantalla NWD (Ajustes → Apps → Música); null en las demás. La primera vez
      * consulta al instalador: no en el hilo principal.

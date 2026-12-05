@@ -79,7 +79,7 @@ internal fun MusicRepository.play(lens: Lens, onIdle: () -> Unit = {}) {
             silent = silent,
         ),
     )
-    if (!radioLens && s?.phone != true && throughNwdBluetooth(pkg, Command.PLAY)) {
+    if (!radioLens && s?.phone != true && throughFactoryBluetooth(pkg, lens, Command.PLAY)) {
         quietRadio(pkg)
         lens.assume(pkg ?: return, true)
         return calibrateBluetooth()
@@ -134,7 +134,7 @@ internal fun MusicRepository.pause(lens: Lens) {
         radioClaimedAt = null
     }
     val pkg = target(lens)
-    if (!radioLens && s?.phone != true && throughNwdBluetooth(pkg, Command.PAUSE)) {
+    if (!radioLens && s?.phone != true && throughFactoryBluetooth(pkg, lens, Command.PAUSE)) {
         lens.assume(pkg ?: return, false)
         return
     }
@@ -160,7 +160,7 @@ internal fun MusicRepository.pause(lens: Lens) {
 internal fun MusicRepository.skip(lens: Lens, forward: Boolean) {
     val action = if (forward) PlaybackState.ACTION_SKIP_TO_NEXT else PlaybackState.ACTION_SKIP_TO_PREVIOUS
     val pkg = target(lens)
-    if (lens !== radio && lens.song?.phone != true && throughNwdBluetooth(pkg, if (forward) Command.NEXT else Command.PREVIOUS)) return
+    if (lens !== radio && lens.song?.phone != true && throughFactoryBluetooth(pkg, lens, if (forward) Command.NEXT else Command.PREVIOUS)) return
     val plan = skipPlan(
         Target(
             radio = lens === radio,
@@ -177,15 +177,24 @@ internal fun MusicRepository.skip(lens: Lens, forward: Boolean) {
 }
 
 /**
- * NWD: la música del celular por el servicio de Bluetooth de la pantalla ([NwdBluetoothLink]), sin abrir su app. Solo con
- * la app de Bluetooth de fábrica (nunca el Bluetooth de Android). True = se mandó por ahí.
+ * La música del celular por la pantalla, sin abrir su app de Bluetooth de fábrica (nunca el Bluetooth de Android). True =
+ * se mandó por ahí.
+ * - NWD: por su servicio de Bluetooth ([NwdBluetoothLink]).
+ * - TopWay con `com.tw.bt` (#68): como tecla al MCU ([TopWayBluetoothKeys]), solo si la pieza ya muestra su canción (su
+ *   sesión no atiende órdenes); sin canción sigue como antes (reporte E48170).
  */
-private fun MusicRepository.throughNwdBluetooth(pkg: String?, command: Command): Boolean {
+private fun MusicRepository.throughFactoryBluetooth(pkg: String?, lens: Lens, command: Command): Boolean {
     if (pkg == null || pkg == avrcpPackage || sourceOf(pkg) != SourceKind.BLUETOOTH) return false
-    val link = nwdBluetooth ?: return false
-    link.music(command)
-    trace("${command.label} $pkg: servicio bluetooth nwd")
-    return true
+    nwdBluetooth?.let { link ->
+        link.music(command)
+        trace("${command.label} $pkg: servicio bluetooth nwd")
+        return true
+    }
+    if (pkg == HeadUnit.TOPWAY_BLUETOOTH && lens.song != null && topWayKeys.usable) {
+        topWayKeys.send(command)
+        return true
+    }
+    return false
 }
 
 /**

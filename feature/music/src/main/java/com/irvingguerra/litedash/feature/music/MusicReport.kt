@@ -28,6 +28,7 @@ internal fun MusicRepository.describeBluetooth(usable: Set<String>, applied: Str
     appendLine("Apps de Bluetooth de marca: ${brand.joinToString { if (present[it] == true) it else "$it (instalada)" }.ifBlank { "ninguna" }}")
     FactoryBluetoothKind.reportLines(bluetoothKind, present, usable, applied).forEach(::appendLine)
     nwdBluetooth?.let { appendLine(it.describe()) }
+    if (context.hasPackage(HeadUnit.TOPWAY_BLUETOOTH)) appendLine(topWayKeys.describe())
 }
 
 internal fun MusicRepository.actionNames(actions: Long): String = listOf(
