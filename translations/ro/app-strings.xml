@@ -388,7 +388,6 @@
     <string name="update_all">Actualizează tot (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Șterge toate descărcările</string>
     <string name="delete_car_question">Ștergi această mașină descărcată?</string>
-    <string name="catalog_all_makes">Toate</string>
     <string name="catalog_downloaded">Descărcate</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">Încă nu avem această mașină.</string>

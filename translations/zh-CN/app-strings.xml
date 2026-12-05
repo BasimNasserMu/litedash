@@ -382,7 +382,6 @@
     <string name="update_all">全部更新（%1$d）· %2$.1f MB</string>
     <string name="delete_all">删除所有已下载</string>
     <string name="delete_car_question">删除这辆已下载的车？</string>
-    <string name="catalog_all_makes">全部</string>
     <string name="catalog_downloaded">已下载</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">暂时还没有这款车。</string>

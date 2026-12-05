@@ -385,7 +385,6 @@
     <string name="update_all">Tümünü güncelle (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Tüm indirilenleri sil</string>
     <string name="delete_car_question">Bu indirilen araba silinsin mi?</string>
-    <string name="catalog_all_makes">Tümü</string>
     <string name="catalog_downloaded">İndirilenler</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">O araba henüz bizde yok.</string>

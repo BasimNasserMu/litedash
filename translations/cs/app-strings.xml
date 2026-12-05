@@ -391,7 +391,6 @@
     <string name="update_all">Aktualizovat vše (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Smazat vše stažené</string>
     <string name="delete_car_question">Smazat toto stažené auto?</string>
-    <string name="catalog_all_makes">Vše</string>
     <string name="catalog_downloaded">Stažené</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">Toto auto zatím nemáme.</string>

@@ -391,7 +391,6 @@
     <string name="update_all">Оновити всі (%1$d) · %2$.1f МБ</string>
     <string name="delete_all">Видалити всі завантажені</string>
     <string name="delete_car_question">Видалити це завантажене авто?</string>
-    <string name="catalog_all_makes">Усі</string>
     <string name="catalog_downloaded">Завантажені</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">Цього авто в нас поки немає.</string>

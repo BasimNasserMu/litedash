@@ -276,7 +276,8 @@ private fun DownloadedModels(prefs: Preferences, cars: CarRepository, catalog: L
 }
 
 /**
- * El catálogo: buscador, marcas (con cuántos modelos tiene cada una) y la cuadrícula filtrada.
+ * El catálogo: buscador, marcas (con cuántos modelos tiene cada una) y los modelos de la marca elegida, una a la vez
+ * (Irving, 2026-12-05: sin «Todas»; sin marca ni búsqueda solo salen las marcas). La búsqueda sí busca en todas.
  * Los descargados también salen: tocarlos los elige; los demás abren su vista previa.
  */
 @Composable
@@ -297,10 +298,11 @@ private fun CatalogSearch(prefs: Preferences, cars: CarRepository, list: List<Ca
         list.sortedWith(compareBy<CatalogEntry> { rank[it.make] }.thenBy { it.name }.thenBy { it.year })
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Button(stringResource(R.string.catalog_all_makes), { make = null }, primary = make == null)
-        for ((name, count) in makes) Button("$name · $count", { make = name }, primary = make == name)
+        // Tocar la marca elegida otra vez la cierra.
+        for ((name, count) in makes) Button("$name · $count", { make = if (make == name) null else name }, primary = make == name)
     }
     val q = normalize(query.trim())
+    if (make == null && q.isEmpty()) return
     val found = sorted.filter { it.matches(make, q) }
     if (found.isEmpty()) return Label(stringResource(R.string.catalog_missing), Typography.small, c.textMuted)
     val downloaded = cars.installed.map { it.id }.toSet()
@@ -312,22 +314,17 @@ private fun CatalogSearch(prefs: Preferences, cars: CarRepository, list: List<Ca
         CarPreview(open, cars, progress, failed = cars.failed == open.id, onDownload = { cars.install(open) { prefs.carModel = open.id } }, onClose = { previewing = null })
     }
     val shown = found.filter { it.id != open?.id }
-    // Con "Todas" y sin texto, agrupados por marca; si no, una sola cuadrícula.
-    val groups = if (make == null && q.isEmpty()) shown.groupBy { it.make }.toList() else listOf(null to shown)
-    for ((title, entries) in groups) {
-        if (title != null) Label(title, Typography.label, c.textMuted)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (e in entries) {
-                val have = e.id in downloaded
-                // Tocar uno sin bajar solo lo muestra en grande; se baja con el botón (ver no cuesta datos).
-                ModelCard(
-                    "${e.make} ${e.name}",
-                    detail = if (have) stringResource(R.string.catalog_downloaded) else stringResource(R.string.catalog_entry_detail, e.years, Formatter.formatShortFileSize(context, e.bytes)),
-                    selected = prefs.carModel == e.id,
-                    onClick = { if (have) prefs.carModel = e.id else previewing = e.id },
-                ) { m ->
-                    rememberThumbnail(cars, e)?.let { Image(it, null, m, contentScale = ContentScale.Fit) }
-                }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        for (e in shown) {
+            val have = e.id in downloaded
+            // Tocar uno sin bajar solo lo muestra en grande; se baja con el botón (ver no cuesta datos).
+            ModelCard(
+                "${e.make} ${e.name}",
+                detail = if (have) stringResource(R.string.catalog_downloaded) else stringResource(R.string.catalog_entry_detail, e.years, Formatter.formatShortFileSize(context, e.bytes)),
+                selected = prefs.carModel == e.id,
+                onClick = { if (have) prefs.carModel = e.id else previewing = e.id },
+            ) { m ->
+                rememberThumbnail(cars, e)?.let { Image(it, null, m, contentScale = ContentScale.Fit) }
             }
         }
     }

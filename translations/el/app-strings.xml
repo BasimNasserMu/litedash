@@ -385,7 +385,6 @@
     <string name="update_all">Ενημέρωση όλων (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Διαγραφή όλων των λήψεων</string>
     <string name="delete_car_question">Διαγραφή αυτού του αυτοκινήτου;</string>
-    <string name="catalog_all_makes">Όλες</string>
     <string name="catalog_downloaded">Ληφθέντα</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">Δεν έχουμε ακόμα αυτό το αυτοκίνητο.</string>

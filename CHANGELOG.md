@@ -4,6 +4,12 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.10.2] - 2026-12-05
+
+### Cambiado
+- **Catálogo de autos:** primero eliges la marca y salen solo sus modelos, una marca a la vez (ya no hay «Todas» con la
+  lista completa). Tocar la marca otra vez la cierra; la búsqueda sigue buscando en todas.
+
 ## [1.10.1] - 2026-12-05
 
 ### Agregado

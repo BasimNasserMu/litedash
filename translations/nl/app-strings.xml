@@ -385,7 +385,6 @@
     <string name="update_all">Alles bijwerken (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Alle downloads verwijderen</string>
     <string name="delete_car_question">Deze gedownloade auto verwijderen?</string>
-    <string name="catalog_all_makes">Alle</string>
     <string name="catalog_downloaded">Gedownload</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">Die auto hebben we nog niet.</string>

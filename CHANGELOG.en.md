@@ -3,6 +3,12 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.10.2] - 2026-12-05
+
+### Changed
+- **Car catalog:** pick a make first and only its models show up, one make at a time (no more "All" with the whole
+  list). Tap the make again to close it; search still looks through every make.
+
 ## [1.10.1] - 2026-12-05
 
 ### Added

@@ -382,7 +382,6 @@
     <string name="update_all">すべてアップデート（%1$d） · %2$.1f MB</string>
     <string name="delete_all">ダウンロード済みをすべて削除</string>
     <string name="delete_car_question">ダウンロードしたこの車を削除しますか？</string>
-    <string name="catalog_all_makes">すべて</string>
     <string name="catalog_downloaded">ダウンロード済み</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">その車はまだありません。</string>

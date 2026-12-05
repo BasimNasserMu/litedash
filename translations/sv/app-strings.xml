@@ -385,7 +385,6 @@
     <string name="update_all">Uppdatera alla (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Radera alla nedladdade</string>
     <string name="delete_car_question">Radera den här nedladdade bilen?</string>
-    <string name="catalog_all_makes">Alla</string>
     <string name="catalog_downloaded">Nedladdade</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">Den bilen har vi inte än.</string>

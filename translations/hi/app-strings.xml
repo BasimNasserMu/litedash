@@ -382,7 +382,6 @@
     <string name="update_all">सब अपडेट करें (%1$d) · %2$.1f MB</string>
     <string name="delete_all">सभी डाउनलोड मिटाएँ</string>
     <string name="delete_car_question">यह डाउनलोड की गई कार मिटाएँ?</string>
-    <string name="catalog_all_makes">सभी</string>
     <string name="catalog_downloaded">डाउनलोड की गई</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">यह कार अभी हमारे पास नहीं है।</string>

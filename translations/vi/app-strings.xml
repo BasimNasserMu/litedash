@@ -382,7 +382,6 @@
     <string name="update_all">Cập nhật tất cả (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Xóa tất cả xe đã tải</string>
     <string name="delete_car_question">Xóa xe đã tải này?</string>
-    <string name="catalog_all_makes">Tất cả</string>
     <string name="catalog_downloaded">Đã tải</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">Chúng tôi chưa có xe đó.</string>

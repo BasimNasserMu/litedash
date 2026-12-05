@@ -379,7 +379,6 @@
     <string name="update_all">อัปเดตทั้งหมด (%1$d) · %2$.1f MB</string>
     <string name="delete_all">ลบที่ดาวน์โหลดทั้งหมด</string>
     <string name="delete_car_question">ลบรถที่ดาวน์โหลดคันนี้ไหม</string>
-    <string name="catalog_all_makes">ทั้งหมด</string>
     <string name="catalog_downloaded">ดาวน์โหลดแล้ว</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">เรายังไม่มีรถคันนั้น</string>

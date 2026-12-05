@@ -382,7 +382,6 @@
     <string name="update_all">모두 업데이트(%1$d) · %2$.1f MB</string>
     <string name="delete_all">다운로드한 차 모두 삭제</string>
     <string name="delete_car_question">다운로드한 이 차를 삭제할까요?</string>
-    <string name="catalog_all_makes">전체</string>
     <string name="catalog_downloaded">다운로드됨</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
     <string name="catalog_missing">아직 그 차가 없어요.</string>
