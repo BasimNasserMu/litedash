@@ -212,6 +212,8 @@
     <string name="speed_alert_title">Turns red when you go over</string>
     <string name="speed_alert_off">Never</string>
     <string name="speed_alert_at">At the limit</string>
+    <string name="speed_beep">Beep when you go over</string>
+    <string name="speed_beep_help">One beep when the sign turns red, and another every 5 seconds if you go %1$s over that.</string>
     <string name="speed_limit_sign">Speed limit: %1$s</string>
     <string name="road_alerts_title">Road alerts</string>
     <string name="road_alerts_help">While guiding, warns about what is ahead on your route from your downloaded maps.</string>

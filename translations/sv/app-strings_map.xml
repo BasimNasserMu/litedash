@@ -210,6 +210,8 @@
     <string name="speed_alert_title">Blir röd när du kör för fort</string>
     <string name="speed_alert_off">Aldrig</string>
     <string name="speed_alert_at">Vid gränsen</string>
+    <string name="speed_beep">Pip vid överskridande</string>
+    <string name="speed_beep_help">Ett pip när skylten blir röd och ett till var 5:e sekund om du kör %1$s fortare.</string>
     <string name="speed_limit_sign">Hastighetsgräns: %1$s</string>
     <string name="road_alerts_title">Varningar på vägen</string>
     <string name="road_alerts_help">Varnar under navigering för det som väntar på rutten, utifrån dina nedladdade kartor.</string>

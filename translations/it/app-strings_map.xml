@@ -210,6 +210,8 @@
     <string name="speed_alert_title">Diventa rosso se lo superi</string>
     <string name="speed_alert_off">Mai</string>
     <string name="speed_alert_at">Al limite</string>
+    <string name="speed_beep">Bip al superamento</string>
+    <string name="speed_beep_help">Un bip quando il cartello diventa rosso e un altro ogni 5 secondi se vai %1$s oltre.</string>
     <string name="speed_limit_sign">Limite di velocità: %1$s</string>
     <string name="road_alerts_title">Avvisi lungo la strada</string>
     <string name="road_alerts_help">Durante la navigazione, avvisa di ciò che c\'è più avanti sul percorso, dalle mappe scaricate.</string>

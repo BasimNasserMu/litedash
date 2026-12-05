@@ -210,6 +210,8 @@
     <string name="speed_alert_title">Γίνεται κόκκινο όταν το ξεπερνάτε</string>
     <string name="speed_alert_off">Ποτέ</string>
     <string name="speed_alert_at">Στο όριο</string>
+    <string name="speed_beep">Ήχος όταν ξεπερνάς το όριο</string>
+    <string name="speed_beep_help">Ένας ήχος όταν η πινακίδα γίνει κόκκινη και άλλος κάθε 5 δευτερόλεπτα αν πας %1$s πιο πάνω.</string>
     <string name="speed_limit_sign">Όριο ταχύτητας: %1$s</string>
     <string name="road_alerts_title">Ειδοποιήσεις στον δρόμο</string>
     <string name="road_alerts_help">Κατά την πλοήγηση, προειδοποιεί για ό,τι έρχεται στη διαδρομή σου από τους χάρτες που κατέβασες.</string>

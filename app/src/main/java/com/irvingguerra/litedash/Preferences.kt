@@ -73,6 +73,7 @@ internal object PrefKeys {
     const val GUIDE_CAR_VIEW = "guide_car_view"
     const val SPEED_LIMIT = "speed_limit"
     const val SPEED_ALERT = "speed_alert"
+    const val SPEED_BEEP = "speed_beep"
     const val ALERT_STOPS = "alert_stops"
     const val ALERT_BUMPS = "alert_bumps"
     const val ALERT_CAMERAS = "alert_cameras"
@@ -624,6 +625,9 @@ class Preferences(context: Context) {
 
     /** Cuándo el letrero se pone rojo: nombre de [com.irvingguerra.litedash.SpeedAlert]; null = de fábrica (+5). */
     var speedAlert by string(PrefKeys.SPEED_ALERT)
+
+    /** Pita al pasarte del límite (cuando el letrero se pone rojo); de fábrica no. */
+    var speedBeep by bool(PrefKeys.SPEED_BEEP, false)
 
     /** Avisos del camino en la guía (de tus mapas bajados): altos, topes y casetas de fábrica sí; radares no (su aviso es ilegal en algunos países). */
     var alertStops by bool(PrefKeys.ALERT_STOPS, true)

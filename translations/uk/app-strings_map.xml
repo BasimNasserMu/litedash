@@ -212,6 +212,8 @@
     <string name="speed_alert_title">Червоніє при перевищенні</string>
     <string name="speed_alert_off">Ніколи</string>
     <string name="speed_alert_at">На межі</string>
+    <string name="speed_beep">Сигнал при перевищенні</string>
+    <string name="speed_beep_help">Один сигнал, коли знак стане червоним, і ще кожні 5 секунд, якщо їдете на %1$s швидше.</string>
     <string name="speed_limit_sign">Обмеження швидкості: %1$s</string>
     <string name="road_alerts_title">Попередження в дорозі</string>
     <string name="road_alerts_help">Під час навігації попереджає про те, що попереду на маршруті, за твоїми завантаженими мапами.</string>

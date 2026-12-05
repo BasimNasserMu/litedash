@@ -1,10 +1,13 @@
 package com.irvingguerra.litedash
 
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +34,7 @@ import com.irvingguerra.litedash.core.vehicle.watch
 import com.irvingguerra.litedash.feature.map.MapPacks
 import com.irvingguerra.litedash.feature.map.RoadHere
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -128,6 +132,7 @@ internal fun SpeedLimitEngine(d: Dependencies) {
         if (packs.installed.none { it.contains(p.latitude, p.longitude) }) return@LaunchedEffect RoadLimit.heard(null)
         RoadLimit.heard(withContext(Dispatchers.IO) { packs.roadAt(p.latitude, p.longitude, heading) })
     }
+    SpeedBeep(d)
 }
 
 /** Cada cuánto se busca la calle (las lecturas del GPS llegan cada segundo o más seguido). */
@@ -145,12 +150,68 @@ internal enum class SpeedAlert(val kmh: Int, val mph: Int) {
 /** El límite en las unidades que se enseñan (mph redondeado al entero: en OSM vienen de 5 en 5). */
 internal fun limitShown(limitKmh: Int, miles: Boolean): Int = if (miles) (limitKmh / KM_PER_MILE).roundToInt() else limitKmh
 
-/** ¿Vas más rápido que el límite más lo que dice [alert]? Todo en las unidades que se enseñan. */
-internal fun overLimit(speedKmh: Float?, limitKmh: Int, alert: SpeedAlert, miles: Boolean): Boolean {
+/** ¿Vas más rápido que el límite más lo que dice [alert] (y [extra])? Todo en las unidades que se enseñan. */
+internal fun overLimit(speedKmh: Float?, limitKmh: Int, alert: SpeedAlert, miles: Boolean, extra: Int = 0): Boolean {
     if (speedKmh == null || limitKmh <= 0 || alert == SpeedAlert.OFF) return false
     val speed = speedKmh.toMiles(miles)
-    return speed > limitShown(limitKmh, miles) + (if (miles) alert.mph else alert.kmh) + OVER_MARGIN
+    return speed > limitShown(limitKmh, miles) + (if (miles) alert.mph else alert.kmh) + extra + OVER_MARGIN
 }
+
+/**
+ * Cuándo pita «Pitar al pasarte»: uno cuando el letrero se pone rojo y, si sigues [WAY_OVER_KMH] (o [WAY_OVER_MPH]) más
+ * arriba de eso, otro cada [REPEAT_MS]. Si bajas y vuelves a pasarte enseguida, no pita de nuevo antes de [REARM_MS]
+ * (al ir justo en el límite el letrero puede prenderse y apagarse).
+ */
+internal class OverBeep {
+    private var wasOver = false
+    private var lastAt = Long.MIN_VALUE / 2
+
+    /** La lectura de ahora ([now] en ms): true = pitar. */
+    fun next(over: Boolean, wayOver: Boolean, now: Long): Boolean {
+        val beep = when {
+            !over -> false
+            !wasOver -> now - lastAt >= REARM_MS
+            else -> wayOver && now - lastAt >= REPEAT_MS
+        }
+        wasOver = over
+        if (beep) lastAt = now
+        return beep
+    }
+
+    companion object {
+        const val REPEAT_MS = 5_000L
+        const val REARM_MS = 10_000L
+    }
+}
+
+/** Cuánto más arriba del rojo pita una y otra vez. */
+internal const val WAY_OVER_KMH = 5
+internal const val WAY_OVER_MPH = 3
+
+/** El pitido: corto y a volumen medio, por la salida de la música (la que se oye en el auto). */
+@Composable
+private fun SpeedBeep(d: Dependencies) {
+    if (!d.prefs.speedLimit || !d.prefs.speedBeep) return
+    val limit = RoadLimit.kmh ?: return
+    val kmh = d.bus.watch(Signal.SPEED)
+    val miles = d.prefs.units.miles
+    val alert = SpeedAlert.of(d.prefs.speedAlert)
+    val over = overLimit(kmh, limit, alert, miles)
+    val wayOver = overLimit(kmh, limit, alert, miles, if (miles) WAY_OVER_MPH else WAY_OVER_KMH)
+    val beeper = remember { OverBeep() }
+    val tone = remember { lazy { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, BEEP_VOLUME) }.getOrNull() } }
+    DisposableEffect(Unit) { onDispose { if (tone.isInitialized()) tone.value?.release() } }
+    LaunchedEffect(over, wayOver) {
+        while (true) {
+            if (beeper.next(over, wayOver, SystemClock.elapsedRealtime())) tone.value?.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+            if (!over) break
+            delay(1_000)
+        }
+    }
+}
+
+private const val BEEP_VOLUME = 80
+private const val BEEP_MS = 250
 
 /** Medio km/h (o mph) de gracia: el velocímetro redondea y «50» no debe salir rojo en un límite de 50. */
 private const val OVER_MARGIN = 0.5f
@@ -224,6 +285,13 @@ internal fun GuideSettings(d: Dependencies) {
                 }
             }
             com.irvingguerra.litedash.core.ui.Segmented(options, SpeedAlert.of(d.prefs.speedAlert), { d.prefs.speedAlert = it.name }, Modifier.fillMaxWidth(), check = true)
+            if (SpeedAlert.of(d.prefs.speedAlert) != SpeedAlert.OFF) {
+                val way = stringResource(R.string.value_with_unit, (if (miles) WAY_OVER_MPH else WAY_OVER_KMH).toString(), unit)
+                com.irvingguerra.litedash.core.ui.SwitchRow(
+                    stringResource(R.string.speed_beep), d.prefs.speedBeep, { d.prefs.speedBeep = it },
+                    help = stringResource(R.string.speed_beep_help, way),
+                )
+            }
         }
     }
     SettingsCard(stringResource(R.string.voice_guide), stringResource(R.string.voice_guide_help)) {

@@ -211,6 +211,8 @@
     <string name="speed_alert_title">Devine roșu când o depășești</string>
     <string name="speed_alert_off">Niciodată</string>
     <string name="speed_alert_at">La limită</string>
+    <string name="speed_beep">Bip la depășire</string>
+    <string name="speed_beep_help">Un bip când indicatorul devine roșu și încă unul la fiecare 5 secunde dacă mergi cu %1$s peste.</string>
     <string name="speed_limit_sign">Limită de viteză: %1$s</string>
     <string name="road_alerts_title">Alerte pe drum</string>
     <string name="road_alerts_help">În timpul navigării, te avertizează despre ce urmează pe traseu, din hărțile descărcate.</string>

@@ -210,6 +210,8 @@
     <string name="speed_alert_title">Wird rot beim Überschreiten</string>
     <string name="speed_alert_off">Nie</string>
     <string name="speed_alert_at">Ab dem Limit</string>
+    <string name="speed_beep">Piepen beim Überschreiten</string>
+    <string name="speed_beep_help">Ein Piepton, wenn das Schild rot wird, und alle 5 Sekunden ein weiterer, wenn du %1$s darüber fährst.</string>
     <string name="speed_limit_sign">Tempolimit: %1$s</string>
     <string name="road_alerts_title">Hinweise unterwegs</string>
     <string name="road_alerts_help">Warnt beim Navigieren vor dem, was auf deiner Route kommt, laut deinen heruntergeladenen Karten.</string>

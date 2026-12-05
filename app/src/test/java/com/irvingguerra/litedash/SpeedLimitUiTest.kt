@@ -66,4 +66,31 @@ class SpeedLimitUiTest {
         assertEquals(SpeedAlert.SMALL, SpeedAlert.of("roto"))
         assertEquals(SpeedAlert.OFF, SpeedAlert.of("OFF"))
     }
+
+    @Test
+    fun beepsOnceWhenRedAndAgainOnlyWayOver() {
+        val b = OverBeep()
+        assertFalse(b.next(over = false, wayOver = false, now = 0))
+        assertTrue(b.next(over = true, wayOver = false, now = 1_000))
+        // Rojo sin ir muy arriba: un solo pitido.
+        assertFalse(b.next(over = true, wayOver = false, now = 7_000))
+        // Muy arriba: cada 5 s.
+        assertFalse(b.next(over = true, wayOver = true, now = 5_000 + 999))
+        assertTrue(b.next(over = true, wayOver = true, now = 6_000))
+        assertFalse(b.next(over = true, wayOver = true, now = 9_000))
+        assertTrue(b.next(over = true, wayOver = true, now = 11_000))
+        // Baja y vuelve a pasarse enseguida: no pita antes de 10 s.
+        assertFalse(b.next(over = false, wayOver = false, now = 12_000))
+        assertFalse(b.next(over = true, wayOver = false, now = 13_000))
+        assertFalse(b.next(over = false, wayOver = false, now = 14_000))
+        assertTrue(b.next(over = true, wayOver = false, now = 21_000))
+    }
+
+    @Test
+    fun wayOverAddsItsMargin() {
+        // Límite 50, rojo con +5 (55.5); muy arriba con otros +5 (60.5).
+        assertTrue(overLimit(58f, 50, SpeedAlert.SMALL, miles = false))
+        assertFalse(overLimit(58f, 50, SpeedAlert.SMALL, miles = false, extra = WAY_OVER_KMH))
+        assertTrue(overLimit(61f, 50, SpeedAlert.SMALL, miles = false, extra = WAY_OVER_KMH))
+    }
 }

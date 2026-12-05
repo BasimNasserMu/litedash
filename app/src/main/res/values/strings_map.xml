@@ -211,6 +211,8 @@
     <string name="speed_alert_title">Se pone rojo al pasarte</string>
     <string name="speed_alert_off">Nunca</string>
     <string name="speed_alert_at">Al límite</string>
+    <string name="speed_beep">Pitar al pasarte</string>
+    <string name="speed_beep_help">Un pitido cuando el letrero se pone rojo y otro cada 5 segundos si vas %1$s más arriba.</string>
     <string name="speed_limit_sign">Límite de velocidad: %1$s</string>
     <string name="road_alerts_title">Avisos en el camino</string>
     <string name="road_alerts_help">Guiando, avisa lo que viene en tu ruta según tus mapas bajados.</string>

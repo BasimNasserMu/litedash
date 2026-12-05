@@ -212,6 +212,8 @@
     <string name="speed_alert_title">Zčervená při překročení</string>
     <string name="speed_alert_off">Nikdy</string>
     <string name="speed_alert_at">Na limitu</string>
+    <string name="speed_beep">Pípnout při překročení</string>
+    <string name="speed_beep_help">Jedno pípnutí, když značka zčervená, a další každých 5 sekund, pokud jedete o %1$s rychleji.</string>
     <string name="speed_limit_sign">Rychlostní limit: %1$s</string>
     <string name="road_alerts_title">Upozornění na trase</string>
     <string name="road_alerts_help">Při navigaci upozorní na to, co vás čeká na trase, podle stažených map.</string>

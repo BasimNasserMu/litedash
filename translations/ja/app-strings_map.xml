@@ -209,6 +209,8 @@
     <string name="speed_alert_title">超えたら赤くする</string>
     <string name="speed_alert_off">しない</string>
     <string name="speed_alert_at">制限速度で</string>
+    <string name="speed_beep">超えたらビープ音</string>
+    <string name="speed_beep_help">標識が赤くなったときに1回、さらに%1$s超えると5秒ごとに鳴ります。</string>
     <string name="speed_limit_sign">制限速度: %1$s</string>
     <string name="road_alerts_title">道路の注意</string>
     <string name="road_alerts_help">案内中、ダウンロードした地図をもとにルートの先にあるものを知らせます。</string>
