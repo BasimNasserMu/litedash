@@ -3,6 +3,14 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.10.0] - 2026-12-05
+
+### Added
+- **Phone screen:** a new widget (Navigation group) that shows what's on your phone on your car screen, with LiteDash
+  Connect 1.2.0: open Google Maps, Waze or your music on the phone and tap "Show" in Connect. View only (you use it from the
+  phone), over the same encrypted phone link, with no cables or extra apps. Fit the whole picture or fill the widget; it
+  only runs while the widget is on screen.
+
 ## [1.9.4] - 2026-12-05
 
 ### Fixed

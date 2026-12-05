@@ -4,6 +4,14 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.10.0] - 2026-12-05
+
+### Agregado
+- **Pantalla del celular:** widget nuevo (grupo Navegación) que muestra en tu pantalla lo que se ve en tu celular, con
+  LiteDash Connect 1.2.0: abre Google Maps, Waze o tu música en el celular y tócale «Proyectar» en Connect. Solo para ver
+  (se maneja desde el celular), por la misma conexión cifrada del celular, sin cables ni apps extra. Imagen completa o
+  llenando el widget; solo corre mientras el widget está a la vista.
+
 ## [1.9.4] - 2026-12-05
 
 ### Arreglado
