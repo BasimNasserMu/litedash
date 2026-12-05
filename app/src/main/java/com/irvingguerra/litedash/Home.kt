@@ -982,7 +982,9 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                                         if (calm && !isShortScreen()) ReminderBanner(d.reminders)
                                         if (calm) d.updates?.Banner(onOpen = { openAbout(); panel = Panel.Updates })
                                         val newModel = d.cars.outdated?.takeIf { it.id == car?.id }
-                                        if (calm && car != null && newModel != null) CarUpdateNotice(d.cars, car, newModel)
+                                        if (calm && car != null && newModel != null && carNoticeClosed != newModel.id) {
+                                            CarUpdateNotice(d.cars, car, newModel, onClose = { carNoticeClosed = newModel.id })
+                                        }
                                         if (calm) DesignAppliedNotice(d)
                                     }
                                 }
@@ -1406,3 +1408,6 @@ private fun ExpandedLayer(from: Rect?, progress: () -> Float, content: @Composab
             .blockTouches(),
     ) { CompositionLocalProvider(LocalCardLook provides globalLook(LocalCardLook.current)) { FitShort(SHORT_EXPANDED_HEIGHT, content) } }
 }
+
+/** El modelo nuevo cuyo aviso cerraste con ✕ en el inicio: no vuelve a salir hasta que se reinicie LiteDash. */
+private var carNoticeClosed by mutableStateOf<String?>(null)

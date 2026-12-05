@@ -319,6 +319,8 @@
     <string name="reminder_other">Jiné</string>
     <string name="reminder_today">dnes</string>
     <string name="reminder_done">Hotovo</string>
+    <string name="reminder_later">Připomenout později</string>
+    <string name="close">Zavřít</string>
     <string name="reminder_add">Přidat připomínku</string>
     <string name="reminder_remove_question">Odebrat připomínku %1$s?</string>
     <string name="reminders">Připomínky</string>

@@ -318,6 +318,8 @@
     <string name="reminder_other">Altele</string>
     <string name="reminder_today">azi</string>
     <string name="reminder_done">Făcut</string>
+    <string name="reminder_later">Amintește-mi mai târziu</string>
+    <string name="close">Închide</string>
     <string name="reminder_add">Adaugă memento</string>
     <string name="reminder_remove_question">Elimini mementoul %1$s?</string>
     <string name="reminders">Mementouri</string>

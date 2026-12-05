@@ -316,6 +316,8 @@
     <string name="reminder_other">기타</string>
     <string name="reminder_today">오늘</string>
     <string name="reminder_done">완료</string>
+    <string name="reminder_later">나중에 알림</string>
+    <string name="close">닫기</string>
     <string name="reminder_add">알림 추가</string>
     <string name="reminder_remove_question">%1$s 알림을 삭제할까요?</string>
     <string name="reminders">알림</string>

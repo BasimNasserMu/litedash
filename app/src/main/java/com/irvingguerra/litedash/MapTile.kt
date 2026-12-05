@@ -686,12 +686,16 @@ private var expandedMap by mutableStateOf<ExpandedMap?>(null)
 internal fun sharedMapCamera(key: String?): MapCamera =
     if (key == null) rememberMapCamera() else remember(key) { mapCameras.getOrPut(key) { MapCamera() } }
 
-/** Una pastilla sobre el mapa: ícono y un texto corto (de [maxLines] renglones). */
+/**
+ * Una pastilla sobre el mapa: ícono y un texto corto (de [maxLines] renglones). Redonda como las demás que flotan
+ * (guía, lugares, llantas); con dos renglones, esquinas de botón.
+ */
 @Composable
 private fun MapPill(icon: ImageVector, text: String, color: Color, maxLines: Int = 1) {
     val c = LocalColors.current
+    val shape = if (maxLines == 1) RoundedCornerShape(50) else RoundedCornerShape(Radius.inner)
     Row(
-        Modifier.floatingGlass(LocalCardLook.current, c.dark, RoundedCornerShape(Radius.small), c.surface.copy(alpha = 0.88f)).padding(horizontal = 8.dp, vertical = 4.dp),
+        Modifier.floatingGlass(LocalCardLook.current, c.dark, shape, c.surface.copy(alpha = 0.88f)).padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -707,8 +711,8 @@ private fun StreetPill(street: String) {
     Label(
         street, Typography.body, c.text, maxLines = 1,
         modifier = Modifier.widthIn(max = STREET_PILL_MAX)
-            .floatingGlass(LocalCardLook.current, c.dark, RoundedCornerShape(Radius.small), c.surface.copy(alpha = 0.9f))
-            .padding(horizontal = 12.dp, vertical = 5.dp),
+            .floatingGlass(LocalCardLook.current, c.dark, RoundedCornerShape(50), c.surface.copy(alpha = 0.9f))
+            .padding(horizontal = 14.dp, vertical = 5.dp),
     )
 }
 

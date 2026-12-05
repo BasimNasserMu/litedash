@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -242,12 +243,25 @@ internal fun GuideView(
                 .onSizeChanged { bottomH = it.height + with(density) { gap.roundToPx() } },
         )
         // El límite de la calle y lo que viene en el camino, arriba de la llegada.
-        GuideSigns(
-            d, if (compact) LIMIT_SIGN_SMALL else LIMIT_SIGN,
-            Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { bottomH.toDp() } + CREDITS_CLEARANCE),
-        )
+        val sign = if (compact) LIMIT_SIGN_SMALL else LIMIT_SIGN
+        GuideSigns(d, sign, signsPlace(maxHeight, with(density) { topH.toDp() }, with(density) { bottomH.toDp() }, sign, gap))
     }
 }
+
+/**
+ * Dónde van los letreros (límite y aviso del camino): abajo a la izquierda, arriba del crédito del mapa y de la llegada.
+ * Si ahí no caben entre la vuelta y la llegada (widget bajito: tapaban la flecha de la vuelta), abajo a la derecha,
+ * arriba de la llegada (ahí no va el crédito).
+ */
+private fun BoxScope.signsPlace(height: Dp, top: Dp, bottom: Dp, sign: Dp, gap: Dp): Modifier =
+    if (height - top - bottom - CREDITS_CLEARANCE >= signsHeight(sign)) {
+        Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = bottom + CREDITS_CLEARANCE)
+    } else {
+        Modifier.align(Alignment.BottomEnd).padding(end = gap, bottom = bottom + gap)
+    }
+
+/** Lo alto de los letreros: el límite (el de EUA es más alto que ancho) o el aviso con su distancia abajo. */
+private fun signsHeight(sign: Dp): Dp = sign * 1.25f + 26.dp
 
 /** Lo que mide el crédito del mapa (abajo a la izquierda, arriba de la llegada): los letreros van arriba de él. */
 private val CREDITS_CLEARANCE = 30.dp
@@ -607,7 +621,12 @@ internal fun GuideCards(d: Dependencies, session: DriveSession, modifier: Modifi
         val gap = if (compact) 8.dp else 12.dp
         val density = LocalDensity.current
         var arrivalH by remember { mutableIntStateOf(0) }
-        TurnCard(d, session, compact, then = !compact, modifier = Modifier.align(Alignment.TopStart).padding(gap).widthIn(max = TURN_MAX_WIDTH), backdrop = true)
+        var turnH by remember { mutableIntStateOf(0) }
+        TurnCard(
+            d, session, compact, then = !compact, backdrop = true,
+            modifier = Modifier.align(Alignment.TopStart).padding(gap).widthIn(max = TURN_MAX_WIDTH)
+                .onSizeChanged { turnH = it.height + with(density) { gap.roundToPx() } },
+        )
         ArrivalCard(
             d, session, compact, progress = !compact, onEnd = endGuide,
             modifier = Modifier.align(Alignment.BottomStart).padding(gap).widthIn(max = TURN_MAX_WIDTH).fillMaxWidth()
@@ -616,7 +635,7 @@ internal fun GuideCards(d: Dependencies, session: DriveSession, modifier: Modifi
                     onBottom(arrivalH)
                 },
         )
-        GuideSigns(d, LIMIT_SIGN_SMALL, Modifier.align(Alignment.BottomStart).padding(start = gap, bottom = with(density) { arrivalH.toDp() } + CREDITS_CLEARANCE))
+        GuideSigns(d, LIMIT_SIGN_SMALL, signsPlace(maxHeight, with(density) { turnH.toDp() }, with(density) { arrivalH.toDp() }, LIMIT_SIGN_SMALL, gap))
     }
 }
 

@@ -317,6 +317,8 @@
     <string name="reminder_other">Άλλο</string>
     <string name="reminder_today">σήμερα</string>
     <string name="reminder_done">Έγινε</string>
+    <string name="reminder_later">Υπενθύμιση αργότερα</string>
+    <string name="close">Κλείσιμο</string>
     <string name="reminder_add">Προσθήκη υπενθύμισης</string>
     <string name="reminder_remove_question">Κατάργηση της υπενθύμισης %1$s;</string>
     <string name="reminders">Υπενθυμίσεις</string>

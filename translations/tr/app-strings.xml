@@ -317,6 +317,8 @@
     <string name="reminder_other">Diğer</string>
     <string name="reminder_today">bugün</string>
     <string name="reminder_done">Yapıldı</string>
+    <string name="reminder_later">Sonra hatırlat</string>
+    <string name="close">Kapat</string>
     <string name="reminder_add">Hatırlatıcı ekle</string>
     <string name="reminder_remove_question">%1$s hatırlatıcısı kaldırılsın mı?</string>
     <string name="reminders">Hatırlatıcılar</string>

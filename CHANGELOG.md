@@ -4,6 +4,18 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.10.1] - 2026-12-05
+
+### Agregado
+- **Recordatorios:** el aviso ahora trae «Recordarme después» junto a «Hecho»; lo esconde hasta mañana.
+- **Avisos que se cierran:** el de «Diseño aplicado» y el de auto nuevo traen una ✕ para quitarlos sin esperar.
+
+### Arreglado
+- **Ajustes → Tu auto:** el auto ya no se sale de la pantalla en pantallas anchas y bajas; toma solo el alto que sobra.
+- **Guía en un widget Mapa bajo:** el letrero del límite ya no tapa la flecha de la vuelta ni los créditos del mapa; si no
+  cabe abajo a la izquierda, se pasa a la derecha.
+- **Pastillas del mapa** (calle, lugar, mapa sin conexión): esquinas redondas como las demás, sin cortar el texto.
+
 ## [1.10.0] - 2026-12-05
 
 ### Agregado

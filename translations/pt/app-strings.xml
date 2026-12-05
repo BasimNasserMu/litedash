@@ -319,6 +319,8 @@
     <string name="reminder_other">Outro</string>
     <string name="reminder_today">hoje</string>
     <string name="reminder_done">Feito</string>
+    <string name="reminder_later">Lembrar mais tarde</string>
+    <string name="close">Fechar</string>
     <string name="reminder_add">Adicionar lembrete</string>
     <string name="reminder_remove_question">Remover o lembrete de %1$s?</string>
     <string name="reminders">Lembretes</string>

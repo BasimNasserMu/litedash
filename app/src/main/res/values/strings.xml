@@ -328,6 +328,8 @@
     <string name="reminder_other">Otro</string>
     <string name="reminder_today">hoy</string>
     <string name="reminder_done">Hecho</string>
+    <string name="reminder_later">Recordarme después</string>
+    <string name="close">Cerrar</string>
     <string name="reminder_add">Agregar recordatorio</string>
     <string name="reminder_remove_question">¿Quitar el recordatorio de %1$s?</string>
     <string name="reminders">Recordatorios</string>

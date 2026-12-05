@@ -314,6 +314,8 @@
     <string name="reminder_other">अन्य</string>
     <string name="reminder_today">आज</string>
     <string name="reminder_done">हो गया</string>
+    <string name="reminder_later">बाद में याद दिलाएँ</string>
+    <string name="close">बंद करें</string>
     <string name="reminder_add">रिमाइंडर जोड़ें</string>
     <string name="reminder_remove_question">%1$s का रिमाइंडर हटाएं?</string>
     <string name="reminders">रिमाइंडर</string>

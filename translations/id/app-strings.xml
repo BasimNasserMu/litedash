@@ -316,6 +316,8 @@
     <string name="reminder_other">Lainnya</string>
     <string name="reminder_today">hari ini</string>
     <string name="reminder_done">Selesai</string>
+    <string name="reminder_later">Ingatkan nanti</string>
+    <string name="close">Tutup</string>
     <string name="reminder_add">Tambah pengingat</string>
     <string name="reminder_remove_question">Hapus pengingat %1$s?</string>
     <string name="reminders">Pengingat</string>

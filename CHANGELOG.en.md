@@ -3,6 +3,18 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.10.1] - 2026-12-05
+
+### Added
+- **Reminders:** the notice now has "Remind me later" next to "Done"; it hides it until tomorrow.
+- **Notices you can close:** "Design applied" and the new-car notice have an ✕ to dismiss them right away.
+
+### Fixed
+- **Settings → Your car:** the car no longer runs off wide, short screens; it only takes the height that's left.
+- **Guidance in a short Map widget:** the speed-limit sign no longer covers the turn arrow or the map credits; when it
+  doesn't fit at the bottom left, it moves to the right.
+- **Map pills** (street, place, offline map): round corners like the rest, without clipping the text.
+
 ## [1.10.0] - 2026-12-05
 
 ### Added

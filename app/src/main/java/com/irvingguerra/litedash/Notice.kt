@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import com.irvingguerra.litedash.core.ui.Icon
+import com.irvingguerra.litedash.core.ui.IconButton
+import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.Typography
@@ -29,10 +31,11 @@ import com.irvingguerra.litedash.core.ui.Https
 /**
  * Aviso arriba del tablero (inicio, versión nueva, recordatorio): texto y sus
  * botones. En angosto (teléfono parado) el texto no cabe junto a los botones y va arriba. El ícono va
- * de [iconColor] (p. ej. rojo o ámbar de advertencia) o, sin él, del color de la interfaz.
+ * de [iconColor] (p. ej. rojo o ámbar de advertencia) o, sin él, del color de la interfaz. Con [onClose], una ✕ al final
+ * lo quita sin esperar (en angosto, arriba a la derecha junto al texto).
  */
 @Composable
-fun Notice(text: String, icon: ImageVector? = null, iconColor: Color? = null, buttons: @Composable () -> Unit) {
+fun Notice(text: String, icon: ImageVector? = null, iconColor: Color? = null, onClose: (() -> Unit)? = null, buttons: @Composable () -> Unit) {
     val c = LocalColors.current
     val box = Modifier
         .fillMaxWidth()
@@ -47,20 +50,30 @@ fun Notice(text: String, icon: ImageVector? = null, iconColor: Color? = null, bu
             Label(text, Typography.body, maxLines = 2)
         }
     }
+    val close = @Composable {
+        if (onClose != null) IconButton(Icons.close, onClose, size = CLOSE_SIZE, color = c.textMuted, label = stringResource(R.string.close))
+    }
     BoxWithConstraints {
         if (maxWidth < 560.dp) {
             Column(box, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                label(Modifier)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    label(Modifier.weight(1f))
+                    close()
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { buttons() }
             }
         } else {
             Row(box, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 label(Modifier.weight(1f))
                 buttons()
+                close()
             }
         }
     }
 }
+
+/** La ✕ de un aviso: del alto de sus botones. */
+private val CLOSE_SIZE = 40.dp
 
 /**
  * El texto de una descarga que falló ([res], p. ej. «revisa tu internet») o, si la hora de la pantalla quedó atrás (sin

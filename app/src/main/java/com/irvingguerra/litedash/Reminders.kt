@@ -62,17 +62,44 @@ class ReminderRepository(context: Context) {
     var all by mutableStateOf(read())
         private set
 
-    /** Los que vencen en los próximos [DAYS_BEFORE] días o ya vencieron, el más próximo primero. */
-    fun due(today: Day) = all.filter { !it.date.isAfter(today.plusDays(DAYS_BEFORE)) }.sortedBy { it.date }
+    /** «Recordarme después»: hasta qué día no sale el aviso de cada uno (por id). La fecha del recordatorio no cambia. */
+    private var later by mutableStateOf(readLater())
+
+    /**
+     * Los que vencen en los próximos [DAYS_BEFORE] días o ya vencieron, el más próximo primero; sin los que pediste que
+     * te recuerde después (hasta ese día).
+     */
+    fun due(today: Day) = all.filter { !it.date.isAfter(today.plusDays(DAYS_BEFORE)) && later[it.id]?.isAfter(today) != true }.sortedBy { it.date }
+
+    /** «Recordarme después»: el aviso se va hoy y regresa mañana (o cuando abras LiteDash después). */
+    fun remindLater(r: Reminder, today: Day) = saveLater(later + (r.id to today.plusDays(1)))
 
     fun add(type: ReminderType, date: Day) = save(all + Reminder(System.currentTimeMillis(), type, date))
 
-    fun remove(r: Reminder) = save(all - r)
+    fun remove(r: Reminder) {
+        forgetLater(r)
+        save(all - r)
+    }
 
-    /** Hecho: si se repite, pasa a la siguiente fecha después de hoy; si no, se quita. */
-    fun done(r: Reminder) = save(
-        if (r.type.months > 0) all.map { if (it == r) r.copy(date = nextDue(r.date, r.type.months, Day.today())) else it } else all - r,
-    )
+    /** Hecho: si se repite, pasa a la siguiente fecha después de hoy; si no, se quita. Su «después» ya no aplica. */
+    fun done(r: Reminder) {
+        forgetLater(r)
+        save(if (r.type.months > 0) all.map { if (it == r) r.copy(date = nextDue(r.date, r.type.months, Day.today())) else it } else all - r)
+    }
+
+    private fun forgetLater(r: Reminder) {
+        if (r.id in later) saveLater(later - r.id)
+    }
+
+    private fun saveLater(map: Map<Long, Day>) {
+        later = map
+        store.edit { putString(KEY_LATER, JSONObject(map.entries.associate { (id, day) -> id.toString() to day.toString() }).toString()) }
+    }
+
+    private fun readLater(): Map<Long, Day> = runCatching {
+        val o = JSONObject(store.getString(KEY_LATER, "{}"))
+        o.keys().asSequence().associate { it.toLong() to Day.parse(o.getString(it)) }
+    }.getOrDefault(emptyMap())
 
     private fun save(list: List<Reminder>) {
         all = list.sortedBy { it.date }
@@ -93,6 +120,7 @@ class ReminderRepository(context: Context) {
     private companion object {
         const val STORE = "reminders"
         const val KEY = "list"
+        const val KEY_LATER = "later"
         const val DAYS_BEFORE = 7L
     }
 }
@@ -152,13 +180,14 @@ private fun whenText(date: Day, today: Day): String {
 
 /**
  * Aviso en el inicio del recordatorio más próximo; "Hecho" lo pasa a la siguiente fecha. En los que no se repiten
- * (Placas, Otro) "Hecho" lo quita: eso no se deshace y se confirma.
+ * (Placas, Otro) "Hecho" lo quita: eso no se deshace y se confirma. «Recordarme después» lo esconde hasta mañana.
  */
 @Composable
 fun ReminderBanner(repo: ReminderRepository) {
     val today = rememberToday()
     val r = repo.due(today).firstOrNull() ?: return
     Notice(stringResource(R.string.two_parts, stringResource(r.type.title), whenText(r.date, today)), Icons.bell) {
+        Button(stringResource(R.string.reminder_later), { repo.remindLater(r, today) })
         val done = stringResource(R.string.reminder_done)
         if (r.type.months > 0) Button(done, { repo.done(r) }, primary = true)
         else Confirmed(done, stringResource(R.string.reminder_remove_question, stringResource(r.type.title)), done, primary = true, destructive = false) { repo.done(r) }

@@ -313,6 +313,8 @@
     <string name="reminder_other">อื่น ๆ</string>
     <string name="reminder_today">วันนี้</string>
     <string name="reminder_done">เสร็จแล้ว</string>
+    <string name="reminder_later">เตือนภายหลัง</string>
+    <string name="close">ปิด</string>
     <string name="reminder_add">เพิ่มการเตือน</string>
     <string name="reminder_remove_question">ลบการเตือน %1$s ไหม</string>
     <string name="reminders">การเตือน</string>

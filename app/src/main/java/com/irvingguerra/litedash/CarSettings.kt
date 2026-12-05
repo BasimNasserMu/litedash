@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -101,7 +102,9 @@ internal fun CarSettings(d: Dependencies) {
     val entry = pkg?.let { p -> catalog?.firstOrNull { it.id == p.id } }
 
     if (tab == 0) SettingsCard {
-        Box(Modifier.fillMaxWidth().widthIn(max = 520.dp).aspectRatio(1.8f)) {
+        // A lo más la mitad del alto de la pantalla (en una pantalla ancha y bajita el auto se salía): el ancho se ajusta.
+        val most = minOf(CAR_PREVIEW_WIDTH, LocalConfiguration.current.screenHeightDp.dp * CAR_PREVIEW_HEIGHT * CAR_PREVIEW_RATIO)
+        Box(Modifier.widthIn(max = most).fillMaxWidth().aspectRatio(CAR_PREVIEW_RATIO).align(Alignment.CenterHorizontally)) {
             if (pkg != null) {
                 // Arriba el auto; abajo queda lugar para su sombra y su reflejo en el piso.
                 CarTurntable(cars, pkg, prefs.carPaint, Modifier.fillMaxWidth().fillMaxHeight(0.72f), prefs.carAngle, { prefs.carAngle = it })
@@ -396,3 +399,8 @@ private fun CarPreview(e: CatalogEntry, cars: CarRepository, progress: Float?, f
         }
     }
 }
+
+/** El auto de Tu auto → Auto: proporción, ancho máximo y cuánto del alto de la pantalla puede ocupar. */
+private const val CAR_PREVIEW_RATIO = 1.8f
+private val CAR_PREVIEW_WIDTH = 520.dp
+private const val CAR_PREVIEW_HEIGHT = 0.5f

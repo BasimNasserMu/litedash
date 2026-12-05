@@ -333,7 +333,7 @@ internal fun DesignAppliedNotice(d: Dependencies) {
         DesignNotice.hide()
     }
     if (designUndo(d) == null) return
-    Notice(stringResource(R.string.design_applied, name), Icons.done) {
+    Notice(stringResource(R.string.design_applied, name), Icons.done, onClose = DesignNotice::hide) {
         Button(stringResource(R.string.design_undo), { undoDesign(d, context, scope) }, primary = true)
     }
 }

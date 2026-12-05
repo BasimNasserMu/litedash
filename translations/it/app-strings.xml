@@ -317,6 +317,8 @@
     <string name="reminder_other">Altro</string>
     <string name="reminder_today">oggi</string>
     <string name="reminder_done">Fatto</string>
+    <string name="reminder_later">Ricordamelo più tardi</string>
+    <string name="close">Chiudi</string>
     <string name="reminder_add">Aggiungi promemoria</string>
     <string name="reminder_remove_question">Rimuovere il promemoria %1$s?</string>
     <string name="reminders">Promemoria</string>

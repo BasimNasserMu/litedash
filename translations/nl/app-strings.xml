@@ -317,6 +317,8 @@
     <string name="reminder_other">Overig</string>
     <string name="reminder_today">vandaag</string>
     <string name="reminder_done">Klaar</string>
+    <string name="reminder_later">Later herinneren</string>
+    <string name="close">Sluiten</string>
     <string name="reminder_add">Herinnering toevoegen</string>
     <string name="reminder_remove_question">Herinnering %1$s verwijderen?</string>
     <string name="reminders">Herinneringen</string>

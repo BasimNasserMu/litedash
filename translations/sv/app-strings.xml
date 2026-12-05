@@ -317,6 +317,8 @@
     <string name="reminder_other">Övrigt</string>
     <string name="reminder_today">idag</string>
     <string name="reminder_done">Klar</string>
+    <string name="reminder_later">Påminn mig senare</string>
+    <string name="close">Stäng</string>
     <string name="reminder_add">Lägg till påminnelse</string>
     <string name="reminder_remove_question">Ta bort påminnelsen %1$s?</string>
     <string name="reminders">Påminnelser</string>

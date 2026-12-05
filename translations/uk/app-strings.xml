@@ -319,6 +319,8 @@
     <string name="reminder_other">Інше</string>
     <string name="reminder_today">сьогодні</string>
     <string name="reminder_done">Зроблено</string>
+    <string name="reminder_later">Нагадати пізніше</string>
+    <string name="close">Закрити</string>
     <string name="reminder_add">Додати нагадування</string>
     <string name="reminder_remove_question">Видалити нагадування «%1$s»?</string>
     <string name="reminders">Нагадування</string>

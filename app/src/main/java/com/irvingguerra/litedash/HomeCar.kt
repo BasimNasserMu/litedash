@@ -186,12 +186,13 @@ private fun Density.bigBox(width: Float, height: Float, insets: WindowInsets, di
 
 /**
  * El auto tiene un modelo 3D nuevo en el catálogo: un toque lo baja con la calidad
- * que tenía. El mismo aviso en el inicio y en Ajustes, con la descarga del repositorio.
+ * que tenía. El mismo aviso en el inicio y en Ajustes, con la descarga del repositorio. En el inicio lleva ✕ ([onClose]):
+ * se va hasta que vuelvas a abrir LiteDash (en Ajustes sigue).
  */
 @Composable
-fun CarUpdateNotice(cars: CarRepository, car: CarPackage, entry: CatalogEntry) {
+fun CarUpdateNotice(cars: CarRepository, car: CarPackage, entry: CatalogEntry, onClose: (() -> Unit)? = null) {
     if (!cars.isOutdated(car, entry)) return
-    Notice(stringResource(R.string.car_update_notice, car.name), Icons.car) {
+    Notice(stringResource(R.string.car_update_notice, car.name), Icons.car, onClose = onClose) {
         val progress = cars.downloading?.takeIf { it.first == car.id || it.first == CarRepository.ALL }?.second
         if (progress != null) {
             Label(stringResource(R.string.downloading, (progress * 100).toInt()), Typography.body, LocalColors.current.accent)
