@@ -114,6 +114,13 @@ internal fun bluetoothScreenOf(pkg: String): String? = BLUETOOTH_SCREENS[pkg]
 
 private val RADIO_SCREENS = mapOf("com.ts.MainUI" to "com.ts.main.radio.RadioMainActivity")
 
+/**
+ * La app de fábrica que trae la radio dentro ([RADIO_SCREENS]) cuya pantalla de radio se puede abrir ([usable] recibe
+ * paquete y actividad), para adivinarla ([guessRadioScreen]); null = ninguna.
+ */
+internal fun radioScreenApp(usable: (pkg: String, screen: String) -> Boolean): String? =
+    RADIO_SCREENS.entries.firstOrNull { (pkg, screen) -> usable(pkg, screen) }?.key
+
 /** La pantalla de la radio dentro de [pkg], si es una app de las de [RADIO_SCREENS]; null = se abre como cualquiera. */
 internal fun radioScreenOf(pkg: String): String? = RADIO_SCREENS[pkg]
 

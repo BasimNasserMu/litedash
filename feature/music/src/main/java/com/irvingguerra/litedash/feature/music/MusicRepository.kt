@@ -34,6 +34,8 @@ internal const val MUSIC_STORE = "music"
 internal const val KEY_LAST_APP = "last_app"
 /** Ya se intentó adivinar la app de radio (una sola vez, la primera vez que se ve la pieza Radio). */
 internal const val KEY_SOURCES_GUESSED = "sources_guessed"
+/** Ya se buscó la radio dentro de una app de fábrica ([guessRadioScreen]); se queda siempre, como [KEY_SOURCES_GUESSED]. */
+internal const val KEY_RADIO_SCREEN_GUESSED = "radio_screen_guessed"
 /** La pieza Radio prefiere la de internet (true) o la FM de la pantalla. */
 private const val KEY_RADIO_INTERNET = "radio_internet"
 /** Tu app de música (método App). */
@@ -1072,7 +1074,21 @@ class MusicRepository(internal val context: Context) {
     fun appName(pkg: String): String = appLabel(pkg)
 
     /** Nombre de la app enlazada a [kind] ("" si no hay). */
-    fun sourceName(kind: SourceKind): String = sourceApps[kind]?.let(::appLabel).orEmpty()
+    fun sourceName(kind: SourceKind): String =
+        sourceApps[kind]?.let { if (kind == SourceKind.RADIO) radioScreenName(it) ?: appLabel(it) else appLabel(it) }.orEmpty()
+
+    /**
+     * Si [pkg] trae la radio dentro ([radioScreenOf]: `com.ts.MainUI`, que se llama «Bluetooth»), el nombre de su pantalla
+     * de radio; null = es una app de radio normal (se usa su nombre de siempre).
+     */
+    fun radioScreenName(pkg: String): String? = radioScreenOf(pkg)?.let { screen ->
+        labels.getOrPut("$pkg/$screen") {
+            runCatching {
+                val pm = context.packageManager
+                pm.getActivityInfo(ComponentName(pkg, screen), 0).loadLabel(pm).toString()
+            }.getOrDefault("")
+        }
+    }?.ifBlank { null }
 
     /** Elige tu app de música (o ninguna con null) y la guarda. */
     fun choose(pkg: String?) {

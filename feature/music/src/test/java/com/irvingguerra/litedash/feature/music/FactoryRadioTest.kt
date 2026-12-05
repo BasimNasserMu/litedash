@@ -13,6 +13,15 @@ class FactoryRadioTest {
         for (other in listOf("com.ts.radio", "com.android.fmradio", "com.hcn.autoradio", "com.ts.bt")) assertNull(radioScreenOf(other))
     }
 
+    // #58 y #81 (reporte 2DF5C6): `com.ts.MainUI` se llama como el Bluetooth y la adivinanza por nombre no la ve; la pieza
+    // Radio se quedaba sin app (la gente instalaba un atajo de otra tienda). Se reconoce por su pantalla de radio.
+    @Test
+    fun issue58_issue81_tsMainUiIsGuessedAsTheRadioByItsScreen() {
+        assertEquals("com.ts.MainUI", radioScreenApp { pkg, screen -> pkg == "com.ts.MainUI" && screen == "com.ts.main.radio.RadioMainActivity" })
+        // Sin la pantalla, o que no se pueda abrir desde fuera: ninguna (no se adivina nada).
+        assertNull(radioScreenApp { _, _ -> false })
+    }
+
     @Test
     fun fmInHundredths() = assertEquals("FM 91.1", stationText(am = false, frequency = 9110))
 

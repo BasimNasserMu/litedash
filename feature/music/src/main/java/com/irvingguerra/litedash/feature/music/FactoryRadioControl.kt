@@ -34,6 +34,10 @@ internal fun MusicRepository.startRadio() {
         store.edit().putBoolean(KEY_SOURCES_GUESSED, true).apply()
         Thread(::guessSources, "music-sources").start()
     }
+    if (!store.getBoolean(KEY_RADIO_SCREEN_GUESSED, false)) {
+        store.edit().putBoolean(KEY_RADIO_SCREEN_GUESSED, true).apply()
+        Thread(::guessRadioScreen, "radio-screen").start()
+    }
 }
 
 /** La última pieza de sonido salió: su perfil se cierra (se queda, con la última estación, para el reporte). */

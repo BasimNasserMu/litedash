@@ -223,7 +223,10 @@ fun RadioSettings(d: Dependencies) {
 private fun RadioAppPicker(d: Dependencies, apps: List<App>) {
     val pkg = d.music.sourceApps[SourceKind.RADIO]
     // Una app que ya no está (o sin ícono de inicio) no tiene nombre: su paquete, para que no quede en blanco.
-    val linked = pkg?.let { p -> p to (apps.firstOrNull { it.pkg == p }?.name ?: d.music.appName(p).ifEmpty { p }) }
+    // La que trae la radio dentro de otra app (`com.ts.MainUI`, #58) va con el nombre de su pantalla de radio, no «Bluetooth».
+    val linked = pkg?.let { p ->
+        p to (d.music.radioScreenName(p) ?: apps.firstOrNull { it.pkg == p }?.name ?: d.music.appName(p).ifEmpty { p })
+    }
     if (linked == null) Label(stringResource(R.string.source_unlinked), Typography.body, LocalColors.current.textMuted)
     AppPicker(
         apps, listOfNotNull(linked), pkg, {}, { d.music.setSource(SourceKind.RADIO, it.pkg) },
