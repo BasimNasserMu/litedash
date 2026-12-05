@@ -77,4 +77,22 @@ class FactoryTiresTest {
         val v = profile("Subaru").decode(listOf(d))
         assertEquals(listOf(0xAF, 0xAA, 0xA0, 0xA5).map { it / 5f * 6.894757f }, v.kpa)
     }
+
+    @Test fun jeep_481_capturas_reales_de_obdb() {
+        // Grand Cherokee (presión en d[0] × 0.398 psi) y Wrangler JL / Gladiator (d[1] ÷ 4 psi): cada captura en las cuatro.
+        val p = profile("Jeep")
+        val rows = java.io.File("src/test/resources/jeep-tpms-obdb.tsv").readLines().filterNot { it.startsWith("#") }
+        assertEquals(481, rows.size)
+        for (row in rows) {
+            val (car, lines, psi, temp) = row.split("\t")
+            val d = parseModuleReply("22" + car.takeLast(4), lines.split("|"))!!
+            val v = p.decode(List(4) { d })
+            val want = psi.toFloat()
+            if (want == 0f) assertNull(car, v.kpa[0]) else assertEquals(car, want * 6.89476f, v.kpa[0]!!, 0.5f)
+            val t = temp.toFloat()
+            if (t == -50f) assertNull(car, v.tempC[0]) else assertEquals(car, t, v.tempC[0])
+        }
+    }
+
+    @Test fun jeep_primero_con_su_vin() = assertEquals("Jeep", ordered("1C4HJXDG5JW000123").first().id)
 }

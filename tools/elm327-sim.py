@@ -30,6 +30,7 @@ parser.add_argument("port", nargs="?", type=int, default=35000, help="puerto (35
 parser.add_argument("--caliente", action="store_true", help="motor a 112 °C")
 parser.add_argument("--sin-carga", action="store_true", help="alternador sin cargar (12.2 V)")
 parser.add_argument("--sin-tpms", action="store_true", help="sin presión de llantas de fábrica")
+parser.add_argument("--jeep", choices=["wrangler", "gc"], help="un Jeep (VIN 1C4…) con su módulo de llantas 740 en vez del Lancer")
 parser.add_argument("--encabezados", action="store_true", help='modo 01 con "7E8" y el largo (ignora ATH0)')
 parser.add_argument("--drop-prompt", type=float, default=0.0, metavar="F", help='fracción de respuestas sin ">"')
 parser.add_argument("--late-prompt", type=float, default=0.0, metavar="F", help='fracción de respuestas con el ">" 3.5 s tarde')
@@ -81,6 +82,22 @@ MODULES = {
     ("600", "2124"): mitsubishi("2124", 33, 26),
     ("600", "2125"): mitsubishi("2125", 30, 27),
 }
+
+
+
+def jeep(request, psi, temp, wrangler):
+    """Jeep 740 → 4C0: Wrangler JL/Gladiator = 00, psi×4, °C+50; Grand Cherokee = psi÷0.398, °C+50 (capturas de OBDb)."""
+    def answer():
+        if wrangler:
+            return "62" + request[2:] + "00%02X%02X00055C" % (round(psi * 4), temp + 50)
+        return "62" + request[2:] + "%02X%02X0B01DF" % (round(psi / 0.398), temp + 50)
+    return answer
+
+
+if ARGS.jeep:
+    W = ARGS.jeep == "wrangler"
+    MODULES = {("740", "22A0F%d" % (i + 1)): jeep("22A0F%d" % (i + 1), p, t, W) for i, (p, t) in enumerate([(36, 20), (35, 21), (33, 19), (34, 22)])}
+VIN = ("1C4HJXDG5JW000123" if ARGS.jeep == "wrangler" else "1C4RJFBG0LC000123") if ARGS.jeep else "JA32W8FV0AU000123"
 
 # PIDs del modo 01 que "tiene" este auto.
 PIDS = {0x01, 0x04, 0x05, 0x06, 0x07, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x1F, 0x21, 0x2F, 0x33, 0x42, 0x46, 0x5C, 0x5E}
@@ -171,7 +188,7 @@ def reply(cmd):
         mil = False
         return "44"
     if cmd == "0902":
-        vin = "JA32W8FV0AU000123".encode().hex().upper()
+        vin = VIN.encode().hex().upper()
         data = "490201" + vin
         return "014\r0:" + data[0:12] + "\r1:" + data[12:26] + "\r2:" + data[26:40]
     if len(cmd) == 4 and cmd.startswith("01"):

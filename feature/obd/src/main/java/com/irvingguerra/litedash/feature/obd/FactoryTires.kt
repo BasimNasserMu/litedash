@@ -68,6 +68,21 @@ private fun hyundai(d: IntArray, step: Int) = tireValues(
     List(4) { tempByte(d, 5 + it * step, 50) },
 )
 
+/**
+ * Jeep (módulo de llantas 740 → 4C0, "22 A0F1…A0F4", una llanta por petición), en dos acomodos según el modelo:
+ * Wrangler JL y Gladiator traen un 0 al inicio, la presión en el byte 1 (÷ 4 psi) y la temperatura en el 2 (− 50 °C);
+ * Grand Cherokee trae la presión en el byte 0 (× 0.398 psi) y la temperatura en el 1. Se elige por las cuatro: el de
+ * Wrangler solo si todas empiezan en 0 y su temperatura es creíble (en Grand Cherokee ese byte es otra cosa).
+ */
+private fun jeep(r: List<IntArray>): FactoryTires.Values {
+    val wrangler = r.all { d -> d.getOrNull(0) == 0 && d.getOrNull(2)?.let { it in JEEP_TEMP_BYTES } == true }
+    return if (wrangler) tireValues(r.map { psiByte(it, 1, 4f) }, r.map { tempByte(it, 2, 50) })
+    else tireValues(r.map { d -> byteOf(d, 0)?.let { (it * 0.398f * KPA_PER_PSI).orNullIfOdd() } }, r.map { tempByte(it, 1, 50) })
+}
+
+/** Temperaturas creíbles en el byte de Wrangler/Gladiator: −10 a 130 °C (con −50). */
+private val JEEP_TEMP_BYTES = 40..180
+
 /** Las recetas que se prueban, en orden; las de la marca del VIN van primero ([ordered]). */
 internal val TireProfiles: List<TireProfile> = listOf(
     // ASX, RVR, Outlander Sport (plataforma GS; el Lancer la comparte, sin captura que lo confirme).
@@ -119,6 +134,12 @@ internal val TireProfiles: List<TireProfile> = listOf(
         "Subaru", listOf("JF1", "JF2", "4S3", "4S4"), listOf("ATST64") + moduleSetup("753", "75B"),
         listOf("221022"),
     ) { r -> tireValues(listOf(3, 2, 0, 1).map { psiByte(r[0], it, 5f) }) },
+    // Jeep con el módulo de llantas en 740 (Wrangler JL 2018+, Gladiator, Grand Cherokee ≈2016–2021); Ram y Dodge
+    // comparten el prefijo del VIN. Patriot y Renegade no lo contestan (capturas de OBDb): para ellos no hay receta.
+    TireProfile(
+        "Jeep", listOf("1C4", "1C6", "1J4", "1J8", "3C4", "3C6"), moduleSetup("740", "4C0"),
+        listOf("22A0F1", "22A0F2", "22A0F4", "22A0F3"),
+    ) { r -> jeep(r) },
 )
 
 /** [TireProfiles] con primero las que corresponden al VIN (si se sabe). */
