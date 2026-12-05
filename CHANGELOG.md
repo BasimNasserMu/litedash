@@ -4,6 +4,19 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.9.3] - 2026-12-04
+
+### Agregado
+- **Apagar pantalla:** botón nuevo para la barra (la luna; se agrega en Ajustes → Inicio y apariencia → Barra). Deja la pantalla en negro
+  mientras sigue sonando la música, y se prende al tocarla. En las pantallas NWD apaga de verdad la luz y deja pasar las
+  teclas del volante; ahí también se prende sola con la reversa o una llamada.
+- **Presión de llantas de fábrica en Jeep** (Wrangler JL, Gladiator y Grand Cherokee) por el OBD, con datos de
+  [OBDb](https://github.com/OBDb). Patriot y Renegade no la dan por el OBD. #82.
+
+### Arreglado
+- **Reproductor de música de fábrica de las NWD:** el widget Música ya muestra su canción (antes su aviso no se podía
+  leer).
+
 ## [1.9.2] - 2026-12-04
 
 ### Agregado

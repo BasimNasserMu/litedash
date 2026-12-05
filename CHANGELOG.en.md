@@ -3,6 +3,18 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.9.3] - 2026-12-04
+
+### Added
+- **Screen off:** a new bar button (the moon; add it in Settings → Home & look → Bar). It turns the screen black while your music keeps
+  playing, and a tap turns it back on. On NWD screens it really switches the backlight off and steering-wheel keys still
+  work; there it also wakes up by itself with reverse gear or a call.
+- **Factory tire pressure for Jeep** (Wrangler JL, Gladiator and Grand Cherokee) over OBD, with data from
+  [OBDb](https://github.com/OBDb). The Patriot and Renegade don't report it over OBD. #82.
+
+### Fixed
+- **NWD factory music player:** the Music widget now shows its song (its broadcast couldn't be read before).
+
 ## [1.9.2] - 2026-12-04
 
 ### Added
