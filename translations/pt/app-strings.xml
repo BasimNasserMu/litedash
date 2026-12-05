@@ -527,6 +527,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">Telefone</string>
     <string name="bar_item_voice">Voz</string>
+    <string name="bar_item_screen_off">Desligar tela</string>
     <string name="bar_item_favorites">Seus apps favoritos</string>
     <string name="bar_item_settings">Configurações</string>
     <string name="bar_auto">Automática</string>

@@ -520,6 +520,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">Telepon</string>
     <string name="bar_item_voice">Suara</string>
+    <string name="bar_item_screen_off">Matikan layar</string>
     <string name="bar_item_favorites">Aplikasi favorit Anda</string>
     <string name="bar_item_settings">Setelan</string>
     <string name="bar_auto">Otomatis</string>

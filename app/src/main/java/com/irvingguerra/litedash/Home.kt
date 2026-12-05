@@ -724,6 +724,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
             onProjection = { openProjection() },
             onPhone = { openPhone(context, d, currentApps) },
             onVoice = onVoice,
+            onScreenOff = { context.startActivity(Intent(context, ScreenOffActivity::class.java)) },
             onSettings = { panel = Panel.Settings },
             onBarSettings = { panel = Panel.BarSettings },
             onEdit = { expanded = null; editing = true },

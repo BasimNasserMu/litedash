@@ -522,6 +522,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">फ़ोन</string>
     <string name="bar_item_voice">वॉइस</string>
+    <string name="bar_item_screen_off">स्क्रीन बंद</string>
     <string name="bar_item_favorites">आपके पसंदीदा ऐप्स</string>
     <string name="bar_item_settings">सेटिंग्स</string>
     <string name="bar_auto">ऑटोमैटिक</string>

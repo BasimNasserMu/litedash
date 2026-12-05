@@ -525,6 +525,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">Telefon</string>
     <string name="bar_item_voice">Sesli</string>
+    <string name="bar_item_screen_off">Ekranı kapat</string>
     <string name="bar_item_favorites">Favori uygulamalarınız</string>
     <string name="bar_item_settings">Ayarlar</string>
     <string name="bar_auto">Otomatik</string>

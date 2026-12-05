@@ -520,6 +520,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">전화</string>
     <string name="bar_item_voice">음성</string>
+    <string name="bar_item_screen_off">화면 끄기</string>
     <string name="bar_item_favorites">즐겨찾는 앱</string>
     <string name="bar_item_settings">설정</string>
     <string name="bar_auto">자동</string>

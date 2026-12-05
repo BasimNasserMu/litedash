@@ -192,7 +192,7 @@ enum class BarSize(val stored: String, val scale: Float) {
 enum class BarItem(val stored: String) {
     HOME("home"), APPS("apps"), MUSIC("music"), VOLUME("volume"), NAVIGATE("navigate"), BLUETOOTH("bluetooth"), PROJECTION("projection"),
     PHONE("phone"),
-    VOICE("voice"), FAVORITES("favorites"), SETTINGS("settings"),
+    VOICE("voice"), SCREEN_OFF("screen_off"), FAVORITES("favorites"), SETTINGS("settings"),
 
     /**
      * Las dos divisiones de la barra (no son botones): lo de antes de la primera va al principio (izquierda o

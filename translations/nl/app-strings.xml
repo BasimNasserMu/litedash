@@ -525,6 +525,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">Telefoon</string>
     <string name="bar_item_voice">Spraak</string>
+    <string name="bar_item_screen_off">Scherm uit</string>
     <string name="bar_item_favorites">Je favoriete apps</string>
     <string name="bar_item_settings">Instellingen</string>
     <string name="bar_auto">Automatisch</string>

@@ -520,6 +520,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">電話</string>
     <string name="bar_item_voice">音声</string>
+    <string name="bar_item_screen_off">画面を消す</string>
     <string name="bar_item_favorites">お気に入りのアプリ</string>
     <string name="bar_item_settings">設定</string>
     <string name="bar_auto">自動</string>

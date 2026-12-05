@@ -48,6 +48,7 @@ internal fun BarItem.title(): Int? = when (this) {
     BarItem.PROJECTION -> R.string.tile_projection
     BarItem.PHONE -> R.string.bar_item_phone
     BarItem.VOICE -> R.string.bar_item_voice
+    BarItem.SCREEN_OFF -> R.string.bar_item_screen_off
     BarItem.FAVORITES -> R.string.bar_item_favorites
     BarItem.SETTINGS, BarItem.SPLIT_START, BarItem.SPLIT_END -> null
 }

@@ -517,6 +517,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">โทรศัพท์</string>
     <string name="bar_item_voice">เสียงสั่งการ</string>
+    <string name="bar_item_screen_off">ปิดหน้าจอ</string>
     <string name="bar_item_favorites">แอปโปรดของคุณ</string>
     <string name="bar_item_settings">การตั้งค่า</string>
     <string name="bar_auto">อัตโนมัติ</string>

@@ -546,6 +546,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">Teléfono</string>
     <string name="bar_item_voice">Voz</string>
+    <string name="bar_item_screen_off">Apagar pantalla</string>
     <string name="bar_item_favorites">Tus apps favoritas</string>
     <string name="bar_item_settings">Ajustes</string>
     <string name="bar_auto">Automática</string>

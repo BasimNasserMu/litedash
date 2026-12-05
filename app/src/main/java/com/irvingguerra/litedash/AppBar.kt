@@ -82,6 +82,8 @@ class BarActions(
     val onPhone: () -> Unit,
     /** El asistente de voz de la pantalla; null si no trae (el botón no aparece ni se ofrece). */
     val onVoice: (() -> Unit)?,
+    /** Apaga la pantalla (sigue sonando); se prende al tocar ([ScreenOffActivity]). */
+    val onScreenOff: () -> Unit,
     val onSettings: () -> Unit,
     /** Al acomodar: el panel de la barra (agregar botones y apps, posición, tamaño, estilo). */
     val onBarSettings: () -> Unit,
@@ -197,7 +199,7 @@ fun AppBar(
 internal fun BarPreview(repo: AppRepository, favorites: List<App>, items: List<BarItem>, selected: BarItem?, onSelect: (BarItem) -> Unit) {
     val c = LocalColors.current
     val sizes = BarSizes(button = 48.dp, icon = 36.dp)
-    val actions = remember { BarActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
+    val actions = remember { BarActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
     val shape = RoundedCornerShape(Radius.card)
     val mark = RoundedCornerShape(Radius.inner)
     // Lo elegido (también lo recién agregado o movido) se trae a la vista, al centro si se puede, sin animar.
@@ -284,6 +286,7 @@ private fun BarButton(item: BarItem, sizes: BarSizes, vertical: Boolean, musicOp
         BarItem.PROJECTION -> IconButton(Icons.phoneCar, actions.onProjection, size = sizes.button, label = label)
         BarItem.PHONE -> IconButton(Icons.phone, actions.onPhone, size = sizes.button, label = label)
         BarItem.VOICE -> actions.onVoice?.let { IconButton(Icons.mic, it, size = sizes.button, label = label) }
+        BarItem.SCREEN_OFF -> IconButton(Icons.moon, actions.onScreenOff, size = sizes.button, label = label)
         // Siempre: sin Ajustes no habría cómo salir del inicio.
         BarItem.SETTINGS -> IconButton(Icons.settings, actions.onSettings, size = sizes.button, label = stringResource(R.string.bar_item_settings))
         BarItem.FAVORITES, BarItem.SPLIT_START, BarItem.SPLIT_END -> Unit

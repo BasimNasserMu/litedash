@@ -525,6 +525,7 @@
     <string name="bar_item_bluetooth">Bluetooth</string>
     <string name="bar_item_phone">Telefon</string>
     <string name="bar_item_voice">Röst</string>
+    <string name="bar_item_screen_off">Släck skärmen</string>
     <string name="bar_item_favorites">Dina favoritappar</string>
     <string name="bar_item_settings">Inställningar</string>
     <string name="bar_auto">Automatiskt</string>
