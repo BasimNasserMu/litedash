@@ -3,6 +3,13 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.9.4] - 2026-12-05
+
+### Fixed
+- **Factory radio on 8227L/AC8257 screens with `com.ts.MainUI`:** LiteDash now finds it on its own as the screen's radio
+  (that app is called "Bluetooth", so the Radio widget was left without a radio and you had to search for it or install a
+  shortcut app). Settings shows it with its radio's name. Thanks to cristianpaixao-code and abellido. #58, #81.
+
 ## [1.9.3] - 2026-12-04
 
 ### Added

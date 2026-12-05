@@ -4,6 +4,13 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.9.4] - 2026-12-05
+
+### Arreglado
+- **Radio de fábrica en pantallas 8227L/AC8257 con `com.ts.MainUI`:** LiteDash ya la reconoce solita como la radio de la
+  pantalla (antes, como esa app se llama «Bluetooth», el widget Radio se quedaba sin radio y había que buscarla a mano o
+  instalar un atajo). En Ajustes sale con el nombre de su radio. Gracias a cristianpaixao-code y a abellido. #58, #81.
+
 ## [1.9.3] - 2026-12-04
 
 ### Agregado
