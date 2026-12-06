@@ -1,11 +1,11 @@
 // W4 · Before/after slider (factory menu vs LiteDash) + Facebook in-app browser notice.
-// Markup lives in the page (works without JS at 50 %); this only makes it draggable and keyboard-friendly.
+// Markup lives in the page (works without JS at 77 %, after on the left); this only makes it draggable and keyboard-friendly.
 (() => {
   const root = document.querySelector('[data-demo="beforeafter"]');
   if (!root) return;
   const T = {
-    es: { range: 'Comparar antes y después', value: p => `${p} % antes, ${100 - p} % después` },
-    en: { range: 'Compare before and after', value: p => `${p}% before, ${100 - p}% after` },
+    es: { range: 'Comparar antes y después', value: p => `${p} % después, ${100 - p} % antes` },
+    en: { range: 'Compare before and after', value: p => `${p}% after, ${100 - p}% before` },
   }[document.documentElement.lang === 'en' ? 'en' : 'es'];
 
   // Facebook / Instagram in-app browsers block the APK download: show the hint only there.
@@ -24,7 +24,7 @@
     range.value = p;
     range.setAttribute('aria-valuetext', T.value(p));
   };
-  set(+range.value || 50);
+  set(+range.value || 77);
   range.addEventListener('input', () => set(+range.value));
 
   // Tap or drag anywhere on the picture (never needs a long press); vertical swipes still scroll the page.
