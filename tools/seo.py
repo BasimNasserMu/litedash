@@ -31,7 +31,9 @@ FEATURES = {
         "Control de la radio FM de fábrica de la pantalla (TopWay, NWD, Hengchen) en su propio widget",
         "Reproductor de música USB propio y radio por internet con las estaciones cercanas",
         "Música de Bluetooth y de apps como Spotify o YouTube Music con carátula y controles",
-        "Navegación sin conexión en 43 países: baja tu estado, tu región o una zona de OpenStreetMap, busca un lugar, traza la ruta y síguela vuelta por vuelta con tu auto en 3D, sin internet, claves de API ni cuentas",
+        "Navegación sin conexión en 50 países: baja tu estado, tu región o una zona de OpenStreetMap, busca un lugar, traza la ruta y síguela vuelta por vuelta con tu auto en 3D, sin internet, claves de API ni cuentas",
+        "Guía por voz, límite de velocidad de cada calle y avisos de altos, topes, radares y casetas",
+        "La pantalla de tu celular en un widget, y mandar un lugar desde el celular, con LiteDash Connect",
         "Mapa en vivo, plano o en 3D, con tu auto en vez de la flecha y el nombre de la calle; también de fondo en el inicio, y acceso directo a Waze y Google Maps",
         "Velocímetro por OBD o GPS con varios estilos, tacómetro, temperatura, gasolina, batería y turbo",
         "Tu auto en 3D de un catálogo de 21 modelos, de tu color y con giro de 360°",
@@ -49,7 +51,9 @@ FEATURES = {
         "Control of the head unit's factory FM radio (TopWay, NWD, Hengchen) in its own widget",
         "Own USB music player and internet radio with nearby stations",
         "Bluetooth music and apps like Spotify or YouTube Music with album art and controls",
-        "Offline navigation in 43 countries: download your state, region or an area from OpenStreetMap, search for a place, get a route and follow it turn by turn with your car in 3D, with no internet, API keys or accounts",
+        "Offline navigation in 50 countries: download your state, region or an area from OpenStreetMap, search for a place, get a route and follow it turn by turn with your car in 3D, with no internet, API keys or accounts",
+        "Voice guidance, each street's speed limit and alerts for stop signs, speed bumps, cameras and tolls",
+        "Your phone's screen in a widget, and sending a place from your phone, with LiteDash Connect",
         "Live map, flat or 3D, with your car instead of the arrow and the street name; also as the home screen background, and one-tap Waze and Google Maps",
         "OBD or GPS speedometer in several styles, tachometer, temperature, fuel, battery and boost",
         "Your car in 3D from a catalog of 21 models, in your color, with 360° spin",
@@ -189,8 +193,44 @@ def block(path, lang, kind, other, page, ver, mb):
     return "  <!-- seo:begin -->\n" + "\n".join(lines) + "\n  <!-- seo:end -->\n"
 
 
+def github_counts():
+    """Estrellas, forks y descargas del repo para dejarlas escritas en la portada (si la API de GitHub
+    no contesta en el navegador, se ve el número real del día de publicar y no uno viejo)."""
+    def gh(*args):
+        return subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=60, check=True).stdout
+    try:
+        repo = json.loads(gh("repos/IrvingGuerra/litedash"))
+        releases = json.loads(gh("repos/IrvingGuerra/litedash/releases?per_page=100", "--paginate", "--slurp"))
+        flat = [r for page in releases for r in (page if isinstance(page, list) else [page])]
+        downloads = sum(a["download_count"] for r in flat for a in r["assets"] if a["name"].endswith(".apk"))
+        return repo["stargazers_count"], repo["forks_count"], downloads // 100 * 100
+    except Exception:
+        return None
+
+
+def bake(page, lang, ver, mb, counts):
+    """Escribe en el HTML los números que el JS de la página también refresca en vivo."""
+    fmt = lambda n: f"{n:,}"  # es-MX y en-US escriben igual: 10,900
+    def put(cls, value):
+        nonlocal page
+        # La clase tiene que ser una palabra completa del atributo («version» no toca «version-corta»).
+        page = re.sub(r'(<(\w+)[^>]*class="(?:[^"]*\s)?' + cls + r'(?:\s[^"]*)?"[^>]*>)[^<]*(</\2>)',
+                      lambda m: m.group(1) + value + m.group(3), page)
+    put("version-corta", ver)
+    if mb:
+        put("version", f"{ver} · {mb} MB")
+        put("apk-mb", mb)
+    if counts:
+        stars, forks, downloads = counts
+        put("gh-estrellas", fmt(stars))
+        put("gh-forks", fmt(forks))
+        put("gh-descargas", fmt(downloads) + "+")
+    return page
+
+
 def main():
     ver, mb = version(), apk_mb()
+    counts = github_counts()
     if mb is None:
         old = re.search(r'"fileSize": "([\d.]+) MB"', (SITE / "index.html").read_text())
         mb = old.group(1) if old else None
@@ -206,6 +246,8 @@ def main():
         page = f.read_text()
         page = re.sub(r"  <!-- seo:begin -->.*?<!-- seo:end -->\n", "", page, flags=re.S)
         page = page.replace("</head>", block(path, lang, kind, other, page, ver, mb) + "</head>", 1)
+        if kind == "launcher":
+            page = bake(page, lang, ver, mb, counts)
         f.write_text(page)
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -219,7 +261,7 @@ def main():
         out.append("  </url>")
     out.append("</urlset>")
     (SITE / "sitemap.xml").write_text("\n".join(out) + "\n")
-    print(f"LiteDash {ver}, APK {mb} MB; {len(urls)} páginas en el sitemap")
+    print(f"LiteDash {ver}, APK {mb} MB, GitHub {counts}; {len(urls)} páginas en el sitemap")
 
 
 if __name__ == "__main__":

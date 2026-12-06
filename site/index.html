@@ -6,7 +6,7 @@
   <meta name="google-site-verification" content="yQxvoM6ah6y2iQYrQ2yZ5Bn0muN_-u_9vlKra5pYZrI">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LiteDash — launcher para tu auto o moto</title>
-  <meta name="description" content="Launcher para pantallas Android de auto y moto (head units): 2.4 MB con navegación sin conexión en 43 países, escáner OBD2, presión de llantas (TPMS), radio FM de tu pantalla, reproductor USB, Diseños de un toque, tarjetas de vidrio, historial de viajes, velocímetros y tu auto en 3D. Desde Android 6.0. Gratis, sin anuncios y de código abierto.">
+  <meta name="description" content="Launcher para pantallas Android de auto y moto (head units): 2.4 MB con navegación sin conexión en 50 países, escáner OBD2, presión de llantas (TPMS), radio FM de tu pantalla, reproductor USB, Diseños de un toque, tarjetas de vidrio, historial de viajes, velocímetros y tu auto en 3D. Desde Android 6.0. Gratis, sin anuncios y de código abierto.">
   <meta name="theme-color" content="#101317">
   <link rel="canonical" href="https://litedash.dev/">
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -20,8 +20,14 @@
   <meta property="og:url" content="https://litedash.dev/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" as="image" href="img/giro/04.webp">
-  <link rel="stylesheet" href="landing.css?v=20261114">
+  <link rel="preload" as="image" href="img/inicio-oscuro.webp">
+  <link rel="stylesheet" href="landing.css?v=20261205">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/beforeafter.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/tour.css">
+  <link rel="stylesheet" href="css/compat.css">
+  <link rel="stylesheet" href="css/reviews.css">
   <script>document.documentElement.classList.add('js')</script>
   <!-- seo:begin -->
   <link rel="alternate" hreflang="x-default" href="https://litedash.dev/en/">
@@ -53,7 +59,9 @@
     "Control de la radio FM de fábrica de la pantalla (TopWay, NWD, Hengchen) en su propio widget",
     "Reproductor de música USB propio y radio por internet con las estaciones cercanas",
     "Música de Bluetooth y de apps como Spotify o YouTube Music con carátula y controles",
-    "Navegación sin conexión en 43 países: baja tu estado, tu región o una zona de OpenStreetMap, busca un lugar, traza la ruta y síguela vuelta por vuelta con tu auto en 3D, sin internet, claves de API ni cuentas",
+    "Navegación sin conexión en 50 países: baja tu estado, tu región o una zona de OpenStreetMap, busca un lugar, traza la ruta y síguela vuelta por vuelta con tu auto en 3D, sin internet, claves de API ni cuentas",
+    "Guía por voz, límite de velocidad de cada calle y avisos de altos, topes, radares y casetas",
+    "La pantalla de tu celular en un widget, y mandar un lugar desde el celular, con LiteDash Connect",
     "Mapa en vivo, plano o en 3D, con tu auto en vez de la flecha y el nombre de la calle; también de fondo en el inicio, y acceso directo a Waze y Google Maps",
     "Velocímetro por OBD o GPS con varios estilos, tacómetro, temperatura, gasolina, batería y turbo",
     "Tu auto en 3D de un catálogo de 21 modelos, de tu color y con giro de 360°",
@@ -164,12 +172,12 @@
     <div class="contenedor">
       <a class="logo" href="./" aria-label="LiteDash"><img src="img/litedash-horizontal-sobre-oscuro.svg" alt="LiteDash" width="132" height="30"></a>
       <nav>
+        <a class="seccion" href="#mapa">Mapa</a>
         <a class="seccion" href="#todo">Funciones</a>
-        <a class="seccion" href="#radios">Radios</a>
-        <a class="seccion" href="#taller">Taller</a>
+        <a class="seccion" href="#compatible">¿Funciona?</a>
         <a class="seccion" href="#autos">Autos</a>
         <a class="seccion" href="#preguntas">Preguntas</a>
-        <a class="pastilla" href="https://github.com/IrvingGuerra/litedash" aria-label="Estrellas en GitHub"><span class="estrella">★</span> <span class="gh-estrellas">15</span></a>
+        <a class="pastilla" href="https://github.com/IrvingGuerra/litedash" aria-label="Estrellas en GitHub"><span class="estrella">★</span> <span class="gh-estrellas">205</span></a>
         <a class="pastilla idioma" href="en/" hreflang="en" lang="en">EN</a>
         <a class="pastilla bajar" href="#descargar">Descargar</a>
       </nav>
@@ -181,7 +189,7 @@
     <div class="heroe">
       <div class="contenedor">
         <ul class="ceja">
-          <li>Nuevo: <span class="version-corta">1.7.0</span> · Tu auto en el mapa y mapa en 3D</li>
+          <li>Nuevo: <span class="version-corta">1.10.2</span> · Pantalla del celular y guía por voz</li>
           <li>Gratis</li>
           <li>Sin anuncios</li>
           <li>Código abierto</li>
@@ -191,154 +199,156 @@
 
         <div class="botones">
           <a class="boton principal" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Google Play</a>
-          <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash/releases/latest/download/litedash.apk" download>Descargar APK <small class="version">1.7.0 · 2.4 MB</small></a>
-          <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash"><span class="estrella">★</span> <span class="gh-estrellas">15</span> en GitHub</a>
+          <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash/releases/latest/download/litedash.apk" download>Descargar APK <small class="version">1.10.2 · 2.4 MB</small></a>
+          <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash"><span class="estrella">★</span> <span class="gh-estrellas">205</span> en GitHub</a>
         </div>
         <p class="nota tras-descarga" style="margin:14px 0 0;font-size:14px;color:var(--suave)" hidden>¿Ya lo instalaste? Si te gusta, <a href="https://github.com/IrvingGuerra/litedash">dale una ★ en GitHub</a>: ayuda a que más gente lo encuentre.</p>
         <p class="nota">Android 6.0 o más nuevo · Sin cuentas ni rastreo · Ya en Google Play</p>
 
-        <div class="giro" id="giro" role="img" aria-label="Lancer Evolution X plata en 3D: arrástralo para girarlo, como en el inicio de LiteDash">
-          <div class="piso"></div>
-          <img src="img/giro/04.webp" alt="" width="749" height="570" fetchpriority="high">
+        <div class="ld-home" data-demo="home" data-design="grafito">
+          <div class="ld-home-frame">
+            <div class="ld-home-screen">
+              <img class="ld-home-fallback" src="img/inicio-oscuro.webp" alt="Inicio de LiteDash: el Lancer Evolution X plata en 3D, velocímetro, música y mapa" width="1280" height="720" fetchpriority="high">
+            </div>
+          </div>
+          <p class="ld-home-note">Demo en tu navegador · En tu pantalla se ve igual, con tus datos reales</p>
         </div>
-        <p class="pista-giro" aria-hidden="true"><span class="flechas"><i></i><i></i><i></i></span> Arrástralo para girarlo, igual que en tu pantalla</p>
 
         <div class="cifras" aria-label="LiteDash en números">
           <div><b><data class="apk-mb" value="2.4">2.4</data><span>MB</span></b><small>lo que pesa</small></div>
           <div><b>0.2<span>s</span></b><small>en abrir</small></div>
           <div><b>33<span>MB</span></b><small>de memoria</small></div>
           <div><b>0<span>%</span></b><small>CPU en reposo</small></div>
-          <div><b class="gh-estrellas">15</b><small>estrellas en GitHub</small></div>
-          <div><b class="gh-descargas">2,100+</b><small>descargas</small></div>
+          <div><b class="gh-estrellas">205</b><small>estrellas en GitHub</small></div>
+          <div><b class="gh-descargas">10,900+</b><small>descargas</small></div>
         </div>
         <p class="fuente">Medido con LiteDash 1.4.92 en un emulador de pantalla de 7" (mediana de 10 arranques). Estrellas y descargas, en vivo desde GitHub.</p>
       </div>
     </div>
 
-    <!-- ── Todo lo que tiene (galería) ─────────────────────── -->
+    <!-- ── ¿Te suena? + antes/después (W4) ──────────────────── -->
+    <section id="te-suena">
+      <div class="contenedor">
+        <div class="titulo centro aparece">
+          <span class="sobre">¿Te suena?</span>
+          <h2>Tu pantalla merece algo mejor.</h2>
+        </div>
+        <ul class="ld-beforeafter-pains aparece">
+          <li class="ld-beforeafter-pain"><b>El menú de fábrica se ve de 2012.</b><span>Íconos brillantes, fondo de galaxia y un reloj gigante que no combinan con tu auto.</span></li>
+          <li class="ld-beforeafter-pain"><b>Instalas un launcher, pesa 30 MB y se traba.</b><span>Las pantallas de auto tienen procesadores modestos y muchos launchers no están hechos para ellas.</span></li>
+          <li class="ld-beforeafter-pain"><b>La radio y el Bluetooth no salen en tu inicio.</b><span>Para cambiar de estación o de canción tienes que abrir otra app.</span></li>
+        </ul>
+        <div class="ld-beforeafter aparece" data-demo="beforeafter">
+          <div class="ld-beforeafter-frame">
+            <div class="ld-beforeafter-stage">
+              <img src="img/inicio-oscuro.webp" alt="Después: inicio de LiteDash con el auto en 3D, velocímetro, música y mapa" width="1280" height="720" loading="lazy">
+              <div class="ld-beforeafter-before"><img src="img/beforeafter/factory.webp" alt="Antes: menú de fábrica típico con íconos brillantes, fondo de galaxia y reloj gigante" width="1280" height="720" loading="lazy"></div>
+              <span class="ld-beforeafter-tag is-before" aria-hidden="true">Antes</span>
+              <span class="ld-beforeafter-tag is-after" aria-hidden="true">Después</span>
+              <div class="ld-beforeafter-line" aria-hidden="true"><span class="ld-beforeafter-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+              <input class="ld-beforeafter-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+            </div>
+          </div>
+          <p class="ld-beforeafter-cap">Desliza para comparar. Antes: un menú de fábrica típico, recreado por nosotros (no es de una marca real). Después: captura real de LiteDash.</p>
+          <div class="ld-beforeafter-notes">
+            <p class="ld-beforeafter-note is-fb" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>¿Abriste esta página desde Facebook? Su navegador bloquea la descarga del APK: ábrela en Chrome (⋮ → Abrir en el navegador).</span></p>
+            <p class="ld-beforeafter-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>LiteDash es gratis. Las únicas descargas oficiales son Google Play, GitHub y litedash.dev; nadie más lo vende.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Demo del mapa ──────────────────────────────────── -->
+    <section class="alterna" id="mapa">
+      <div class="contenedor">
+        <div class="titulo centro aparece">
+          <span class="sobre">Navegación sin conexión</span>
+          <h2>Busca, traza y sigue la ruta.</h2>
+          <p>Pruébalo con calles reales de la Ciudad de México: elige una gasolinera, un café o un estacionamiento y oye la guía.</p>
+        </div>
+        <div data-demo="map">
+          <div class="ld-map-fallback">
+            <img src="img/mapa.webp" alt="Mapa de LiteDash con calles en 3D" width="1280" height="720" loading="lazy">
+            <p class="ld-map-note">Demo con calles reales de OpenStreetMap. En LiteDash funciona sin internet en 50 países. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="todo">
       <div class="contenedor">
         <div class="titulo centro aparece">
-          <span class="sobre">Mira todo lo que tiene</span>
+          <span class="sobre">Recórrelo</span>
           <h2>Un inicio que se siente de agencia.</h2>
-          <p>Capturas reales de LiteDash. Toca cada pestaña.</p>
+          <p>Capturas reales de LiteDash, paso por paso.</p>
         </div>
-        <div class="pestanas" role="tablist" aria-label="Pantallas de LiteDash">
-          <button role="tab" aria-selected="true" data-img="inicio-oscuro" data-pie="<b>Tu inicio.</b> Tu auto en 3D sobre tu fondo, el velocímetro, la música con su barra de avance y el mapa. Mueve y agranda lo que quieras.">Inicio</button>
-          <button role="tab" aria-selected="false" data-img="acomodo" data-pie="<b>Hazlo tuyo.</b> Mueve, agranda o quita cada widget, con o sin tarjeta, o pon un Diseño completo de un toque.">Acomodo</button>
-          <button role="tab" aria-selected="false" data-img="fondos" data-pie="<b>Fondos.</b> Los fondos de LiteDash se bajan con un toque, o pon tu propia foto.">Fondos</button>
-          <button role="tab" aria-selected="false" data-img="tu-auto" data-pie="<b>Tu auto en 3D.</b> Veintiún modelos del catálogo, del color y acabado del tuyo. Gíralo con el dedo.">Tu auto</button>
-          <button role="tab" aria-selected="false" data-img="velocimetro" data-pie="<b>Velocímetros.</b> Esfera (lisa, neón o cuadros), aguja, digital, barra o degradado; del color que quieras y con o sin fondo.">Velocímetros</button>
-          <button role="tab" aria-selected="false" data-img="musica" data-pie="<b>Música.</b> Carátula grande, barra de avance y controles. Tus archivos o USB, el Bluetooth de tu pantalla o tu app favorita.">Música</button>
-          <button role="tab" aria-selected="false" data-img="mapa" data-pie="<b>Navegación sin conexión.</b> Busca un lugar, traza la ruta y síguela vuelta por vuelta con tu auto en 3D. Baja tu estado o tu zona y no necesitas internet.">Mapa</button>
-          <button role="tab" aria-selected="false" data-img="llantas" data-pie="<b>Llantas.</b> Presión y temperatura de cada llanta, con su historia de 24 horas y aviso si una baja.">Llantas</button>
-          <button role="tab" aria-selected="false" data-img="taller" data-pie="<b>Taller.</b> La salud de tu auto en un vistazo: un punto donde algo pide atención y una tarjeta por sistema.">Taller</button>
-          <button role="tab" aria-selected="false" data-img="graficas" data-pie="<b>Gráficas en vivo.</b> Revoluciones, velocidad, carga del motor, turbo y más, directo del puerto OBD.">Gráficas</button>
-          <button role="tab" aria-selected="false" data-img="inicio-claro" data-pie="<b>Día y noche.</b> Tema claro u oscuro según la hora del sol, el sensor de luz o los faros de tu auto.">Modo claro</button>
+        <div class="ld-tour" data-demo="tour">
+          <ol class="ld-tour-steps">
+            <li class="ld-tour-step">
+              <figure class="ld-tour-shot"><img src="img/inicio-oscuro.webp" alt="Inicio de LiteDash: Lancer Evolution X plata sobre un fondo de aurora, velocímetro neón a 62 km/h, música sonando y mapa" width="1280" height="720"></figure>
+              <div>
+                <span class="ld-tour-n">01</span>
+                <h3>Tu inicio, a tu manera.</h3>
+                <p>Tu auto en 3D sobre tu fondo, el velocímetro, la música y el mapa. Mueve, agranda o quita cada widget, o cambia todo con un <b>Diseño</b> de un toque. Tarjetas de vidrio, esmeriladas o lisas, y fondos de LiteDash o tu propia foto. De día o de noche, solo, por la hora, el sensor de luz o tus faros.</p>
+                <div class="ld-tour-views" role="group" aria-label="Otras vistas">
+                  <button type="button" data-img="inicio-oscuro" data-alt="Inicio de LiteDash: Lancer Evolution X plata sobre un fondo de aurora, velocímetro neón a 62 km/h, música sonando y mapa" aria-pressed="true">Inicio</button>
+                  <button type="button" data-img="acomodo" data-alt="Acomodar el inicio: el Lancer, un velocímetro neón seleccionado, la música y el mapa" aria-pressed="false">Acomodo</button>
+                  <button type="button" data-img="plantillas" data-alt="Plantillas de acomodo: Auto al centro, Tarjetas abajo, Auto y velocímetro y Deportiva" aria-pressed="false">Plantillas</button>
+                  <button type="button" data-img="fondos" data-alt="Ajustes de Inicio y apariencia con la fila de fondos de LiteDash: auroras, atardecer y cielo nocturno" aria-pressed="false">Fondos</button>
+                  <button type="button" data-img="inicio-claro" data-alt="Inicio de LiteDash en tema claro: el Lancer blanco, velocímetro a 21 km/h, música y mapa" aria-pressed="false">Día</button>
+                </div>
+              </div>
+            </li>
+            <li class="ld-tour-step">
+              <figure class="ld-tour-shot"><img src="img/musica.webp" alt="Música en grande: carátula, «Midnight Drive», barra de avance y controles" width="1280" height="720" loading="lazy"></figure>
+              <div>
+                <span class="ld-tour-n">02</span>
+                <h3>Música y radio de fábrica.</h3>
+                <p>Tu memoria USB con su propio reproductor, el Bluetooth de tu pantalla o tu app de música, con carátula y controles. Y la <b>radio FM</b> de tu pantalla en su widget, sin abrir su app, en TopWay, NWD y HCN.</p>
+              </div>
+            </li>
+            <li class="ld-tour-step">
+              <figure class="ld-tour-shot"><img src="img/mapa.webp" alt="Mapa en 3D de LiteDash: calles con sus nombres, avenidas resaltadas en ámbar y la flecha en una glorieta" width="1280" height="720" loading="lazy"></figure>
+              <div>
+                <span class="ld-tour-n">03</span>
+                <h3>Navegación sin conexión.</h3>
+                <p>Busca un lugar, traza la ruta y síguela con <b>guía por voz</b>, el límite de velocidad y avisos de topes, altos y radares. Mapas de OpenStreetMap de 50 países, sin internet ni cuentas. ¿Usas Maps o Waze? Su siguiente vuelta sale en tu widget.</p>
+              </div>
+            </li>
+            <li class="ld-tour-step">
+              <figure class="ld-tour-shot"><img src="img/taller.webp" alt="Taller de LiteDash: el auto desde arriba con un punto ámbar en el motor y uno rojo atrás; tarjetas de motor, combustible y aire, enfriamiento, batería, transmisión y emisiones" width="1280" height="720" loading="lazy"></figure>
+              <div>
+                <span class="ld-tour-n">04</span>
+                <h3>El Taller y tus llantas.</h3>
+                <p>Un adaptador ELM327 en el puerto OBD y listo: la salud de tu auto en un vistazo, códigos de falla en palabras simples, si pasas la verificación y gráficas en vivo. Y la presión de cada llanta con kits TPMS USB, sensores Bluetooth o por OBD, con aviso si una baja.</p>
+                <div class="ld-tour-views" role="group" aria-label="Otras vistas">
+                  <button type="button" data-img="taller" data-alt="Taller de LiteDash: el auto desde arriba con un punto ámbar en el motor y uno rojo atrás; tarjetas de motor, combustible y aire, enfriamiento, batería, transmisión y emisiones" aria-pressed="true">Salud</button>
+                  <button type="button" data-img="graficas" data-alt="Gráficas en vivo del Taller: revoluciones y velocidad directo del puerto OBD" aria-pressed="false">Gráficas</button>
+                  <button type="button" data-img="llantas" data-alt="Llantas en LiteDash: auto desde arriba con presión y temperatura de cada llanta; la trasera derecha marca baja en ámbar" aria-pressed="false">Llantas</button>
+                </div>
+              </div>
+            </li>
+            <li class="ld-tour-step">
+              <figure class="ld-tour-shot"><img src="img/connect/inicio.webp" alt="Widget Música de LiteDash con la canción y la carátula que llegan del celular" width="1280" height="720" loading="lazy"></figure>
+              <div>
+                <span class="ld-tour-n">05 <span class="ld-tour-new">Nuevo en la 1.10</span></span>
+                <h3>Tu celular en la pantalla.</h3>
+                <p>Con <b>LiteDash Connect</b>, la pantalla de tu celular en un widget de tu inicio. Manda un lugar desde tu celular a la pantalla, y lo que suena en tu celular sale con su carátula y controles. <a href="connect/">Conoce Connect →</a></p>
+              </div>
+            </li>
+          </ol>
+          <div class="ld-tour-end">
+            <p><b>Todo viene apagado. Prende lo que uses:</b> lo apagado desaparece y no gasta memoria, batería ni permisos.</p>
+            <div class="chips"><span>km/h o mph</span><span>°C o °F</span><span>psi, bar o kPa</span><span>23 idiomas</span><span>Android 6 o más</span><span>Módulos apagados de fábrica</span><span>Android Auto y CarPlay a un toque</span><span>Mandos al volante</span></div>
+          </div>
         </div>
-        <figure class="pantalla aparece" role="tabpanel">
-          <img id="pantalla" src="img/inicio-oscuro.webp" alt="Inicio de LiteDash: Lancer Evolution X plata sobre un fondo de aurora, velocímetro neón a 62 km/h, música sonando y mapa" width="1280" height="720" loading="lazy">
-        </figure>
-        <p class="pie-pantalla" id="pie" aria-live="polite"><b>Tu inicio.</b> Tu auto en 3D sobre tu fondo, el velocímetro, la música con su barra de avance y el mapa. Mueve y agranda lo que quieras.</p>
       </div>
     </section>
 
-    <!-- ── Radios compatibles ─────────────────────────────── -->
-    <section id="radios">
-      <div class="contenedor">
-        <div class="titulo centro aparece">
-          <span class="sobre">Funciona con tu pantalla</span>
-          <h2>La radio y el Bluetooth de fábrica, en tu inicio.</h2>
-          <p>LiteDash habla con la radio FM y el Bluetooth que ya trae tu pantalla: ves la estación o la canción y la controlas sin abrir otra app.</p>
-        </div>
-        <div class="rejilla aparece">
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-5"/><circle cx="8" cy="14" r="2"/><path d="M14 13h4M14 16h4"/></svg></div><h3>Radio FM de fábrica</h3><p>Estación, nombre RDS, siguiente, anterior y play sin abrir su app en <b>TopWay</b> (TS10, TS18), <b>NWD</b> y <b>HCN</b>. Las demás se abren y LiteDash te regresa solo.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></div><h3>Bluetooth de fábrica</h3><p>La música de tu celular con título y carátula en <b>FYT</b>, <b>TopWay</b>, <b>Microntek</b>, <b>Clinkway</b>, <b>Autochips</b>, <b>NWD</b>, <b>Jancar</b>, <b>Reglink</b> y el Bluetooth de Android.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h3>Se calibra solo</h3><p>Si tu pantalla no suena a la primera, LiteDash prueba cómo hacerla sonar y te pregunta «¿Se escucha?». Lo que funciona se comparte y suma pantallas en cada versión.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 6v12"/></svg></div><h3>Android Auto y CarPlay</h3><p>ZLink, AutoKit, CarLink u Open Headunit a un toque, desde la barra o un widget.</p></div>
-        </div>
-        <div class="chips" style="justify-content:center;margin-top:26px"><span>TopWay</span><span>FYT</span><span>NWD</span><span>HCN</span><span>Microntek</span><span>Autochips</span><span>Clinkway</span><span>Jancar</span><span>Reglink</span></div>
-        <p class="fuente" style="text-align:center">¿No está tu pantalla? Mándanos un reporte desde Ajustes → Acerca de y ayuda → Reportar un problema: con eso se agrega su radio.</p>
-      </div>
-    </section>
 
-    <!-- ── Funciones a fondo ─────────────────────────────────── -->
-    <section id="taller" class="alterna">
-      <div class="contenedor">
-        <div class="fila aparece">
-          <div class="texto-fila">
-            <span class="sobre">Escáner OBD incluido</span>
-            <h3>El Taller: habla con tu motor.</h3>
-            <p>Conecta un adaptador ELM327 al puerto OBD (abajo del volante) por Bluetooth, Bluetooth LE, Wi-Fi o USB. Sin instalar otra app.</p>
-            <ul class="puntos">
-              <li><b>Salud del auto:</b> tu auto visto desde arriba con un punto en la parte que pide atención.</li>
-              <li><b>Códigos de falla</b> explicados en palabras de todos los días, y borrarlos con doble confirmación.</li>
-              <li><b>¿Pasas la verificación?</b> La luz de falla y los monitores que revisan en el centro.</li>
-              <li><b>Gráficas y sensores en vivo</b>, 0 a 100 cronometrado y registro de viajes.</li>
-              <li><b>Alertas</b> si el motor se calienta o la batería no carga.</li>
-            </ul>
-          </div>
-          <div class="captura"><img src="img/taller.webp" alt="Taller de LiteDash: el auto desde arriba con un punto ámbar en el motor y uno rojo atrás; tarjetas de motor, combustible y aire, enfriamiento, batería, transmisión y emisiones" width="1024" height="600" loading="lazy"></div>
-        </div>
-
-        <div class="fila invertida aparece" id="llantas">
-          <div class="texto-fila">
-            <span class="sobre">Presión de llantas (TPMS)</span>
-            <h3>Tus llantas, sin la app del fabricante.</h3>
-            <p>Funciona con los kits con receptor USB que se venden para pantallas Android y con las familias más comunes de sensores Bluetooth. Algunos autos incluso dan la presión de fábrica por OBD.</p>
-            <ul class="puntos">
-              <li>La presión <b>pegada a cada rueda</b> de tu auto 3D, aunque lo gires.</li>
-              <li>Toca tu auto y lo ves desde arriba con sus cuatro llantas.</li>
-              <li>Avisos de presión baja, fuga, calor, pila del sensor y sensor sin señal.</li>
-              <li>Empareja, intercambia y rota sensores con un toque.</li>
-            </ul>
-          </div>
-          <div class="captura"><img src="img/llantas.webp" alt="Llantas en LiteDash: auto desde arriba con presión y temperatura de cada llanta; la trasera derecha marca baja en ámbar" width="1024" height="600" loading="lazy"></div>
-        </div>
-
-        <div class="fila aparece">
-          <div class="texto-fila">
-            <span class="sobre">Como un estéreo de verdad</span>
-            <h3>Música, radio y navegación en tu inicio.</h3>
-            <p>Lo que antes pedía tres apps, aquí ya viene.</p>
-            <ul class="puntos">
-              <li><b>Memoria USB o carpeta</b> con su propio reproductor: carpetas, artistas, álbumes, carátula y barra de avance.</li>
-              <li><b>Bluetooth y tu app de música</b> (Spotify, YouTube Music…) con play, siguiente y carátula. Con <a href="connect/">LiteDash Connect</a>, lo que suena en tu celular.</li>
-              <li><b>Radio FM</b> de tu pantalla en su propio widget y, si quieres, radio por internet con las estaciones cerca de ti.</li>
-              <li><b>Navegación sin conexión:</b> busca un lugar, traza la ruta y síguela vuelta por vuelta con tu auto en 3D, la ruta en azul, edificios en 3D y la música junto al mapa. Sin internet, sin claves ni cuentas.</li>
-              <li><b>Mapas de OpenStreetMap</b> de 43 países, por estado o región, o por zona de 10 a 30 km (pide tu país desde la app). Si no bajaste el mapa, la ruta puede trazarse en línea. También como fondo de tu inicio.</li>
-              <li><b>Mapa en 3D</b> aunque no lleves ruta, el nombre de la calle bajo tu flecha y, si quieres, <b>tu auto en el mapa</b> en vez de la flecha.</li>
-              <li><b>La siguiente vuelta</b> de Waze o Google Maps en el mapa, sin salir de tu inicio.</li>
-            </ul>
-          </div>
-          <div class="captura doble">
-            <img src="img/musica.webp" alt="Música en grande: carátula, «Midnight Drive», barra de avance y controles" width="1280" height="720" loading="lazy">
-          </div>
-        </div>
-
-        <div class="fila invertida aparece">
-          <div class="texto-fila">
-            <span class="sobre">Hecho a tu gusto</span>
-            <h3>Diseños, widgets, fondos y velocímetros.</h3>
-            <p>Todo se personaliza y todo trae un buen valor de fábrica.</p>
-            <ul class="puntos">
-              <li><b>Diseños:</b> seis estilos completos de fábrica, cada uno con su foto de día y de noche. Un toque y cambia todo tu inicio.</li>
-              <li><b>Tus Diseños:</b> guarda tu inicio con su nombre y vuelve a él cuando quieras.</li>
-              <li><b>Acomoda tu inicio:</b> mueve, agranda o quita widgets, o empieza con una plantilla de acomodo.</li>
-              <li><b>Tarjetas</b> de vidrio, esmeriladas o lisas, con borde fino o grueso si lo quieres.</li>
-              <li><b>Fondos de LiteDash</b> que se bajan con un toque, o tu propia foto; uno distinto en cada página si quieres.</li>
-              <li>Velocímetro por <b>OBD o GPS</b>: esfera (lisa, neón o cuadros), aguja, digital, barra o degradado, con o sin fondo.</li>
-              <li>El color de la interfaz y de tu auto, el que quieras; tu auto <b>en carretera</b>, con las rayas a tu velocidad, o <b>girando solo</b> despacio.</li>
-            </ul>
-            <div class="chips"><span>km/h o mph</span><span>°C o °F</span><span>psi, bar o kPa</span><span>23 idiomas</span></div>
-          </div>
-          <div class="captura"><img src="img/acomodo.webp" alt="Acomodar el inicio: el Lancer, un velocímetro neón seleccionado, la música y el mapa" width="1280" height="720" loading="lazy"></div>
-        </div>
-      </div>
-    </section>
 
     <!-- ── Catálogo ─────────────────────────────────────────── -->
-    <section id="autos">
+    <section class="alterna" id="autos">
       <div class="contenedor">
         <div class="titulo centro aparece">
           <span class="sobre">Catálogo</span>
@@ -375,6 +385,21 @@
       </div>
     </section>
 
+    <!-- ── ¿Funciona en mi pantalla? (W5) ────────────────────── -->
+    <section id="compatible">
+      <div class="contenedor">
+        <div class="titulo centro aparece">
+          <span class="sobre">¿Funciona en mi pantalla?</span>
+          <h2>Elige tu pantalla y mira qué hace LiteDash.</h2>
+          <p>La radio, el Bluetooth de fábrica y el volante, según la marca de tu pantalla.</p>
+        </div>
+        <div class="ld-compat aparece" data-demo="compat">
+          <p class="ld-compat-fallback">La radio FM se controla sin abrir su app en TopWay, NWD y HCN; el Bluetooth de fábrica sale con canción y controles en FYT, TopWay, Microntek, Clinkway, Autochips, NWD, Jancar, Reglink y QF. En las demás, LiteDash abre su app y te regresa. Los mandos al volante se aprenden en todas. Necesitas Android 6.0 o más nuevo y 1 GB de RAM.</p>
+          <p class="ld-compat-note">Según los reportes de usuarios; cada pantalla es distinta.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ── Peso ─────────────────────────────────────────────── -->
     <section class="alterna" id="ligero">
       <div class="contenedor">
@@ -392,26 +417,45 @@
       </div>
     </section>
 
-    <!-- ── Módulos ───────────────────────────────────────────── -->
-    <section id="modulos">
+    <!-- ── Gente real (W6) ─────────────────────────────────────── -->
+    <!-- Real public reviews only (Play API via litedash-claude/docs/opiniones.py, GitHub issues). First name or initial, never surnames or handles. -->
+    <section id="gente">
       <div class="contenedor">
-        <div class="titulo aparece">
-          <span class="sobre">Modular</span>
-          <h2>Todo viene apagado. Prende lo que uses.</h2>
-          <p>Recién instalado, LiteDash es lo mínimo. Lo que está apagado desaparece y no gasta memoria, batería ni permisos.</p>
+        <div class="titulo centro aparece">
+          <span class="sobre">Gente real</span>
+          <h2>Lo que dicen quienes ya lo usan.</h2>
+          <p>Opiniones públicas de Google Play y GitHub, recortadas sin cambiar su sentido.</p>
         </div>
-        <div class="rejilla aparece">
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></div><h3>Tu inicio, a tu manera</h3><p>Mueve, agranda o quita widgets, con o sin tarjeta, sobre tu foto de fondo.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/></svg></div><h3>Mandos al volante</h3><p>Aprende cada botón de tu volante y elige qué hace: música, volumen, mapa o voz.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><h3>Día y noche</h3><p>Tema y brillo por la hora del sol, el sensor de luz o los faros de tu auto.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17a4 4 0 010-8 6 6 0 0111.3 2A3.5 3.5 0 0117 17z"/></svg></div><h3>Clima y viaje</h3><p>Temperatura y 3 días de pronóstico; distancia, tiempo y rumbo por GPS.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>Recordatorios</h3><p>Servicio, verificación, tenencia, seguro y placas, con aviso días antes.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 6v12"/></svg></div><h3>Navegación sin conexión</h3><p>Baja tu estado o una zona y busca, traza la ruta y síguela vuelta por vuelta sin internet.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Estacionado</h3><p>Sin tocar la pantalla unos minutos, un reloj grande que no deslumbra, o tu imagen.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><h3>Actualizaciones</h3><p>Busca la versión nueva, la verifica (SHA-256) e instala con un toque.</p></div>
-        </div>
+        <ul class="ld-reviews-track" tabindex="0" aria-label="Opiniones de usuarios">
+          <li><figure class="ld-reviews-card">
+            <span class="ld-reviews-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote><p lang="en">«It looks great on my head unit. Amazing job!!!»</p><p>Traducción: Se ve increíble en mi pantalla. ¡Gran trabajo!</p></blockquote>
+            <figcaption><b>P.</b><time datetime="2026-11">nov 2026</time><a class="ld-reviews-src" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash" target="_blank" rel="noopener">Google Play</a></figcaption>
+          </figure></li>
+          <li><figure class="ld-reviews-card">
+            <blockquote><p lang="es">«Estuve revisando la app y estoy encantado completamente. […] ¡Muchas gracias por tu trabajo!»</p></blockquote>
+            <figcaption><b>Jorge</b><time datetime="2026-12">dic 2026</time><a class="ld-reviews-src" href="https://github.com/IrvingGuerra/litedash/issues/80" target="_blank" rel="noopener">GitHub</a></figcaption>
+          </figure></li>
+          <li><figure class="ld-reviews-card">
+            <span class="ld-reviews-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote><p lang="pl">«Super. Mały, szybki, bez zbędnych wodotrysków.»</p><p>Traducción: Súper. Pequeño, rápido, sin adornos de más.</p></blockquote>
+            <figcaption><b>Usuario de Google Play</b><time datetime="2026-11">nov 2026</time><a class="ld-reviews-src" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash" target="_blank" rel="noopener">Google Play</a></figcaption>
+          </figure></li>
+          <li><figure class="ld-reviews-card">
+            <blockquote><p lang="en">«This is still the best launcher ever made!»</p><p>Traducción: ¡Sigue siendo el mejor launcher que existe!</p></blockquote>
+            <figcaption><b>B.</b><time datetime="2026-11">nov 2026</time><a class="ld-reviews-src" href="https://github.com/IrvingGuerra/litedash/issues/22" target="_blank" rel="noopener">GitHub</a></figcaption>
+          </figure></li>
+          <li><figure class="ld-reviews-card">
+            <blockquote><p lang="es">«Me encantó el proyecto, se nota que hay mucho cariño y dedicación en él, gracias por compartirlo.»</p></blockquote>
+            <figcaption><b>D.</b><time datetime="2026-11">nov 2026</time><a class="ld-reviews-src" href="https://github.com/IrvingGuerra/litedash/issues/6" target="_blank" rel="noopener">GitHub</a></figcaption>
+          </figure></li>
+          <li><figure class="ld-reviews-card">
+            <blockquote><p lang="en">«Thank you for creating LiteDash — it runs super fast and looks great on my 2GB RAM head unit.»</p><p>Traducción: Gracias por crear LiteDash: corre súper rápido y se ve muy bien en mi pantalla de 2 GB de RAM.</p></blockquote>
+            <figcaption><b>C.</b><time datetime="2026-11">nov 2026</time><a class="ld-reviews-src" href="https://github.com/IrvingGuerra/litedash/issues/58" target="_blank" rel="noopener">GitHub</a></figcaption>
+          </figure></li>
+        </ul>
+        <p class="ld-reviews-hint" aria-hidden="true">Desliza para ver más →</p>
       </div>
     </section>
+
 
     <!-- ── Comunidad ─────────────────────────────────────────── -->
     <section class="alterna" id="comunidad">
@@ -421,9 +465,9 @@
           <h2 style="font-size:clamp(28px,3.4vw,40px)">Hecho en un auto real, abierto para todos.</h2>
           <p>LiteDash nació en un Lancer con una pantalla de 11". Puedes revisar el código, reportar problemas o proponer mejoras.</p>
           <div class="numeros">
-            <div><b class="gh-estrellas">15</b><small>estrellas</small></div>
-            <div><b class="gh-forks">7</b><small>forks</small></div>
-            <div><b class="gh-descargas">2,100+</b><small>descargas</small></div>
+            <div><b class="gh-estrellas">205</b><small>estrellas</small></div>
+            <div><b class="gh-forks">37</b><small>forks</small></div>
+            <div><b class="gh-descargas">10,900+</b><small>descargas</small></div>
           </div>
           <div class="botones">
             <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash"><span class="estrella">★</span> Dale una estrella</a>
@@ -441,20 +485,6 @@
       </div>
     </section>
 
-    <!-- ── LiteDash Connect ──────────────────────────────────── -->
-    <section id="connect">
-      <div class="contenedor">
-        <div class="portada-connect aparece">
-          <div>
-            <span class="sobre">Opcional · LiteDash Connect</span>
-            <h3>Tu auto, también en tu celular.</h3>
-            <p>Con LiteDash Connect tienes un garage con cada auto, aunque no esté conectado, y el historial de tus viajes, llantas y motor. Cambia tu auto y el aspecto de tu pantalla, o manda una foto de fondo desde el celular. Y si tu pantalla no muestra lo que suena, ves la canción, la carátula y los controles en tu inicio. Gratis y opcional.</p>
-            <a class="enlace" href="connect/">Conoce Connect →</a>
-          </div>
-          <div class="captura"><img src="img/connect/inicio.webp" alt="Widget Música de LiteDash con la canción y la carátula que llegan del celular" width="1024" height="600" loading="lazy"></div>
-        </div>
-      </div>
-    </section>
 
     <!-- ── Preguntas ─────────────────────────────────────────── -->
     <section id="preguntas">
@@ -481,7 +511,7 @@
         <p style="color:var(--texto);max-width:600px;margin:0 auto 30px">Descarga el APK, instálalo en tu pantalla y elige LiteDash como inicio. Tu auto, en limpio.</p>
         <div class="botones">
           <a class="boton principal" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Google Play</a>
-          <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash/releases/latest/download/litedash.apk" download>Descargar APK <small class="version">1.7.0 · 2.4 MB</small></a>
+          <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash/releases/latest/download/litedash.apk" download>Descargar APK <small class="version">1.10.2 · 2.4 MB</small></a>
           <a class="boton secundario" href="https://github.com/IrvingGuerra/litedash"><span class="estrella">★</span> Dale una estrella en GitHub</a>
         </div>
         <p class="nota tras-descarga" style="margin:14px 0 0;font-size:14px;color:var(--suave)" hidden>¿Ya lo instalaste? Si te gusta, <a href="https://github.com/IrvingGuerra/litedash">dale una ★ en GitHub</a>: ayuda a que más gente lo encuentre.</p>
@@ -514,54 +544,11 @@
     const fmt = n => n.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'es-MX');
     const put = (sel, text) => document.querySelectorAll(sel).forEach(e => { e.textContent = text; });
 
-    // ── El auto que gira: 24 cuadros (los mismos del catálogo, pintados de plata).
-    const giro = document.getElementById('giro');
-    const img = giro.querySelector('img');
-    const N = 24, START = 4;
-    const frames = [];
-    let shown = START, loaded = false;
-    const show = i => { shown = ((i % N) + N) % N; const f = frames[shown]; if (f && f.complete) img.src = f.src; };
-    const load = () => {
-      if (loaded) return; loaded = true;
-      for (let i = 0; i < N; i++) { const f = new Image(); f.src = BASE + 'img/giro/' + String(i).padStart(2, '0') + '.webp'; frames[i] = f; }
-    };
-    // Los demás cuadros se bajan después de pintar la página (no frenan la carga).
-    if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));
-    let dragX = null, base = START, touched = false;
-    giro.addEventListener('pointerdown', e => { load(); touched = true; dragX = e.clientX; base = shown; giro.setPointerCapture(e.pointerId); });
-    giro.addEventListener('pointermove', e => { if (dragX === null) return; show(base - Math.round((e.clientX - dragX) / (giro.clientWidth / 36))); });
-    const stop = () => { dragX = null; };
-    giro.addEventListener('pointerup', stop); giro.addEventListener('pointercancel', stop);
-    // Una vuelta de bienvenida, una sola vez, cuando se ve (y sin movimiento reducido).
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => {
-        if (!es[0].isIntersecting) return; io.disconnect();
-        const wait = () => frames.length === N && frames.every(f => f.complete) ? spin() : setTimeout(wait, 150);
-        const spin = () => { let k = 0; const t = setInterval(() => { if (touched || ++k > N) return clearInterval(t); show(START + k); }, 70); };
-        load(); setTimeout(wait, 400);
-      }, { threshold: .6 });
-      io.observe(giro);
-    }
 
-    // ── Galería con pestañas
-    const tabs = document.querySelectorAll('.pestanas [role=tab]');
-    const pantalla = document.getElementById('pantalla'), pie = document.getElementById('pie');
-    tabs.forEach(b => b.addEventListener('click', () => {
-      tabs.forEach(t => t.setAttribute('aria-selected', t === b));
-      pantalla.src = BASE + 'img/' + b.dataset.img + SUF + '.webp';
-      pantalla.alt = b.textContent + ' — LiteDash';
-      pie.innerHTML = b.dataset.pie;
-    }));
-    // Las capturas de las pestañas se bajan cuando la galería está cerca.
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); tabs.forEach(b => { new Image().src = BASE + 'img/' + b.dataset.img + SUF + '.webp'; }); }, { rootMargin: '400px' });
-      io.observe(pantalla);
-    }
 
     // ── Aparecer al bajar
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .12 });
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('.aparece').forEach(e => io.observe(e));
     } else document.querySelectorAll('.aparece').forEach(e => e.classList.add('visto'));
 
@@ -582,7 +569,8 @@
     fetch(gh + '/releases?per_page=100').then(r => r.ok ? r.json() : null).then(rs => {
       if (!Array.isArray(rs)) return;
       const n = rs.flatMap(r => r.assets).filter(a => a.name.endsWith('.apk')).reduce((s, a) => s + a.download_count, 0);
-      if (n > 0) put('.gh-descargas', fmt(Math.floor(n / 100) * 100) + '+');
+      const shown = parseInt((document.querySelector('.gh-descargas') || {}).textContent?.replace(/\D/g, '') || '0', 10);
+      if (n > shown) put('.gh-descargas', fmt(Math.floor(n / 100) * 100) + '+');
     }).catch(() => {});
     // Tras bajar la APK, pedir la estrella (quien baja directo nunca ve el repo).
     document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click', () => {
@@ -590,5 +578,10 @@
     }));
   })();
   </script>
+  <script src="js/home.js" defer></script>
+  <script src="js/beforeafter.js" defer></script>
+  <script src="js/map.js" defer></script>
+  <script src="js/tour.js" defer></script>
+  <script src="js/compat.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,39 @@
+/* W4 · "Sound familiar?" pain cards + before/after slider + Facebook / anti-scam notices. */
+.ld-beforeafter-pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 48px; padding: 0; list-style: none; }
+@media (max-width: 860px) { .ld-beforeafter-pains { grid-template-columns: 1fr; } }
+.ld-beforeafter-pain { background: var(--grafito-2); border: 1px solid var(--linea); border-radius: var(--radio); padding: 22px 24px; }
+.ld-beforeafter-pain b { display: block; color: var(--blanco); font-size: 19px; line-height: 1.3; margin-bottom: 8px; }
+.ld-beforeafter-pain b::before { content: "“"; color: var(--ambar); margin-right: 1px; }
+.ld-beforeafter-pain b::after { content: "”"; color: var(--ambar); }
+.ld-beforeafter-pain span { color: var(--suave); font-size: 15px; }
+
+.ld-beforeafter { max-width: 1000px; margin: 0 auto; }
+.ld-beforeafter-frame { padding: 14px; border-radius: 30px; background: linear-gradient(180deg, #252b33, #0a0c0f); box-shadow: 0 50px 140px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .07); }
+.ld-beforeafter-stage { --pos: 50%; position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--grafito); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.ld-beforeafter-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ld-beforeafter-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ld-beforeafter-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--blanco); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); pointer-events: none; }
+.ld-beforeafter-knob { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--blanco); color: var(--grafito); display: grid; place-items: center; box-shadow: 0 6px 24px rgb(0 0 0 / .5); }
+.ld-beforeafter-knob svg { width: 22px; height: 22px; }
+.ld-beforeafter-tag { position: absolute; top: 12px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 650; background: rgb(16 19 23 / .78); color: var(--blanco); border: 1px solid rgb(255 255 255 / .14); pointer-events: none; }
+.ld-beforeafter-tag.is-before { left: 12px; }
+.ld-beforeafter-tag.is-after { right: 12px; color: var(--ambar); }
+/* Native range: keyboard and screen readers; visually it is the knob. */
+.ld-beforeafter-range { position: absolute; inset: auto 0 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+html:not(.js) .ld-beforeafter-range, html:not(.js) .ld-beforeafter-knob { display: none; }
+.ld-beforeafter-stage:has(.ld-beforeafter-range:focus-visible) .ld-beforeafter-knob { outline: 3px solid var(--ambar); outline-offset: 3px; }
+.ld-beforeafter-cap { text-align: center; color: var(--suave); font-size: 14px; margin: 16px auto 0; max-width: 760px; }
+@media (max-width: 640px) {
+  .ld-beforeafter-frame { padding: 7px; border-radius: 18px; }
+  .ld-beforeafter-stage { border-radius: 11px; }
+  .ld-beforeafter-knob { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+  .ld-beforeafter-tag { top: 8px; font-size: 12px; padding: 3px 10px; }
+  .ld-beforeafter-tag.is-before { left: 8px; } .ld-beforeafter-tag.is-after { right: 8px; }
+}
+
+.ld-beforeafter-notes { max-width: 760px; margin: 28px auto 0; display: grid; gap: 10px; }
+.ld-beforeafter-note { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--linea); background: rgb(255 255 255 / .02); color: var(--texto); font-size: 14px; }
+.ld-beforeafter-note svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--suave); }
+.ld-beforeafter-note.is-fb { border-color: rgb(255 178 36 / .45); background: var(--ambar-suave); color: var(--blanco); }
+.ld-beforeafter-note.is-fb svg { color: var(--ambar); }
+.ld-beforeafter-note[hidden] { display: none; }
