@@ -46,6 +46,9 @@ private val BULB_COLORS = listOf(Color(0xFFFF453A), Color(0xFFFFB224), Color(0xF
 private val WIRE = Color(0xFF26332B)
 private const val DIM = 0.4f
 
+/** Cuánto más cuelga cada foco de su cable (dp), en ciclo: la mayoría al ras y una que otra más abajo. */
+private val EXTRA_HANG = floatArrayOf(0f, 0f, 13f, 0f, 6f, 0f, 0f, 20f, 0f, 0f, 9f)
+
 /** Las series de la barra y de los widgets van más chicas que la de arriba. */
 private const val SMALL = 0.72f
 
@@ -127,7 +130,11 @@ private fun DrawScope.lightString(turn: Int, left: Float, top: Float, width: Flo
     repeat(swags) { swag ->
         for (spot in BULB_SPOTS) {
             val x = left + span * (swag + spot)
-            val y = top + drop * 4f * spot * (1f - spot)
+            val hang = top + drop * 4f * spot * (1f - spot)
+            // Una que otra cuelga más, de su propio cablecito (siempre las mismas: no brincan al parpadear).
+            val extra = EXTRA_HANG[index % EXTRA_HANG.size].dp.toPx() * scale
+            if (extra > 0f) drawLine(WIRE, Offset(x, hang), Offset(x, hang + extra), 1.5.dp.toPx() * scale)
+            val y = hang + extra
             val color = BULB_COLORS[index % BULB_COLORS.size]
             val lit = (index + turn) % 2 == 0
             if (lit) {
