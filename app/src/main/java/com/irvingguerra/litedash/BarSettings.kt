@@ -127,7 +127,8 @@ private fun BarSettings(d: Dependencies, apps: List<App>, inTab: Boolean, sectio
         )
         Label(stringResource(R.string.bar_position_help), Typography.small, c.textMuted)
     }
-    if (prefs.barPosition != BarPosition.SIDE && prefs.barPosition != BarPosition.RIGHT) section(stringResource(R.string.bar_style)) {
+    // Flotante o de orilla a orilla vale en cualquier lugar (abajo o a un lado).
+    section(stringResource(R.string.bar_style)) {
         Segmented(
             listOf(BarStyle.FLOATING to stringResource(R.string.bar_style_floating), BarStyle.FULL to stringResource(R.string.bar_style_full)),
             prefs.barStyle,

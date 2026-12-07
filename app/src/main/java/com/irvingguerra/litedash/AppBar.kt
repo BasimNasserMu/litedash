@@ -95,7 +95,7 @@ class BarActions(
 /**
  * La barra de apps: abajo ([vertical] = false) o a un lado. Lleva los botones de [Preferences.barItems] en su
  * orden: los de antes de tus favoritas a un lado y los de después al otro, con las favoritas al centro.
- * Abajo es flotante (una píldora al centro) o a lo ancho, según [Preferences.barStyle]. Al acomodar
+ * Flotante (una píldora al centro, abajo o a un lado) o de orilla a orilla, según [Preferences.barStyle]. Al acomodar
  * ([editing]) cada botón lleva ✕ y se arrastra para cambiar su lugar; Ajustes no se mueve ni se quita.
  */
 @Composable
@@ -125,9 +125,10 @@ fun AppBar(
         box = (if (small) 68.dp else if (short) 46.dp else 56.dp) * k,
     )
     val items = prefs.barItems.filter { it != BarItem.VOICE || actions.onVoice != null }
+    val floating = prefs.barStyle == BarStyle.FLOATING
     // Lo de adentro, con los colores que le tocan sobre la piel (de vidrio, sin grises opacos).
     val look = LocalCardLook.current
-    val inner = remember(c, look.style, vertical) { if (vertical) c else contentColors(c, look, plain = false) }
+    val inner = remember(c, look.style, vertical, floating) { if (vertical && !floating) c else contentColors(c, look, plain = false) }
     val item = @Composable { it: BarItem -> CompositionLocalProvider(LocalColors provides inner) { BarButton(it, sizes, vertical, musicOpen, mapOpen, actions, guiding) } }
     val favoritesBlock = @Composable { maxApps: Int? ->
         val shown = if (maxApps != null) favorites.take(maxApps) else favorites
@@ -137,11 +138,12 @@ fun AppBar(
             for (app in shown) AppShortcut(repo, app, sizes.box, sizes.icon)
         }
     }
-    val floating = !vertical && prefs.barStyle == BarStyle.FLOATING
     // Fuera de acomodar, dejarla presionada entra a acomodar (sin quitarle los toques a sus botones).
     val press = if (editing) Modifier else Modifier.longPress(actions.onEdit)
     val thickness = barThickness(prefs, vertical)
     val shell: Modifier = when {
+        // De lado y flotante: una píldora con aire hacia la orilla y hacia el tablero.
+        vertical && floating -> Modifier.fillMaxHeight().width(thickness).padding(horizontal = 8.dp, vertical = 10.dp)
         vertical -> Modifier.fillMaxHeight().width(thickness).padding(vertical = 10.dp)
         else -> Modifier.fillMaxWidth().height(thickness).padding(horizontal = 16.dp, vertical = 8.dp)
     }
@@ -149,12 +151,19 @@ fun AppBar(
         val shape = RoundedCornerShape(if (floating) 40.dp else Radius.card)
         // Al acomodar, el borde va por fuera de la orilla (no adentro del relleno) y deja aire a los lados.
         val surface = Modifier
-            .then(if (vertical || floating) Modifier.fillMaxHeight() else Modifier.fillMaxSize())
+            .then(
+                when {
+                    // De lado y flotante: tan alta como sus botones, centrada (la caja de afuera la centra).
+                    vertical && floating -> Modifier.fillMaxWidth()
+                    vertical || floating -> Modifier.fillMaxHeight()
+                    else -> Modifier.fillMaxSize()
+                },
+            )
             .clip(shape)
             // Lisa o de vidrio como las tarjetas; flotando sobre el inicio, nunca tan transparente que no se lea.
-            .then(if (vertical) Modifier else Modifier.skinSurface(LocalCardLook.current, c, shape, floor = BAR_OPACITY))
+            .then(if (vertical && !floating) Modifier else Modifier.skinSurface(LocalCardLook.current, c, shape, floor = BAR_OPACITY))
             .then(if (editing) Modifier.border(1.5.dp, c.accent, shape) else press)
-            .padding(horizontal = if (vertical) 0.dp else if (floating || editing) 18.dp else 8.dp)
+            .padding(horizontal = if (vertical) 0.dp else if (floating || editing) 18.dp else 8.dp, vertical = if (vertical && floating) 14.dp else 0.dp)
         if (editing) {
             Box(surface, contentAlignment = Alignment.Center) {
                 EditableBar(prefs, items, vertical, favorites.isEmpty(), item, favoritesBlock, actions.onBarSettings)
@@ -444,7 +453,12 @@ private fun EditChip(text: String, vertical: Boolean, onClick: () -> Unit) {
  */
 @Composable
 private fun DockLayout(vertical: Boolean, wrap: Boolean, start: @Composable () -> Unit, center: @Composable () -> Unit, end: @Composable () -> Unit) {
-    Layout(contents = listOf(start, center, end), modifier = (if (wrap) Modifier.fillMaxHeight() else Modifier.fillMaxSize()).clipToBounds()) { (s, m, e), constraints ->
+    val fill = when {
+        !wrap -> Modifier.fillMaxSize()
+        vertical -> Modifier.fillMaxWidth()
+        else -> Modifier.fillMaxHeight()
+    }
+    Layout(contents = listOf(start, center, end), modifier = fill.clipToBounds()) { (s, m, e), constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         if (vertical) {
             val max = constraints.maxHeight
@@ -453,11 +467,17 @@ private fun DockLayout(vertical: Boolean, wrap: Boolean, start: @Composable () -
             val endPlaced = e.first().measure(loose)
             val startPlaced = s.first().measure(loose.copy(maxHeight = (max - endPlaced.height - gap).coerceAtLeast(0)))
             val room = (max - startPlaced.height - endPlaced.height - 2 * gap).coerceAtLeast(0)
-            val centerPlaced = m.first().measure(loose.copy(minHeight = room, maxHeight = room))
-            return@Layout layout(width, max) {
+            // Flotante: el centro ocupa lo suyo (no todo lo que sobra) y la píldora, lo que suman las tres partes.
+            val centerPlaced = m.first().measure(loose.copy(minHeight = if (wrap) 0 else room, maxHeight = room))
+            val height = when {
+                !wrap -> max
+                centerPlaced.height == 0 -> minOf(max, startPlaced.height + gap + endPlaced.height)
+                else -> minOf(max, startPlaced.height + centerPlaced.height + endPlaced.height + 2 * gap)
+            }
+            return@Layout layout(width, height) {
                 startPlaced.place((width - startPlaced.width) / 2, 0)
                 centerPlaced.place((width - centerPlaced.width) / 2, startPlaced.height + gap)
-                endPlaced.place((width - endPlaced.width) / 2, max - endPlaced.height)
+                endPlaced.place((width - endPlaced.width) / 2, height - endPlaced.height)
             }
         }
         val max = constraints.maxWidth
