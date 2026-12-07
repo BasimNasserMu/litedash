@@ -56,6 +56,9 @@ internal object PrefKeys {
     const val MY_DESIGNS = "my_designs"
     const val TRIP_HISTORY = "trip_history"
     const val HOLIDAY_LIGHTS = "holiday_lights"
+    const val HOLIDAY_LIGHTS_TOP = "holiday_lights_top"
+    const val HOLIDAY_LIGHTS_BAR = "holiday_lights_bar"
+    const val HOLIDAY_LIGHTS_WIDGETS = "holiday_lights_widgets"
     const val WELCOME_SEEN = "welcome_seen"
     const val WELCOME_STEP = "welcome_step"
     const val DONT_ASK_HOME = "dont_ask_home"
@@ -819,6 +822,9 @@ class Preferences(context: Context) {
 
     /** Luces navideñas arriba del inicio (solo se ven en su temporada, `holidaySeason`). */
     var holidayLights by bool(PrefKeys.HOLIDAY_LIGHTS, false)
+    var holidayLightsTop by bool(PrefKeys.HOLIDAY_LIGHTS_TOP, true)
+    var holidayLightsBar by bool(PrefKeys.HOLIDAY_LIGHTS_BAR, true)
+    var holidayLightsWidgets by bool(PrefKeys.HOLIDAY_LIGHTS_WIDGETS, true)
 
     /** Ajuste de la pantalla que dice si los faros están prendidos ("tabla/nombre"); null = sin aprender. */
     var lightsKey by string(PrefKeys.LIGHTS_KEY)

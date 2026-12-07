@@ -929,7 +929,10 @@
     <string name="bar_size_normal">Normal</string>
     <string name="bar_size_large">Large</string>
     <string name="holiday_lights">Christmas lights</string>
-    <string name="holiday_lights_help">A string of lights hanging across the top of your home, with any Design. It twinkles slowly; on slow screens it works better turned off. Here until January 6.</string>
+    <string name="holiday_lights_help">Strings of lights over your home, with any Design. They twinkle slowly; on slow screens they work better turned off. Here until January 6.</string>
+    <string name="holiday_lights_top">Across the top</string>
+    <string name="holiday_lights_bar">On the bar</string>
+    <string name="holiday_lights_widgets">On the widgets</string>
     <string name="design_christmas">Christmas</string>
     <string name="design_christmas_tagline">Snowy forest, night and day.</string>
 </resources>

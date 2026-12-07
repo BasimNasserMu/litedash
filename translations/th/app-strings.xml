@@ -916,7 +916,10 @@
     <string name="trip_reset_question">รีเซ็ตการเดินทางไหม</string>
     <string name="wheel_phone">เปิดโทรศัพท์</string>
     <string name="holiday_lights">ไฟคริสต์มาส</string>
-    <string name="holiday_lights_help">สายไฟประดับที่แขวนอยู่ด้านบนของหน้าหลัก กะพริบช้า ๆ บนจอที่ช้าควรปิดไว้ ใช้ได้ถึงวันที่ 6 มกราคม</string>
+    <string name="holiday_lights_help">สายไฟประดับบนหน้าหลักของคุณ กะพริบช้า ๆ บนจอที่ช้าควรปิดไว้ ใช้ได้ถึงวันที่ 6 มกราคม</string>
+    <string name="holiday_lights_top">ด้านบนของจอ</string>
+    <string name="holiday_lights_bar">บนแถบ</string>
+    <string name="holiday_lights_widgets">บนวิดเจ็ต</string>
     <string name="design_christmas">คริสต์มาส</string>
     <string name="design_christmas_tagline">ป่าหิมะ ทั้งกลางคืนและกลางวัน</string>
 </resources>

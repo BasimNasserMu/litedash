@@ -916,7 +916,10 @@
     <string name="trip_reset_question">重置行程？</string>
     <string name="wheel_phone">打开电话</string>
     <string name="holiday_lights">圣诞彩灯</string>
-    <string name="holiday_lights_help">挂在主屏幕顶部的一串彩灯。缓慢闪烁；在较慢的屏幕上建议关闭。可用至 1 月 6 日。</string>
+    <string name="holiday_lights_help">主屏幕上的串串彩灯。缓慢闪烁；在较慢的屏幕上建议关闭。可用至 1 月 6 日。</string>
+    <string name="holiday_lights_top">屏幕顶部</string>
+    <string name="holiday_lights_bar">栏上</string>
+    <string name="holiday_lights_widgets">小组件上</string>
     <string name="design_christmas">圣诞</string>
     <string name="design_christmas_tagline">雪中森林，夜晚与白天。</string>
 </resources>

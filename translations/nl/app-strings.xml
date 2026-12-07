@@ -925,7 +925,10 @@
     <string name="trip_reset_question">Rit resetten?</string>
     <string name="wheel_phone">Telefoon openen</string>
     <string name="holiday_lights">Kerstlichtjes</string>
-    <string name="holiday_lights_help">Een lichtsnoer bovenaan je startscherm. Het knippert langzaam; op trage schermen kun je het beter uitzetten. Beschikbaar tot en met 6 januari.</string>
+    <string name="holiday_lights_help">Lichtsnoeren op je startscherm. Ze knipperen langzaam; op trage schermen kun je ze beter uitzetten. Beschikbaar tot en met 6 januari.</string>
+    <string name="holiday_lights_top">Bovenaan het scherm</string>
+    <string name="holiday_lights_bar">Op de balk</string>
+    <string name="holiday_lights_widgets">Op de widgets</string>
     <string name="design_christmas">Kerst</string>
     <string name="design_christmas_tagline">Besneeuwd bos, bij nacht en bij dag.</string>
 </resources>

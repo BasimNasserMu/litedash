@@ -943,7 +943,10 @@
     <string name="trip_reset_question">Скинути поїздку?</string>
     <string name="wheel_phone">Відкрити телефон</string>
     <string name="holiday_lights">Різдвяна гірлянда</string>
-    <string name="holiday_lights_help">Гірлянда вздовж верхнього краю головного екрана. Блимає повільно; на повільних екранах краще вимкнути. Доступна до 6 січня.</string>
+    <string name="holiday_lights_help">Гірлянди на головному екрані. Блимають повільно; на повільних екранах краще вимкнути. Доступні до 6 січня.</string>
+    <string name="holiday_lights_top">Угорі екрана</string>
+    <string name="holiday_lights_bar">На панелі</string>
+    <string name="holiday_lights_widgets">На віджетах</string>
     <string name="design_christmas">Різдво</string>
     <string name="design_christmas_tagline">Засніжений ліс, уночі й удень.</string>
 </resources>

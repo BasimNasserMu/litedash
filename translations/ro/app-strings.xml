@@ -934,7 +934,10 @@
     <string name="trip_reset_question">Resetezi călătoria?</string>
     <string name="wheel_phone">Deschide telefonul</string>
     <string name="holiday_lights">Luminițe de Crăciun</string>
-    <string name="holiday_lights_help">Un șir de luminițe agățat în partea de sus a ecranului de pornire. Clipește încet; pe ecranele lente e mai bine să fie oprit. Disponibil până pe 6 ianuarie.</string>
+    <string name="holiday_lights_help">Șiruri de luminițe pe ecranul de pornire. Clipesc încet; pe ecranele lente e mai bine să fie oprite. Disponibile până pe 6 ianuarie.</string>
+    <string name="holiday_lights_top">În partea de sus a ecranului</string>
+    <string name="holiday_lights_bar">Pe bară</string>
+    <string name="holiday_lights_widgets">Pe widgeturi</string>
     <string name="design_christmas">Crăciun</string>
     <string name="design_christmas_tagline">Pădure înzăpezită, noaptea și ziua.</string>
 </resources>

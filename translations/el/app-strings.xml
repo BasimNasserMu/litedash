@@ -925,7 +925,10 @@
     <string name="trip_reset_question">Μηδενισμός διαδρομής;</string>
     <string name="wheel_phone">Άνοιγμα τηλεφώνου</string>
     <string name="holiday_lights">Χριστουγεννιάτικα φωτάκια</string>
-    <string name="holiday_lights_help">Μια σειρά από φωτάκια κρεμασμένη στο πάνω μέρος της αρχικής οθόνης. Αναβοσβήνει αργά· σε αργές οθόνες καλύτερα να είναι κλειστή. Διαθέσιμη έως τις 6 Ιανουαρίου.</string>
+    <string name="holiday_lights_help">Σειρές από φωτάκια στην αρχική οθόνη. Αναβοσβήνουν αργά· σε αργές οθόνες καλύτερα να είναι κλειστά. Διαθέσιμα έως τις 6 Ιανουαρίου.</string>
+    <string name="holiday_lights_top">Στο πάνω μέρος της οθόνης</string>
+    <string name="holiday_lights_bar">Στη γραμμή</string>
+    <string name="holiday_lights_widgets">Στα widget</string>
     <string name="design_christmas">Χριστούγεννα</string>
     <string name="design_christmas_tagline">Χιονισμένο δάσος, νύχτα και μέρα.</string>
 </resources>

@@ -916,7 +916,10 @@
     <string name="trip_reset_question">Đặt lại chuyến đi?</string>
     <string name="wheel_phone">Mở điện thoại</string>
     <string name="holiday_lights">Đèn Giáng sinh</string>
-    <string name="holiday_lights_help">Một dây đèn treo phía trên màn hình chính của bạn. Đèn nhấp nháy chậm; trên màn hình chậm nên tắt. Có đến hết ngày 6 tháng 1.</string>
+    <string name="holiday_lights_help">Các dây đèn trên màn hình chính của bạn. Đèn nhấp nháy chậm; trên màn hình chậm nên tắt. Có đến hết ngày 6 tháng 1.</string>
+    <string name="holiday_lights_top">Phía trên màn hình</string>
+    <string name="holiday_lights_bar">Trên thanh</string>
+    <string name="holiday_lights_widgets">Trên các widget</string>
     <string name="design_christmas">Giáng sinh</string>
     <string name="design_christmas_tagline">Rừng tuyết, đêm và ngày.</string>
 </resources>

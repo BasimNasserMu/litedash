@@ -925,7 +925,10 @@
     <string name="trip_reset_question">Fahrt zurücksetzen?</string>
     <string name="wheel_phone">Telefon öffnen</string>
     <string name="holiday_lights">Weihnachtslichter</string>
-    <string name="holiday_lights_help">Eine Lichterkette oben auf deinem Startbildschirm. Sie blinkt langsam; auf langsamen Bildschirmen besser ausschalten. Verfügbar bis zum 6. Januar.</string>
+    <string name="holiday_lights_help">Lichterketten auf deinem Startbildschirm. Sie blinken langsam; auf langsamen Bildschirmen besser ausschalten. Verfügbar bis zum 6. Januar.</string>
+    <string name="holiday_lights_top">Oben am Bildschirm</string>
+    <string name="holiday_lights_bar">An der Leiste</string>
+    <string name="holiday_lights_widgets">An den Widgets</string>
     <string name="design_christmas">Weihnachten</string>
     <string name="design_christmas_tagline">Verschneiter Wald, bei Nacht und bei Tag.</string>
 </resources>

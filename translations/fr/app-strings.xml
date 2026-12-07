@@ -927,7 +927,10 @@
     <string name="trip_reset_question">Réinitialiser le trajet ?</string>
     <string name="wheel_phone">Ouvrir le téléphone</string>
     <string name="holiday_lights">Guirlande de Noël</string>
-    <string name="holiday_lights_help">Une guirlande lumineuse accrochée en haut de votre accueil. Elle scintille lentement ; sur les écrans lents, mieux vaut la désactiver. Disponible jusqu\'au 6 janvier.</string>
+    <string name="holiday_lights_help">Des guirlandes lumineuses sur votre accueil. Elles scintillent lentement ; sur les écrans lents, mieux vaut les désactiver. Disponibles jusqu\'au 6 janvier.</string>
+    <string name="holiday_lights_top">En haut de l\'écran</string>
+    <string name="holiday_lights_bar">Sur la barre</string>
+    <string name="holiday_lights_widgets">Sur les widgets</string>
     <string name="design_christmas">Noël</string>
     <string name="design_christmas_tagline">Forêt enneigée, de nuit comme de jour.</string>
 </resources>

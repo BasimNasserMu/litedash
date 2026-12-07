@@ -817,6 +817,8 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         // El fondo de un Diseño que espera internet: se baja cuando haya red (también con Ajustes o un panel abierto).
         PendingDesignWallpaper(d.prefs)
         ThemedDesignWallpaper(wallpaper)
+        // Las luces navideñas (solo en su temporada y prendidas): un solo turno para todas sus series.
+        val twinkle = if (d.prefs.holidayLights && remember { holidaySeason() }) rememberTwinkle() else null
         if (panel == null) CompositionLocalProvider(LocalHomeCovered provides homeCovered, LocalCardLook provides homeLook) {
             Box(Modifier.fillMaxSize().hiddenWhen { homeCovered }) {
                 // Detrás de todo, el fondo de esta página: tu imagen (Inicio y apariencia → Inicio → Fondo de pantalla) o
@@ -858,7 +860,10 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                     // Lo que deja libre al ocultarse: el tablero lo gana, pero la cuadrícula no lo cuenta.
                     val freed = if (barShown) 0.dp else barThickness(d.prefs, rail)
                     val bar = @Composable { vertical: Boolean ->
-                        AppBar(d.apps, d.prefs, favorites, vertical, editing, musicBig, barActions, mapOpen = expanded == Expanded.MAP, guiding = session != null)
+                        Box {
+                            AppBar(d.apps, d.prefs, favorites, vertical, editing, musicBig, barActions, mapOpen = expanded == Expanded.MAP, guiding = session != null)
+                            if (twinkle != null && d.prefs.holidayLightsBar) BarLights(twinkle, vertical, Modifier.matchParentSize())
+                        }
                     }
                     // Oculta: un toque en cualquier lugar libre (la orilla, la barra de arriba o un hueco del tablero) la
                     // asoma. Va debajo de todo: lo que tiene su propio toque (widgets, puntitos, avisos) lo conserva.
@@ -1014,8 +1019,14 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         ) { bar(rail) }
                     }
                 }
-                // Las luces navideñas (Inicio y apariencia → Diseño; solo en su temporada), colgadas arriba de todo.
-                if (d.prefs.holidayLights && !expandedCovers && remember { holidaySeason() }) HolidayLights(Modifier.align(Alignment.TopCenter))
+                // Las luces navideñas (Inicio y apariencia → Diseño), encima de todo: arriba y sobre cada widget.
+                if (twinkle != null && !expandedCovers && (d.prefs.holidayLightsTop || d.prefs.holidayLightsWidgets)) {
+                    val onWidgets = d.prefs.holidayLightsWidgets
+                    HolidayLights(
+                        twinkle, d.prefs.holidayLightsTop, board.takeIf { onWidgets }, d.dashboard.grid,
+                        if (onWidgets) d.dashboard.shown else emptyList(), Modifier.fillMaxSize(),
+                    )
+                }
             }
         }
 

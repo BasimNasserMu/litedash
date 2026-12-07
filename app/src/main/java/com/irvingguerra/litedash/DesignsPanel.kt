@@ -322,6 +322,12 @@ internal fun DesignSettingsCard(d: Dependencies, onDesigns: () -> Unit) {
         // En su temporada, las luces navideñas: van con cualquier Diseño.
         if (remember { holidaySeason() }) {
             SwitchRow(stringResource(R.string.holiday_lights), d.prefs.holidayLights, { d.prefs.holidayLights = it }, stringResource(R.string.holiday_lights_help))
+            // Dónde cuelgan: cada lugar se prende o se apaga por separado.
+            if (d.prefs.holidayLights) {
+                SwitchRow(stringResource(R.string.holiday_lights_top), d.prefs.holidayLightsTop, { d.prefs.holidayLightsTop = it })
+                SwitchRow(stringResource(R.string.holiday_lights_bar), d.prefs.holidayLightsBar, { d.prefs.holidayLightsBar = it })
+                SwitchRow(stringResource(R.string.holiday_lights_widgets), d.prefs.holidayLightsWidgets, { d.prefs.holidayLightsWidgets = it })
+            }
         }
     }
 }

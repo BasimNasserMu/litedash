@@ -943,7 +943,10 @@
     <string name="trip_reset_question">Vynulovat jízdu?</string>
     <string name="wheel_phone">Otevřít telefon</string>
     <string name="holiday_lights">Vánoční světýlka</string>
-    <string name="holiday_lights_help">Řetěz světýlek zavěšený nahoře na domovské obrazovce. Pomalu bliká; na pomalých obrazovkách je lepší ho vypnout. K dispozici do 6. ledna.</string>
+    <string name="holiday_lights_help">Řetězy světýlek na domovské obrazovce. Pomalu blikají; na pomalých obrazovkách je lepší je vypnout. K dispozici do 6. ledna.</string>
+    <string name="holiday_lights_top">Nahoře na obrazovce</string>
+    <string name="holiday_lights_bar">Na liště</string>
+    <string name="holiday_lights_widgets">Na widgetech</string>
     <string name="design_christmas">Vánoce</string>
     <string name="design_christmas_tagline">Zasněžený les, v noci i ve dne.</string>
 </resources>

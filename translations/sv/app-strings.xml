@@ -925,7 +925,10 @@
     <string name="trip_reset_question">Nollställa resan?</string>
     <string name="wheel_phone">Öppna telefonen</string>
     <string name="holiday_lights">Julbelysning</string>
-    <string name="holiday_lights_help">En ljusslinga högst upp på din startskärm. Den blinkar långsamt; på långsamma skärmar är det bättre att stänga av den. Finns till och med 6 januari.</string>
+    <string name="holiday_lights_help">Ljusslingor på din startskärm. De blinkar långsamt; på långsamma skärmar är det bättre att stänga av dem. Finns till och med 6 januari.</string>
+    <string name="holiday_lights_top">Högst upp på skärmen</string>
+    <string name="holiday_lights_bar">På fältet</string>
+    <string name="holiday_lights_widgets">På widgetarna</string>
     <string name="design_christmas">Jul</string>
     <string name="design_christmas_tagline">Snöig skog, natt och dag.</string>
 </resources>
