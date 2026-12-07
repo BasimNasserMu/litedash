@@ -109,10 +109,11 @@ fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Label(stringResource(R.string.designs_help), Typography.body, c.textMuted)
             BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val designs = remember { galleryDesigns() }
                 val columns = when {
                     grid.vertical || maxWidth < THREE_COLUMNS -> 2
                     // Hasta 5 caben bien en una fila; más, en filas parejas (6 = 3 y 3).
-                    DESIGNS.size <= ONE_ROW_MOST && maxWidth >= ONE_ROW_EACH * DESIGNS.size -> DESIGNS.size
+                    designs.size <= ONE_ROW_MOST && maxWidth >= ONE_ROW_EACH * designs.size -> designs.size
                     else -> 3
                 }
                 val gap = 16.dp
@@ -120,7 +121,7 @@ fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
                 val width = ((maxWidth - gap * (columns - 1)) / columns - 1.dp).coerceAtMost(CARD_MOST)
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(gap), maxItemsInEachRow = columns) {
-                    for (design in DESIGNS) {
+                    for (design in designs) {
                         val applied = design == current
                         DesignCard(design, grid, d.dashboard, applied, changed = applied && !design.matches(prefs.look, ownCar), Modifier.width(width)) {
                             alerts.ask(

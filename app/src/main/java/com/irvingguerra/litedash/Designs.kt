@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.irvingguerra.litedash.core.ui.CardStyle
 import com.irvingguerra.litedash.core.ui.MIN_OPACITY
+import com.irvingguerra.litedash.core.ui.holidaySeason
 import com.irvingguerra.litedash.feature.dashboard.PageBackground
 import com.irvingguerra.litedash.feature.dashboard.PageSnapshot
 import com.irvingguerra.litedash.feature.dashboard.Template
@@ -96,7 +97,7 @@ private val WALLPAPER_PAIRS = listOf(
     // Las fotos (1.5.28): paisajes con detalle, que es lo que el canto del cristal dobla. Los de arriba (por código) se
     // quedan para quien ya los tiene puestos y en la galería de fondos.
     "grafito-cielo" to "grafito-niebla", "nube-estrellas" to "nube-dunas", "pista-ocaso" to "pista-salar", "neon-luna" to "neon-alba",
-    "cristal-aurora" to "cristal-niebla",
+    "cristal-aurora" to "cristal-niebla", "navidad-bosque" to "navidad-nieve",
 )
 
 /**
@@ -118,10 +119,22 @@ internal fun themedWallpaper(id: String, dark: Boolean): String? {
 internal fun currentWallpaper(id: String): String =
     if (WALLPAPER_PAIRS.any { id == it.first || id == it.second }) id + WALLPAPER_HD else id
 
+/**
+ * El Diseño de temporada: bosque nevado bajo la luna (de día, pinos con nieve) con el acomodo de Bosque. Solo sale en la
+ * galería del 1 de diciembre al 6 de enero ([holidaySeason]); quien lo puso lo conserva después.
+ */
+val HOLIDAY_DESIGN = Design(
+    "christmas", R.string.design_christmas, R.string.design_christmas_tagline, Template.DESIGN_FOREST, ThemeMode.DARK,
+    wallpaper = "navidad-bosque", carColor = Color(0xFFB8232F), accent = Color(0xFFD64B5C),
+)
+
+/** Los Diseños que ofrece la galería hoy: los de siempre y, en temporada, el de Navidad. */
+fun galleryDesigns(): List<Design> = if (holidaySeason()) DESIGNS + HOLIDAY_DESIGN else DESIGNS
+
 /** El Diseño con que arrancan las instalaciones nuevas. */
 val FACTORY_DESIGN = DESIGNS.first()
 
-fun designOf(id: String?): Design? = DESIGNS.firstOrNull { it.id == id }
+fun designOf(id: String?): Design? = (DESIGNS + HOLIDAY_DESIGN).firstOrNull { it.id == id }
 
 /** ¿Es la primera vez que se abre LiteDash ([sawWelcome] y [hasDock] se guardan desde el primer arranque)? */
 internal fun isFreshInstall(sawWelcome: Boolean, hasDock: Boolean) = !sawWelcome && !hasDock

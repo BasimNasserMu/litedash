@@ -944,4 +944,6 @@
     <string name="wheel_phone">Otwórz telefon</string>
     <string name="holiday_lights">Lampki świąteczne</string>
     <string name="holiday_lights_help">Sznur lampek zawieszony u góry ekranu głównego. Migocze powoli; na wolnych ekranach lepiej go wyłączyć. Dostępne do 6 stycznia.</string>
+    <string name="design_christmas">Święta</string>
+    <string name="design_christmas_tagline">Ośnieżony las, nocą i za dnia.</string>
 </resources>

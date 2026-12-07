@@ -944,4 +944,6 @@
     <string name="wheel_phone">Відкрити телефон</string>
     <string name="holiday_lights">Різдвяна гірлянда</string>
     <string name="holiday_lights_help">Гірлянда вздовж верхнього краю головного екрана. Блимає повільно; на повільних екранах краще вимкнути. Доступна до 6 січня.</string>
+    <string name="design_christmas">Різдво</string>
+    <string name="design_christmas_tagline">Засніжений ліс, уночі й удень.</string>
 </resources>

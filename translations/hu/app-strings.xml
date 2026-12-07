@@ -926,4 +926,6 @@
     <string name="wheel_phone">Telefon megnyitása</string>
     <string name="holiday_lights">Karácsonyi fények</string>
     <string name="holiday_lights_help">Fényfüzér a kezdőképernyő tetején. Lassan villog; lassú kijelzőkön jobb kikapcsolni. Január 6-ig érhető el.</string>
+    <string name="design_christmas">Karácsony</string>
+    <string name="design_christmas_tagline">Havas erdő, éjjel és nappal.</string>
 </resources>

@@ -928,4 +928,6 @@
     <string name="wheel_phone">Ouvrir le téléphone</string>
     <string name="holiday_lights">Guirlande de Noël</string>
     <string name="holiday_lights_help">Une guirlande lumineuse accrochée en haut de votre accueil. Elle scintille lentement ; sur les écrans lents, mieux vaut la désactiver. Disponible jusqu\'au 6 janvier.</string>
+    <string name="design_christmas">Noël</string>
+    <string name="design_christmas_tagline">Forêt enneigée, de nuit comme de jour.</string>
 </resources>

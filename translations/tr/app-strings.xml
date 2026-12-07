@@ -926,4 +926,6 @@
     <string name="wheel_phone">Telefonu aç</string>
     <string name="holiday_lights">Yılbaşı ışıkları</string>
     <string name="holiday_lights_help">Ana ekranınızın üstüne asılan bir ışık dizisi. Yavaşça yanıp söner; yavaş ekranlarda kapalı tutmak daha iyidir. 6 Ocak\'a kadar kullanılabilir.</string>
+    <string name="design_christmas">Yılbaşı</string>
+    <string name="design_christmas_tagline">Karlı orman, gece ve gündüz.</string>
 </resources>

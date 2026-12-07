@@ -926,4 +926,6 @@
     <string name="wheel_phone">फ़ोन खोलें</string>
     <string name="holiday_lights">क्रिसमस लाइट्स</string>
     <string name="holiday_lights_help">आपकी होम स्क्रीन के ऊपर लटकी लाइटों की लड़ी। यह धीरे-धीरे टिमटिमाती है; धीमी स्क्रीन पर इसे बंद रखना बेहतर है। 6 जनवरी तक उपलब्ध।</string>
+    <string name="design_christmas">क्रिसमस</string>
+    <string name="design_christmas_tagline">बर्फ़ीला जंगल, रात और दिन।</string>
 </resources>

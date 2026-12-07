@@ -917,4 +917,6 @@
     <string name="wheel_phone">Buka telepon</string>
     <string name="holiday_lights">Lampu Natal</string>
     <string name="holiday_lights_help">Untaian lampu yang tergantung di bagian atas layar utama Anda. Berkelip pelan; di layar yang lambat lebih baik dimatikan. Tersedia sampai 6 Januari.</string>
+    <string name="design_christmas">Natal</string>
+    <string name="design_christmas_tagline">Hutan bersalju, malam dan siang.</string>
 </resources>

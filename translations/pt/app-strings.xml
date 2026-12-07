@@ -928,4 +928,6 @@
     <string name="wheel_phone">Abrir o telefone</string>
     <string name="holiday_lights">Luzes de Natal</string>
     <string name="holiday_lights_help">Um cordão de luzes pendurado no alto do seu início. Pisca devagar; em telas lentas é melhor deixar desligado. Disponível até 6 de janeiro.</string>
+    <string name="design_christmas">Natal</string>
+    <string name="design_christmas_tagline">Floresta nevada, de noite e de dia.</string>
 </resources>

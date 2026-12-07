@@ -101,6 +101,7 @@ internal class DesignColors(val ui: Colors, val base: Color, val glowA: Color, v
             "track" to Triple(Color(0xFF100C0E), Color(0xFF2B1418), Color(0xFF5A0F1A)),
             "neon" to Triple(Color(0xFF110E28), Color(0xFF55186E), Color(0xFF0D3657)),
             "emerald" to Triple(Color(0xFF061014), Color(0xFF0E4A44), Color(0xFF12303A)),
+            "christmas" to Triple(Color(0xFF07123A), Color(0xFF16307A), Color(0xFF2A4FA8)),
         )
     }
 }

@@ -43,6 +43,17 @@ class DesignsTest {
     }
 
     @Test
+    fun theHolidayDesignIsApartAndKeepsWorkingAfterTheSeason() {
+        // Fuera de la lista de siempre (la bienvenida y el orden no cambian), pero quien lo puso lo conserva.
+        assertTrue(DESIGNS.none { it.id == HOLIDAY_DESIGN.id })
+        assertEquals(HOLIDAY_DESIGN, designOf("christmas"))
+        assertEquals(Template.DESIGN_FOREST, HOLIDAY_DESIGN.template)
+        assertEquals("navidad-bosque-hd", themedWallpaper(HOLIDAY_DESIGN.wallpaper!!, dark = true))
+        assertEquals("navidad-nieve-hd", themedWallpaper(HOLIDAY_DESIGN.wallpaper!!, dark = false))
+        assertEquals(3, HOLIDAY_DESIGN.carColors().toSet().size)
+    }
+
+    @Test
     fun graphiteIsWhatANewInstallAlreadyHas() {
         // Lo de fábrica ya es Grafito: arrancar con él no cambia ningún color.
         assertTrue(FACTORY_DESIGN.matches(factory, ownCar = false))

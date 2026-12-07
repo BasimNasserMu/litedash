@@ -917,4 +917,6 @@
     <string name="wheel_phone">電話を開く</string>
     <string name="holiday_lights">クリスマスライト</string>
     <string name="holiday_lights_help">ホーム画面の上部に飾るイルミネーション。ゆっくり点滅します。動作の遅い画面ではオフがおすすめです。1月6日まで使えます。</string>
+    <string name="design_christmas">クリスマス</string>
+    <string name="design_christmas_tagline">雪の森、夜も昼も。</string>
 </resources>

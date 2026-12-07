@@ -926,4 +926,6 @@
     <string name="wheel_phone">Telefon öffnen</string>
     <string name="holiday_lights">Weihnachtslichter</string>
     <string name="holiday_lights_help">Eine Lichterkette oben auf deinem Startbildschirm. Sie blinkt langsam; auf langsamen Bildschirmen besser ausschalten. Verfügbar bis zum 6. Januar.</string>
+    <string name="design_christmas">Weihnachten</string>
+    <string name="design_christmas_tagline">Verschneiter Wald, bei Nacht und bei Tag.</string>
 </resources>
