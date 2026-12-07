@@ -928,4 +928,6 @@
     <string name="bar_size_small">Compact</string>
     <string name="bar_size_normal">Normal</string>
     <string name="bar_size_large">Large</string>
+    <string name="holiday_lights">Christmas lights</string>
+    <string name="holiday_lights_help">A string of lights hanging across the top of your home, with any Design. It twinkles slowly; on slow screens it works better turned off. Here until January 6.</string>
 </resources>

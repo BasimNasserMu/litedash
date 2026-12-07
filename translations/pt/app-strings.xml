@@ -926,4 +926,6 @@
     <string name="trip_reset_message">A distância, o tempo e a média voltam a zero.</string>
     <string name="trip_reset_question">Reiniciar a viagem?</string>
     <string name="wheel_phone">Abrir o telefone</string>
+    <string name="holiday_lights">Luzes de Natal</string>
+    <string name="holiday_lights_help">Um cordão de luzes pendurado no alto do seu início. Pisca devagar; em telas lentas é melhor deixar desligado. Disponível até 6 de janeiro.</string>
 </resources>

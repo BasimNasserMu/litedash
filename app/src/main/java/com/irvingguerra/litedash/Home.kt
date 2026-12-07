@@ -93,6 +93,7 @@ import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LiteDashTheme
 import com.irvingguerra.litedash.core.ui.LocalCardLook
 import com.irvingguerra.litedash.core.ui.LocalColors
+import com.irvingguerra.litedash.core.ui.holidaySeason
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.Typography
 import com.irvingguerra.litedash.core.ui.blockTouches
@@ -1013,6 +1014,8 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         ) { bar(rail) }
                     }
                 }
+                // Las luces navideñas (Inicio y apariencia → Diseño; solo en su temporada), colgadas arriba de todo.
+                if (d.prefs.holidayLights && !expandedCovers && remember { holidaySeason() }) HolidayLights(Modifier.align(Alignment.TopCenter))
             }
         }
 

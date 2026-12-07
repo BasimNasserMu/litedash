@@ -924,4 +924,6 @@
     <string name="trip_reset_message">A távolság, az idő és az átlag nullára áll.</string>
     <string name="trip_reset_question">Nullázod az utat?</string>
     <string name="wheel_phone">Telefon megnyitása</string>
+    <string name="holiday_lights">Karácsonyi fények</string>
+    <string name="holiday_lights_help">Fényfüzér a kezdőképernyő tetején. Lassan villog; lassú kijelzőkön jobb kikapcsolni. Január 6-ig érhető el.</string>
 </resources>

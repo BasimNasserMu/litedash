@@ -924,4 +924,6 @@
     <string name="trip_reset_message">दूरी, समय और औसत शून्य हो जाते हैं।</string>
     <string name="trip_reset_question">सफ़र रीसेट करें?</string>
     <string name="wheel_phone">फ़ोन खोलें</string>
+    <string name="holiday_lights">क्रिसमस लाइट्स</string>
+    <string name="holiday_lights_help">आपकी होम स्क्रीन के ऊपर लटकी लाइटों की लड़ी। यह धीरे-धीरे टिमटिमाती है; धीमी स्क्रीन पर इसे बंद रखना बेहतर है। 6 जनवरी तक उपलब्ध।</string>
 </resources>

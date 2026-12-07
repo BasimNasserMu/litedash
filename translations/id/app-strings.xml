@@ -915,4 +915,6 @@
     <string name="trip_reset_message">Jarak, waktu, dan rata-rata kembali ke nol.</string>
     <string name="trip_reset_question">Reset perjalanan?</string>
     <string name="wheel_phone">Buka telepon</string>
+    <string name="holiday_lights">Lampu Natal</string>
+    <string name="holiday_lights_help">Untaian lampu yang tergantung di bagian atas layar utama Anda. Berkelip pelan; di layar yang lambat lebih baik dimatikan. Tersedia sampai 6 Januari.</string>
 </resources>

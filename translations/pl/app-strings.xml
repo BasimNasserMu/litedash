@@ -942,4 +942,6 @@
     <string name="trip_reset_message">Dystans, czas i średnia wracają do zera.</string>
     <string name="trip_reset_question">Wyzerować trasę?</string>
     <string name="wheel_phone">Otwórz telefon</string>
+    <string name="holiday_lights">Lampki świąteczne</string>
+    <string name="holiday_lights_help">Sznur lampek zawieszony u góry ekranu głównego. Migocze powoli; na wolnych ekranach lepiej go wyłączyć. Dostępne do 6 stycznia.</string>
 </resources>

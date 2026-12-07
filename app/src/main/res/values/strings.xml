@@ -956,4 +956,6 @@
     <string name="bar_size_small">Compacta</string>
     <string name="bar_size_normal">Normal</string>
     <string name="bar_size_large">Grande</string>
+    <string name="holiday_lights">Luces navideñas</string>
+    <string name="holiday_lights_help">Una serie de luces colgada arriba de tu inicio, con cualquier Diseño. Parpadea despacio; en pantallas lentas va mejor apagada. Está hasta el 6 de enero.</string>
 </resources>

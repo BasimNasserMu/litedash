@@ -915,4 +915,6 @@
     <string name="trip_reset_message">Quãng đường, thời gian và trung bình về 0.</string>
     <string name="trip_reset_question">Đặt lại chuyến đi?</string>
     <string name="wheel_phone">Mở điện thoại</string>
+    <string name="holiday_lights">Đèn Giáng sinh</string>
+    <string name="holiday_lights_help">Một dây đèn treo phía trên màn hình chính của bạn. Đèn nhấp nháy chậm; trên màn hình chậm nên tắt. Có đến hết ngày 6 tháng 1.</string>
 </resources>

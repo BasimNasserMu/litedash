@@ -50,6 +50,8 @@ import com.irvingguerra.litedash.core.ui.IconButton
 import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
+import com.irvingguerra.litedash.core.ui.SwitchRow
+import com.irvingguerra.litedash.core.ui.holidaySeason
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.TextInput
 import com.irvingguerra.litedash.core.ui.Typography
@@ -315,6 +317,10 @@ internal fun DesignSettingsCard(d: Dependencies, onDesigns: () -> Unit) {
                 }
             }
             Button(stringResource(R.string.design_change), onDesigns, primary = true)
+        }
+        // En su temporada, las luces navideñas: van con cualquier Diseño.
+        if (remember { holidaySeason() }) {
+            SwitchRow(stringResource(R.string.holiday_lights), d.prefs.holidayLights, { d.prefs.holidayLights = it }, stringResource(R.string.holiday_lights_help))
         }
     }
 }

@@ -924,4 +924,6 @@
     <string name="trip_reset_message">Η απόσταση, ο χρόνος και ο μέσος όρος μηδενίζονται.</string>
     <string name="trip_reset_question">Μηδενισμός διαδρομής;</string>
     <string name="wheel_phone">Άνοιγμα τηλεφώνου</string>
+    <string name="holiday_lights">Χριστουγεννιάτικα φωτάκια</string>
+    <string name="holiday_lights_help">Μια σειρά από φωτάκια κρεμασμένη στο πάνω μέρος της αρχικής οθόνης. Αναβοσβήνει αργά· σε αργές οθόνες καλύτερα να είναι κλειστή. Διαθέσιμη έως τις 6 Ιανουαρίου.</string>
 </resources>

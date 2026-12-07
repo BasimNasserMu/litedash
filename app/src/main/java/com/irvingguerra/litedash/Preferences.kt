@@ -55,6 +55,7 @@ internal object PrefKeys {
     const val DESIGN_WALLPAPER = "design_wallpaper"
     const val MY_DESIGNS = "my_designs"
     const val TRIP_HISTORY = "trip_history"
+    const val HOLIDAY_LIGHTS = "holiday_lights"
     const val WELCOME_SEEN = "welcome_seen"
     const val WELCOME_STEP = "welcome_step"
     const val DONT_ASK_HOME = "dont_ask_home"
@@ -815,6 +816,9 @@ class Preferences(context: Context) {
 
     /** Al abrir LiteDash, el logo se arma (o aparece tu imagen) unos instantes; prendida de fábrica (Irving, 2026-11-11). */
     var logoIntro by bool(PrefKeys.LOGO_INTRO, true)
+
+    /** Luces navideñas arriba del inicio (solo se ven en su temporada, `holidaySeason`). */
+    var holidayLights by bool(PrefKeys.HOLIDAY_LIGHTS, false)
 
     /** Ajuste de la pantalla que dice si los faros están prendidos ("tabla/nombre"); null = sin aprender. */
     var lightsKey by string(PrefKeys.LIGHTS_KEY)

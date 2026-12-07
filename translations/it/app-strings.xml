@@ -924,4 +924,6 @@
     <string name="trip_reset_message">Distanza, tempo e media tornano a zero.</string>
     <string name="trip_reset_question">Azzerare il viaggio?</string>
     <string name="wheel_phone">Apri il telefono</string>
+    <string name="holiday_lights">Luci di Natale</string>
+    <string name="holiday_lights_help">Un filo di luci appeso in alto nella tua schermata iniziale. Lampeggia lentamente; sugli schermi lenti è meglio tenerlo spento. Disponibile fino al 6 gennaio.</string>
 </resources>

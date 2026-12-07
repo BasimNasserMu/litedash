@@ -915,4 +915,6 @@
     <string name="trip_reset_message">距離、時間、平均がゼロに戻ります。</string>
     <string name="trip_reset_question">トリップをリセットしますか？</string>
     <string name="wheel_phone">電話を開く</string>
+    <string name="holiday_lights">クリスマスライト</string>
+    <string name="holiday_lights_help">ホーム画面の上部に飾るイルミネーション。ゆっくり点滅します。動作の遅い画面ではオフがおすすめです。1月6日まで使えます。</string>
 </resources>

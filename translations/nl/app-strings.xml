@@ -924,4 +924,6 @@
     <string name="trip_reset_message">Afstand, tijd en gemiddelde gaan terug naar nul.</string>
     <string name="trip_reset_question">Rit resetten?</string>
     <string name="wheel_phone">Telefoon openen</string>
+    <string name="holiday_lights">Kerstlichtjes</string>
+    <string name="holiday_lights_help">Een lichtsnoer bovenaan je startscherm. Het knippert langzaam; op trage schermen kun je het beter uitzetten. Beschikbaar tot en met 6 januari.</string>
 </resources>

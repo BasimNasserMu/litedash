@@ -942,4 +942,6 @@
     <string name="trip_reset_message">Відстань, час і середня швидкість обнуляться.</string>
     <string name="trip_reset_question">Скинути поїздку?</string>
     <string name="wheel_phone">Відкрити телефон</string>
+    <string name="holiday_lights">Різдвяна гірлянда</string>
+    <string name="holiday_lights_help">Гірлянда вздовж верхнього краю головного екрана. Блимає повільно; на повільних екранах краще вимкнути. Доступна до 6 січня.</string>
 </resources>

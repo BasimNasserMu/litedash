@@ -915,4 +915,6 @@
     <string name="trip_reset_message">거리, 시간, 평균이 0으로 돌아가요.</string>
     <string name="trip_reset_question">주행을 초기화할까요?</string>
     <string name="wheel_phone">전화 열기</string>
+    <string name="holiday_lights">크리스마스 전구</string>
+    <string name="holiday_lights_help">홈 화면 위쪽에 걸리는 줄 전구예요. 천천히 반짝여요. 느린 화면에서는 끄는 편이 좋아요. 1월 6일까지 사용할 수 있어요.</string>
 </resources>

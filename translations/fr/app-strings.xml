@@ -926,4 +926,6 @@
     <string name="trip_reset_message">La distance, la durée et la moyenne reviennent à zéro.</string>
     <string name="trip_reset_question">Réinitialiser le trajet ?</string>
     <string name="wheel_phone">Ouvrir le téléphone</string>
+    <string name="holiday_lights">Guirlande de Noël</string>
+    <string name="holiday_lights_help">Une guirlande lumineuse accrochée en haut de votre accueil. Elle scintille lentement ; sur les écrans lents, mieux vaut la désactiver. Disponible jusqu\'au 6 janvier.</string>
 </resources>

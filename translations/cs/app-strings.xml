@@ -942,4 +942,6 @@
     <string name="trip_reset_message">Vzdálenost, čas a průměr se vrátí na nulu.</string>
     <string name="trip_reset_question">Vynulovat jízdu?</string>
     <string name="wheel_phone">Otevřít telefon</string>
+    <string name="holiday_lights">Vánoční světýlka</string>
+    <string name="holiday_lights_help">Řetěz světýlek zavěšený nahoře na domovské obrazovce. Pomalu bliká; na pomalých obrazovkách je lepší ho vypnout. K dispozici do 6. ledna.</string>
 </resources>

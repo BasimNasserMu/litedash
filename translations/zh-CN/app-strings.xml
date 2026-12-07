@@ -915,4 +915,6 @@
     <string name="trip_reset_message">距离、时间和平均值将归零。</string>
     <string name="trip_reset_question">重置行程？</string>
     <string name="wheel_phone">打开电话</string>
+    <string name="holiday_lights">圣诞彩灯</string>
+    <string name="holiday_lights_help">挂在主屏幕顶部的一串彩灯。缓慢闪烁；在较慢的屏幕上建议关闭。可用至 1 月 6 日。</string>
 </resources>

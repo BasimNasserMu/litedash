@@ -915,4 +915,6 @@
     <string name="trip_reset_message">ระยะทาง เวลา และค่าเฉลี่ยจะกลับเป็นศูนย์</string>
     <string name="trip_reset_question">รีเซ็ตการเดินทางไหม</string>
     <string name="wheel_phone">เปิดโทรศัพท์</string>
+    <string name="holiday_lights">ไฟคริสต์มาส</string>
+    <string name="holiday_lights_help">สายไฟประดับที่แขวนอยู่ด้านบนของหน้าหลัก กะพริบช้า ๆ บนจอที่ช้าควรปิดไว้ ใช้ได้ถึงวันที่ 6 มกราคม</string>
 </resources>
