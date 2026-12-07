@@ -93,6 +93,19 @@ internal fun rememberPageSwipe(pages: DashboardState, shift: Animatable<Float, *
 }
 
 /**
+ * Inicio lleva a la primera página: entra desde la izquierda, como al deslizar hacia atrás ([width] = el ancho del
+ * tablero en px). Ya en la primera, nada.
+ */
+internal suspend fun slideToFirstPage(pages: DashboardState, shift: Animatable<Float, *>, width: Float) {
+    if (pages.page == 0) return
+    pages.goTo(0)
+    if (width > 0f) {
+        shift.snapTo(-width)
+        shift.animateTo(0f, tween(PAGE_MS, easing = FastOutSlowInEasing))
+    }
+}
+
+/**
  * Los puntitos de las páginas (la que se ve, alargada), en el margen de abajo del tablero; tocar uno lleva a esa página.
  * Se ven chiquitos, pero cada uno se toca en una zona de [DOT_TOUCH_WIDTH]×[DOT_TOUCH_HEIGHT] (con el dedo, en el auto)
  * que baja desde su franja, nunca sube sobre los widgets.

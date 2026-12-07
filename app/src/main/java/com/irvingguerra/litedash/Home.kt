@@ -613,7 +613,11 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         else -> null
     }
 
+    // Cada Inicio (el botón de la barra o la tecla Inicio del estéreo) también regresa a la primera página.
+    var toFirstPage by remember { mutableIntStateOf(0) }
+
     fun backToDashboard() {
+        toFirstPage++
         panel = null
         tiresLayer.open = false
         carLayer.open = false
@@ -784,6 +788,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
     val pageShift = remember { Animatable(0f) }
     // Un deslizamiento cortado (al entrar a acomodar, o al quitar o agregar páginas) no deja el tablero corrido.
     LaunchedEffect(editing, d.dashboard.pageCount) { if (pageShift.value != 0f) pageShift.animateTo(0f) }
+    LaunchedEffect(toFirstPage) { if (toFirstPage > 0) slideToFirstPage(d.dashboard, pageShift, board?.width ?: 0f) }
     // Lo que mide una celda del inicio (la última vez que se dibujó): la vista previa de las opciones de un
     // widget lo muestra a su tamaño real.
     var cell by remember { mutableStateOf(DpSize(48.dp, 48.dp)) }
