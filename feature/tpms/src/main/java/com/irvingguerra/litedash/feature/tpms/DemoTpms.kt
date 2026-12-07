@@ -3,15 +3,16 @@ package com.irvingguerra.litedash.feature.tpms
 import kotlin.random.Random
 
 /**
- * Cuatro sensores de mentira para ver la pantalla sin receptor: ~220 kPa, 25–35 °C, un
+ * Cinco sensores de mentira (las cuatro y la refacción) para ver la pantalla sin receptor: ~220 kPa, 25–35 °C, un
  * poco de ruido y una fuga lenta en la trasera derecha (−1 kPa/min) que vuelve a 220 al
  * llegar a 150. El repositorio llama [tick] cada [INTERVAL_MS].
  */
 class DemoTpms(private val random: Random = Random.Default) {
     private val base = mapOf(
         Wheel.FRONT_LEFT to 222f, Wheel.FRONT_RIGHT to 219f, Wheel.REAR_LEFT to 221f, Wheel.REAR_RIGHT to 220f,
+        Wheel.SPARE to 220f,
     )
-    private val temps = mapOf(Wheel.FRONT_LEFT to 31f, Wheel.FRONT_RIGHT to 33f, Wheel.REAR_LEFT to 27f, Wheel.REAR_RIGHT to 28f)
+    private val temps = mapOf(Wheel.FRONT_LEFT to 31f, Wheel.FRONT_RIGHT to 33f, Wheel.REAR_LEFT to 27f, Wheel.REAR_RIGHT to 28f, Wheel.SPARE to 25f)
     private var leakStart: Long? = null
 
     fun tick(now: Long): List<TireReading> {
@@ -21,7 +22,7 @@ class DemoTpms(private val random: Random = Random.Default) {
             leakStart = now
             leak = base.getValue(Wheel.REAR_RIGHT)
         }
-        return Wheel.ROAD.map { w ->
+        return Wheel.entries.map { w ->
             val kpa = if (w == Wheel.REAR_RIGHT) leak else base.getValue(w)
             TireReading(
                 sensorId = id(w),

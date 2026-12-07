@@ -13,6 +13,7 @@ import com.irvingguerra.litedash.core.vehicle.KPA_PER_PSI
  * La presión de llantas que ya sabe la computadora del auto (TPMS de fábrica). No hay un PID
  * estándar: cada marca la guarda en otro módulo y con otra petición. Cada [TireProfile] es una
  * de esas recetas. El orden de las llantas en todo esto: delantera izq., der., trasera izq., der.
+ * y, si el auto la da (Toyota), la refacción en quinto lugar.
  */
 internal class TireProfile(
     /** Se guarda (el que contestó) y sale en Ajustes → Llantas. */
@@ -23,7 +24,12 @@ internal class TireProfile(
     val setup: List<String>,
     /** Las peticiones al módulo ("2123"); todas deben contestar que sí para que la receta sea de este auto. */
     val requests: List<String>,
-    /** De las respuestas (en el orden de [requests]) a las presiones y temperaturas. */
+    /**
+     * Peticiones extra que no deciden si la receta es de este auto (p. ej. las temperaturas): van después de
+     * [requests]; si no contestan, llegan vacías a [decode] y en esa conexión ya no se piden.
+     */
+    val optional: List<String> = emptyList(),
+    /** De las respuestas (en el orden de [requests] y luego [optional]) a las presiones y temperaturas. */
     val decode: (List<IntArray>) -> FactoryTires.Values,
 )
 
@@ -37,7 +43,10 @@ sealed interface FactoryTires {
     data object Unsupported : FactoryTires
     /** Aún no se sabe: el escáner está conectando o la receta se vuelve a buscar al rato. */
     data object Waiting : FactoryTires
-    /** Las cuatro llantas: kPa manométrica y °C (null = el sensor aún no dijo). [profile] = la receta que contestó. */
+    /**
+     * Las llantas en el orden de [Wheel]: las cuatro y, si el auto la da, la refacción; kPa manométrica y °C
+     * (null = el sensor aún no dijo). [profile] = la receta que contestó.
+     */
     data class Values(val kpa: List<Float?>, val tempC: List<Float?>, val profile: String) : FactoryTires
 }
 
@@ -101,11 +110,18 @@ internal val TireProfiles: List<TireProfile> = listOf(
         listOf("220201", "220202", "220204", "220203"),
     ) { r -> tireValues(r.map { psiByte(it, 0, 4f) }) },
     // Toyota y Lexus (≈2012–2023): direccionamiento extendido 2A (adaptadores ELM327 v1.4b o mejores).
+    // 21 30: presión de las cinco (la quinta, la refacción), bar = b/58 − 0.5; 21 16: sus temperaturas, °C = b − 40.
     TireProfile(
         "Toyota / Lexus", listOf("JT", "2T1", "2T2", "2T3", "4T1", "4T3", "4T4", "5TD", "5TF"),
         listOf("ATSH750", "ATCRA758", "ATCEA2A", "ATTA2A", "ATFCSH750", "ATFCSD2A300000", "ATFCSM1"),
         listOf("2130"),
-    ) { r -> tireValues(List(4) { i -> byteOf(r[0], i)?.let { ((it / 58f - 0.5f) * 100f).orNullIfOdd() } }) },
+        optional = listOf("2116"),
+    ) { r ->
+        tireValues(
+            List(TOYOTA_TIRES) { i -> byteOf(r[0], i)?.let { ((it / 58f - 0.5f) * 100f).orNullIfOdd() } },
+            r.getOrNull(1)?.let { t -> List(TOYOTA_TIRES) { i -> tempByte(t, i, 40) } }.orEmpty(),
+        )
+    },
     // Hyundai y Kia: dos acomodos según el modelo; el de 5 bytes por llanta si la respuesta alcanza y da presiones.
     TireProfile(
         "Hyundai / Kia", listOf("KMH", "KM8", "KNA", "KND", "5NP", "5NM", "5XX", "5XY", "3KP"), moduleSetup("7A0", "7A8"),
@@ -141,6 +157,9 @@ internal val TireProfiles: List<TireProfile> = listOf(
         listOf("22A0F1", "22A0F2", "22A0F4", "22A0F3"),
     ) { r -> jeep(r) },
 )
+
+/** Toyota da las cuatro y la refacción. */
+private const val TOYOTA_TIRES = 5
 
 /** [TireProfiles] con primero las que corresponden al VIN (si se sabe). */
 internal fun ordered(vin: String?): List<TireProfile> {

@@ -25,6 +25,26 @@ class FactoryTiresTest {
         assertEquals(255.17f, v.kpa[3]!!, 0.1f)
     }
 
+    @Test fun toyota_las_cinco_con_temperatura() {
+        // 21 30: AD AF A9 AB A9 → 173/58 − 0.5 = 2.483 bar…; 21 16: 43 44 41 42 3D → 27, 28, 25, 26, 21 °C.
+        val p = bytes("2130", "00A", "0:6130ADAFA9AB", "1:A9000000")
+        val t = bytes("2116", "00A", "0:611643444142", "1:3D000000")
+        val v = profile("Toyota / Lexus").decode(listOf(p, t))
+        assertEquals(5, v.kpa.size)
+        assertEquals((173 / 58f - 0.5f) * 100f, v.kpa[0]!!, 0.1f)
+        assertEquals((169 / 58f - 0.5f) * 100f, v.kpa[4]!!, 0.1f)
+        assertEquals(listOf(27f, 28f, 25f, 26f, 21f), v.tempC)
+    }
+
+    @Test fun toyota_sin_temperatura_ni_refaccion() {
+        // El auto no contestó 21 16 (llega vacía) y la refacción dice FF (sin sensor).
+        val p = bytes("2130", "00A", "0:6130ADAFA9AB", "1:FF000000")
+        val v = profile("Toyota / Lexus").decode(listOf(p, IntArray(0)))
+        assertEquals(248.3f, v.kpa[0]!!, 0.1f)
+        assertNull(v.kpa[4])
+        assertEquals(List(5) { null }, v.tempC)
+    }
+
     @Test fun ford_escape_2015() {
         // 62 28 13 03 00 → 768/20 = 38.4 psi.
         val v = profile("Ford").decode(List(4) { bytes("222813", "6228130300") })

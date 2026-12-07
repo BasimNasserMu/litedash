@@ -763,7 +763,7 @@
     <string name="health_mil">Check engine light is on</string>
     <string name="tires">Tires</string>
     <string name="tile_tires">Tires</string>
-    <string name="tile_tires_help">Pressure of your four tires; a tap shows them big</string>
+    <string name="tile_tires_help">Pressure of your tires (and the spare, if it reports); a tap shows them big</string>
     <string name="tire_good">Good</string>
     <string name="tire_low">Low</string>
     <string name="tire_leak">Leak</string>

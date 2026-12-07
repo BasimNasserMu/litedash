@@ -792,7 +792,7 @@
     <!-- Llantas (TPMS) -->
     <string name="tires">Llantas</string>
     <string name="tile_tires">Llantas</string>
-    <string name="tile_tires_help">Presión de tus cuatro llantas; un toque las muestra en grande</string>
+    <string name="tile_tires_help">Presión de tus llantas (y la refacción, si la da); un toque las muestra en grande</string>
     <string name="tire_good">Bien</string>
     <string name="tire_low">Baja</string>
     <string name="tire_leak">Fuga</string>

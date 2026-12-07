@@ -358,7 +358,7 @@ class TireLogicTest {
     fun demoConFugaLenta() {
         val demo = DemoTpms(Random(1))
         val first = demo.tick(0L)
-        assertEquals(4, first.size)
+        assertEquals(5, first.size)
         assertTrue(first.all { it.pressureKpa!! in 215f..225f && it.tempC!! in 25f..35f })
         val later = demo.tick(30 * 60_000L).first { it.reportedWheel == Wheel.REAR_RIGHT }
         assertEquals(190f, later.pressureKpa!!, 1f)

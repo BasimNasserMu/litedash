@@ -434,7 +434,7 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
 
     private fun loadAssignment(s: TpmsSource) {
         _assignment.clear()
-        if (s == TpmsSource.DEMO) Wheel.ROAD.forEach { _assignment[it] = DemoTpms.id(it) }
+        if (s == TpmsSource.DEMO) Wheel.entries.forEach { _assignment[it] = DemoTpms.id(it) }
         if (s == TpmsSource.OBD) Wheel.ROAD.forEach { _assignment[it] = obdSensorId(it) }
         if (s != TpmsSource.BLE) return
         for (w in Wheel.entries) prefs.getString(KEY_ASSIGN + w.key, null)?.let { _assignment[w] = it }
@@ -682,8 +682,11 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
                         status = TpmsStatus.CONNECTED
                         obdProfile = r.profile
                         val now = System.currentTimeMillis()
-                        Wheel.ROAD.forEachIndexed { i, w ->
+                        // En el orden de Wheel: las cuatro y, si la receta la da (Toyota), la refacción. Esa se acomoda
+                        // hasta que el auto dice su presión: en las marcas que no la tienen no aparece vacía.
+                        Wheel.entries.forEachIndexed { i, w ->
                             val kpa = r.kpa.getOrNull(i) ?: return@forEachIndexed
+                            if (w !in _assignment) _assignment[w] = obdSensorId(w)
                             ingest(TireReading(obdSensorId(w), kpa, r.tempC.getOrNull(i), null, null, false, false, false, OBD_FAMILY, w, null, now))
                         }
                     }

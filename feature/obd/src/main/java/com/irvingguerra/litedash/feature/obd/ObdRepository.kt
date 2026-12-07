@@ -109,6 +109,8 @@ private class TireSession(val elm: Elm327) {
     @Volatile var candidate: TireProfile? = null
     @Volatile var searches = 0
     @Volatile var lastSearch = 0L
+    /** Recetas cuyas peticiones opcionales ([TireProfile.optional]) no contestó este auto: ya no se piden. */
+    val noOptional: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 }
 
 /**
@@ -726,9 +728,15 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
      * encendido regresan 0 o FF).
      */
     private suspend fun readTires(s: TireSession, p: TireProfile): FactoryTires.Values? {
-        val replies = withElm(p.id, s.elm) { it.module(p.setup, p.requests, RESTORE_ENGINE) } ?: return null
-        if (replies.size < p.requests.size || replies.any { it == null }) return null
-        return p.decode(replies.filterNotNull()).copy(profile = p.id)
+        val optional = if (p.id in s.noOptional) emptyList() else p.optional
+        val replies = withElm(p.id, s.elm) { it.module(p.setup, p.requests + optional, RESTORE_ENGINE) } ?: return null
+        val n = p.requests.size
+        val required = replies.take(n)
+        if (required.size < n || required.any { it == null }) return null
+        // Las opcionales (p. ej. temperaturas) que no contestaron llegan vacías y ya no se piden en esta conexión.
+        val extra = List(optional.size) { replies.getOrNull(n + it) }
+        if (extra.any { it == null }) s.noOptional += p.id
+        return p.decode(required.filterNotNull() + extra.map { it ?: IntArray(0) }).copy(profile = p.id)
     }
 
     /** Borra los códigos (el Taller pide confirmar antes con una alerta). */

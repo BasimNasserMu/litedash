@@ -881,16 +881,28 @@ private fun TileValue(d: Dependencies, w: Wheel, fit: TireFit, rich: Boolean, en
     }
 }
 
-/** Sin el auto (o 1×1): cada llanta centrada en su cuarto, con el encabezado arriba si cabe. */
+/** La refacción en el widget: su nombre chico arriba y su valor como las demás. */
+@Composable
+private fun SpareValue(d: Dependencies, fit: TireFit, rich: Boolean) {
+    val c = LocalColors.current
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        if (rich) Label(stringResource(R.string.tire_spare), Typography.small, c.textMuted, maxLines = 1)
+        TileValue(d, Wheel.SPARE, fit, rich)
+    }
+}
+
+/** Sin el auto (o 1×1): cada llanta centrada en su cuarto (y la refacción abajo al centro), con el encabezado arriba si cabe. */
 @Composable
 private fun TiresSmall(d: Dependencies, header: Boolean, short: Boolean, rich: Boolean) {
+    val spare = Wheel.SPARE in d.tpms.shownWheels()
     Column(Modifier.fillMaxSize()) {
         if (header) {
             TiresHeader(d, short)
             Spacer(Modifier.height(6.dp))
         }
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-            val fit = fitTire(d.tpms, maxWidth.value / 2 - 4f, maxHeight.value / 2, max = if (rich) 44f else 32f, rich = rich)
+            val rows = if (spare) 3 else 2
+            val fit = fitTire(d.tpms, maxWidth.value / 2 - 4f, maxHeight.value / rows, max = if (rich) 44f else 32f, rich = rich)
             Column(Modifier.fillMaxSize()) {
                 for (row in listOf(Wheel.FRONT_LEFT to Wheel.FRONT_RIGHT, Wheel.REAR_LEFT to Wheel.REAR_RIGHT)) {
                     Row(Modifier.fillMaxWidth().weight(1f)) {
@@ -899,6 +911,7 @@ private fun TiresSmall(d: Dependencies, header: Boolean, short: Boolean, rich: B
                         }
                     }
                 }
+                if (spare) Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { SpareValue(d, fit, rich) }
             }
         }
     }
@@ -911,6 +924,7 @@ private fun TiresSmall(d: Dependencies, header: Boolean, short: Boolean, rich: B
 @Composable
 private fun TiresMedium(d: Dependencies, tall: Boolean, header: Boolean, short: Boolean) {
     val repo = d.tpms
+    val spare = Wheel.SPARE in repo.shownWheels()
     val statuses = Wheel.ROAD.associateWith { repo.statusOf(it) }
     val car = @Composable { m: Modifier ->
         Box(m.aspectRatio(CAR_TOP_ASPECT)) {
@@ -937,6 +951,7 @@ private fun TiresMedium(d: Dependencies, tall: Boolean, header: Boolean, short: 
                         TileValue(d, Wheel.FRONT_RIGHT, fit, rich = true, end = true)
                     }
                     Box(Modifier.fillMaxWidth().weight(1f).padding(vertical = 4.dp), contentAlignment = Alignment.Center) { car(Modifier.fillMaxHeight()) }
+                    if (spare) SpareValue(d, fitTire(repo, w * 0.6f, rowH * 0.8f, max = 32f), rich = true)
                     Row(Modifier.fillMaxWidth().height(rowH.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
                         TileValue(d, Wheel.REAR_LEFT, fit, rich = true)
                         TileValue(d, Wheel.REAR_RIGHT, fit, rich = true, end = true)
@@ -952,7 +967,11 @@ private fun TiresMedium(d: Dependencies, tall: Boolean, header: Boolean, short: 
                         TileValue(d, Wheel.FRONT_LEFT, fit, rich = true)
                         TileValue(d, Wheel.REAR_LEFT, fit, rich = true)
                     }
-                    Box(Modifier.padding(horizontal = gap.dp).width(carW.dp).fillMaxHeight(), contentAlignment = Alignment.Center) { car(Modifier.fillMaxWidth()) }
+                    Column(Modifier.padding(horizontal = gap.dp).width(carW.dp).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        // Con la refacción abajo, el auto se encoge a lo que quede (sin fillMaxWidth se ajusta a lo alto).
+                        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { car(if (spare) Modifier else Modifier.fillMaxWidth()) }
+                        if (spare) SpareValue(d, fitTire(repo, carW, h * 0.3f, max = 32f), rich = true)
+                    }
                     Column(Modifier.width(sideW.dp).fillMaxHeight(), verticalArrangement = Arrangement.SpaceAround, horizontalAlignment = Alignment.End) {
                         TileValue(d, Wheel.FRONT_RIGHT, fit, rich = true, end = true)
                         TileValue(d, Wheel.REAR_RIGHT, fit, rich = true, end = true)
