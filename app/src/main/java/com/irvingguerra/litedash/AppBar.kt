@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -110,6 +111,8 @@ fun AppBar(
     mapOpen: Boolean = false,
     /** Con la guía de LiteDash: el botón de navegar lleva un punto. */
     guiding: Boolean = false,
+    /** Lo que va encima de la barra, a su medida (las luces navideñas: en la flotante, solo sobre la píldora). */
+    overlay: @Composable BoxScope.() -> Unit = {},
 ) {
     val c = LocalColors.current
     val k = prefs.barSize.scale
@@ -186,6 +189,7 @@ fun AppBar(
                 },
                 end = { group(end) },
             )
+            overlay()
         }
     }
 }

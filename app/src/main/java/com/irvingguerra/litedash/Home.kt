@@ -860,8 +860,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                     // Lo que deja libre al ocultarse: el tablero lo gana, pero la cuadrícula no lo cuenta.
                     val freed = if (barShown) 0.dp else barThickness(d.prefs, rail)
                     val bar = @Composable { vertical: Boolean ->
-                        Box {
-                            AppBar(d.apps, d.prefs, favorites, vertical, editing, musicBig, barActions, mapOpen = expanded == Expanded.MAP, guiding = session != null)
+                        AppBar(d.apps, d.prefs, favorites, vertical, editing, musicBig, barActions, mapOpen = expanded == Expanded.MAP, guiding = session != null) {
                             if (twinkle != null && d.prefs.holidayLightsBar) BarLights(twinkle, vertical, Modifier.matchParentSize())
                         }
                     }
