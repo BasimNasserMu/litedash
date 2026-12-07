@@ -225,6 +225,8 @@
     <string name="voice_guide">Sesli yönlendirme</string>
     <string name="voice_guide_help">Dönüşleri, varışı ve yol uyarılarını ekranının sesiyle söyler, konuşurken müziğin sesini kısar.</string>
     <string name="voice_guide_on">Yönlendirirken konuş</string>
+    <string name="voice_guide_no_engine">Ekranında yüklü bir metin okuma motoru yok, bu yüzden yönlendirme konuşamıyor. Bir tane yükle (örneğin Speech Services by Google) ve Android\'de seç.</string>
+    <string name="voice_guide_engine_settings">Android ses ayarları</string>
     <string name="voice_in_m">%1$d metre sonra</string>
     <string name="voice_in_km">%1$s kilometre sonra</string>
     <string name="voice_in_ft">%1$d fit sonra</string>

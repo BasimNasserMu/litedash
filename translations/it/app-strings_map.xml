@@ -225,6 +225,8 @@
     <string name="voice_guide">Guida vocale</string>
     <string name="voice_guide_help">Annuncia le svolte, l\'arrivo e gli avvisi lungo la strada con la voce del tuo schermo, abbassando la musica mentre parla.</string>
     <string name="voice_guide_on">Parla durante la guida</string>
+    <string name="voice_guide_no_engine">Sul tuo schermo non è installato alcun motore di sintesi vocale, quindi la guida non può parlare. Installane uno (ad esempio Speech Services by Google) e sceglilo in Android.</string>
+    <string name="voice_guide_engine_settings">Impostazioni vocali di Android</string>
     <string name="voice_in_m">Tra %1$d metri</string>
     <string name="voice_in_km">Tra %1$s chilometri</string>
     <string name="voice_in_ft">Tra %1$d piedi</string>

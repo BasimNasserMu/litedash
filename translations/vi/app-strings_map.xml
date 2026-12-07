@@ -224,6 +224,8 @@
     <string name="voice_guide">Hướng dẫn bằng giọng nói</string>
     <string name="voice_guide_help">Đọc các ngã rẽ, lúc đến nơi và cảnh báo trên đường bằng giọng của màn hình, đồng thời giảm nhạc khi đang nói.</string>
     <string name="voice_guide_on">Nói khi dẫn đường</string>
+    <string name="voice_guide_no_engine">Màn hình của bạn chưa cài công cụ chuyển văn bản thành giọng nói nên dẫn đường không thể nói. Hãy cài một công cụ (ví dụ Speech Services by Google) và chọn nó trong Android.</string>
+    <string name="voice_guide_engine_settings">Cài đặt giọng nói Android</string>
     <string name="voice_in_m">Sau %1$d mét nữa</string>
     <string name="voice_in_km">Sau %1$s ki-lô-mét nữa</string>
     <string name="voice_in_ft">Sau %1$d feet nữa</string>

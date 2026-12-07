@@ -225,6 +225,8 @@
     <string name="voice_guide">Φωνητική καθοδήγηση</string>
     <string name="voice_guide_help">Λέει τις στροφές, την άφιξη και τις ειδοποιήσεις του δρόμου με τη φωνή της οθόνης σου, χαμηλώνοντας τη μουσική όσο μιλάει.</string>
     <string name="voice_guide_on">Ομιλία κατά την πλοήγηση</string>
+    <string name="voice_guide_no_engine">Η οθόνη σου δεν έχει εγκατεστημένη μηχανή μετατροπής κειμένου σε ομιλία, οπότε η πλοήγηση δεν μπορεί να μιλήσει. Εγκατάστησε μία (για παράδειγμα, Speech Services by Google) και επίλεξέ την στο Android.</string>
+    <string name="voice_guide_engine_settings">Ρυθμίσεις φωνής του Android</string>
     <string name="voice_in_m">Σε %1$d μέτρα</string>
     <string name="voice_in_km">Σε %1$s χιλιόμετρα</string>
     <string name="voice_in_ft">Σε %1$d πόδια</string>

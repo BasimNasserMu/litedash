@@ -11,6 +11,10 @@
         <intent>
             <action android:name="android.intent.action.ASSIST" />
         </intent>
+        <!-- Guía por voz: sin esto Android 11+ no deja ver los motores de texto a voz instalados. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
         <!-- Qué launchers hay y cuál es el predeterminado (solo para los reportes). -->
         <intent>
             <action android:name="android.intent.action.MAIN" />

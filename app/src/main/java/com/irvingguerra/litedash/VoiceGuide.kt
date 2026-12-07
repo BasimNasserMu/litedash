@@ -1,6 +1,7 @@
 package com.irvingguerra.litedash
 
 import android.content.Context
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -156,6 +157,21 @@ private fun voiceAlertText(kind: AlertKind) = when (kind) {
     AlertKind.CAMERA -> R.string.voice_alert_camera
     AlertKind.TOLL -> R.string.voice_alert_toll
 }
+
+/**
+ * Los motores de texto a voz que trae la pantalla (sus paquetes). Vacío = la guía no puede hablar (#88: muchas pantallas
+ * de auto vienen sin ninguno) y Ajustes lo dice.
+ */
+internal fun voiceEngines(context: Context): List<String> = runCatching {
+    context.packageManager.queryIntentServices(Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0).map { it.serviceInfo.packageName }
+}.getOrDefault(emptyList())
+
+/** Para el reporte técnico: si la guía por voz está prendida y con qué motores cuenta. */
+internal fun voiceInfo(context: Context, on: Boolean): String =
+    "Voz: guía=${if (on) "sí" else "no"}, motores=${voiceEngines(context).ifEmpty { listOf("ninguno") }.joinToString()}"
+
+/** Los ajustes de texto a voz de Android (la acción no está en el SDK, pero es la misma desde Android 4). */
+internal const val VOICE_SETTINGS = "com.android.settings.TTS_SETTINGS"
 
 /**
  * La voz: Texto a voz de Android en [locale], con el audio de «indicaciones de navegación» y pidiendo que la música baje

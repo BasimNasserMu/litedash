@@ -227,6 +227,8 @@
     <string name="voice_guide">Голосові підказки</string>
     <string name="voice_guide_help">Голосом вашого екрана повідомляє про повороти, прибуття та попередження на дорозі, притишуючи музику, поки говорить.</string>
     <string name="voice_guide_on">Говорити під час ведення</string>
+    <string name="voice_guide_no_engine">На вашому екрані не встановлено синтезатор мовлення, тому ведення не може говорити. Установіть його (наприклад, Speech Services by Google) і виберіть в Android.</string>
+    <string name="voice_guide_engine_settings">Налаштування голосу Android</string>
     <string name="voice_in_m">Через %1$d метрів</string>
     <string name="voice_in_km">Через %1$s кілометра</string>
     <string name="voice_in_ft">Через %1$d футів</string>

@@ -227,6 +227,8 @@
     <string name="voice_guide">Wskazówki głosowe</string>
     <string name="voice_guide_help">Głosem twojego ekranu podaje skręty, dojazd i ostrzeżenia na drodze, ściszając muzykę, gdy mówi.</string>
     <string name="voice_guide_on">Mów podczas nawigacji</string>
+    <string name="voice_guide_no_engine">Na twoim ekranie nie ma zainstalowanego mechanizmu zamiany tekstu na mowę, więc nawigacja nie może mówić. Zainstaluj go (na przykład Speech Services by Google) i wybierz w Androidzie.</string>
+    <string name="voice_guide_engine_settings">Ustawienia głosu Androida</string>
     <string name="voice_in_m">Za %1$d metrów</string>
     <string name="voice_in_km">Za %1$s kilometra</string>
     <string name="voice_in_ft">Za %1$d stóp</string>

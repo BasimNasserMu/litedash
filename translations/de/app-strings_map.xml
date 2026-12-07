@@ -225,6 +225,8 @@
     <string name="voice_guide">Sprachansagen</string>
     <string name="voice_guide_help">Sagt Abbiegungen, Ankunft und Hinweise unterwegs mit der Stimme deines Bildschirms an und senkt dabei die Musik.</string>
     <string name="voice_guide_on">Beim Navigieren sprechen</string>
+    <string name="voice_guide_no_engine">Auf deinem Bildschirm ist keine Sprachausgabe installiert, daher kann die Navigation nicht sprechen. Installiere eine (zum Beispiel Speech Services by Google) und wähle sie in Android aus.</string>
+    <string name="voice_guide_engine_settings">Android-Spracheinstellungen</string>
     <string name="voice_in_m">In %1$d Metern</string>
     <string name="voice_in_km">In %1$s Kilometern</string>
     <string name="voice_in_ft">In %1$d Fuß</string>

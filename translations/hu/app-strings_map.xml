@@ -225,6 +225,8 @@
     <string name="voice_guide">Hangos navigáció</string>
     <string name="voice_guide_help">A kijelződ hangján bemondja a kanyarokat, az érkezést és az útközbeni figyelmeztetéseket, közben lehalkítja a zenét.</string>
     <string name="voice_guide_on">Beszéd navigálás közben</string>
+    <string name="voice_guide_no_engine">A kijelződön nincs telepítve szövegfelolvasó motor, ezért a navigáció nem tud beszélni. Telepíts egyet (például a Speech Services by Google-t), és válaszd ki az Androidban.</string>
+    <string name="voice_guide_engine_settings">Android hangbeállítások</string>
     <string name="voice_in_m">%1$d méter múlva</string>
     <string name="voice_in_km">%1$s kilométer múlva</string>
     <string name="voice_in_ft">%1$d láb múlva</string>
