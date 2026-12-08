@@ -55,6 +55,7 @@ import com.irvingguerra.litedash.core.ui.floatingGlass
 import com.irvingguerra.litedash.core.ui.LocalCardLook
 import com.irvingguerra.litedash.core.ui.Button
 import com.irvingguerra.litedash.core.ui.Card
+import com.irvingguerra.litedash.core.ui.CardOrBare
 import com.irvingguerra.litedash.core.ui.Icon
 import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
@@ -235,7 +236,7 @@ fun ClockTile(driverName: String? = null, weather: WeatherRepository? = null, da
     // Solo si ya hay temperatura vigente (con permiso y ya bajada): si no, ni esquina ni píldora vacía.
     val current = if (weather != null && weather.active) rememberWeather(weather) else null
     val fontScale = LocalDensity.current.fontScale
-    Card(Modifier.fillMaxSize()) {
+    CardOrBare(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.CenterStart) {
             // El reloj crece con la pieza: en 1 fila es discreto, en 2 o más es protagonista; lo limita lo que
             // quepa a lo ancho (con la a.m./p.m.) y a lo alto (con la fecha y el clima), para que nunca se corte.

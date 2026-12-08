@@ -388,7 +388,8 @@ fun Template.layout(c: Grid, hero: String = TileTypes.CAR, skip: (String) -> Boo
     val cols = c.columns
     val rows = c.rows
     val list = mutableListOf<Tile>()
-    fun place(kind: String, col: Int, row: Int, width: Int, height: Int, data: String = "", plain: Boolean = false) {
+    // El Reloj y el Volumen nacen sin tarjeta, como fueron siempre (la tarjeta se les pone a mano desde la 1.11).
+    fun place(kind: String, col: Int, row: Int, width: Int, height: Int, data: String = "", plain: Boolean = kind in BARE_BY_DEFAULT) {
         val type = if (kind == TileTypes.CAR) hero else kind
         if (skip(type)) return
         val p = Tile("$type-${list.size}", type, col, row, width, height, data, plain)
@@ -876,3 +877,6 @@ fun Grid.suggestedTemplate() = when (size) {
     ScreenSize.LARGE -> Template.PANEL
     ScreenSize.VERTICAL -> Template.VERTICAL
 }
+
+/** Widgets que salen sin tarjeta en las plantillas (antes de la 1.11 no tenían tarjeta). */
+val BARE_BY_DEFAULT = setOf(TileTypes.CLOCK, TileTypes.VOLUME)

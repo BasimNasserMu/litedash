@@ -276,6 +276,15 @@ private val TEXT_SHADOW_BLUR = 3.dp
 val LocalPlainCard = compositionLocalOf { false }
 
 /**
+ * La [Card] de un widget que antes de la 1.11 nunca llevó tarjeta (Reloj, Volumen): sin tarjeta se dibuja tal cual era,
+ * con los colores y la orilla de siempre (sin los colores ni el recorte de [Card]).
+ */
+@Composable
+fun CardOrBare(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    if (LocalPlainCard.current) Box(modifier, content = content) else Card(modifier, content = content)
+}
+
+/**
  * Tarjeta base de toda la app, con esquinas [Radius.card]: lisa o de vidrio según la piel ([LocalCardLook]) y del
  * color del tema. Sin tarjeta ([LocalPlainCard]), transparente. Lo de adentro recibe sus colores ([contentColors]).
  */

@@ -24,4 +24,21 @@ class BareClockVolumeTest {
         assertEquals(false, tiles.getValue("c").plain)
         assertTrue(tiles.getValue("d").plain)
     }
+
+    @Test
+    fun templatesPutClockAndVolumeWithoutCard() {
+        for (t in Template.entries) for (g in listOf(Grid(37, 12), Grid(20, 37))) {
+            t.layout(g).filter { it.type in BARE_BY_DEFAULT }.forEach { assertTrue("$t ${it.type}", it.plain) }
+        }
+    }
+
+    @Test
+    fun savedDesignLayoutsKeepClockBare() {
+        val layout = formatLayout(listOf(Tile("a", TileTypes.CLOCK, 0, 0, 4, 2), Tile("c", TileTypes.WEATHER, 0, 2, 4, 2)))
+        val tiles = parseLayout(bareClockAndVolume(layout)).associateBy { it.id }
+        assertTrue(tiles.getValue("a").plain)
+        assertEquals(false, tiles.getValue("c").plain)
+        val untouched = formatLayout(listOf(Tile("c", TileTypes.WEATHER, 0, 2, 4, 2)))
+        assertEquals(untouched, bareClockAndVolume(untouched))
+    }
 }

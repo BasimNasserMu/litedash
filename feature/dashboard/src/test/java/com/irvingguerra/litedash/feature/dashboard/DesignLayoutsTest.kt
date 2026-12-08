@@ -113,7 +113,7 @@ class DesignLayoutsTest {
         "DESIGN_COLUMN 13x7" to "music@0,0,5x2 map@0,2,5x3 weather@0,5,5x2 car@5,0,8x7",
         "DESIGN_COLUMN 19x6" to "music@0,0,6x2 map@0,2,6x4 car@6,0,9x6 speedometer@15,0,4x3 weather@15,3,4x3",
         "DESIGN_COLUMN 7x11" to "car@0,0,7x3 map@0,3,7x4 music@0,7,7x2 speedometer@0,9,3x2 weather@3,9,4x2",
-        "DESIGN_COLUMN 10x4" to "music@0,0,4x2 clock@0,2,4x1 weather@0,3,4x1 car@4,0,6x4",
+        "DESIGN_COLUMN 10x4" to "music@0,0,4x2 clock@0,2,4x1p weather@0,3,4x1 car@4,0,6x4",
         "DESIGN_COLUMN 12x4" to "music@0,0,4x2 map@0,2,4x2 car@4,0,6x4 speedometer@10,0,2x2 weather@10,2,2x2",
         "DESIGN_COLUMN 10x5" to "music@0,0,4x2 map@0,2,4x2 weather@0,4,4x1 car@4,0,6x5",
         "DESIGN_COLUMN 16x9" to "music@0,0,6x2 map@0,2,6x5 weather@0,7,6x2 car@6,0,10x9",

@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
-import com.irvingguerra.litedash.core.ui.Card
+import com.irvingguerra.litedash.core.ui.CardOrBare
 import com.irvingguerra.litedash.core.ui.Radius
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -313,7 +313,7 @@ fun VolumeTile(data: String, editing: Boolean) {
         WidgetFlags.BAR_THICK -> 22.dp
         else -> 14.dp
     }
-    Card(Modifier.fillMaxSize()) {
+    CardOrBare(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             // En una fila o una columna el aire de siempre se come la barra: ahí va más pegada a la orilla.
             val pad = if (minOf(maxWidth, maxHeight) < 48.dp) 2.dp else TilePadding

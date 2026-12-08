@@ -23,7 +23,7 @@ class DashboardStore(context: Context) {
     private fun keepClockAndVolumeBare() {
         if (prefs.getBoolean(BARE_CLOCK_VOLUME, false)) return
         val edit = prefs.edit()
-        for ((key, text) in rewriteTiles(prefs.all) { t -> t.copy(plain = true).takeIf { t.type in BARE_BEFORE_1103 && !t.plain } }) edit.putString(key, text)
+        for ((key, text) in rewriteTiles(prefs.all) { t -> t.copy(plain = true).takeIf { t.type in BARE_BY_DEFAULT && !t.plain } }) edit.putString(key, text)
         edit.putBoolean(BARE_CLOCK_VOLUME, true).apply()
     }
 
@@ -213,6 +213,13 @@ internal fun rewriteTiles(all: Map<String, *>, update: (Tile) -> Tile?): Map<Str
     return out
 }
 
+/** [layout] (texto de [formatLayout], como lo guardan los Diseños y «Deshacer») con el Reloj y el Volumen sin tarjeta. */
+fun bareClockAndVolume(layout: String): String {
+    val tiles = parseLayout(layout)
+    val bare = tiles.map { if (it.type in BARE_BY_DEFAULT) it.copy(plain = true) else it }
+    return if (bare == tiles) layout else formatLayout(bare)
+}
+
 /** Las piezas con los datos que da [update] (null = igual). */
 internal fun List<Tile>.mapData(update: (Tile) -> String?): List<Tile> = map { t -> update(t)?.let { t.copy(data = it) } ?: t }
 
@@ -250,7 +257,6 @@ private const val PREFS_FILE = "dashboard"
 /** Marca de [DashboardStore.keepClockAndVolumeBare] (ya se hizo). */
 private const val BARE_CLOCK_VOLUME = "bare_clock_volume"
 /** Los widgets que hasta la 1.10.2 no dibujaban tarjeta. */
-private val BARE_BEFORE_1103 = setOf(TileTypes.CLOCK, TileTypes.VOLUME)
 /** Los acomodos en la cuadrícula fina (de 48 dp); los de 96 dp siguen con [OLD_LAYOUT_PREFIX]. */
 private const val LAYOUT_KEY_PREFIX = "fine_layout_"
 /** Hora en que se guardó cada acomodo (no empieza con el prefijo de ellos para no confundirse). */
