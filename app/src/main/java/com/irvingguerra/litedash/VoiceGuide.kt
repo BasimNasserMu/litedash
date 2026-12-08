@@ -1,6 +1,8 @@
 package com.irvingguerra.litedash
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -144,9 +146,22 @@ internal fun VoiceGuide(d: Dependencies, session: DriveSession) {
                 VoiceCue.Arrive -> arrivedText(res, session)
                 is VoiceCue.Alert -> res.getString(voiceAlertText(cue.alert.kind))
             } ?: return@collect
+            // Con la pantalla dividida (Maps u otra app a un lado) habla la de al lado: la nuestra calla (Irving, 2026-12-08).
+            if (inSplitScreen(context)) return@collect
             voice.say(line)
         }
     }
+}
+
+/** ¿LiteDash comparte la pantalla con otra app (pantalla dividida)? */
+private fun inSplitScreen(context: Context): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return false
+    var c: Context? = context
+    while (c is ContextWrapper) {
+        if (c is Activity) return c.isInMultiWindowMode
+        c = c.baseContext
+    }
+    return false
 }
 
 private fun voiceAlertText(kind: AlertKind) = when (kind) {
