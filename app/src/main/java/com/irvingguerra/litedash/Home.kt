@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -873,7 +874,9 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                     // asoma. Va debajo de todo: lo que tiene su propio toque (widgets, puntitos, avisos) lo conserva.
                     if (!barShown) Spacer(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { barPeek++ } })
                     Row(Modifier.fillMaxSize()) {
-                        if (barShown && rail && !railRight) bar(true)
+                        // A la izquierda la barra va antes que el tablero: sin zIndex, al deslizar la página los widgets
+                        // pasaban por encima de ella. Encima de todo, se deslizan por detrás.
+                        if (barShown && rail && !railRight) Box(Modifier.zIndex(1f)) { bar(true) }
                         Column(Modifier.weight(1f).fillMaxHeight()) {
                             // Si ya se ve un reloj en el tablero, la barra de arriba no repite la hora.
                             val showTime = d.dashboard.shown.none { it.type == TileTypes.CLOCK }
