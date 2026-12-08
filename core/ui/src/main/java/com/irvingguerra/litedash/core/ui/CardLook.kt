@@ -555,6 +555,8 @@ internal fun refracted(b: CardBackdrop, at: Offset, root: Size, size: Size, radi
     val halfH = size.height / 2
     val r = radius.coerceAtMost(minOf(halfW, halfH))
     val reach = depth.coerceAtMost(minOf(halfW, halfH))
+    // Lo nítido se sigue fundiendo con el centro más allá del canto (sin doblarse): sin línea a la vista.
+    val fade = (depth * LENS_FADE).coerceAtMost(minOf(halfW, halfH)).coerceAtLeast(reach)
     // Nunca más que [LENS_BEND] del canto: así la imagen se aprieta sin voltearse (ver [LENS_PROFILE]).
     val shove = minOf(push, reach * LENS_BEND)
     val shade = inner.coerceAtLeast(1f)
@@ -581,8 +583,8 @@ internal fun refracted(b: CardBackdrop, at: Offset, root: Size, size: Size, radi
                 ny = 1f
             }
             var color = sample(src, iw, ih, (at.x + px - left) / cover - 0.5f, (at.y + py - top) / cover - 0.5f)
-            if (inside < reach) {
-                val slope = LENS_PROFILE[((inside / reach).coerceIn(0f, 1f) * (LENS_PROFILE.size - 1)).toInt()]
+            if (inside < fade) {
+                val slope = if (inside < reach) LENS_PROFILE[((inside / reach).coerceIn(0f, 1f) * (LENS_PROFILE.size - 1)).toInt()] else 0f
                 val dx = -(if (px < halfW) -nx else nx) * shove * slope
                 val dy = -(if (py < halfH) -ny else ny) * shove * slope
                 val bent = if (fine != null) {
@@ -590,9 +592,10 @@ internal fun refracted(b: CardBackdrop, at: Offset, root: Size, size: Size, radi
                     fun at(k: Float) = sample(fine.px, fine.w, fine.h, (at.x + px + dx * k - fineLeft) / fineCover - 0.5f, (at.y + py + dy * k - fineTop) / fineCover - 0.5f)
                     (0xFF shl 24) or (at(1f - spread) and 0xFF0000) or (at(1f) and 0xFF00) or (at(1f + spread) and 0xFF)
                 } else sample(src, iw, ih, (at.x + px + dx - left) / cover - 0.5f, (at.y + py + dy - top) / cover - 0.5f)
-                // Nítido en casi toda la franja y se funde con el centro esmerilado en su último tramo.
-                val t = (inside / reach).coerceIn(0f, 1f)
-                color = mix(color, bent, 1f - smooth(LENS_CLEAR, 1f, t))
+                // Nítido junto a la orilla y se va fundiendo con el centro esmerilado, poco a poco y hasta [fade].
+                val t = (inside / fade).coerceIn(0f, 1f)
+                val clear = 1f - smooth(LENS_CLEAR, 1f, t)
+                color = mix(color, bent, clear * clear * LENS_SHARP)
             }
             if (inside < shade) {
                 val t = 1f - (inside / shade).coerceIn(0f, 1f)
@@ -670,11 +673,7 @@ fun blurredCopy(src: Bitmap, vivid: Boolean = false, sharp: Boolean = false): Bl
     val small = Bitmap.createScaledBitmap(src, w, h, true)
     val px = IntArray(w * h)
     small.getPixels(px, 0, w, 0, 0, w, h)
-    val tmp = IntArray(px.size)
-    repeat(3) {
-        boxBlur(px, tmp, w, h, BLUR_RADIUS, horizontal = true)
-        boxBlur(tmp, px, w, h, BLUR_RADIUS, horizontal = false)
-    }
+    blurPixels(px, w, h, BLUR_RADIUS)
     if (vivid) for (i in px.indices) px[i] = livelier(px[i])
     val out = Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     if (small !== src) small.recycle()
@@ -760,6 +759,33 @@ private fun smooth(from: Float, to: Float, x: Float): Float {
     return t * t * (3f - 2f * t)
 }
 
+/** Desenfoca [px] ([w] × [h]) en su lugar: tres pasadas de caja de radio [r] a lo ancho y a lo alto (casi gaussiano). */
+private fun blurPixels(px: IntArray, w: Int, h: Int, r: Int) {
+    val tmp = IntArray(px.size)
+    repeat(3) {
+        boxBlur(px, tmp, w, h, r, horizontal = true)
+        boxBlur(tmp, px, w, h, r, horizontal = false)
+    }
+}
+
+/**
+ * [src] muy desenfocada, del tamaño de [src]: se reduce a [width] de ancho, se desenfoca con radio [radius] y se vuelve a
+ * crecer con filtro (desenfocada no se ven escalones). Para quien necesita una sola copia suave (la carátula a sangre).
+ */
+fun softBlur(src: Bitmap, width: Int, radius: Int): Bitmap {
+    val w = minOf(width, src.width).coerceAtLeast(1)
+    val h = (src.height * w / src.width.coerceAtLeast(1)).coerceAtLeast(1)
+    val small = Bitmap.createScaledBitmap(src, w, h, true)
+    val px = IntArray(w * h)
+    small.getPixels(px, 0, w, 0, 0, w, h)
+    if (small !== src) small.recycle()
+    blurPixels(px, w, h, radius)
+    val blurred = Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+    val out = Bitmap.createScaledBitmap(blurred, src.width, src.height, true)
+    if (out !== blurred) blurred.recycle()
+    return if (out.isMutable) out else out.copy(Bitmap.Config.ARGB_8888, true).also { out.recycle() }
+}
+
 /** Un promedio de caja de radio [r] a lo ancho o a lo alto, de [from] a [to] (orillas repetidas). */
 internal fun boxBlur(from: IntArray, to: IntArray, w: Int, h: Int, r: Int, horizontal: Boolean) {
     val lines = if (horizontal) h else w
@@ -805,6 +831,10 @@ private val LENS_PUSH = 40.dp
  * un corte rápido se veía como un marco por dentro de la tarjeta (Irving, 2026-11-27).
  */
 private const val LENS_CLEAR = 0.12f
+/** Hasta dónde llega el fundido de lo nítido con el centro, en veces el canto (más largo = sin línea a la vista). */
+private const val LENS_FADE = 6f
+/** Cuánto de lo nítido llega a verse junto a la orilla (menos = el canto se nota menos contra el centro esmerilado). */
+private const val LENS_SHARP = 0.32f
 /** Cuánto más (el azul) o menos (el rojo) se dobla cada color en la orilla: el filo prismático. */
 private const val LENS_DISPERSION = 0.12f
 /** A qué fracción del tamaño de la tarjeta se calcula el fondo doblado, y su tope de pixeles (≈ 1.6 MB por tarjeta). */
