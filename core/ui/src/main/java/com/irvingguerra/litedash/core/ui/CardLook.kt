@@ -583,6 +583,8 @@ internal fun refracted(b: CardBackdrop, at: Offset, root: Size, size: Size, radi
                 ny = 1f
             }
             var color = sample(src, iw, ih, (at.x + px - left) / cover - 0.5f, (at.y + py - top) / cover - 0.5f)
+            // Es vidrio: al centro se ve tu fondo casi tal cual, con apenas un toque de lo desenfocado.
+            if (fine != null) color = mix(color, sample(fine.px, fine.w, fine.h, (at.x + px - fineLeft) / fineCover - 0.5f, (at.y + py - fineTop) / fineCover - 0.5f), GLASS_CLEAR)
             if (inside < fade) {
                 val slope = if (inside < reach) LENS_PROFILE[((inside / reach).coerceIn(0f, 1f) * (LENS_PROFILE.size - 1)).toInt()] else 0f
                 val dx = -(if (px < halfW) -nx else nx) * shove * slope
@@ -595,7 +597,7 @@ internal fun refracted(b: CardBackdrop, at: Offset, root: Size, size: Size, radi
                 // Nítido junto a la orilla y se va fundiendo con el centro esmerilado, poco a poco y hasta [fade].
                 val t = (inside / fade).coerceIn(0f, 1f)
                 val clear = 1f - smooth(LENS_CLEAR, 1f, t)
-                color = mix(color, bent, clear * clear * LENS_SHARP)
+                color = mix(color, bent, clear * clear)
             }
             if (inside < shade) {
                 val t = 1f - (inside / shade).coerceIn(0f, 1f)
@@ -832,9 +834,9 @@ private val LENS_PUSH = 40.dp
  */
 private const val LENS_CLEAR = 0.12f
 /** Hasta dónde llega el fundido de lo nítido con el centro, en veces el canto (más largo = sin línea a la vista). */
-private const val LENS_FADE = 6f
-/** Cuánto de lo nítido llega a verse junto a la orilla (menos = el canto se nota menos contra el centro esmerilado). */
-private const val LENS_SHARP = 0.32f
+private const val LENS_FADE = 2.2f
+/** Cuánto de tu fondo nítido se ve al centro del vidrio (el resto, desenfocado): casi transparente (Irving, 2026-12-08). */
+private const val GLASS_CLEAR = 0.85f
 /** Cuánto más (el azul) o menos (el rojo) se dobla cada color en la orilla: el filo prismático. */
 private const val LENS_DISPERSION = 0.12f
 /** A qué fracción del tamaño de la tarjeta se calcula el fondo doblado, y su tope de pixeles (≈ 1.6 MB por tarjeta). */

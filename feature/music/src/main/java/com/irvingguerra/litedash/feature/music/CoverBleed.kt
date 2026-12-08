@@ -128,17 +128,16 @@ internal fun coverBleed(src: Bitmap, side: BleedSide, width: Int, height: Int): 
     val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(out)
     val filled = cropped(src, w, h)
-    val blurred = blurred(filled)
-    when (side) {
+        when (side) {
         BleedSide.BOTTOM -> {
+            // La carátula tal cual (como en StradaOS): solo un velo abajo, donde va el texto.
             canvas.drawBitmap(filled, 0f, 0f, null)
-            // La desenfocada solo abajo (donde va el texto), fundida hacia la parte nítida.
-            masked(blurred, eased(0f, h * 0.18f, 0f, h * 0.80f, rising = true))
-            canvas.drawBitmap(blurred, 0f, 0f, null)
-            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { shader = eased(0f, h * 0.30f, 0f, h.toFloat(), rising = true, peak = VEIL ushr 24) })
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { shader = eased(0f, h * 0.40f, 0f, h.toFloat(), rising = true, peak = VEIL ushr 24) })
         }
         BleedSide.LEFT -> {
+            val blurred = blurred(filled)
             canvas.drawBitmap(blurred, 0f, 0f, null)
+            blurred.recycle()
             canvas.drawColor(BACKDROP_DIM)
             // La cuadrada nítida a la derecha, fundida en su orilla izquierda.
             val art = cropped(src, h, h)
@@ -150,7 +149,6 @@ internal fun coverBleed(src: Bitmap, side: BleedSide, width: Int, height: Int): 
         }
     }
     filled.recycle()
-    blurred.recycle()
     return out
 }
 
@@ -169,7 +167,7 @@ private fun cropped(src: Bitmap, w: Int, h: Int): Bitmap {
     return out
 }
 
-/** Muy desenfocada (sin manchas cuadradas: un desenfoque de verdad a poca resolución, como el del vidrio). */
+/** Desenfocada, solo para el fondo de la ancha (sin manchas cuadradas: un desenfoque de verdad a poca resolución). */
 private fun blurred(src: Bitmap): Bitmap = softBlur(src, BLUR_WIDTH, BLUR_RADIUS)
 
 /**
@@ -203,8 +201,8 @@ private const val BLUR_RADIUS = 4
 /** El lado más largo de la imagen armada (más no se nota en la tarjeta y gasta memoria). */
 private const val BLEED_MAX = 640
 
-/** El velo del lado del texto: negro al 58 %. */
-private const val VEIL = 0x94000000.toInt()
+/** El velo del lado del texto: negro al 45 % (la sombra del texto hace el resto). */
+private const val VEIL = 0x73000000
 private const val MUTED_ALPHA = 0.74f
 private const val SHADOW_ALPHA = 0.5f
 
@@ -214,7 +212,7 @@ private const val ART_COVERED = 0.8f
 private const val TEXT_MIN_SHARE = 0.38f
 
 /** Ancha: el fondo desenfocado, un poco más oscuro para que la carátula nítida resalte. */
-private const val BACKDROP_DIM = 0x33000000
+private const val BACKDROP_DIM = 0x1A000000
 private val COMPACT_BELOW = 300.dp
 private val LABEL_ROOM = 120.dp
 private val BLEED_MIN_HEIGHT = 140.dp
