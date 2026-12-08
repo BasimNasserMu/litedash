@@ -830,6 +830,8 @@
     <string name="tires_ble_help">Sensors are heard without pairing; tap a tire to choose its sensor.</string>
     <string name="tires_arrange">Arrange tire</string>
     <string name="tires_swap_with">Swap with…</string>
+    <string name="tires_obd_arrange_help">The car reports each pressure by its position. If they were rotated and the sensors weren\'t re-registered at the dealer, move it here (only in LiteDash; nothing is sent to the car).</string>
+    <string name="tires_obd_reset">Back to the car\'s order</string>
     <string name="tires_swapping">Swapping…</string>
     <string name="tires_identify">Identify</string>
     <string name="tires_identify_hint">Not sure which one? I\'ll tell you which sensor belongs to this tire.</string>

@@ -435,7 +435,10 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
     private fun loadAssignment(s: TpmsSource) {
         _assignment.clear()
         if (s == TpmsSource.DEMO) Wheel.entries.forEach { _assignment[it] = DemoTpms.id(it) }
-        if (s == TpmsSource.OBD) Wheel.ROAD.forEach { _assignment[it] = obdSensorId(it) }
+        if (s == TpmsSource.OBD) {
+            loadObdLayout()
+            Wheel.ROAD.forEach { slot -> _assignment[obdWheelOf(slot)] = obdSensorId(slot) }
+        }
         if (s != TpmsSource.BLE) return
         for (w in Wheel.entries) prefs.getString(KEY_ASSIGN + w.key, null)?.let { _assignment[w] = it }
         removed.clear()
@@ -508,6 +511,10 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
     fun swap(a: Wheel, b: Wheel) {
         if (a == b) return
         if (running != TpmsSource.USB) {
+            if (savedSource == TpmsSource.OBD) {
+                obdLayout.swapKeys(a, b)
+                saveObdLayout()
+            }
             swapLocal(a, b)
             saveAssignment()
             refresh()
@@ -526,6 +533,39 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
             // Quizá sí lo cambió y contestó tarde: lo que diga de sus IDs vuelve a poner cada sensor en su llanta.
             session.send(UsbTpmsProtocol.queryIds())
         }
+    }
+
+    // ---- OBD: en qué llanta de la pantalla va cada posición del auto ----
+
+    /**
+     * Por OBD el auto dice cada presión por posición, pero si las rotaron y nadie se lo dijo al auto
+     * (registro de los sensores en la agencia), siguen en la de antes. Llanta de la pantalla → posición
+     * del auto cuya lectura muestra; sin cambios, cada una la suya. Siempre las cinco (la refacción también).
+     */
+    private val obdLayout = mutableStateMapOf<Wheel, Wheel>().apply { Wheel.entries.forEach { put(it, it) } }
+
+    /** Por OBD el orden ya no es el que dice el auto (para ofrecer volver a él). */
+    val obdRearranged: Boolean get() = obdLayout.any { (w, slot) -> w != slot }
+
+    private fun loadObdLayout() {
+        val saved = Wheel.entries.associateWith { w ->
+            prefs.getString(KEY_OBD_LAYOUT + w.key, null)?.let { k -> Wheel.entries.firstOrNull { it.key == k } }
+        }
+        // Solo si es un acomodo completo de las cinco; si no, el orden del auto.
+        val whole = saved.values.filterNotNull().toSet().size == Wheel.entries.size
+        Wheel.entries.forEach { w -> obdLayout[w] = if (whole) saved.getValue(w)!! else w }
+    }
+
+    private fun saveObdLayout() = prefs.edit().apply {
+        obdLayout.forEach { (w, slot) -> putString(KEY_OBD_LAYOUT + w.key, slot.key) }
+    }.apply()
+
+    /** La llanta de la pantalla que muestra la posición [slot] del auto. */
+    private fun obdWheelOf(slot: Wheel): Wheel = obdLayout.entries.first { it.value == slot }.key
+
+    /** Por OBD, de vuelta al orden que dice el auto (intercambio por intercambio: el historial va con cada sensor). */
+    fun resetObdOrder() {
+        for (slot in Wheel.entries) obdWheelOf(slot).let { at -> if (at != slot) swap(at, slot) }
     }
 
     /** Intercambiar es mover los dos sensores: su historial va con ellos (el ajuste ya va con su id). */
@@ -684,9 +724,11 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
                         val now = System.currentTimeMillis()
                         // En el orden de Wheel: las cuatro y, si la receta la da (Toyota), la refacción. Esa se acomoda
                         // hasta que el auto dice su presión: en las marcas que no la tienen no aparece vacía.
+                        // Cada posición del auto va en la llanta donde el usuario la acomodó.
                         Wheel.entries.forEachIndexed { i, w ->
                             val kpa = r.kpa.getOrNull(i) ?: return@forEachIndexed
-                            if (w !in _assignment) _assignment[w] = obdSensorId(w)
+                            val at = obdWheelOf(w)
+                            if (at !in _assignment) _assignment[at] = obdSensorId(w)
                             ingest(TireReading(obdSensorId(w), kpa, r.tempC.getOrNull(i), null, null, false, false, false, OBD_FAMILY, w, null, now))
                         }
                     }
@@ -1164,6 +1206,8 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
 
     // Al final: todo lo de arriba ya existe cuando el primer cambio llega (hilo principal inmediato).
     init {
+        // Lo acomodado por OBD vale aunque aún no se lea nada (Acomodar no pisa lo guardado).
+        loadObdLayout()
         scope.launch {
             snapshotFlow {
                 val shown = bus.wanted.any(TireSignals::isTire)
@@ -1200,6 +1244,8 @@ class TpmsRepository(context: Context, private val bus: VehicleBus) {
         private const val KEY_SHOW_SPARE = "show_spare"
         private const val KEY_ALERTS = "alerts"
         private const val KEY_ASSIGN = OffsetKeys.ASSIGN
+        /** Por OBD: "obd_layout_<llanta>" = la posición del auto que muestra (ver [obdLayout]). */
+        private const val KEY_OBD_LAYOUT = "obd_layout_"
         /** Sensores quitados a mano (Bluetooth), separados por coma, el más nuevo al final. */
         private const val KEY_REMOVED = "removed_sensors"
         private const val MAX_REMOVED = 20

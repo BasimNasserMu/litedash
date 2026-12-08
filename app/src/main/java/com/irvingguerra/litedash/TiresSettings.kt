@@ -102,14 +102,11 @@ fun TiresSettings(d: Dependencies) {
         // La fuente y el auto en una sola pestaña (el auto sale una vez).
         0 -> {
             SourceCard(d)
-            // Por OBD cada llanta ya viene en su lugar (lo sabe el auto): no hay nada que acomodar.
-            val arrange = repo.source != TpmsSource.OBD
-            TiresCard(d, chosen, motion) { if (arrange) chosen = if (chosen == it) null else it }
-            if (arrange) {
-                chosen?.let { w -> ArrangeCard(repo, w, onClose = { chosen = null }) }
-                    ?: Label(stringResource(R.string.tires_tap_hint), Typography.small, LocalColors.current.textMuted)
-                RotateCard(repo, motion, scope)
-            }
+            // Por OBD también: el auto dice cada llanta por posición, pero tras rotarlas puede seguir con las de antes.
+            TiresCard(d, chosen, motion) { chosen = if (chosen == it) null else it }
+            chosen?.let { w -> ArrangeCard(repo, w, onClose = { chosen = null }) }
+                ?: Label(stringResource(R.string.tires_tap_hint), Typography.small, LocalColors.current.textMuted)
+            RotateCard(repo, motion, scope)
         }
         1 -> PressureCard(d)
         2 -> CalibrateCard(repo)
@@ -215,7 +212,12 @@ private fun ArrangeCard(repo: TpmsRepository, w: Wheel, onClose: () -> Unit) {
                 }
                 IconButton(Icons.close, onClose, size = 44.dp, background = c.surfaceHigh)
             }
-            if (repo.source == TpmsSource.USB) UsbPairing(repo, w) else SensorPicker(repo, w)
+            // Por OBD no hay sensores que elegir (son las posiciones del auto): solo intercambiar.
+            when (repo.source) {
+                TpmsSource.USB -> UsbPairing(repo, w)
+                TpmsSource.OBD -> Label(stringResource(R.string.tires_obd_arrange_help), Typography.small, c.textMuted)
+                else -> SensorPicker(repo, w)
+            }
             Label(stringResource(R.string.tires_swap_with), Typography.body)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 for (other in Wheel.entries.filter { it != w && (it != Wheel.SPARE || repo.showSpare) }) {
@@ -358,6 +360,8 @@ private fun RotateCard(repo: TpmsRepository, motion: TireMotion, scope: Coroutin
                 }
             }
         }
+        // Por OBD, deshacer todo lo acomodado: cada llanta con la posición que dice el auto.
+        if (repo.source == TpmsSource.OBD && repo.obdRearranged) Button(stringResource(R.string.tires_obd_reset), { if (!busy) repo.resetObdOrder() })
     }
 }
 

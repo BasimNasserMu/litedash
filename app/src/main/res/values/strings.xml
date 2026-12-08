@@ -857,6 +857,8 @@
     <string name="tires_ble_help">Los sensores se oyen aunque no estén emparejados; toca una llanta para elegir el suyo.</string>
     <string name="tires_arrange">Acomodar llanta</string>
     <string name="tires_swap_with">Intercambiar con…</string>
+    <string name="tires_obd_arrange_help">El auto dice cada presión por su posición. Si las rotaron y no se registraron los sensores en la agencia, aquí la cambias de lugar (solo en LiteDash; al auto no se le manda nada).</string>
+    <string name="tires_obd_reset">Volver al orden del auto</string>
     <string name="tires_swapping">Intercambiando…</string>
     <string name="tires_identify">Identificar</string>
     <string name="tires_identify_hint">¿No sabes cuál es? Te digo cuál sensor es el de esta llanta.</string>
