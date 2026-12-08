@@ -295,15 +295,7 @@ private fun Modifier.liquidGlass(dark: Boolean, shape: Shape, through: Float, li
     val k = through * (if (lit) 1f else 0.5f)
     val outline = shape.createOutline(size, layoutDirection, this)
     fun white(a: Float) = Color.White.copy(alpha = (a * k).coerceIn(0f, 1f))
-    // La cara: más clara del lado de la luz (arriba a la izquierda), hundida al centro y con un repunte leve en la
-    // esquina de enfrente (lo que deja ver el volumen del vidrio). Fija: nada se anima.
-    val wash = Brush.linearGradient(
-        0f to white(if (dark) FACE_LIT_DARK else FACE_LIT_LIGHT),
-        FACE_DIP to white(if (dark) FACE_MID_DARK else FACE_MID_LIGHT),
-        1f to white(if (dark) FACE_BACK_DARK else FACE_BACK_LIGHT),
-        start = Offset.Zero,
-        end = Offset(size.width, size.height),
-    )
+    val wash = Brush.verticalGradient(0f to white(if (dark) 0.05f else 0.12f), 0.45f to Color.Transparent)
     val radius = when (outline) {
         is Outline.Rounded -> outline.roundRect.topLeftCornerRadius.x
         is Outline.Rectangle -> 0f
@@ -326,15 +318,6 @@ private fun Modifier.liquidGlass(dark: Boolean, shape: Shape, through: Float, li
         for (r in rim) r.draw(this)
     }
 }
-
-/** El brillo de la cara: fuerza (alfa de blanco) en la esquina de la luz, al centro ([FACE_DIP]) y en la de enfrente. */
-private const val FACE_LIT_DARK = 0.09f
-private const val FACE_MID_DARK = 0.015f
-private const val FACE_BACK_DARK = 0.04f
-private const val FACE_LIT_LIGHT = 0.16f
-private const val FACE_MID_LIGHT = 0.03f
-private const val FACE_BACK_LIGHT = 0.08f
-private const val FACE_DIP = 0.55f
 
 /** Hacia dónde está la luz del cristal (arriba a la izquierda), como vector unitario en pantalla (y hacia abajo). */
 private const val LIGHT_X = -0.6f
@@ -612,7 +595,7 @@ internal fun refracted(b: CardBackdrop, at: Offset, root: Size, size: Size, radi
                 // Nítido junto a la orilla y se va fundiendo con el centro esmerilado, poco a poco y hasta [fade].
                 val t = (inside / fade).coerceIn(0f, 1f)
                 val clear = 1f - smooth(LENS_CLEAR, 1f, t)
-                color = mix(color, bent, clear * clear)
+                color = mix(color, bent, clear * clear * LENS_SHARP)
             }
             if (inside < shade) {
                 val t = 1f - (inside / shade).coerceIn(0f, 1f)
@@ -849,7 +832,9 @@ private val LENS_PUSH = 40.dp
  */
 private const val LENS_CLEAR = 0.12f
 /** Hasta dónde llega el fundido de lo nítido con el centro, en veces el canto (más largo = sin línea a la vista). */
-private const val LENS_FADE = 2.2f
+private const val LENS_FADE = 6f
+/** Cuánto de lo nítido llega a verse junto a la orilla (menos = el canto se nota menos contra el centro esmerilado). */
+private const val LENS_SHARP = 0.32f
 /** Cuánto más (el azul) o menos (el rojo) se dobla cada color en la orilla: el filo prismático. */
 private const val LENS_DISPERSION = 0.12f
 /** A qué fracción del tamaño de la tarjeta se calcula el fondo doblado, y su tope de pixeles (≈ 1.6 MB por tarjeta). */
