@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -39,6 +40,7 @@ import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.LocalTextShadow
 import com.irvingguerra.litedash.core.ui.TilePadding
+import com.irvingguerra.litedash.core.ui.softBlur
 import com.irvingguerra.litedash.core.ui.Typography
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -77,7 +79,7 @@ internal fun CoverBleed(
         val shadow = remember(density) { with(density) { Shadow(Color.Black.copy(alpha = SHADOW_ALPHA), Offset(0f, 1.dp.toPx()), 4.dp.toPx()) } }
         val tall = maxHeight > 150.dp
         val roomy = maxHeight >= LABEL_ROOM
-        val column = maxWidth * TEXT_SHARE
+        val room = (maxWidth - maxHeight * ART_COVERED).coerceAtLeast(maxWidth * TEXT_MIN_SHARE)
         CompositionLocalProvider(LocalColors provides onImage, LocalTextShadow provides shadow) {
             val title: @Composable () -> Unit = {
                 if (label != null && roomy) Label(label.uppercase(), Typography.label, onImage.textMuted, 1, Modifier.padding(bottom = 2.dp))
@@ -89,11 +91,11 @@ internal fun CoverBleed(
                     controls(Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp), !skip)
                 }
                 BleedSide.LEFT -> Box(Modifier.fillMaxSize()) {
-                    Column(Modifier.fillMaxHeight().fillMaxWidth(TEXT_SHARE).padding(TilePadding).padding(start = 6.dp), verticalArrangement = Arrangement.Center) {
+                    // El texto ocupa lo que deja la carátula nítida de la derecha (puede pisar su orilla, que ya se fundió).
+                    Column(Modifier.fillMaxHeight().width(room).padding(TilePadding).padding(start = 6.dp), verticalArrangement = Arrangement.Center) {
                         title()
-                        if (tall) controls(Modifier.padding(top = 12.dp), !skip || column < COMPACT_BELOW)
+                        controls(Modifier.padding(top = if (tall) 12.dp else 6.dp), !skip || room < COMPACT_BELOW)
                     }
-                    if (!tall) controls(Modifier.align(Alignment.CenterEnd).padding(end = 12.dp), !skip || column < COMPACT_BELOW)
                 }
             }
         }
@@ -114,8 +116,10 @@ private fun rememberCoverBleed(song: Song, side: BleedSide, w: Int, h: Int): Ima
 }
 
 /**
- * La imagen de la tarjeta: la carátula recortada al centro a lo más [BLEED_MAX] px; encima, la misma muy desenfocada
- * (reducida y vuelta a crecer con filtro) que aparece hacia el lado del texto, y un velo oscuro de ese lado.
+ * La imagen de la tarjeta, a lo más [BLEED_MAX] px de lado. Alta ([BleedSide.BOTTOM]): la carátula recortada al centro
+ * llena la tarjeta y hacia abajo aparece la misma desenfocada, con velo. Ancha ([BleedSide.LEFT]): de fondo la carátula
+ * desenfocada y con velo; a la derecha la carátula cuadrada y nítida a todo lo alto, que se funde hacia la izquierda
+ * (estirada a lo ancho se veía borrosa).
  */
 internal fun coverBleed(src: Bitmap, side: BleedSide, width: Int, height: Int): Bitmap {
     val scale = minOf(1f, BLEED_MAX.toFloat() / max(width, height))
@@ -123,8 +127,35 @@ internal fun coverBleed(src: Bitmap, side: BleedSide, width: Int, height: Int): 
     val h = max(1, (height * scale).roundToInt())
     val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(out)
-    val filter = Paint(Paint.FILTER_BITMAP_FLAG)
-    // Recortada al centro, sin deformar.
+    val filled = cropped(src, w, h)
+    val blurred = blurred(filled)
+    when (side) {
+        BleedSide.BOTTOM -> {
+            canvas.drawBitmap(filled, 0f, 0f, null)
+            // La desenfocada solo abajo (donde va el texto), fundida hacia la parte nítida.
+            masked(blurred, eased(0f, h * 0.18f, 0f, h * 0.80f, rising = true))
+            canvas.drawBitmap(blurred, 0f, 0f, null)
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { shader = eased(0f, h * 0.30f, 0f, h.toFloat(), rising = true, peak = VEIL ushr 24) })
+        }
+        BleedSide.LEFT -> {
+            canvas.drawBitmap(blurred, 0f, 0f, null)
+            canvas.drawColor(BACKDROP_DIM)
+            // La cuadrada nítida a la derecha, fundida en su orilla izquierda.
+            val art = cropped(src, h, h)
+            masked(art, eased(0f, 0f, h * ART_FADE, 0f, rising = true))
+            canvas.drawBitmap(art, (w - h).toFloat(), 0f, null)
+            art.recycle()
+            val textEnd = (w - h * ART_COVERED).coerceAtLeast(w * TEXT_MIN_SHARE)
+            canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { shader = eased(0f, 0f, textEnd, 0f, rising = false, peak = VEIL ushr 24) })
+        }
+    }
+    filled.recycle()
+    blurred.recycle()
+    return out
+}
+
+/** [src] recortada al centro a la proporción de [w] × [h] y llevada a ese tamaño, sin deformar. */
+private fun cropped(src: Bitmap, w: Int, h: Int): Bitmap {
     val aspect = w.toFloat() / h
     val crop = if (src.width.toFloat() / src.height > aspect) {
         val cw = (src.height * aspect).roundToInt()
@@ -133,34 +164,41 @@ internal fun coverBleed(src: Bitmap, side: BleedSide, width: Int, height: Int): 
         val ch = (src.width / aspect).roundToInt()
         Rect(0, (src.height - ch) / 2, src.width, (src.height + ch) / 2)
     }
-    canvas.drawBitmap(src, crop, Rect(0, 0, w, h), filter)
-    // Desenfocada: en dos saltos (a 1/24 y a 1/6) para que no se vean escalones.
-    val tiny = Bitmap.createScaledBitmap(out, max(1, w / 24), max(1, h / 24), true)
-    val mid = Bitmap.createScaledBitmap(tiny, max(1, w / 6), max(1, h / 6), true)
-    val blurred = Bitmap.createScaledBitmap(mid, w, h, true).copy(Bitmap.Config.ARGB_8888, true)
-    tiny.recycle()
-    mid.recycle()
-    // Solo del lado del texto: la máscara deja la desenfocada ahí y la quita hacia la parte nítida.
-    val mask = Paint().apply {
-        xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
-        shader = when (side) {
-            BleedSide.BOTTOM -> LinearGradient(0f, h * 0.30f, 0f, h * 0.64f, 0x00000000, 0xFF000000.toInt(), Shader.TileMode.CLAMP)
-            BleedSide.LEFT -> LinearGradient(w * 0.48f, 0f, w * 0.84f, 0f, 0xFF000000.toInt(), 0x00000000, Shader.TileMode.CLAMP)
-        }
-    }
-    Canvas(blurred).drawRect(0f, 0f, w.toFloat(), h.toFloat(), mask)
-    canvas.drawBitmap(blurred, 0f, 0f, null)
-    blurred.recycle()
-    // El velo para leer el texto blanco.
-    val veil = Paint().apply {
-        shader = when (side) {
-            BleedSide.BOTTOM -> LinearGradient(0f, h * 0.34f, 0f, h.toFloat(), 0x00000000, VEIL, Shader.TileMode.CLAMP)
-            BleedSide.LEFT -> LinearGradient(0f, 0f, w * 0.72f, 0f, VEIL, 0x00000000, Shader.TileMode.CLAMP)
-        }
-    }
-    canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), veil)
+    val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    Canvas(out).drawBitmap(src, crop, Rect(0, 0, w, h), Paint(Paint.FILTER_BITMAP_FLAG))
     return out
 }
+
+/** Muy desenfocada (sin manchas cuadradas: un desenfoque de verdad a poca resolución, como el del vidrio). */
+private fun blurred(src: Bitmap): Bitmap = softBlur(src, BLUR_WIDTH, BLUR_RADIUS)
+
+/**
+ * Un degradado de transparente a opaco ([rising]; si no, al revés) con curva suave en ambas puntas: uno recto deja ver
+ * dónde empieza y dónde termina (una línea).
+ */
+private fun eased(x0: Float, y0: Float, x1: Float, y1: Float, rising: Boolean, peak: Int = 255): Shader {
+    val stops = FloatArray(EASE_STOPS) { it / (EASE_STOPS - 1f) }
+    val colors = IntArray(EASE_STOPS) {
+        val t = stops[it]
+        val a = t * t * (3f - 2f * t)
+        ((if (rising) a else 1f - a) * peak).roundToInt() shl 24
+    }
+    return LinearGradient(x0, y0, x1, y1, colors, stops, Shader.TileMode.CLAMP)
+}
+
+private const val EASE_STOPS = 12
+
+/** Deja de [bmp] solo lo que el degradado [alpha] marca como opaco. */
+private fun masked(bmp: Bitmap, alpha: Shader) {
+    Canvas(bmp).drawRect(0f, 0f, bmp.width.toFloat(), bmp.height.toFloat(), Paint().apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+        shader = alpha
+    })
+}
+
+/** El desenfoque: la copia chica de este ancho y su radio (≈ 1/8 del ancho por pasada). */
+private const val BLUR_WIDTH = 72
+private const val BLUR_RADIUS = 4
 
 /** El lado más largo de la imagen armada (más no se nota en la tarjeta y gasta memoria). */
 private const val BLEED_MAX = 640
@@ -170,8 +208,13 @@ private const val VEIL = 0x94000000.toInt()
 private const val MUTED_ALPHA = 0.74f
 private const val SHADOW_ALPHA = 0.5f
 
-/** Lo que ocupa la columna del texto en un widget ancho. */
-private const val TEXT_SHARE = 0.6f
+/** Ancha: cuánto de la carátula (en altos) se funde y cuánto de ella puede pisar el texto; el texto, al menos esta parte. */
+private const val ART_FADE = 0.75f
+private const val ART_COVERED = 0.8f
+private const val TEXT_MIN_SHARE = 0.38f
+
+/** Ancha: el fondo desenfocado, un poco más oscuro para que la carátula nítida resalte. */
+private const val BACKDROP_DIM = 0x33000000
 private val COMPACT_BELOW = 300.dp
 private val LABEL_ROOM = 120.dp
 private val BLEED_MIN_HEIGHT = 140.dp
