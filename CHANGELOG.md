@@ -4,6 +4,55 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.11.0] - 2026-12-08
+
+### Agregado
+- **Navidad en LiteDash** (solo del 1 de diciembre al 6 de enero): el icono estrena gorro y en la animación de entrada
+  el gorro cae en lugar del último punto. **Luces navideñas** opcionales sobre cualquier Diseño, arriba de la pantalla, en
+  la barra y sobre los widgets (el mapa incluido); vienen apagadas y se prenden en Ajustes → Inicio y apariencia →
+  Diseño. **Diseño Navidad** con un bosque nevado de noche y de día (quien lo puso lo conserva). Y un auto de temporada
+  en el catálogo, el **Trineo navideño**, que se baja como cualquier modelo. Con el reloj mal puesto no sale nada de
+  Navidad; al corregir la hora aparece sin volver a abrir LiteDash.
+- **Aviso si tu pantalla no tiene voz:** la guía por voz se quedaba callada sin decir por qué en pantallas que vienen
+  sin texto a voz. Ajustes → Apps → Navegación → Guía ahora lo dice y te lleva a los ajustes de voz de Android. Si la
+  voz no arrancó, lo vuelve a intentar sola con la siguiente frase. Gracias a wyattissoquiet-byte. #88.
+
+### Cambiado
+- **Vidrio de verdad transparente:** al centro de las tarjetas de vidrio se ve tu fondo casi nítido, el canto se funde
+  sin que se note la línea y el texto blanco lleva una sombra suave para leerse sobre fotos claras.
+- **Carátula a sangre en el widget Música:** con piel de vidrio, en un widget grande la portada llena toda la tarjeta,
+  tal cual y con un velo solo abajo para el texto; en los anchos, la portada nítida a la derecha sobre su copia
+  desenfocada. Los widgets chicos siguen con la portada en su cuadro. Idea tomada del launcher
+  StradaOS.
+- **Reloj y Volumen con tarjeta:** el botón de tarjeta de estos dos widgets por fin la pone. Los que ya tenías se quedan
+  como estaban (sin tarjeta); los que agregues salen con tarjeta, como en las miniaturas de los Diseños.
+- **Apagar pantalla:** con la pantalla en negro siguen la guía, la voz, el letrero del límite y su pitido; si llegas a
+  tu destino, la guía se cierra sola. Sin guía y con 10 minutos sin moverte suelta el GPS para descansar; al tocar la
+  pantalla lo vuelve a pedir.
+- **Guía por voz con la pantalla dividida:** se calla mientras tienes otra app al lado (como tu app de mapas), para que
+  no hablen las dos encima.
+- **Historial de viajes:** solo se graba con un celular vinculado con LiteDash Connect (lo ya guardado se queda).
+
+### Arreglado
+- **Apps al encender la pantalla:** mientras Android entrega la lista, el cajón dice «Cargando apps…», la barra conserva
+  tus favoritas en su lugar y el widget App abre tu app directo (antes salía vacío o pedía elegir app). Gracias a
+  facenorthpixel. #84.
+- **Pantalla dividida:** tocar dos veces seguidas ya no cuenta como que la división falló. Gracias a AfromD. #61.
+- **Widget Música:** encuentra la canción viendo todas las apps que están sonando, no solo una.
+- **Pitido del límite:** respeta sus 10 segundos aunque el letrero se vaya un momento, y ya no se queda pitando con el
+  inicio detenido.
+- **Mapas sin conexión:** una descarga cortada se reanuda sola al volver al Wi-Fi sin medir (también en Android 7 y
+  anteriores) y ya no sigue sola con datos; un error pasajero o el reloj mal puesto ya no borran lo bajado; si una zona
+  no se puede borrar, te avisa.
+- **Búsqueda en línea:** si no responde, se rinde a los 15 segundos en vez de quedarse esperando.
+- **En millas:** la guía redondea las distancias igual que el velocímetro.
+- **Pantallas NWD:** las órdenes de música y del ecualizador ya no se amontonan cuando el servicio de la pantalla se
+  reinicia.
+- **Presión de llantas por Bluetooth (BLE):** la búsqueda de los sensores se reinicia cada 25 minutos para no perderlos.
+- **LiteDash Connect:** dos fotos seguidas desde el celular ya no se pisan, y el historial de viajes llega completo.
+- **Menos cierres:** un fallo al leer las apps, borrar una zona con el disco lleno o un cable OBD USB que falla al
+  abrir ya no cierran LiteDash.
+
 ## [1.10.2] - 2026-12-05
 
 ### Cambiado
