@@ -101,7 +101,9 @@ class LiteDashApp : Application() {
             cars = cars,
             updates = appUpdates(this),
             weather = WeatherRepository(this, prefs),
-            trip = TripRepository(this, bus).apply { keepsHistory = { prefs.tripHistory } },
+            // Los viajes solo se guardan con un celular vinculado (para verlos ahí); el enlace existe si lo hay (lo arma
+            // MainActivity al verse) y su «vinculado» es estado en memoria: vincular con la app abierta empieza a guardar.
+            trip = TripRepository(this, bus).apply { keepsHistory = { keepsTripHistory(prefs.tripHistory, phoneIfCreated()?.paired == true) } },
             reminders = ReminderRepository(this),
             wheel = WheelKeys(this, prefs),
             stats = Stats(this) { prefs.stats },
@@ -122,6 +124,9 @@ class LiteDashApp : Application() {
         )
     }
     val dependencies: Dependencies by dependenciesLazy
+
+    /** Si las dependencias ya están armadas (sin armarlas). */
+    val dependenciesReady get() = dependenciesLazy.isInitialized()
 
     override fun onCreate() {
         super.onCreate()

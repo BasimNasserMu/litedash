@@ -6,11 +6,14 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.io.IOException
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sqrt
@@ -433,9 +436,35 @@ class RouterTest {
             "vacío" to variant { ByteArray(0) },
         )
         for ((why, file) in bad) assertNull(why, RoadGraph.open(file))
-        assertNull(RoadGraph.open(File(tmp.root, "no-existe.ldm")))
         // El bueno sí abre.
         RoadGraph.open(good)!!.close()
+    }
+
+    @Test
+    fun aHealthyLdmThatCannotBeReadIsNotDamaged() {
+        // Auditoría 1.10.2 A5: un error al abrir o medir (EMFILE, EACCES, EIO) no es daño. Sale como IOException (se
+        // reintenta después y no se borra); solo null (cabecera o secciones malas) cuenta como dañado y se vuelve a bajar.
+        val good = tmp.newFile("sano.ldm")
+        LdmWriter.write(good, vertices, edges(emptyMap()), emptyList())
+        val size = good.length()
+        assertTrue(good.setReadable(false))
+        // Corriendo como root se puede leer igual: la prueba no aplicaría.
+        assumeFalse(good.canRead())
+        try {
+            assertThrows(IOException::class.java) { RoadGraph.open(good) }
+            assertThrows(IOException::class.java) { RoadGraph.hasDrawing(good) }
+        } finally {
+            good.setReadable(true)
+        }
+        assertEquals(size, good.length())
+        RoadGraph.open(good)!!.close()
+        // Un directorio con ese nombre, o que ya no exista: tampoco es daño.
+        assertThrows(IOException::class.java) { RoadGraph.open(tmp.newFolder("carpeta.ldm")) }
+        assertThrows(IOException::class.java) { RoadGraph.open(File(tmp.root, "no-existe.ldm")) }
+        // Con la cabecera mala sí: dañado.
+        val bad = tmp.newFile("malo.ldm").apply { writeBytes(good.readBytes().also { it[3] = '9'.code.toByte() }) }
+        assertNull(RoadGraph.open(bad))
+        assertFalse(RoadGraph.hasDrawing(bad))
     }
 
     @Test

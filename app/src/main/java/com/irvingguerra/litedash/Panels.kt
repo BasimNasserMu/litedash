@@ -119,8 +119,9 @@ internal fun PanelScaffold(
 }
 
 @Composable
-fun DrawerPanel(d: Dependencies, apps: List<App>, close: () -> Unit) {
+fun DrawerPanel(d: Dependencies, loaded: List<App>?, close: () -> Unit) {
     val c = LocalColors.current
+    val apps = loaded.orEmpty()
     val context = LocalContext.current
     var query by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf<App?>(null) }
@@ -182,7 +183,9 @@ fun DrawerPanel(d: Dependencies, apps: List<App>, close: () -> Unit) {
                 IconButton(Icons.close, { selected = null }, size = 48.dp, background = c.surfaceHigh)
             }
         }
-        AppGrid(
+        // Mientras carga la primera vez (#84) se dice, en vez de un cajón vacío.
+        if (loaded == null) Label(stringResource(R.string.apps_loading), Typography.body, c.textMuted, modifier = Modifier.padding(start = 8.dp, top = 16.dp))
+        else AppGrid(
             d.apps, visible, query,
             onClick = { if (choosing) selected = it else { d.apps.open(context, it); close() } },
             onLongPress = { selected = it },

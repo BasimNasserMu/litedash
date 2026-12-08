@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">夜はオーロラ、昼は霧。</string>
     <string name="designs_yours">マイデザイン</string>
-    <string name="design_save_mine">ホーム画面を保存</string>
+    <string name="design_save_mine">このページを保存</string>
     <string name="design_save_mine_help">このページと色、壁紙を自分だけのデザインとして保存します。</string>
     <string name="design_mine_name">マイデザイン %1$d</string>
     <string name="design_save">保存</string>
@@ -367,7 +367,7 @@
     <string name="brightness_day">昼</string>
     <string name="brightness_night">夜</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">「LiteDash のみ」は許可不要です。「すべてのアプリ」は画面の明るさを変えるため、システム設定の変更の許可を Android が求めます。昼から夜への切り替えは LiteDash に戻ったときに反映されます。</string>
+    <string name="brightness_all_apps_help">「LiteDash のみ」は許可不要です。「すべてのアプリ」は画面全体の明るさを変えるため、システム設定の変更の許可を Android が求めます。昼から夜への切り替えは LiteDash に戻ったときに反映されます。</string>
     <string name="brightness_only_litedash">LiteDash のみ</string>
     <string name="brightness_all_apps">すべてのアプリ</string>
     <string name="brightness_permission">権限がありません：LiteDash に「システム設定の変更」を許可してください。</string>
@@ -833,7 +833,7 @@
     <string name="tires_alerts">警告</string>
     <string name="tires_alerts_help">画面に表示していなくてもタイヤを読み取るため、早めに警告できます</string>
     <string name="tires_on_home">ホーム画面</string>
-    <string name="tires_tile_hint">タイヤウィジェットは、設定 → ホームと外観、またはホームの編集中にも追加できます</string>
+    <string name="tires_tile_hint">タイヤウィジェットは、設定 → ホームと外観 → ホーム、またはホームの編集中にも追加できます</string>
     <string name="tires_car_tap">車をタップしたとき</string>
     <string name="tires_car_tap_big">大きく表示</string>
     <string name="tires_car_tap_tires">タイヤを表示</string>
@@ -881,7 +881,7 @@
     <string name="music_mode_title">音楽の再生元</string>
     <string name="music_mode_help">1つ選んでください。ミュージックウィジェットで再生されます。切り替えると前のものは一時停止します。</string>
     <string name="sound_calibration">サウンドの調整</string>
-    <string name="sound_calibration_help">LiteDash が画面の Bluetooth とラジオを再生させる方法です。初めて再生したときに自動でテストされます。再生されなくなったら、もう一度調整してください。</string>
+    <string name="sound_calibration_help">LiteDash が画面の Bluetooth とラジオを再生させる方法です。初めて再生したときに自動で調整されます。再生されなくなったら、もう一度調整してください。</string>
     <string name="sound_calibrate_again">もう一度調整</string>
     <string name="sound_recipe_line">%1$s：%2$s</string>
     <string name="image_no_permission">ファイルの権限がないと、LiteDash はストレージを参照できません。</string>

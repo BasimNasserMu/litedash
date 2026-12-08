@@ -111,7 +111,7 @@
     <string name="option_skip">Zurück- und Weiter-Tasten</string>
     <string name="option_app_name">Namen anzeigen</string>
     <string name="option_change_app">App wählen</string>
-    <string name="option_opens">ANTIPPEN ÖFFNET</string>
+    <string name="option_opens">Antippen öffnet</string>
     <string name="option_opens_dialer">Die Telefon-App</string>
     <string name="tires_show_pressure">Reifendruck anzeigen</string>
     <string name="gauge_customize_help">Änderungen gelten sofort. Was Aufmerksamkeit braucht (heißer Motor, hohe Drehzahl), ist immer rot.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Polarlicht bei Nacht, Nebel bei Tag.</string>
     <string name="designs_yours">Deine</string>
-    <string name="design_save_mine">Meinen Startbildschirm speichern</string>
+    <string name="design_save_mine">Diese Seite speichern</string>
     <string name="design_save_mine_help">Speichert diese Seite, deine Farben und deinen Hintergrund als eigenen Stil.</string>
     <string name="design_mine_name">Mein Stil %1$d</string>
     <string name="design_save">Speichern</string>
@@ -370,7 +370,7 @@
     <string name="brightness_day">Tag</string>
     <string name="brightness_night">Nacht</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Nur in LiteDash braucht nichts. In allen Apps ändert die Displayhelligkeit; Android fragt nach der Erlaubnis, Systemeinstellungen zu ändern. Der Wechsel von Tag zu Nacht greift, wenn du zu LiteDash zurückkehrst.</string>
+    <string name="brightness_all_apps_help">Mit „Nur in LiteDash“ ist keine Berechtigung nötig. Mit „In allen Apps“ ändert sich die Helligkeit des ganzen Displays, und Android fragt nach der Erlaubnis, Systemeinstellungen zu ändern. Der Wechsel von Tag zu Nacht greift, wenn du zu LiteDash zurückkehrst.</string>
     <string name="brightness_only_litedash">Nur in LiteDash</string>
     <string name="brightness_all_apps">In allen Apps</string>
     <string name="brightness_permission">Berechtigung fehlt: erlaube LiteDash \"Systemeinstellungen ändern\".</string>
@@ -602,7 +602,7 @@
     <string name="alert_ok">Verstanden</string>
     <string name="obd_ble_search">Adapter suchen</string>
     <string name="obd_ble_searching">Suche…</string>
-    <string name="obd_ble_found">ADAPTER IN DER NÄHE</string>
+    <string name="obd_ble_found">Adapter in der Nähe</string>
     <string name="obd_ble_none">Kein Adapter gefunden. Prüfe, ob er im Auto steckt und Motor oder Zündung an sind.</string>
     <string name="night_source">Wann ist es Nacht?</string>
     <string name="night_source_help">Steuert das Design Tag und Nacht und die Nachthelligkeit. Sonnenzeiten gehen auf jedem Display; der Lichtsensor erkennt Tunnel und Parkhäuser; die Scheinwerfer lernt LiteDash von deinem Display.</string>
@@ -841,7 +841,7 @@
     <string name="tires_alerts">Warnungen</string>
     <string name="tires_alerts_help">Reifen werden auch gelesen, wenn sie nicht zu sehen sind, damit du rechtzeitig gewarnt wirst</string>
     <string name="tires_on_home">Auf dem Startbildschirm</string>
-    <string name="tires_tile_hint">Das Reifen-Widget kannst du auch unter Einstellungen → Start &amp; Aussehen oder beim Anordnen hinzufügen</string>
+    <string name="tires_tile_hint">Das Reifen-Widget kannst du auch unter Einstellungen → Start &amp; Aussehen → Start oder beim Anordnen hinzufügen</string>
     <string name="tires_car_tap">Antippen des Autos</string>
     <string name="tires_car_tap_big">Groß zeigen</string>
     <string name="tires_car_tap_tires">Reifen zeigen</string>
@@ -890,7 +890,7 @@
     <string name="music_mode_title">Musik hören mit</string>
     <string name="music_mode_help">Wähle eins: das spielt im Musik-Widget. Beim Wechsel pausiert das vorige.</string>
     <string name="sound_calibration">Ton kalibrieren</string>
-    <string name="sound_calibration_help">Wie LiteDash Bluetooth und Radio deines Displays zum Spielen bringt. Wird beim ersten Abspielen von selbst getestet; spielt etwas nicht mehr, kalibriere neu.</string>
+    <string name="sound_calibration_help">Wie LiteDash Bluetooth und Radio deines Displays zum Spielen bringt. Wird beim ersten Abspielen von selbst kalibriert; spielt etwas nicht mehr, kalibriere neu.</string>
     <string name="sound_calibrate_again">Neu kalibrieren</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Ohne Dateiberechtigung kann LiteDash den Speicher nicht durchsuchen.</string>

@@ -1,8 +1,16 @@
 package com.irvingguerra.litedash.core.ui
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -11,9 +19,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.core.content.ContextCompat
 import java.util.Calendar
 import kotlin.math.PI
 import kotlin.math.abs
@@ -60,10 +70,38 @@ fun holidaySeason(now: Calendar = Calendar.getInstance()): Boolean {
     }
 }
 
-/** El gorro navideño de la marca, solo en su temporada ([holidaySeason]); fuera de ella no se lee la imagen. */
+/**
+ * [holidaySeason] para la UI (gorro, luces, Diseño Navidad): se vuelve a revisar cuando el sistema cambia la hora,
+ * la fecha o la zona. Las pantallas sin pila arrancan en 1970 y la red pone la hora real un minuto después: sin esto,
+ * la Navidad no se veía hasta reabrir. Escucha solo mientras está en composición; sin sondeos ni temporizadores.
+ */
+@Composable
+fun rememberHolidaySeason(): Boolean {
+    val context = LocalContext.current.applicationContext
+    var season by remember { mutableStateOf(holidaySeason()) }
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
+                season = holidaySeason()
+            }
+        }
+        val filter = IntentFilter(Intent.ACTION_TIME_CHANGED).apply {
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        }
+        // Avisos del sistema: no hace falta exportarlo (Android 14+ exige decirlo).
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        // Por si la hora cambió entre la composición y el registro.
+        season = holidaySeason()
+        onDispose { runCatching { context.unregisterReceiver(receiver) } }
+    }
+    return season
+}
+
+/** El gorro navideño de la marca, solo en su temporada ([rememberHolidaySeason]); fuera de ella no se lee la imagen. */
 @Composable
 fun rememberHolidayHat(): ImageBitmap? {
-    if (!remember { holidaySeason() }) return null
+    if (!rememberHolidaySeason()) return null
     return ImageBitmap.imageResource(R.drawable.holiday_hat)
 }
 

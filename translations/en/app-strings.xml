@@ -12,7 +12,7 @@
     <string name="finish_gloss">Gloss</string>
     <string name="finish_metallic">Metallic</string>
     <string name="shine">Shine</string>
-    <string name="preparing_finish">Preparing finish… %d %%</string>
+    <string name="preparing_finish">Preparing finish… %d%%</string>
     <string name="other_color">Other color</string>
     <string name="car_coming_soon">Coming soon: your exact model, with its color and wheels.</string>
     <string name="tile_car">3D car</string>
@@ -114,7 +114,7 @@
     <string name="option_skip">Previous and next buttons</string>
     <string name="option_app_name">Show the name</string>
     <string name="option_change_app">Choose app</string>
-    <string name="option_opens">TAPPING IT OPENS</string>
+    <string name="option_opens">Tapping it opens</string>
     <string name="option_opens_dialer">The dialer</string>
     <string name="option_phone_everywhere">The bar\'s Phone button and the steering wheel open the same app.</string>
     <string name="tires_show_pressure">Show tire pressure</string>
@@ -174,7 +174,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Aurora at night, mist by day.</string>
     <string name="designs_yours">Yours</string>
-    <string name="design_save_mine">Save my home screen</string>
+    <string name="design_save_mine">Save this page</string>
     <string name="design_save_mine_help">Saves this page, your colors and your wallpaper as a Design of your own.</string>
     <string name="design_mine_name">My Design %1$d</string>
     <string name="design_save">Save</string>
@@ -232,7 +232,7 @@
     <string name="make_home">Choose LiteDash</string>
     <string name="welcome_already_home">LiteDash is already your home screen</string>
     <string name="checking">Checking…</string>
-    <string name="downloading">Downloading… %d %%</string>
+    <string name="downloading">Downloading… %d%%</string>
     <string name="channel_play">From Google Play</string>
     <string name="channel_github">From GitHub</string>
     <string name="not_home_notice">LiteDash isn\'t your home screen yet.</string>
@@ -345,7 +345,7 @@
     <string name="projection_app_title">Your Android Auto / CarPlay app</string>
     <string name="projection_help">Opens from its bar button, the widget and the steering wheel.</string>
     <string name="wheel">Steering wheel</string>
-    <string name="wheel_help">Tap \"Learn button\" and then press the steering wheel button: LiteDash recognizes it and you choose what it does. Unchanged buttons work as usual (music, volume). Any button leaves parked mode.</string>
+    <string name="wheel_help">Tap “Learn button” and then press the steering wheel button: LiteDash recognizes it and you choose what it does. Unchanged buttons work as usual (music, volume). Any button leaves parked mode.</string>
     <string name="wheel_learn">Learn button</string>
     <string name="wheel_press">Press a steering wheel button…</string>
     <string name="wheel_learned">Button: %1$s</string>
@@ -378,12 +378,12 @@
     <string name="brightness_day">Day</string>
     <string name="brightness_night">Night</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Only in LiteDash asks for nothing. In all apps changes the screen brightness and Android asks permission to modify system settings; the day-to-night change applies when you return to LiteDash.</string>
+    <string name="brightness_all_apps_help">“Only in LiteDash” needs no permission. “In all apps” changes the brightness of the whole screen, and Android asks for permission to modify system settings; the day-to-night change applies when you return to LiteDash.</string>
     <string name="brightness_only_litedash">Only in LiteDash</string>
     <string name="brightness_all_apps">In all apps</string>
-    <string name="brightness_permission">Permission missing: allow \"Modify system settings\" for LiteDash.</string>
+    <string name="brightness_permission">Permission missing: allow “Modify system settings” for LiteDash.</string>
     <string name="car_home_help">On the home screen, spin the car with your finger. A tap shows it big (or its tires, if you chose that in Tires).</string>
-    <string name="car_spin">Turn by itself</string>
+    <string name="car_spin">Spin on its own</string>
     <string name="car_spin_help">Slowly turns on the home screen while you\'re not touching it. If the car is too big for the screen\'s memory, it stays still.</string>
     <string name="car_update">Update · %1$s</string>
     <string name="car_update_notice">There\'s a new 3D model of your %1$s</string>
@@ -439,7 +439,7 @@
     <string name="obd_error_car_silent">The car isn\'t answering. Is the ignition on?</string>
     <string name="obd_error_connection_lost">Lost the connection to the adapter.</string>
     <string name="obd_error_unknown">Couldn\'t connect.</string>
-    <string name="obd_read_failed">Couldn\'t read the car. Tap «Read again».</string>
+    <string name="obd_read_failed">Couldn\'t read the car. Tap “Read again”.</string>
     <string name="obd_disconnect">Disconnect</string>
     <string name="obd_other">Use another</string>
     <string name="obd_connect">Connect</string>
@@ -461,7 +461,7 @@
     <string name="obd_clear_question">Clear the codes?</string>
     <string name="obd_clear_confirm">Clear</string>
     <string name="obd_cleared">Codes cleared</string>
-    <string name="obd_not_cleared">The car didn\'t accept it (try with the engine off and the key on)</string>
+    <string name="obd_not_cleared">The car didn\'t accept clearing the codes (try with the engine off and the key on)</string>
     <string name="obd_inspection">Would you pass inspection?</string>
     <string name="obd_inspection_help">Checks what the inspection station does: check engine light off and monitors ready (one pending is allowed).</string>
     <string name="obd_inspection_pass">Ready to pass</string>
@@ -511,8 +511,8 @@
     <string name="logo_change">Change image</string>
     <string name="logo_remove">Remove image</string>
     <string name="logo_intro">Intro animation</string>
-    <string name="bar_title">Apps bar</string>
-    <string name="bar_hide">Hide the apps bar</string>
+    <string name="bar_title">App bar</string>
+    <string name="bar_hide">Hide the app bar</string>
     <string name="bar_hide_help">Tap any free spot on the home screen (or its edge) to see it for a few seconds; Settings is there.</string>
     <string name="hide_status_bar">Hide the Android bar (the top one)</string>
     <string name="hide_status_bar_help">The strip with Android\'s time and notifications. Swipe down from the top to see it for a moment.</string>
@@ -618,7 +618,7 @@
     <string name="alert_ok">Got it</string>
     <string name="obd_ble_search">Search for adapter</string>
     <string name="obd_ble_searching">Searching…</string>
-    <string name="obd_ble_found">ADAPTERS NEARBY</string>
+    <string name="obd_ble_found">Adapters nearby</string>
     <string name="obd_ble_none">No adapter found. Make sure it\'s plugged into the car with the engine or ignition on.</string>
     <string name="night_source">When is it night?</string>
     <string name="night_source_help">Drives the Day and night theme and the night brightness. Sunset time works on any screen; the light sensor notices tunnels and parking garages; the car headlights are learned from your head unit.</string>
@@ -863,7 +863,7 @@
     <string name="tires_alerts">Alerts</string>
     <string name="tires_alerts_help">Tires are read even when not on screen, so you are warned in time</string>
     <string name="tires_on_home">On the home screen</string>
-    <string name="tires_tile_hint">The Tires widget can also be added in Settings → Home &amp; look or while arranging your home</string>
+    <string name="tires_tile_hint">The Tires widget can also be added in Settings → Home &amp; look → Home or while arranging your home</string>
     <string name="tires_car_tap">Tapping the car</string>
     <string name="tires_car_tap_big">Show it big</string>
     <string name="tires_car_tap_tires">Show its tires</string>
@@ -913,7 +913,7 @@
     <string name="music_mode_title">Listen to music with</string>
     <string name="music_mode_help">Pick one: it is what plays in the Music widget. Switching pauses the previous one.</string>
     <string name="sound_calibration">Calibrate sound</string>
-    <string name="sound_calibration_help">How LiteDash gets your screen\'s Bluetooth and radio to play. It\'s tested on its own the first time they play; if something stops playing, calibrate again.</string>
+    <string name="sound_calibration_help">How LiteDash gets your screen\'s Bluetooth and radio to play. It calibrates itself the first time they play; if something stops playing, calibrate again.</string>
     <string name="sound_calibrate_again">Calibrate again</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Without the files permission LiteDash can\'t browse the storage.</string>

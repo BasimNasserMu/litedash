@@ -234,4 +234,5 @@
     <string name="voice_alert_bump">前方有减速带</string>
     <string name="voice_alert_camera">前方有测速摄像头</string>
     <string name="voice_alert_toll">前方有收费站</string>
+    <string name="offline_delete_failed">无法删除。请在屏幕上释放一些空间后重试。</string>
 </resources>

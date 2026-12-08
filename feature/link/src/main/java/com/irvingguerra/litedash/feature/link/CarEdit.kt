@@ -123,8 +123,16 @@ internal class PackageExpectations {
         byKind.remove(kind)
     }
 
+    /** Deja de esperar el de [kind] solo si es [id]: otro más nuevo del mismo kind (ya pedido) se sigue esperando. */
+    @Synchronized fun forget(kind: String, id: String) {
+        if (byKind[kind]?.id == id) byKind.remove(kind)
+    }
+
     @Synchronized fun clear() = byKind.clear()
 
     /** Lo esperado si [id] es el que se espera de [kind]; null = no se pidió. */
     @Synchronized fun of(id: String, kind: String): Expected? = byKind[kind]?.takeIf { it.id == id }
 }
+
+/** De cada par (orden o archivo de las partes), el que le toca a [kind]: la foto de fondo lleva los suyos (§5k). */
+internal fun <T> ofKind(kind: String, car: T, wall: T): T = if (kind == PhoneLink.KIND_WALL) wall else car

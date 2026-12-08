@@ -210,7 +210,7 @@
     <string name="speed_alert_off">しない</string>
     <string name="speed_alert_at">制限速度で</string>
     <string name="speed_beep">超えたらビープ音</string>
-    <string name="speed_beep_help">標識が赤くなったときに1回、さらに%1$s超えると5秒ごとに鳴ります。</string>
+    <string name="speed_beep_help">標識が赤くなったときに1回、そこからさらに%1$s速く走ると5秒ごとに鳴ります。</string>
     <string name="speed_limit_sign">制限速度: %1$s</string>
     <string name="road_alerts_title">道路の注意</string>
     <string name="road_alerts_help">案内中、ダウンロードした地図をもとにルートの先にあるものを知らせます。</string>
@@ -234,4 +234,5 @@
     <string name="voice_alert_bump">この先、減速帯があります</string>
     <string name="voice_alert_camera">この先、速度取締機があります</string>
     <string name="voice_alert_toll">この先、料金所があります</string>
+    <string name="offline_delete_failed">削除できませんでした。画面の空き容量を増やして、もう一度お試しください。</string>
 </resources>

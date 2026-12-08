@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">แสงออโรราตอนกลางคืน หมอกตอนกลางวัน</string>
     <string name="designs_yours">ของคุณ</string>
-    <string name="design_save_mine">บันทึกหน้าจอหลักของฉัน</string>
+    <string name="design_save_mine">บันทึกหน้านี้</string>
     <string name="design_save_mine_help">บันทึกหน้านี้ สี และวอลเปเปอร์ของคุณเป็นดีไซน์ของคุณเอง</string>
     <string name="design_mine_name">ดีไซน์ของฉัน %1$d</string>
     <string name="design_save">บันทึก</string>
@@ -364,7 +364,7 @@
     <string name="brightness_day">กลางวัน</string>
     <string name="brightness_night">กลางคืน</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">เฉพาะใน LiteDash ไม่ต้องขออะไร ในทุกแอปจะเปลี่ยนความสว่างหน้าจอ และ Android จะขอสิทธิ์แก้ไขการตั้งค่าระบบ การเปลี่ยนจากกลางวันเป็นกลางคืนจะมีผลเมื่อคุณกลับมาที่ LiteDash</string>
+    <string name="brightness_all_apps_help">“เฉพาะใน LiteDash” ไม่ต้องใช้สิทธิ์ใด ๆ “ในทุกแอป” จะเปลี่ยนความสว่างของทั้งหน้าจอ และ Android จะขอสิทธิ์แก้ไขการตั้งค่าระบบ การเปลี่ยนจากกลางวันเป็นกลางคืนจะมีผลเมื่อคุณกลับมาที่ LiteDash</string>
     <string name="brightness_only_litedash">เฉพาะใน LiteDash</string>
     <string name="brightness_all_apps">ในทุกแอป</string>
     <string name="brightness_permission">ขาดสิทธิ์: อนุญาต \"แก้ไขการตั้งค่าระบบ\" ให้ LiteDash</string>
@@ -830,7 +830,7 @@
     <string name="tires_alerts">การแจ้งเตือน</string>
     <string name="tires_alerts_help">อ่านค่ายางแม้ไม่แสดงบนจอ เพื่อเตือนคุณได้ทันเวลา</string>
     <string name="tires_on_home">บนหน้าหลัก</string>
-    <string name="tires_tile_hint">เพิ่มวิดเจ็ตยางได้ใน การตั้งค่า → หน้าหลักและหน้าตา หรือขณะจัดหน้าหลัก</string>
+    <string name="tires_tile_hint">เพิ่มวิดเจ็ตยางได้ใน การตั้งค่า → หน้าหลักและหน้าตา → หน้าหลัก หรือขณะจัดหน้าหลัก</string>
     <string name="tires_car_tap">เมื่อแตะรถ</string>
     <string name="tires_car_tap_big">แสดงขนาดใหญ่</string>
     <string name="tires_car_tap_tires">แสดงยาง</string>
@@ -878,7 +878,7 @@
     <string name="music_mode_title">ฟังเพลงด้วย</string>
     <string name="music_mode_help">เลือกหนึ่งอย่าง: สิ่งที่เล่นในวิดเจ็ตเพลง การสลับจะหยุดอันก่อนชั่วคราว</string>
     <string name="sound_calibration">ปรับเทียบเสียง</string>
-    <string name="sound_calibration_help">วิธีที่ LiteDash ทำให้ Bluetooth และวิทยุของหน้าจอมีเสียง จะทดสอบเองในครั้งแรกที่เล่น ถ้ามีอะไรหยุดเล่น ให้ปรับเทียบใหม่</string>
+    <string name="sound_calibration_help">วิธีที่ LiteDash ทำให้ Bluetooth และวิทยุของหน้าจอมีเสียง จะปรับเทียบเองในครั้งแรกที่เล่น ถ้ามีอะไรหยุดเล่น ให้ปรับเทียบใหม่</string>
     <string name="sound_calibrate_again">ปรับเทียบอีกครั้ง</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">หากไม่มีสิทธิ์เข้าถึงไฟล์ LiteDash จะเรียกดูที่เก็บข้อมูลไม่ได้</string>

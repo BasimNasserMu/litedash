@@ -111,7 +111,7 @@
     <string name="option_skip">Nút trước và tiếp</string>
     <string name="option_app_name">Hiện tên</string>
     <string name="option_change_app">Chọn ứng dụng</string>
-    <string name="option_opens">KHI NHẤN SẼ MỞ</string>
+    <string name="option_opens">Khi nhấn sẽ mở</string>
     <string name="option_opens_dialer">Trình quay số</string>
     <string name="tires_show_pressure">Hiện áp suất lốp</string>
     <string name="gauge_customize_help">Thay đổi hiện ngay. Thông số cần chú ý (động cơ nóng, vòng tua cao) luôn có màu đỏ.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Cực quang về đêm, sương mù ban ngày.</string>
     <string name="designs_yours">Của bạn</string>
-    <string name="design_save_mine">Lưu màn hình chính của tôi</string>
+    <string name="design_save_mine">Lưu trang này</string>
     <string name="design_save_mine_help">Lưu trang này, màu sắc và hình nền của bạn thành phong cách riêng.</string>
     <string name="design_mine_name">Phong cách của tôi %1$d</string>
     <string name="design_save">Lưu</string>
@@ -367,7 +367,7 @@
     <string name="brightness_day">Ngày</string>
     <string name="brightness_night">Đêm</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Chỉ trong LiteDash thì không cần quyền gì. Trong mọi ứng dụng sẽ đổi độ sáng màn hình và Android xin quyền sửa cài đặt hệ thống; việc chuyển từ ngày sang đêm áp dụng khi bạn quay lại LiteDash.</string>
+    <string name="brightness_all_apps_help">Với “Chỉ trong LiteDash” thì không cần quyền gì. Với “Trong mọi ứng dụng” sẽ đổi độ sáng của toàn màn hình và Android xin quyền sửa cài đặt hệ thống; việc chuyển từ ngày sang đêm áp dụng khi bạn quay lại LiteDash.</string>
     <string name="brightness_only_litedash">Chỉ trong LiteDash</string>
     <string name="brightness_all_apps">Trong mọi ứng dụng</string>
     <string name="brightness_permission">Thiếu quyền: hãy cho phép \"Sửa đổi cài đặt hệ thống\" cho LiteDash.</string>
@@ -597,7 +597,7 @@
     <string name="alert_ok">Đã hiểu</string>
     <string name="obd_ble_search">Tìm bộ chuyển đổi</string>
     <string name="obd_ble_searching">Đang tìm…</string>
-    <string name="obd_ble_found">BỘ CHUYỂN ĐỔI Ở GẦN</string>
+    <string name="obd_ble_found">Bộ chuyển đổi ở gần</string>
     <string name="obd_ble_none">Không tìm thấy bộ chuyển đổi. Hãy chắc chắn nó đã cắm vào xe và đã bật máy hoặc khóa điện.</string>
     <string name="night_source">Khi nào là ban đêm?</string>
     <string name="night_source_help">Quyết định giao diện Ngày và đêm và độ sáng ban đêm. Giờ mặt trời lặn dùng được trên mọi màn hình; cảm biến ánh sáng nhận biết hầm và bãi đỗ xe; đèn pha được học từ đầu máy.</string>
@@ -833,7 +833,7 @@
     <string name="tires_alerts">Cảnh báo</string>
     <string name="tires_alerts_help">Lốp được đọc cả khi không hiện trên màn hình, để bạn được cảnh báo kịp thời</string>
     <string name="tires_on_home">Trên màn hình chính</string>
-    <string name="tires_tile_hint">Tiện ích Lốp cũng có thể thêm trong Cài đặt → Màn hình chính &amp; giao diện hoặc khi sắp xếp màn hình chính</string>
+    <string name="tires_tile_hint">Tiện ích Lốp cũng có thể thêm trong Cài đặt → Màn hình chính &amp; giao diện → Màn hình chính hoặc khi sắp xếp màn hình chính</string>
     <string name="tires_car_tap">Khi nhấn vào xe</string>
     <string name="tires_car_tap_big">Hiện xe cỡ lớn</string>
     <string name="tires_car_tap_tires">Hiện lốp xe</string>
@@ -881,7 +881,7 @@
     <string name="music_mode_title">Nghe nhạc bằng</string>
     <string name="music_mode_help">Chọn một: đó là thứ phát trong tiện ích Nhạc. Chuyển đổi sẽ tạm dừng cái trước.</string>
     <string name="sound_calibration">Hiệu chỉnh âm thanh</string>
-    <string name="sound_calibration_help">Cách LiteDash làm cho Bluetooth và radio của màn hình phát tiếng. Được tự thử lần đầu tiên phát; nếu có gì đó ngừng phát, hãy hiệu chỉnh lại.</string>
+    <string name="sound_calibration_help">Cách LiteDash làm cho Bluetooth và radio của màn hình phát tiếng. Được tự hiệu chỉnh lần đầu tiên phát; nếu có gì đó ngừng phát, hãy hiệu chỉnh lại.</string>
     <string name="sound_calibrate_again">Hiệu chỉnh lại</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Không có quyền truy cập tệp, LiteDash không thể duyệt bộ nhớ.</string>

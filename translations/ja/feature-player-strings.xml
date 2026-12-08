@@ -30,7 +30,7 @@
     <string name="radio_search_help">局名を入力してください</string>
     <string name="radio_loading">局を探しています…</string>
     <string name="radio_none">局が見つかりません。インターネット接続を確認してください。</string>
-    <string name="radio_no_location">位置情報がないため、国内で人気の局を表示しています。地域の局を見るには、モジュール → 権限 で位置情報を許可してください。</string>
+    <string name="radio_no_location">位置情報がないため、国内で人気の局を表示しています。地域の局を見るには、設定 → モジュール → 権限 で位置情報を許可してください。</string>
     <string name="radio_no_favorites">局の星をタップすると、ここに保存されます。</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">フォルダを選択</string>

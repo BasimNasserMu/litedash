@@ -23,7 +23,8 @@ internal fun wirePhoneWall(link: PhoneLink, context: Context, deps: () -> Depend
     link.onSetWall = wall@{ id, bytes, sha256, page ->
         // Una desmedida, o para una página que no existe, ni se espera.
         if (bytes > PhoneLink.WALL_MAX_BYTES || (page != null && page >= deps().dashboard.pageCount)) {
-            link.expectPackage(null, PhoneLink.KIND_WALL)
+            // Solo la de este id: si ya se espera otra foto más nueva, sigue esperándose.
+            link.forgetPackage(PhoneLink.KIND_WALL, id)
             refused = id
             link.sendWall(id, ok = false)
             return@wall
@@ -44,7 +45,7 @@ internal fun wirePhoneWall(link: PhoneLink, context: Context, deps: () -> Depend
         }
         val ask = waiting?.takeIf { it.id == id }
         waiting = null
-        link.expectPackage(null, PhoneLink.KIND_WALL)
+        link.forgetPackage(PhoneLink.KIND_WALL, id)
         phoneScope.launch {
             val ok = try {
                 file != null && ask != null && place(context, deps(), ask, file)

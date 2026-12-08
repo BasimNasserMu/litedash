@@ -33,7 +33,7 @@
     <string name="radio_search_help">Введи название станции</string>
     <string name="radio_loading">Ищем станции…</string>
     <string name="radio_none">Станции не найдены. Проверь подключение к интернету.</string>
-    <string name="radio_no_location">Нет местоположения: это самые популярные в твоей стране. Чтобы видеть станции твоего района, разреши местоположение в «Модули → Разрешения».</string>
+    <string name="radio_no_location">Нет местоположения: это самые популярные в твоей стране. Чтобы видеть станции твоего района, разреши местоположение в «Настройки → Модули → Разрешения».</string>
     <string name="radio_no_favorites">Нажми на звёздочку станции, чтобы сохранить её здесь.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Выбрать папку</string>

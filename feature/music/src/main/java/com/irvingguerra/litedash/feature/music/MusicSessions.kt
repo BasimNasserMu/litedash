@@ -124,15 +124,12 @@ internal fun MusicRepository.stop() {
  */
 internal fun MusicRepository.sessions(): List<MediaController> {
     val active = runCatching { sessionManager.getActiveSessions(component) }.getOrDefault(emptyList())
-    val extra = sourceNotes.values.filter { n -> active.none { it.packageName == n.packageName } }.mapNotNull { n ->
-        n.sessionToken()?.let { runCatching { MediaController(context, it) }.getOrNull() }
+    val notes = sourceNotes.values.associate { n ->
+        n.packageName to { n.sessionToken()?.let { runCatching { MediaController(context, it) }.getOrNull() } }
     }
-    val own = ownSession?.invoke()?.takeIf { t -> (active + extra).none { it.sessionToken == t } }
-        ?.let { runCatching { MediaController(context, it) }.getOrNull() }
-    val all = active + extra + listOfNotNull(own)
+    val own = ownSession?.invoke()?.let { t -> t to { runCatching { MediaController(context, t) }.getOrNull() } }
     // El Bluetooth de Android (AVRCP) no sale entre las sesiones activas: se agrega.
-    val av = avrcpController ?: return all
-    return if (all.any { it.packageName == av.packageName }) all else all + av
+    return withExtras(active, notes, own, avrcpController, { it.packageName }, { it.sessionToken })
 }
 
 /** La sesión de [pkg]: la que ve [lens] si es suya, si no la primera de las activas. */

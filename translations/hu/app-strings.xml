@@ -111,7 +111,7 @@
     <string name="option_skip">Előző és következő gomb</string>
     <string name="option_app_name">Név mutatása</string>
     <string name="option_change_app">Alkalmazás kiválasztása</string>
-    <string name="option_opens">KOPPINTÁSRA MEGNYÍLIK</string>
+    <string name="option_opens">Koppintásra megnyílik</string>
     <string name="option_opens_dialer">A tárcsázó</string>
     <string name="tires_show_pressure">Guminyomás mutatása</string>
     <string name="gauge_customize_help">A változások azonnal látszanak. Ami figyelmet kér (forró motor, magas fordulat), mindig piros.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Éjjel sarki fény, nappal köd.</string>
     <string name="designs_yours">Sajátok</string>
-    <string name="design_save_mine">Kezdőképernyőm mentése</string>
+    <string name="design_save_mine">Ennek az oldalnak a mentése</string>
     <string name="design_save_mine_help">Elmenti ezt az oldalt, a színeidet és a háttérképedet saját stílusként.</string>
     <string name="design_mine_name">Saját stílus %1$d</string>
     <string name="design_save">Mentés</string>
@@ -370,7 +370,7 @@
     <string name="brightness_day">Nappal</string>
     <string name="brightness_night">Éjszaka</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">A Csak a LiteDash-ben semmit nem kér. A Minden alkalmazásban a kijelző fényerejét állítja, és az Android engedélyt kér a rendszerbeállítások módosításához; a nappali-éjszakai váltás akkor lép életbe, amikor visszatérsz a LiteDash-be.</string>
+    <string name="brightness_all_apps_help">A „Csak a LiteDash-ben” beállításhoz nem kell engedély. A „Minden alkalmazásban” az egész kijelző fényerejét állítja, és az Android engedélyt kér a rendszerbeállítások módosításához; a nappali-éjszakai váltás akkor lép életbe, amikor visszatérsz a LiteDash-be.</string>
     <string name="brightness_only_litedash">Csak a LiteDash-ben</string>
     <string name="brightness_all_apps">Minden alkalmazásban</string>
     <string name="brightness_permission">Hiányzó engedély: engedélyezd a „Rendszerbeállítások módosítása” opciót a LiteDash-nek.</string>
@@ -602,7 +602,7 @@
     <string name="alert_ok">Értem</string>
     <string name="obd_ble_search">Adapter keresése</string>
     <string name="obd_ble_searching">Keresés…</string>
-    <string name="obd_ble_found">ADAPTEREK A KÖZELBEN</string>
+    <string name="obd_ble_found">Adapterek a közelben</string>
     <string name="obd_ble_none">Nem található adapter. Ellenőrizd, hogy be van-e dugva az autóba, járó motorral vagy bekapcsolt gyújtással.</string>
     <string name="night_source">Mikor van éjszaka?</string>
     <string name="night_source_help">Ez vezérli a Nappal és éjszaka témát és az éjszakai fényerőt. A napnyugta ideje bármilyen kijelzőn működik; a fényérzékelő észreveszi az alagutakat és mélygarázsokat; az autó fényszóróit a fejegységtől tanulja meg.</string>
@@ -841,7 +841,7 @@
     <string name="tires_alerts">Riasztások</string>
     <string name="tires_alerts_help">A gumikat akkor is olvassa, ha nincsenek a képernyőn, így időben szól</string>
     <string name="tires_on_home">A kezdőképernyőn</string>
-    <string name="tires_tile_hint">A Gumik widgetet a Beállítások → Kezdőképernyő és megjelenés menüben vagy elrendezés közben is hozzáadhatod</string>
+    <string name="tires_tile_hint">A Gumik widgetet a Beállítások → Kezdőképernyő és megjelenés → Kezdőképernyő menüben vagy elrendezés közben is hozzáadhatod</string>
     <string name="tires_car_tap">Koppintás az autóra</string>
     <string name="tires_car_tap_big">Nagyban mutatja</string>
     <string name="tires_car_tap_tires">A gumikat mutatja</string>
@@ -890,7 +890,7 @@
     <string name="music_mode_title">Zenehallgatás ezzel</string>
     <string name="music_mode_help">Válassz egyet: ez szól a Zene widgeten. Váltáskor az előző szünetel.</string>
     <string name="sound_calibration">Hang kalibrálása</string>
-    <string name="sound_calibration_help">Hogyan szólaltatja meg a LiteDash a kijelző Bluetoothát és rádióját. Az első lejátszáskor magától teszteli; ha valami elnémul, kalibráld újra.</string>
+    <string name="sound_calibration_help">Hogyan szólaltatja meg a LiteDash a kijelző Bluetoothát és rádióját. Az első lejátszáskor magától kalibrálódik; ha valami elnémul, kalibráld újra.</string>
     <string name="sound_calibrate_again">Újrakalibrálás</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Fájlengedély nélkül a LiteDash nem tud tallózni a tárhelyen.</string>

@@ -100,15 +100,30 @@ class MapPacksTest {
     @Test
     fun aHalfDownloadedMapIsKeptOnlyIfItCanContinue() {
         val day = 24 * 60 * 60 * 1000L
-        val now = 10 * day
+        val now = GOOD_CLOCK
         assertTrue(MapPacks.keepPartial(400, 1000, now - day, now))
         // Completo también (solo falta revisar su huella).
         assertTrue(MapPacks.keepPartial(1000, 1000, now - day, now))
-        // Vacío, más grande que el archivo, viejo o «del futuro» (reloj hacia atrás): se borra.
+        // Vacío, más grande que el archivo o viejo: se borra.
         assertFalse(MapPacks.keepPartial(0, 1000, now - day, now))
         assertFalse(MapPacks.keepPartial(1200, 1000, now - day, now))
         assertFalse(MapPacks.keepPartial(400, 1000, now - 4 * day, now))
-        assertFalse(MapPacks.keepPartial(400, 1000, now + day, now))
+    }
+
+    @Test
+    fun aHalfDownloadedMapIsKeptWhenTheClockCannotTellItsAge() {
+        val day = 24 * 60 * 60 * 1000L
+        // Auditoría 1.10.2 A2. Antes (75abe54b) lo «del futuro» se borraba: una pantalla sin pila que arranca en 2015 tiraba
+        // cientos de MB bajados. Ahora: «del futuro» (reloj hacia atrás) se queda…
+        assertTrue(MapPacks.keepPartial(400, 1000, GOOD_CLOCK + day, GOOD_CLOCK))
+        // …con la hora de ahora mal (arrancó en 2015 / 1970)…
+        assertTrue(MapPacks.keepPartial(400, 1000, GOOD_CLOCK, CLOCK_2015))
+        assertTrue(MapPacks.keepPartial(400, 1000, GOOD_CLOCK - 30 * day, 0L))
+        // …y si empezó a bajarse con el reloj atrasado y ya tiene la hora buena (su edad saldría de años).
+        assertTrue(MapPacks.keepPartial(400, 1000, CLOCK_2015, GOOD_CLOCK))
+        // Aun así, uno dañado (vacío o más grande que el archivo) se borra.
+        assertFalse(MapPacks.keepPartial(0, 1000, CLOCK_2015, GOOD_CLOCK))
+        assertFalse(MapPacks.keepPartial(1200, 1000, GOOD_CLOCK + day, GOOD_CLOCK))
     }
 
     @Test
@@ -339,5 +354,12 @@ class MapPacksTest {
         assertTrue(PmTiles.listsRoads("""{"name":"transportation"}"""))
         // "transportation" en otro lado (una descripción) no cuenta.
         assertFalse(PmTiles.listsRoads("""{"description":"sin transportation","vector_layers":[{"id":"water"}]}"""))
+    }
+
+    private companion object {
+        /** 2026-12-08: una hora buena (después de esta versión de la app). */
+        const val GOOD_CLOCK = 1_796_688_000_000L
+        /** 2015-01-01: la hora de una pantalla sin pila. */
+        const val CLOCK_2015 = 1_420_070_400_000L
     }
 }

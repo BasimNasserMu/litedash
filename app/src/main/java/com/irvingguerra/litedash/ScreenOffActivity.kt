@@ -21,6 +21,9 @@ import androidx.core.content.ContextCompat
  *   verdad, un nivel más abajo que el apagado de fábrica, así el kernel cree que sigue prendida y deja pasar las teclas
  *   del volante (siguiente, volumen). Dato de CleanLauncher.
  *
+ * Un viaje contando o una ruta guiándose siguen con la pantalla apagada (el GPS no se suelta); si nada lo usaba, no se
+ * prende.
+ *
  * Se prende al tocar, con Atrás (lo de siempre de Android), en cuanto otra cosa la tapa (cámara de reversa, llamada, otra app: [onPause]) y con
  * las señales que conocemos de cada marca ([WAKE]). Al cerrarse esta actividad, [onDestroy] la prende (si el proceso muere de golpe, no alcanza a correr).
  */
@@ -29,8 +32,18 @@ class ScreenOffActivity : Activity() {
         override fun onReceive(c: Context, i: Intent) = finish()
     }
 
+    /** El GPS que esta pantalla sostiene (null = no había nada usándolo: no se prende). */
+    private var heldTrip: TripRepository? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // El inicio queda tapado y suelta el GPS: si algo lo usaba (un viaje contando, una ruta guiándose), se sostiene
+        // aquí para que siga sin dibujar; al despertar, el inicio lo vuelve a pedir antes de que esta se destruya.
+        val app = application as LiteDashApp
+        if (app.dependenciesReady) app.dependencies.trip.takeIf { it.inUse }?.let {
+            it.acquire()
+            heldTrip = it
+        }
         @Suppress("DEPRECATION") // la forma que sirve desde Android 6
         window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
         window.attributes = window.attributes.apply { screenBrightness = DARKEST }
@@ -57,6 +70,9 @@ class ScreenOffActivity : Activity() {
     }
 
     override fun onDestroy() {
+        // Se cierre como se cierre (toque, Atrás, onPause, avisos), aquí se suelta: si otra app quedó encima, el GPS se apaga.
+        heldTrip?.release()
+        heldTrip = null
         runCatching { unregisterReceiver(wake) }
         backlight(true)
         super.onDestroy()

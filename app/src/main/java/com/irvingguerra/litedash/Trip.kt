@@ -131,7 +131,7 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
     /** Los viajes guardados; al tocarlo por primera vez, lo que quedó en curso la vez pasada pasa al historial. */
     internal val past by lazy { TripHistory(context).also { it.closeLeftOpen() } }
 
-    /** ¿Se guardan los viajes? (Ajustes → Celular; lo pone la app y se pregunta en cada viaje). */
+    /** ¿Se guardan los viajes? (interruptor de Ajustes → Celular y celular vinculado; lo pone la app y se pregunta en cada viaje). */
     internal var keepsHistory: () -> Boolean = { false }
 
     // Primero el interruptor: tocar [past] abre el historial (y su hilo) aunque esté apagado.
@@ -166,6 +166,9 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
         private set
 
     private var users = 0
+
+    /** ¿Alguien escucha el GPS ahora (un widget, el mapa, la guía)? Lo pregunta «Apagar pantalla» para no soltarlo. */
+    internal val inUse get() = users > 0
     private var listening = false
     /** Los proveedores que sí quedaron escuchando y la última falla al registrarlos (para el reporte). */
     private var registered = emptyList<String>()

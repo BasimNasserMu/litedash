@@ -92,6 +92,9 @@ class OfflineMaps private constructor(private val app: Context) {
         private set
     var job by mutableStateOf<OfflineJob?>(null)
         private set
+    /** ¿El último borrado de una zona no se pudo guardar (disco lleno) y la zona sigue? Se quita al siguiente intento. */
+    var deleteFailed by mutableStateOf(false)
+        private set
 
     /** Cuántas teselas lleva una zona (por [AVG_TILE_BYTES], su tamaño aproximado); fuera del hilo principal. */
     suspend fun estimate(lat: Double, lon: Double, km: Int): Int = withContext(Dispatchers.Default) { areaTiles(lat, lon, km).size }
@@ -149,9 +152,11 @@ class OfflineMaps private constructor(private val app: Context) {
 
     /**
      * Quita la zona [id] y borra solo sus teselas que ninguna otra zona (ni la descarga en curso) usa. Si la lista nueva
-     * no se puede guardar (disco lleno), no se borra nada: la zona sigue en la lista y en disco, como antes.
+     * no se puede guardar (disco lleno), no se borra nada: la zona sigue en la lista y en disco, como antes, y se avisa
+     * con [deleteFailed].
      */
     fun delete(id: String) {
+        deleteFailed = false
         scope.launch {
             try {
                 ready.await()
@@ -163,7 +168,9 @@ class OfflineMaps private constructor(private val app: Context) {
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                // `writeAreas` falla antes de cambiar la lista en memoria: zona y teselas se quedan juntas.
+                // `writeAreas` falla antes de cambiar la lista en memoria: zona y teselas se quedan juntas. Se avisa solo si
+                // la zona sigue (si ya salió de la lista, lo que falló fue quitar teselas: se barren al arrancar).
+                deleteFailed = synchronized(lock) { areas.any { it.id == id } }
             }
         }
     }

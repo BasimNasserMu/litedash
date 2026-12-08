@@ -213,7 +213,7 @@
     <string name="speed_alert_off">Nigdy</string>
     <string name="speed_alert_at">Przy limicie</string>
     <string name="speed_beep">Sygnał po przekroczeniu</string>
-    <string name="speed_beep_help">Jeden sygnał, gdy znak zmieni kolor na czerwony, i kolejny co 5 sekund, jeśli jedziesz o %1$s szybciej.</string>
+    <string name="speed_beep_help">Jeden sygnał, gdy znak zmieni kolor na czerwony, i kolejny co 5 sekund, jeśli jedziesz jeszcze o %1$s szybciej.</string>
     <string name="speed_limit_sign">Ograniczenie prędkości: %1$s</string>
     <string name="road_alerts_title">Ostrzeżenia na trasie</string>
     <string name="road_alerts_help">Podczas nawigacji ostrzega o tym, co czeka na trasie, na podstawie pobranych map.</string>
@@ -237,4 +237,5 @@
     <string name="voice_alert_bump">Uwaga, próg zwalniający</string>
     <string name="voice_alert_camera">Uwaga, fotoradar</string>
     <string name="voice_alert_toll">Uwaga, bramka na autostradzie</string>
+    <string name="offline_delete_failed">Nie udało się usunąć. Zwolnij miejsce na ekranie i spróbuj ponownie.</string>
 </resources>

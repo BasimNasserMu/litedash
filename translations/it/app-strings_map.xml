@@ -211,7 +211,7 @@
     <string name="speed_alert_off">Mai</string>
     <string name="speed_alert_at">Al limite</string>
     <string name="speed_beep">Bip al superamento</string>
-    <string name="speed_beep_help">Un bip quando il cartello diventa rosso e un altro ogni 5 secondi se vai %1$s oltre.</string>
+    <string name="speed_beep_help">Un bip quando il cartello diventa rosso e un altro ogni 5 secondi se vai ancora %1$s più veloce.</string>
     <string name="speed_limit_sign">Limite di velocità: %1$s</string>
     <string name="road_alerts_title">Avvisi lungo la strada</string>
     <string name="road_alerts_help">Durante la navigazione, avvisa di ciò che c\'è più avanti sul percorso, dalle mappe scaricate.</string>
@@ -235,4 +235,5 @@
     <string name="voice_alert_bump">Dosso più avanti</string>
     <string name="voice_alert_camera">Autovelox più avanti</string>
     <string name="voice_alert_toll">Casello più avanti</string>
+    <string name="offline_delete_failed">Impossibile eliminare. Libera spazio sullo schermo e riprova.</string>
 </resources>

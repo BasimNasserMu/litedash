@@ -111,7 +111,7 @@
     <string name="option_skip">Κουμπιά προηγούμενο και επόμενο</string>
     <string name="option_app_name">Εμφάνιση ονόματος</string>
     <string name="option_change_app">Επιλογή εφαρμογής</string>
-    <string name="option_opens">ΜΕ ΠΑΤΗΜΑ ΑΝΟΙΓΕΙ</string>
+    <string name="option_opens">Με πάτημα ανοίγει</string>
     <string name="option_opens_dialer">Το πληκτρολόγιο κλήσεων</string>
     <string name="tires_show_pressure">Εμφάνιση πίεσης ελαστικών</string>
     <string name="gauge_customize_help">Οι αλλαγές φαίνονται αμέσως. Ό,τι χρειάζεται προσοχή (ζεστός κινητήρας, υψηλές στροφές) είναι πάντα κόκκινο.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Σέλας τη νύχτα, ομίχλη τη μέρα.</string>
     <string name="designs_yours">Δικά σας</string>
-    <string name="design_save_mine">Αποθήκευση της αρχικής μου οθόνης</string>
+    <string name="design_save_mine">Αποθήκευση αυτής της σελίδας</string>
     <string name="design_save_mine_help">Αποθηκεύει αυτή τη σελίδα, τα χρώματα και την ταπετσαρία σας ως δικό σας στυλ.</string>
     <string name="design_mine_name">Το στυλ μου %1$d</string>
     <string name="design_save">Αποθήκευση</string>
@@ -370,7 +370,7 @@
     <string name="brightness_day">Μέρα</string>
     <string name="brightness_night">Νύχτα</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Το «Μόνο στο LiteDash» δεν ζητά τίποτα. Το «Σε όλες τις εφαρμογές» αλλάζει τη φωτεινότητα της οθόνης και το Android ζητά άδεια τροποποίησης ρυθμίσεων συστήματος· η αλλαγή από μέρα σε νύχτα εφαρμόζεται όταν επιστρέψετε στο LiteDash.</string>
+    <string name="brightness_all_apps_help">Με το «Μόνο στο LiteDash» δεν χρειάζεται καμία άδεια. Με το «Σε όλες τις εφαρμογές» αλλάζει η φωτεινότητα όλης της οθόνης και το Android ζητά άδεια τροποποίησης ρυθμίσεων συστήματος· η αλλαγή από μέρα σε νύχτα εφαρμόζεται όταν επιστρέψετε στο LiteDash.</string>
     <string name="brightness_only_litedash">Μόνο στο LiteDash</string>
     <string name="brightness_all_apps">Σε όλες τις εφαρμογές</string>
     <string name="brightness_permission">Λείπει άδεια: επιτρέψτε την «Τροποποίηση ρυθμίσεων συστήματος» για το LiteDash.</string>
@@ -602,7 +602,7 @@
     <string name="alert_ok">Εντάξει</string>
     <string name="obd_ble_search">Αναζήτηση αντάπτορα</string>
     <string name="obd_ble_searching">Αναζήτηση…</string>
-    <string name="obd_ble_found">ΑΝΤΑΠΤΟΡΕΣ ΚΟΝΤΑ</string>
+    <string name="obd_ble_found">Αντάπτορες κοντά</string>
     <string name="obd_ble_none">Δεν βρέθηκε αντάπτορας. Βεβαιωθείτε ότι είναι συνδεδεμένος στο αυτοκίνητο με κινητήρα ή ανάφλεξη σε λειτουργία.</string>
     <string name="night_source">Πότε είναι νύχτα;</string>
     <string name="night_source_help">Ελέγχει το θέμα Μέρα και νύχτα και τη νυχτερινή φωτεινότητα. Η ώρα δύσης λειτουργεί σε κάθε οθόνη· ο αισθητήρας φωτός καταλαβαίνει τούνελ και πάρκινγκ· τα φώτα του αυτοκινήτου μαθαίνονται από την οθόνη σας.</string>
@@ -841,7 +841,7 @@
     <string name="tires_alerts">Ειδοποιήσεις</string>
     <string name="tires_alerts_help">Τα ελαστικά διαβάζονται ακόμα κι όταν δεν φαίνονται, ώστε να ειδοποιηθείτε έγκαιρα</string>
     <string name="tires_on_home">Στην αρχική οθόνη</string>
-    <string name="tires_tile_hint">Το widget Ελαστικά μπορεί επίσης να προστεθεί στις Ρυθμίσεις → Αρχική και εμφάνιση ή κατά την οργάνωση της αρχικής</string>
+    <string name="tires_tile_hint">Το widget Ελαστικά μπορεί επίσης να προστεθεί στις Ρυθμίσεις → Αρχική και εμφάνιση → Αρχική ή κατά την οργάνωση της αρχικής</string>
     <string name="tires_car_tap">Πάτημα στο αυτοκίνητο</string>
     <string name="tires_car_tap_big">Μεγάλη προβολή</string>
     <string name="tires_car_tap_tires">Τα ελαστικά του</string>
@@ -890,7 +890,7 @@
     <string name="music_mode_title">Ακρόαση μουσικής με</string>
     <string name="music_mode_help">Επιλέξτε ένα: αυτό παίζει στο widget Μουσική. Η αλλαγή θέτει σε παύση το προηγούμενο.</string>
     <string name="sound_calibration">Βαθμονόμηση ήχου</string>
-    <string name="sound_calibration_help">Πώς το LiteDash κάνει το Bluetooth και το ραδιόφωνο της οθόνης σας να παίζουν. Δοκιμάζεται αυτόματα την πρώτη φορά που παίζουν· αν κάτι σταματήσει να παίζει, βαθμονομήστε ξανά.</string>
+    <string name="sound_calibration_help">Πώς το LiteDash κάνει το Bluetooth και το ραδιόφωνο της οθόνης σας να παίζουν. Βαθμονομείται αυτόματα την πρώτη φορά που παίζουν· αν κάτι σταματήσει να παίζει, βαθμονομήστε ξανά.</string>
     <string name="sound_calibrate_again">Νέα βαθμονόμηση</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Χωρίς την άδεια αρχείων, το LiteDash δεν μπορεί να περιηγηθεί στον χώρο αποθήκευσης.</string>

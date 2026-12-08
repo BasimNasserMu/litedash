@@ -261,7 +261,7 @@ private fun WidgetOptionRows(d: Dependencies, tile: Tile, apps: List<App>, onPic
             // Una sola app de llamadas para toda la app ([Preferences.phoneApp]): el widget, la barra y el volante.
             val chosen = phoneChoice(d, apps)
             val default = stringResource(R.string.option_opens_dialer)
-            Label(stringResource(R.string.option_opens), Typography.label, c.textMuted)
+            Label(stringResource(R.string.option_opens).uppercase(currentLocale()), Typography.label, c.textMuted)
             Label(chosen?.name ?: default, Typography.subtitle)
             Label(stringResource(R.string.option_phone_everywhere), Typography.small, c.textMuted)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

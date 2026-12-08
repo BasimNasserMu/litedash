@@ -10,6 +10,9 @@ import java.util.concurrent.Callable
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
+/** ¿Se guardan los viajes? Con «Guardar mis viajes» prendido y un celular vinculado (sin celular no hay dónde verlos). */
+internal fun keepsTripHistory(switchOn: Boolean, phonePaired: Boolean): Boolean = switchOn && phonePaired
+
 /** Un viaje que ya terminó: horas de pared de su primer y último punto en movimiento, metros y tiempo en movimiento. */
 internal data class PastTrip(val start: Long, val end: Long, val meters: Int, val movingMs: Long)
 

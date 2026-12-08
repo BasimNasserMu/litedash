@@ -211,7 +211,7 @@
     <string name="speed_alert_off">Nie</string>
     <string name="speed_alert_at">Ab dem Limit</string>
     <string name="speed_beep">Piepen beim Überschreiten</string>
-    <string name="speed_beep_help">Ein Piepton, wenn das Schild rot wird, und alle 5 Sekunden ein weiterer, wenn du %1$s darüber fährst.</string>
+    <string name="speed_beep_help">Ein Piepton, wenn das Schild rot wird, und alle 5 Sekunden ein weiterer, wenn du noch %1$s schneller fährst.</string>
     <string name="speed_limit_sign">Tempolimit: %1$s</string>
     <string name="road_alerts_title">Hinweise unterwegs</string>
     <string name="road_alerts_help">Warnt beim Navigieren vor dem, was auf deiner Route kommt, laut deinen heruntergeladenen Karten.</string>
@@ -235,4 +235,5 @@
     <string name="voice_alert_bump">Achtung, Bodenwelle</string>
     <string name="voice_alert_camera">Achtung, Blitzer</string>
     <string name="voice_alert_toll">Achtung, Mautstelle</string>
+    <string name="offline_delete_failed">Löschen hat nicht geklappt. Gib auf dem Display Speicher frei und versuch es noch mal.</string>
 </resources>

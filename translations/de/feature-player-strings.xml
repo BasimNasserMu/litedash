@@ -31,7 +31,7 @@
     <string name="radio_search_help">Gib den Namen eines Senders ein</string>
     <string name="radio_loading">Suche Sender…</string>
     <string name="radio_none">Keine Sender gefunden. Prüfe deine Internetverbindung.</string>
-    <string name="radio_no_location">Kein Standort: das sind die meistgehörten deines Landes. Für deine Gegend erlaube den Standort unter Module → Berechtigungen.</string>
+    <string name="radio_no_location">Kein Standort: das sind die meistgehörten deines Landes. Für deine Gegend erlaube den Standort unter Einstellungen → Module → Berechtigungen.</string>
     <string name="radio_no_favorites">Tippe auf den Stern eines Senders, um ihn hier zu behalten.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Ordner wählen</string>

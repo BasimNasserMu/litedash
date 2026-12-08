@@ -29,15 +29,22 @@ internal class NwdBinder(
     private val worker = Executors.newSingleThreadExecutor { Thread(it, tag.replace(' ', '-')) }
     @Volatile private var service: IBinder? = null
     /** Llamadas que esperan la conexión. */
-    private val waiting = ArrayList<(IBinder) -> Unit>()
+    private val waiting = PendingCalls<Waiting>()
     private var bound = false
+    /** El servicio se cayó estando conectado; Android lo vuelve a conectar si regresa. */
+    private var dropped = false
     /** El servicio no es el que se espera o no se deja conectar: ya no se intenta. */
     var refused = false
         private set
     val connected: Boolean get() = service != null
 
-    /** Manda [code] con lo que escribe [write]; [read] lee la respuesta y [done] la recibe (null = falló). */
-    fun <T> call(code: Int, label: String, write: (Parcel) -> Unit, read: (Parcel) -> T, done: ((T?) -> Unit)? = null) {
+    /**
+     * Manda [code] con lo que escribe [write]; [read] lee la respuesta y [done] la recibe (null = falló). Si espera la
+     * conexión, una llamada con [key] reemplaza a la que espera con la misma.
+     */
+    fun <T> call(
+        code: Int, label: String, write: (Parcel) -> Unit, read: (Parcel) -> T, key: Any? = null, done: ((T?) -> Unit)? = null,
+    ) {
         val job = { b: IBinder ->
             val result = transact(b, code, label, write, read)
             if (done != null) main.post { done(result) }
@@ -51,29 +58,43 @@ internal class NwdBinder(
             worker.execute { job(b) }
             return
         }
-        waiting += { binder: IBinder -> worker.execute { job(binder) } }
         // Si no conecta, quien espera respuesta la recibe como fallida.
-        if (done != null) pendingFailures += { done(null) }
-        if (bound) return
+        waiting.add(Waiting({ binder -> worker.execute { job(binder) } }, done?.let { d -> { d(null) } }), key)
+        if (bound) {
+            // Caído: lo que espera tiene plazo (sin rechazarlo: Android lo vuelve a conectar si regresa).
+            if (dropped) {
+                main.removeCallbacks(droppedTimeout)
+                main.postDelayed(droppedTimeout, CONNECT_TIMEOUT_MS)
+            }
+            return
+        }
         bound = runCatching { context.bindService(Intent(action).setPackage(pkg), connection, Context.BIND_AUTO_CREATE) }.getOrDefault(false)
         if (!bound) return refuse("no se pudo conectar")
         main.postDelayed(connectTimeout, CONNECT_TIMEOUT_MS)
     }
 
-    /** Solo manda (sin respuesta que leer). */
-    fun send(code: Int, label: String, write: (Parcel) -> Unit) = call(code, label, write, read = {})
+    /** Solo manda (sin respuesta que leer); mientras espera la conexión solo vale la última con la misma [key]. */
+    fun send(code: Int, label: String, key: Any = code, write: (Parcel) -> Unit) = call(code, label, write, read = {}, key = key)
 
-    private val pendingFailures = ArrayList<() -> Unit>()
+    /** Una llamada que espera: [run] la manda al conectar; [fail] avisa a quien espera respuesta que falló. */
+    private class Waiting(val run: (IBinder) -> Unit, val fail: (() -> Unit)?)
 
     private val connectTimeout = Runnable { if (service == null) refuse("no contestó en $CONNECT_TIMEOUT_MS ms") }
+
+    /** Caído y sin regresar a tiempo: lo que espera falla, sin rechazar el servicio. */
+    private val droppedTimeout = Runnable {
+        if (service != null) return@Runnable
+        trace("$tag: no regresó en $CONNECT_TIMEOUT_MS ms")
+        failWaiting()
+    }
+
+    private fun failWaiting() = waiting.drain().forEach { it.fail?.invoke() }
 
     private fun refuse(why: String) {
         trace("$tag: $why")
         refused = true
-        waiting.clear()
-        val failures = pendingFailures.toList()
-        pendingFailures.clear()
-        failures.forEach { it() }
+        main.removeCallbacks(droppedTimeout)
+        failWaiting()
         if (bound) runCatching { context.unbindService(connection) }
         bound = false
         service = null
@@ -82,6 +103,7 @@ internal class NwdBinder(
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             main.removeCallbacks(connectTimeout)
+            main.removeCallbacks(droppedTimeout)
             if (binder == null) return refuse("conectó sin servicio")
             worker.execute {
                 val said = runCatching { binder.interfaceDescriptor }.getOrNull()
@@ -89,10 +111,8 @@ internal class NwdBinder(
                     if (refused) return@post
                     if (said != descriptor) return@post refuse("su interfaz es $said")
                     service = binder
-                    pendingFailures.clear()
-                    val jobs = waiting.toList()
-                    waiting.clear()
-                    jobs.forEach { it(binder) }
+                    dropped = false
+                    waiting.drain().forEach { it.run(binder) }
                 }
             }
         }
@@ -100,6 +120,7 @@ internal class NwdBinder(
         override fun onServiceDisconnected(name: ComponentName?) {
             // Android lo vuelve a conectar solo si regresa.
             service = null
+            dropped = true
         }
     }
 
@@ -124,4 +145,20 @@ internal class NwdBinder(
     private companion object {
         const val CONNECT_TIMEOUT_MS = 3_000L
     }
+}
+
+/**
+ * Lo que espera la conexión, en orden. Uno con llave reemplaza al que espera con la misma (de play, pausa, play… solo
+ * vale la última); los que no traen llave (las lecturas) se conservan todos.
+ */
+internal class PendingCalls<T> {
+    private val items = ArrayList<Pair<Any?, T>>()
+
+    fun add(item: T, key: Any? = null) {
+        if (key != null) items.removeAll { it.first == key }
+        items += key to item
+    }
+
+    /** Lo que esperaba, en orden; queda vacío. */
+    fun drain(): List<T> = items.map { it.second }.also { items.clear() }
 }

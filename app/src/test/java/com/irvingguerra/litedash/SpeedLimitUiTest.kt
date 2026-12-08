@@ -96,7 +96,8 @@ class SpeedLimitUiTest {
 
     @Test
     fun aSignThatGoesAwayForAMomentDoesNotBeepAgainBefore10s() {
-        // Mientras el mismo OverBeep viva: dejar de ir pasado un momento no adelanta el siguiente pitido. (Hoy SpeedBeep lo suelta si el letrero se va.)
+        // SpeedBeep guarda el mismo OverBeep mientras el pitido esté prendido, también sin letrero (cuenta como «no vas
+        // pasado»): que el letrero se vaya un momento (túnel, cruce) no adelanta el siguiente pitido.
         val b = OverBeep()
         assertTrue(b.next(over = true, wayOver = false, now = 0))
         assertFalse(b.next(over = false, wayOver = false, now = 2_000))

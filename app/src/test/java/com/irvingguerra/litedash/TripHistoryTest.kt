@@ -2,7 +2,9 @@ package com.irvingguerra.litedash
 
 import com.irvingguerra.litedash.feature.tpms.TireSample
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TripHistoryTest {
@@ -45,5 +47,14 @@ class TripHistoryTest {
         val hour = 3_600_000L
         val samples = listOf(TireSample(10 * hour + 1, 230f), TireSample(10 * hour + 60_000, 232f), TireSample(12 * hour + 5, 228.44f))
         assertEquals(listOf(10 * 3_600L to 231.0, 12 * 3_600L to 228.4), hourly(samples))
+    }
+
+    @Test
+    fun tripsAreKeptOnlyWithTheSwitchOnAndAPhoneLinked() {
+        // Auditoría 1.10.2: sin celular vinculado no se guarda nada (aunque el interruptor venga prendido de fábrica).
+        assertTrue(keepsTripHistory(switchOn = true, phonePaired = true))
+        assertFalse(keepsTripHistory(switchOn = true, phonePaired = false))
+        assertFalse(keepsTripHistory(switchOn = false, phonePaired = true))
+        assertFalse(keepsTripHistory(switchOn = false, phonePaired = false))
     }
 }

@@ -51,10 +51,10 @@ import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.SwitchRow
-import com.irvingguerra.litedash.core.ui.holidaySeason
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.TextInput
 import com.irvingguerra.litedash.core.ui.Typography
+import com.irvingguerra.litedash.core.ui.rememberHolidaySeason
 import com.irvingguerra.litedash.feature.dashboard.DashboardState
 import com.irvingguerra.litedash.feature.dashboard.Grid
 import com.irvingguerra.litedash.feature.dashboard.MAX_PAGES
@@ -111,7 +111,9 @@ fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Label(stringResource(R.string.designs_help), Typography.body, c.textMuted)
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val designs = remember { galleryDesigns() }
+                // El Diseño Navidad aparece en cuanto empieza su temporada (p. ej. al ponerse la hora).
+                val season = rememberHolidaySeason()
+                val designs = remember(season) { galleryDesigns() }
                 val columns = when {
                     grid.vertical || maxWidth < THREE_COLUMNS -> 2
                     // Hasta 5 caben bien en una fila; más, en filas parejas (6 = 3 y 3).
@@ -322,7 +324,7 @@ internal fun DesignSettingsCard(d: Dependencies, onDesigns: () -> Unit) {
             Button(stringResource(R.string.design_change), onDesigns, primary = true)
         }
         // En su temporada, las luces navideñas: van con cualquier Diseño.
-        if (remember { holidaySeason() }) {
+        if (rememberHolidaySeason()) {
             SwitchRow(stringResource(R.string.holiday_lights), d.prefs.holidayLights, { d.prefs.holidayLights = it }, stringResource(R.string.holiday_lights_help))
             // Dónde cuelgan: cada lugar se prende o se apaga por separado.
             if (d.prefs.holidayLights) {

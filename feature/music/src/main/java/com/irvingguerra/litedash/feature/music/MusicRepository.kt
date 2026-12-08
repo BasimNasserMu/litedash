@@ -407,7 +407,8 @@ class MusicRepository(internal val context: Context) {
         runCatching { context.startActivity(intent) }.onFailure { trace("no se abrió el permiso de avisos (${it.javaClass.simpleName})") }
     }
 
-    internal val onSessionsChanged = MediaSessionManager.OnActiveSessionsChangedListener { choose(it.orEmpty()) }
+    // La lista de Android no trae AVRCP, avisos ni la propia: se reparte la completa ([sessions]).
+    internal val onSessionsChanged = MediaSessionManager.OnActiveSessionsChangedListener { choose(sessions()) }
 
     // Celular por Bluetooth y memoria USB: solo se escuchan mientras la música (o Ajustes → Celular) está en pantalla.
     internal val devices = DeviceWatcher(context, onBluetooth = ::phoneChanged, onUsb = { usbDrive = it })

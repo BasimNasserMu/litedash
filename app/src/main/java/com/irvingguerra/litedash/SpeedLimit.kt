@@ -193,18 +193,26 @@ internal const val WAY_OVER_MPH = 3
 @Composable
 private fun SpeedBeep(d: Dependencies) {
     if (!d.prefs.speedLimit || !d.prefs.speedBeep) return
-    val limit = RoadLimit.kmh ?: return
-    val kmh = d.bus.watch(Signal.SPEED)
-    val miles = d.prefs.units.miles
-    val alert = SpeedAlert.of(d.prefs.speedAlert)
-    val over = overLimit(kmh, limit, alert, miles)
-    val wayOver = overLimit(kmh, limit, alert, miles, if (miles) WAY_OVER_MPH else WAY_OVER_KMH)
+    // La cuenta vive mientras el pitido esté prendido: si el letrero se va un momento (túnel, cruce) no se olvida y al
+    // volver no pita antes de tiempo. Sin letrero cuenta como «no vas pasado».
     val beeper = remember { OverBeep() }
-    val tone = remember { lazy { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, BEEP_VOLUME) }.getOrNull() } }
-    DisposableEffect(Unit) { onDispose { if (tone.isInitialized()) tone.value?.release() } }
+    val limit = RoadLimit.kmh
+    var over = false
+    var wayOver = false
+    // El tono (y la velocidad) solo con letrero: al irse se suelta, como antes.
+    val tone = if (limit != null) {
+        val kmh = d.bus.watch(Signal.SPEED)
+        val miles = d.prefs.units.miles
+        val alert = SpeedAlert.of(d.prefs.speedAlert)
+        over = overLimit(kmh, limit, alert, miles)
+        wayOver = overLimit(kmh, limit, alert, miles, if (miles) WAY_OVER_MPH else WAY_OVER_KMH)
+        val t = remember { lazy { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, BEEP_VOLUME) }.getOrNull() } }
+        DisposableEffect(Unit) { onDispose { if (t.isInitialized()) t.value?.release() } }
+        t
+    } else null
     LaunchedEffect(over, wayOver) {
         while (true) {
-            if (beeper.next(over, wayOver, SystemClock.elapsedRealtime())) tone.value?.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+            if (beeper.next(over, wayOver, SystemClock.elapsedRealtime())) tone?.value?.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
             if (!over) break
             delay(1_000)
         }

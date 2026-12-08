@@ -30,7 +30,7 @@
     <string name="radio_search_help">พิมพ์ชื่อสถานี</string>
     <string name="radio_loading">กำลังหาสถานี…</string>
     <string name="radio_none">ไม่พบสถานี ตรวจการเชื่อมต่ออินเทอร์เน็ต</string>
-    <string name="radio_no_location">ไม่มีตำแหน่ง: นี่คือสถานียอดนิยมในประเทศของคุณ หากต้องการสถานีในพื้นที่ ให้อนุญาตตำแหน่งใน โมดูล → สิทธิ์</string>
+    <string name="radio_no_location">ไม่มีตำแหน่ง: นี่คือสถานียอดนิยมในประเทศของคุณ หากต้องการสถานีในพื้นที่ ให้อนุญาตตำแหน่งใน การตั้งค่า → โมดูล → สิทธิ์</string>
     <string name="radio_no_favorites">แตะดาวของสถานีเพื่อเก็บไว้ที่นี่</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">เลือกโฟลเดอร์</string>

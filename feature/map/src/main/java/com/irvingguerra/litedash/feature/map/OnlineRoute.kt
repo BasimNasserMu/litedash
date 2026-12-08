@@ -127,21 +127,32 @@ object OnlineRoute {
      * si se cortó la red, el servidor falló (5xx) o no hubo conexión segura (ese va por el relevo) y queda tiempo.
      * null = no se pudo.
      */
-    private fun fetch(context: Context, query: String): String? {
+    private fun fetch(context: Context, query: String): String? =
+        fetchWithin(context, { (if (relayed) RELAY else DIRECT) + query }, USER_AGENT, ::waitTurn) { relayed = true }
+
+    /**
+     * GET de la [url] que toque en cada intento, todo en [TOTAL_MS]: [TIMEOUT_MS] por intento (conectar o cada lectura)
+     * y un solo reintento si se cortó la red, el servidor falló (5xx) o no hubo conexión segura ([onTlsFailure]) y queda
+     * tiempo. [beforeTry] corre antes de cada intento con el límite (false = ya no hay tiempo). Un 4xx o una respuesta de
+     * más de [MAX_BYTES] no se reintentan. null = no se pudo. También lo usa la búsqueda en línea ([OnlineSearch]).
+     */
+    internal fun fetchWithin(
+        context: Context, url: () -> String, userAgent: String, beforeTry: (Long) -> Boolean = { true }, onTlsFailure: () -> Unit = {},
+    ): String? {
         val deadline = SystemClock.elapsedRealtime() + TOTAL_MS
         for (attempt in 0..1) {
             if (attempt > 0) {
                 if (deadline - SystemClock.elapsedRealtime() < RETRY_WAIT_MS + RETRY_MIN_MS) return null
                 Thread.sleep(RETRY_WAIT_MS)
             }
-            if (!waitTurn(deadline)) return null
+            if (!beforeTry(deadline)) return null
             val left = (deadline - SystemClock.elapsedRealtime()).coerceIn(1L, TIMEOUT_MS.toLong()).toInt()
             try {
-                val c = Https.open(context, (if (relayed) RELAY else DIRECT) + query)
+                val c = Https.open(context, url())
                 try {
                     c.connectTimeout = left
                     c.readTimeout = left
-                    c.setRequestProperty("User-Agent", USER_AGENT)
+                    c.setRequestProperty("User-Agent", userAgent)
                     c.setRequestProperty("Accept", "application/json")
                     val code = c.responseCode
                     // 4xx (sin camino, muchos pedidos): no se reintenta.
@@ -155,8 +166,8 @@ object OnlineRoute {
                     c.disconnect()
                 }
             } catch (_: SSLException) {
-                // Sin conexión segura con el servidor (TLS 1.3 que la pantalla no trae): el reintento, por el relevo.
-                relayed = true
+                // Sin conexión segura con el servidor (TLS 1.3 que la pantalla no trae): el reintento (la ruta, por el relevo).
+                onTlsFailure()
             } catch (_: IOException) {
                 // Red cortada: el reintento.
             }

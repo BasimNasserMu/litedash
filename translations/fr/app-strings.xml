@@ -113,7 +113,7 @@
     <string name="option_skip">Boutons précédent et suivant</string>
     <string name="option_app_name">Afficher le nom</string>
     <string name="option_change_app">Choisir une appli</string>
-    <string name="option_opens">UN APPUI OUVRE</string>
+    <string name="option_opens">Un appui ouvre</string>
     <string name="option_opens_dialer">Le clavier téléphonique</string>
     <string name="tires_show_pressure">Afficher la pression des pneus</string>
     <string name="gauge_customize_help">Les changements s\'affichent tout de suite. Ce qui demande votre attention (moteur chaud, régime élevé) est toujours en rouge.</string>
@@ -172,7 +172,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Aurore la nuit, brume le jour.</string>
     <string name="designs_yours">Les vôtres</string>
-    <string name="design_save_mine">Enregistrer mon écran d\'accueil</string>
+    <string name="design_save_mine">Enregistrer cette page</string>
     <string name="design_save_mine_help">Enregistre cette page, vos couleurs et votre fond d\'écran comme votre propre style.</string>
     <string name="design_mine_name">Mon style %1$d</string>
     <string name="design_save">Enregistrer</string>
@@ -372,7 +372,7 @@
     <string name="brightness_day">Jour</string>
     <string name="brightness_night">Nuit</string>
     <string name="brightness_level">%1$d %%</string>
-    <string name="brightness_all_apps_help">« Dans LiteDash seulement » ne demande rien. « Dans toutes les applis » change la luminosité de l\'écran et Android demande l\'autorisation de modifier les paramètres système ; le passage du jour à la nuit s\'applique quand vous revenez à LiteDash.</string>
+    <string name="brightness_all_apps_help">Avec « Dans LiteDash seulement », aucune autorisation n\'est nécessaire. Avec « Dans toutes les applis », la luminosité de tout l\'écran change et Android demande l\'autorisation de modifier les paramètres système ; le passage du jour à la nuit s\'applique quand vous revenez à LiteDash.</string>
     <string name="brightness_only_litedash">Dans LiteDash seulement</string>
     <string name="brightness_all_apps">Dans toutes les applis</string>
     <string name="brightness_permission">Autorisation manquante : autorisez « Modifier les paramètres système » pour LiteDash.</string>
@@ -600,7 +600,7 @@
     <string name="alert_ok">Compris</string>
     <string name="obd_ble_search">Rechercher l\'adaptateur</string>
     <string name="obd_ble_searching">Recherche…</string>
-    <string name="obd_ble_found">ADAPTATEURS À PROXIMITÉ</string>
+    <string name="obd_ble_found">Adaptateurs à proximité</string>
     <string name="obd_ble_none">Aucun adaptateur trouvé. Vérifiez qu\'il est branché sur la voiture, moteur ou contact allumé.</string>
     <string name="night_source">Quand fait-il nuit ?</string>
     <string name="night_source_help">Pilote le thème Jour et nuit et la luminosité de nuit. L\'heure du coucher du soleil marche sur tout écran ; le capteur de lumière détecte les tunnels et les parkings ; les phares de la voiture sont appris depuis votre écran.</string>
@@ -839,7 +839,7 @@
     <string name="tires_alerts">Alertes</string>
     <string name="tires_alerts_help">Les pneus sont lus même hors de l\'écran, pour vous prévenir à temps</string>
     <string name="tires_on_home">Sur l\'accueil</string>
-    <string name="tires_tile_hint">Le widget Pneus peut aussi être ajouté dans Paramètres → Accueil et apparence ou en organisant votre accueil</string>
+    <string name="tires_tile_hint">Le widget Pneus peut aussi être ajouté dans Paramètres → Accueil et apparence → Accueil ou en organisant votre accueil</string>
     <string name="tires_car_tap">Un appui sur la voiture</string>
     <string name="tires_car_tap_big">L\'affiche en grand</string>
     <string name="tires_car_tap_tires">Affiche ses pneus</string>
@@ -888,7 +888,7 @@
     <string name="music_mode_title">Écouter la musique avec</string>
     <string name="music_mode_help">Choisissez-en un : c\'est lui qui joue dans le widget Musique. En changer met le précédent en pause.</string>
     <string name="sound_calibration">Calibrer le son</string>
-    <string name="sound_calibration_help">La façon dont LiteDash fait jouer le Bluetooth et la radio de votre écran. Le test se fait tout seul à la première lecture ; si quelque chose ne joue plus, recalibrez.</string>
+    <string name="sound_calibration_help">La façon dont LiteDash fait jouer le Bluetooth et la radio de votre écran. Le calibrage se fait tout seul à la première lecture ; si quelque chose ne joue plus, recalibrez.</string>
     <string name="sound_calibrate_again">Recalibrer</string>
     <string name="sound_recipe_line">%1$s : %2$s</string>
     <string name="image_no_permission">Sans l\'autorisation d\'accès aux fichiers, LiteDash ne peut pas parcourir le stockage.</string>

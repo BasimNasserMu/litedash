@@ -213,7 +213,7 @@
     <string name="speed_alert_off">Jamais</string>
     <string name="speed_alert_at">À la limite</string>
     <string name="speed_beep">Bip en cas de dépassement</string>
-    <string name="speed_beep_help">Un bip quand le panneau devient rouge, puis un autre toutes les 5 secondes si vous dépassez encore de %1$s.</string>
+    <string name="speed_beep_help">Un bip quand le panneau devient rouge, puis un autre toutes les 5 secondes si vous roulez encore %1$s plus vite.</string>
     <string name="speed_limit_sign">Limitation de vitesse : %1$s</string>
     <string name="road_alerts_title">Alertes sur la route</string>
     <string name="road_alerts_help">Pendant le guidage, prévient de ce qui arrive sur votre itinéraire d\'après vos cartes téléchargées.</string>
@@ -237,4 +237,5 @@
     <string name="voice_alert_bump">Dos-d\'âne à l\'approche</string>
     <string name="voice_alert_camera">Radar à l\'approche</string>
     <string name="voice_alert_toll">Péage à l\'approche</string>
+    <string name="offline_delete_failed">Impossible de supprimer. Libérez de l\'espace sur l\'écran et réessayez.</string>
 </resources>

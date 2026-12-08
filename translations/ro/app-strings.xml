@@ -111,7 +111,7 @@
     <string name="option_skip">Butoane anterior și următor</string>
     <string name="option_app_name">Arată numele</string>
     <string name="option_change_app">Alege aplicația</string>
-    <string name="option_opens">LA ATINGERE DESCHIDE</string>
+    <string name="option_opens">La atingere deschide</string>
     <string name="option_opens_dialer">Tastatura telefonului</string>
     <string name="tires_show_pressure">Arată presiunea în anvelope</string>
     <string name="gauge_customize_help">Schimbările se văd imediat. Ce cere atenție (motor încins, turații mari) e mereu roșu.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Auroră noaptea, ceață ziua.</string>
     <string name="designs_yours">Ale tale</string>
-    <string name="design_save_mine">Salvează ecranul meu principal</string>
+    <string name="design_save_mine">Salvează această pagină</string>
     <string name="design_save_mine_help">Salvează această pagină, culorile tale și fundalul ca stil propriu.</string>
     <string name="design_mine_name">Stilul meu %1$d</string>
     <string name="design_save">Salvează</string>
@@ -373,7 +373,7 @@
     <string name="brightness_day">Zi</string>
     <string name="brightness_night">Noapte</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Doar în LiteDash nu cere nimic. În toate aplicațiile schimbă luminozitatea ecranului, iar Android cere permisiunea de a modifica setările sistemului; trecerea de la zi la noapte se aplică când revii în LiteDash.</string>
+    <string name="brightness_all_apps_help">Cu „Doar în LiteDash” nu e nevoie de nicio permisiune. Cu „În toate aplicațiile” se schimbă luminozitatea întregului ecran, iar Android cere permisiunea de a modifica setările sistemului; trecerea de la zi la noapte se aplică când revii în LiteDash.</string>
     <string name="brightness_only_litedash">Doar în LiteDash</string>
     <string name="brightness_all_apps">În toate aplicațiile</string>
     <string name="brightness_permission">Lipsește permisiunea: permite „Modificarea setărilor sistemului” pentru LiteDash.</string>
@@ -607,7 +607,7 @@
     <string name="alert_ok">Am înțeles</string>
     <string name="obd_ble_search">Caută adaptorul</string>
     <string name="obd_ble_searching">Se caută…</string>
-    <string name="obd_ble_found">ADAPTOARE ÎN APROPIERE</string>
+    <string name="obd_ble_found">Adaptoare în apropiere</string>
     <string name="obd_ble_none">Nu s-a găsit niciun adaptor. Verifică dacă e conectat la mașină cu motorul sau contactul pornit.</string>
     <string name="night_source">Când e noapte?</string>
     <string name="night_source_help">Controlează tema Zi și noapte și luminozitatea de noapte. Ora apusului merge pe orice ecran; senzorul de lumină observă tunelurile și parcările; farurile mașinii se învață de la unitatea ta.</string>
@@ -849,7 +849,7 @@
     <string name="tires_alerts">Alerte</string>
     <string name="tires_alerts_help">Anvelopele se citesc și când nu sunt pe ecran, ca să fii avertizat la timp</string>
     <string name="tires_on_home">Pe ecranul principal</string>
-    <string name="tires_tile_hint">Widgetul Anvelope se poate adăuga și din Setări → Acasă și aspect sau când aranjezi ecranul principal</string>
+    <string name="tires_tile_hint">Widgetul Anvelope se poate adăuga și din Setări → Acasă și aspect → Acasă sau când aranjezi ecranul principal</string>
     <string name="tires_car_tap">Atingerea mașinii</string>
     <string name="tires_car_tap_big">O arată mare</string>
     <string name="tires_car_tap_tires">Îi arată anvelopele</string>
@@ -899,7 +899,7 @@
     <string name="music_mode_title">Ascultă muzică cu</string>
     <string name="music_mode_help">Alege unul: e ce se redă în widgetul Muzică. Schimbarea îl pune pe pauză pe cel anterior.</string>
     <string name="sound_calibration">Calibrează sunetul</string>
-    <string name="sound_calibration_help">Cum face LiteDash să se audă Bluetooth-ul și radioul ecranului. Se testează singur prima dată când redau; dacă ceva nu se mai aude, calibrează din nou.</string>
+    <string name="sound_calibration_help">Cum face LiteDash să se audă Bluetooth-ul și radioul ecranului. Se calibrează singur prima dată când redau; dacă ceva nu se mai aude, calibrează din nou.</string>
     <string name="sound_calibrate_again">Calibrează din nou</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Fără permisiunea pentru fișiere, LiteDash nu poate răsfoi memoria.</string>

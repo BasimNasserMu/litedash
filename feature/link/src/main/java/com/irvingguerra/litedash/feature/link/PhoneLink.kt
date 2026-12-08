@@ -151,7 +151,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /**
      * El celular va a mandar una foto para el fondo (`setWall`, §5k): su id, cuánto mide, su SHA-256 y la página a la
      * que va (null = el fondo de todas). Hasta [WALL_MAX_BYTES] ya se espera su paquete (kind [KIND_WALL]); quien lo
-     * recibe puede dejar de esperarlo ([expectPackage] con null y [KIND_WALL]) y contesta con [sendWall]. En el hilo
+     * recibe puede dejar de esperarlo ([forgetPackage] con [KIND_WALL] y su id) y contesta con [sendWall]. En el hilo
      * principal.
      */
     var onSetWall: ((id: String, bytes: Long, sha256: String, page: Int?) -> Unit)? = null
@@ -215,6 +215,12 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
             else -> expected.forget(kind)
         }
     }
+
+    /**
+     * Deja de esperar el paquete [kind] solo si el que se espera es [id]. Para quien termina o rechaza uno desde el hilo
+     * principal: si mientras tanto el hilo del enlace ya empezó a esperar otro del mismo kind, ese sigue en pie.
+     */
+    fun forgetPackage(kind: String, id: String) = expected.forget(kind, id)
 
     /** Avisa (hilo principal) cuando el celular se conecta o se va. */
     var onLink: ((Boolean) -> Unit)? = null
@@ -1170,9 +1176,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
             val id = message.optString("id")
             val kind = message.optString("kind")
             val n = message.optInt("n", -1)
-            val wall = kind == KIND_WALL
-            val order = if (wall) wallParts else parts
-            val file = if (wall) wallWriter else writer
+            val order = ofKind(kind, parts, wallParts)
+            val file = ofKind(kind, writer, wallWriter)
             // Datos que no son base64: como una parte fuera de orden.
             val data = runCatching { Base64.decode(message.optString("data")) }.getOrNull()
             val step = order.take(id, kind, if (data == null) -1 else n, message.optInt("of", -1), data?.size ?: 0)

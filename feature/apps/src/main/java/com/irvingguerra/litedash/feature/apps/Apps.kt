@@ -16,6 +16,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.text.Collator
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -32,6 +34,19 @@ data class App(val name: String, val pkg: String, val activity: String) {
     /** Cómo se guarda una app en el tablero o el dock. */
     val key get() = "$pkg/$activity"
 }
+
+/**
+ * La app guardada con [key] ([App.key]) sin preguntarle a Android, para conservar su lugar mientras la lista carga (#84):
+ * sin nombre (su ícono se lee aparte). Null si la clave no es «paquete/actividad».
+ */
+fun appOfKey(key: String): App? {
+    val pkg = key.substringBefore('/')
+    val activity = key.substringAfter('/', "")
+    return if (pkg.isEmpty() || activity.isEmpty()) null else App("", pkg, activity)
+}
+
+/** Un intento de abrir [app] que Android rechazó: qué falló ([error], la clase) y cuándo ([at], hora del reloj). */
+data class OpenFailure(val app: App, val error: String, val at: Long)
 
 /**
  * Lista de apps abribles e íconos, siempre fuera del hilo principal. La lista es un estado
@@ -198,6 +213,10 @@ class AppRepository(context: Context) {
     /** Si devuelve true, ya abrió la app a su manera (p. ej. en pantalla dividida). */
     var opener: ((Context, Intent, String) -> Boolean)? = null
 
+    /** El último intento de abrir una app que falló, para el reporte; solo en memoria (sin aviso en pantalla). */
+    @Volatile var lastOpenFailure: OpenFailure? = null
+        private set
+
     fun open(context: Context, app: App) {
         val intent = Intent(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LAUNCHER)
@@ -205,6 +224,13 @@ class AppRepository(context: Context) {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         if (opener?.invoke(context, intent, app.pkg) == true) return
         runCatching { context.startActivity(intent) }
+            .onFailure { lastOpenFailure = OpenFailure(app, it.javaClass.simpleName, System.currentTimeMillis()) }
+    }
+
+    /** La línea del reporte con el último fallo al abrir una app; null si no ha fallado ninguna en esta sesión. */
+    fun describeOpenFailure(): String? = lastOpenFailure?.let { f ->
+        val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(Date(f.at))
+        "Apps: no abrió ${f.app.pkg}/${f.app.activity} (${f.error}) el $time"
     }
 
     private companion object {

@@ -211,7 +211,7 @@
     <string name="speed_alert_off">Ποτέ</string>
     <string name="speed_alert_at">Στο όριο</string>
     <string name="speed_beep">Ήχος όταν ξεπερνάς το όριο</string>
-    <string name="speed_beep_help">Ένας ήχος όταν η πινακίδα γίνει κόκκινη και άλλος κάθε 5 δευτερόλεπτα αν πας %1$s πιο πάνω.</string>
+    <string name="speed_beep_help">Ένας ήχος όταν η πινακίδα γίνει κόκκινη και άλλος κάθε 5 δευτερόλεπτα αν πας ακόμη %1$s πιο γρήγορα.</string>
     <string name="speed_limit_sign">Όριο ταχύτητας: %1$s</string>
     <string name="road_alerts_title">Ειδοποιήσεις στον δρόμο</string>
     <string name="road_alerts_help">Κατά την πλοήγηση, προειδοποιεί για ό,τι έρχεται στη διαδρομή σου από τους χάρτες που κατέβασες.</string>
@@ -235,4 +235,5 @@
     <string name="voice_alert_bump">Σαμαράκι μπροστά</string>
     <string name="voice_alert_camera">Κάμερα ταχύτητας μπροστά</string>
     <string name="voice_alert_toll">Διόδια μπροστά</string>
+    <string name="offline_delete_failed">Δεν ήταν δυνατή η διαγραφή. Ελευθερώστε χώρο στην οθόνη και δοκιμάστε ξανά.</string>
 </resources>

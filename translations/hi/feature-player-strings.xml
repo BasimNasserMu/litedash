@@ -31,7 +31,7 @@
     <string name="radio_search_help">स्टेशन का नाम लिखें</string>
     <string name="radio_loading">स्टेशन ढूँढ रहे हैं…</string>
     <string name="radio_none">कोई स्टेशन नहीं मिला। इंटरनेट कनेक्शन देखें।</string>
-    <string name="radio_no_location">लोकेशन नहीं: ये आपके देश के सबसे ज़्यादा सुने जाने वाले हैं। अपने इलाके के देखने के लिए मॉड्यूल → अनुमतियाँ में लोकेशन की अनुमति दें।</string>
+    <string name="radio_no_location">लोकेशन नहीं: ये आपके देश के सबसे ज़्यादा सुने जाने वाले हैं। अपने इलाके के देखने के लिए सेटिंग्स → मॉड्यूल → अनुमतियाँ में लोकेशन की अनुमति दें।</string>
     <string name="radio_no_favorites">स्टेशन को यहाँ रखने के लिए उसके स्टार पर टैप करें।</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">फ़ोल्डर चुनें</string>

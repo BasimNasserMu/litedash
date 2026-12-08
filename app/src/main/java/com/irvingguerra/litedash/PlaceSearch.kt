@@ -525,7 +525,7 @@ private fun placeIcon(hit: SearchHit): ImageVector = when {
 /** La distancia corta: "850 m", "1.2 km", "14 km" (o en millas). */
 @Composable
 internal fun distanceLabel(km: Double, miles: Boolean): String {
-    val value = if (miles) km * 0.621371 else km
+    val value = if (miles) km / KM_PER_MILE else km
     return when {
         miles && value < 0.1 -> stringResource(R.string.search_ft, ((km * 3280.84).toInt() / 50 * 50).coerceAtLeast(50))
         !miles && km < 1 -> stringResource(R.string.search_m, (km * 1000).toInt().coerceAtLeast(10) / 10 * 10)
