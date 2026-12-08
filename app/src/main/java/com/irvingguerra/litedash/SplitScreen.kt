@@ -81,6 +81,9 @@ object SplitScreen {
         return category == ApplicationInfo.CATEGORY_MAPS || category == ApplicationInfo.CATEGORY_AUDIO
     }
 
+    /** El intento que abrió este proceso y aún no se confirma (0 = ninguno); no sobrevive a un cierre, a propósito. */
+    private var pendingHere = 0L
+
     /** Abre [intent] dividida si toca; false = que se abra normal. */
     fun open(context: Context, intent: Intent, pkg: String): Boolean {
         val d = (context.applicationContext as LiteDashApp).dependencies
@@ -88,10 +91,15 @@ object SplitScreen {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S_V2 || !d.prefs.splitScreen || !supported()) return false
         if (context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) return false
         if (!isMapOrMusic(context, d, pkg)) return false
-        // El intento anterior nunca se armó (el proceso se fue antes de confirmarlo): cuenta como fallido.
-        if (d.prefs.splitPending != 0L) failed(d.prefs)
+        // El intento anterior nunca se armó (el proceso se fue antes de confirmarlo): cuenta como fallido. El de este mismo
+        // proceso que aún espera su revisión no: es otro toque seguido (#61), y lo revisa el nuevo intento.
+        val before = d.prefs.splitPending
+        if (before != 0L && before != pendingHere) failed(d.prefs)
         if (!d.prefs.splitScreen) return false
-        d.prefs.splitPending = System.currentTimeMillis()
+        // Distinto del anterior aunque el reloj no avance: así la revisión del intento viejo no confunde al nuevo.
+        val now = System.currentTimeMillis().let { if (it == before || it == 0L) it + 1 else it }
+        pendingHere = now
+        d.prefs.splitPending = now
         start(context, intent, d.prefs.splitCarLeft)
         return true
     }

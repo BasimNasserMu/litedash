@@ -44,7 +44,8 @@ internal fun wirePhoneWall(link: PhoneLink, context: Context, deps: () -> Depend
             return@pkg
         }
         val ask = waiting?.takeIf { it.id == id }
-        waiting = null
+        // Solo la suya: si ya se espera otra foto más nueva, esa sigue esperándose.
+        if (ask != null) waiting = null
         link.forgetPackage(PhoneLink.KIND_WALL, id)
         phoneScope.launch {
             val ok = try {

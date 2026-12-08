@@ -59,7 +59,8 @@ internal class NwdBinder(
             return
         }
         // Si no conecta, quien espera respuesta la recibe como fallida.
-        waiting.add(Waiting({ binder -> worker.execute { job(binder) } }, done?.let { d -> { d(null) } }), key)
+        // La llave solo cuenta con el servicio caído: en la primera conexión se manda todo lo que se pidió, como siempre.
+        waiting.add(Waiting({ binder -> worker.execute { job(binder) } }, done?.let { d -> { d(null) } }), key.takeIf { dropped })
         if (bound) {
             // Caído: lo que espera tiene plazo (sin rechazarlo: Android lo vuelve a conectar si regresa).
             if (dropped) {

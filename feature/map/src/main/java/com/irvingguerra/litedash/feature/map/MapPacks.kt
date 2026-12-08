@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -672,6 +673,7 @@ class MapPacks private constructor(private val app: Context) {
         if (running?.isActive == true) return@synchronized null
         // Seguirla a mano (o el reintento mismo) suelta la espera de la red.
         unwatchNetwork()
+        if (!auto) mayWait = true
         job = PackJob(region.id, 0f)
         running = scope.launch {
             val me = coroutineContext.job
@@ -799,7 +801,7 @@ class MapPacks private constructor(private val app: Context) {
                     // Lo bajado se queda para seguirlo (y la pantalla lo descuenta del espacio que falta).
                     if (keepPart) paused = resumable()?.let { pausedOf(it) }
                     // Se cortó la red con una parte guardada: se sigue sola UNA vez cuando vuelva.
-                    if (!auto && paused?.id == region.id && job?.error == PackError.NETWORK) watchNetwork(region)
+                    if (!auto && mayWait && paused?.id == region.id && job?.error == PackError.NETWORK) watchNetwork(region)
                 }
             }
         }
@@ -841,6 +843,9 @@ class MapPacks private constructor(private val app: Context) {
     /** La espera de la red para seguir una descarga cortada ([watchNetwork]); null = no se espera nada. */
     private var networkWatch: ConnectivityManager.NetworkCallback? = null
 
+    /** ¿Se vale esperar la red? Sí desde que se pide una descarga; no desde que se cierra la sección ([stopWaitingForNetwork]). */
+    private var mayWait = false
+
     /**
      * Espera a que vuelva internet (sin sondear: avisos del sistema, `registerNetworkCallback`, que sirve desde Android 5)
      * y entonces sigue la descarga de [region] donde iba, una sola vez. Solo cuenta un regreso: una red con internet
@@ -852,7 +857,7 @@ class MapPacks private constructor(private val app: Context) {
     private fun watchNetwork(region: MapRegion) {
         unwatchNetwork()
         val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
-        var down = runCatching { cm.getNetworkCapabilities(cm.activeNetwork)?.let(::unmeteredOnline) != true }.getOrDefault(true)
+        var down = runCatching { cm.activeNetwork?.let { n -> cm.getNetworkCapabilities(n)?.let { unmeteredOnline(cm, n, it) } } != true }.getOrDefault(true)
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onLost(network: Network) {
                 down = true
@@ -864,7 +869,7 @@ class MapPacks private constructor(private val app: Context) {
                     return
                 }
                 // Red medida: no se gastan los datos del celular sin preguntar; se sigue esperando una sin medir.
-                if (!down || !unmeteredOnline(caps)) return
+                if (!down || !unmeteredOnline(cm, network, caps)) return
                 synchronized(stateLock) {
                     if (networkWatch !== this) return
                     unwatchNetwork()
@@ -880,14 +885,23 @@ class MapPacks private constructor(private val app: Context) {
     }
 
     /** ¿Internet comprobado y que no se cobra por dato? */
-    private fun unmeteredOnline(caps: NetworkCapabilities) =
-        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+    private fun unmeteredOnline(cm: ConnectivityManager, network: Network, caps: NetworkCapabilities): Boolean {
+        if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return false
+        if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) return true
+        // Android viejo no siempre marca el Wi-Fi como «sin medir» en la red: ahí vale lo que dice de la red en uso.
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.O &&
+            runCatching { network == cm.activeNetwork && !cm.isActiveNetworkMetered }.getOrDefault(false)
+    }
 
     /**
      * Ya no se espera la red para seguir sola la descarga cortada (se cerró Ajustes → Sin conexión): lo bajado se queda en
      * pausa con su botón. Sin esto la espera seguía registrada toda la sesión (auditoría 1.10.2, A7).
      */
-    fun stopWaitingForNetwork() = synchronized(stateLock) { unwatchNetwork() }
+    fun stopWaitingForNetwork() = synchronized(stateLock) {
+        // Tampoco se arma después, si la descarga se corta con la sección ya cerrada.
+        mayWait = false
+        unwatchNetwork()
+    }
 
     /** Suelta la espera de la red (llamar con [stateLock]). */
     private fun unwatchNetwork() {

@@ -29,6 +29,7 @@ import com.irvingguerra.litedash.feature.map.SearchHit
 import com.irvingguerra.litedash.feature.map.onlineMiss
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
@@ -109,15 +110,18 @@ internal fun GuideEngine(d: Dependencies, session: DriveSession) {
     }
     // Al llegar termina sola un rato después (si no se terminó antes); si se vuelve a salir de la ruta, ya no. «Ver ruta»
     // se cierra al llegar (su botón ya no está).
-    val arrived = session.state?.arrived == true
-    LaunchedEffect(session, arrived) {
-        if (!arrived) {
-            session.notArrived()
-            return@LaunchedEffect
+    // Se sigue el estado sin esperar a que el inicio se vuelva a dibujar: con «Apagar pantalla» también se cierra sola
+    // (y el GPS no se queda pedido hasta que alguien toque).
+    LaunchedEffect(session) {
+        snapshotFlow { session.state?.arrived == true }.collectLatest { arrived ->
+            if (!arrived) {
+                session.notArrived()
+                return@collectLatest
+            }
+            session.overview = false
+            delay(session.closeInMs(SystemClock.elapsedRealtime()))
+            if (Driving.session === session) Driving.session = null
         }
-        session.overview = false
-        delay(session.closeInMs(SystemClock.elapsedRealtime()))
-        if (Driving.session === session) Driving.session = null
     }
     // Al terminar la guía, los almacenes de la vista Auto ya no sirven.
     DisposableEffect(session) {

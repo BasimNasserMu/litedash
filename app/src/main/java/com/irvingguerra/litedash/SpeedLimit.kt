@@ -33,6 +33,8 @@ import com.irvingguerra.litedash.core.vehicle.Signal
 import com.irvingguerra.litedash.core.vehicle.watch
 import com.irvingguerra.litedash.feature.map.MapPacks
 import com.irvingguerra.litedash.feature.map.RoadHere
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -210,9 +212,13 @@ private fun SpeedBeep(d: Dependencies) {
         DisposableEffect(Unit) { onDispose { if (t.isInitialized()) t.value?.release() } }
         t
     } else null
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(over, wayOver) {
         while (true) {
-            if (beeper.next(over, wayOver, SystemClock.elapsedRealtime())) tone?.value?.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+            // Con el inicio detenido («Apagar pantalla», otra app encima) el letrero ya no se actualiza: no se sigue pitando
+            // con una lectura vieja.
+            val shown = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+            if (shown && beeper.next(over, wayOver, SystemClock.elapsedRealtime())) tone?.value?.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
             if (!over) break
             delay(1_000)
         }

@@ -113,6 +113,8 @@ class BleTpmsScanner(
         val r = Runnable {
             refresh = null
             if (!wanted || scanner == null) return@Runnable
+            // Si ahora no se podría volver a arrancar (ubicación o Bluetooth apagados), no se suelta la que hay: se revisa después.
+            if (!canRestart()) return@Runnable scheduleRefresh()
             stopNow()
             // El límite de Android se respeta igual que siempre: si no cabe, start() lo aplaza.
             start(balanced)?.let { onFailure?.invoke(it) }
@@ -120,6 +122,9 @@ class BleTpmsScanner(
         refresh = r
         main.postDelayed(r, REFRESH_MS)
     }
+
+    private fun canRestart(): Boolean =
+        canScanBle(context) && context.getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled == true && !bleLocationOff(context)
 
     private fun cancelRefresh() {
         refresh?.let(main::removeCallbacks)
