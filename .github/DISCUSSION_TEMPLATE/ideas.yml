@@ -1,6 +1,3 @@
-name: Idea
-description: Propón un módulo o mejora / Suggest a module or improvement
-labels: ["tipo:idea"]
 body:
   - type: textarea
     id: idea
