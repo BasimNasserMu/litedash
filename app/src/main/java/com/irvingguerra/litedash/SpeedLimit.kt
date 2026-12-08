@@ -7,10 +7,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -36,6 +36,7 @@ import com.irvingguerra.litedash.feature.map.RoadHere
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -119,21 +120,24 @@ internal fun SpeedLimitEngine(d: Dependencies) {
     val context = LocalContext.current
     val packs = remember(context) { MapPacks.get(context) }
     val last = remember { longArrayOf(0L) }
-    val p = d.trip.position
-    LaunchedEffect(on, p) {
+    // Se sigue la lectura sin esperar a que el inicio se vuelva a dibujar: con «Apagar pantalla» el límite se sigue
+    // buscando (y el pitido avisando), como la guía.
+    LaunchedEffect(on) {
         if (!on) return@LaunchedEffect RoadLimit.clear()
-        p ?: return@LaunchedEffect
-        val session = Driving.session
-        val s = session?.state
-        if (s != null && !s.offRoute && session.route.limits.known) return@LaunchedEffect RoadLimit.fromRoute(session.route.limits.at(s.doneM))
-        val now = SystemClock.elapsedRealtime()
-        if (now - last[0] < LOOK_GAP_MS) return@LaunchedEffect
-        last[0] = now
-        val speed = if (p.hasSpeed()) p.speed else null
-        val heading = reliableHeading(d.trip.bearing, speed, (SystemClock.elapsedRealtimeNanos() - p.elapsedRealtimeNanos) / 1_000_000)
-        if (heading == null && RoadLimit.kmh != null) return@LaunchedEffect
-        if (packs.installed.none { it.contains(p.latitude, p.longitude) }) return@LaunchedEffect RoadLimit.heard(null)
-        RoadLimit.heard(withContext(Dispatchers.IO) { packs.roadAt(p.latitude, p.longitude, heading) })
+        snapshotFlow { d.trip.position }.collect { here ->
+            val p = here ?: return@collect
+            val session = Driving.session
+            val s = session?.state
+            if (s != null && !s.offRoute && session.route.limits.known) return@collect RoadLimit.fromRoute(session.route.limits.at(s.doneM))
+            val now = SystemClock.elapsedRealtime()
+            if (now - last[0] < LOOK_GAP_MS) return@collect
+            last[0] = now
+            val speed = if (p.hasSpeed()) p.speed else null
+            val heading = reliableHeading(d.trip.bearing, speed, (SystemClock.elapsedRealtimeNanos() - p.elapsedRealtimeNanos) / 1_000_000)
+            if (heading == null && RoadLimit.kmh != null) return@collect
+            if (packs.installed.none { it.contains(p.latitude, p.longitude) }) return@collect RoadLimit.heard(null)
+            RoadLimit.heard(withContext(Dispatchers.IO) { packs.roadAt(p.latitude, p.longitude, heading) })
+        }
     }
     SpeedBeep(d)
 }
@@ -191,36 +195,44 @@ internal class OverBeep {
 internal const val WAY_OVER_KMH = 5
 internal const val WAY_OVER_MPH = 3
 
-/** El pitido: corto y a volumen medio, por la salida de la música (la que se oye en el auto). */
+/**
+ * El pitido: corto y a volumen medio, por la salida de la música (la que se oye en el auto). Sigue con «Apagar pantalla»
+ * mientras esa pantalla sostiene el GPS (el límite se sigue poniendo al día); con otra app encima, no.
+ */
 @Composable
 private fun SpeedBeep(d: Dependencies) {
     if (!d.prefs.speedLimit || !d.prefs.speedBeep) return
     // La cuenta vive mientras el pitido esté prendido: si el letrero se va un momento (túnel, cruce) no se olvida y al
     // volver no pita antes de tiempo. Sin letrero cuenta como «no vas pasado».
     val beeper = remember { OverBeep() }
-    val limit = RoadLimit.kmh
-    var over = false
-    var wayOver = false
-    // El tono (y la velocidad) solo con letrero: al irse se suelta, como antes.
-    val tone = if (limit != null) {
-        val kmh = d.bus.watch(Signal.SPEED)
-        val miles = d.prefs.units.miles
-        val alert = SpeedAlert.of(d.prefs.speedAlert)
-        over = overLimit(kmh, limit, alert, miles)
-        wayOver = overLimit(kmh, limit, alert, miles, if (miles) WAY_OVER_MPH else WAY_OVER_KMH)
-        val t = remember { lazy { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, BEEP_VOLUME) }.getOrNull() } }
-        DisposableEffect(Unit) { onDispose { if (t.isInitialized()) t.value?.release() } }
-        t
-    } else null
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(over, wayOver) {
-        while (true) {
-            // Con el inicio detenido («Apagar pantalla», otra app encima) el letrero ya no se actualiza: no se sigue pitando
-            // con una lectura vieja.
-            val shown = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
-            if (shown && beeper.next(over, wayOver, SystemClock.elapsedRealtime())) tone?.value?.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
-            if (!over) break
-            delay(1_000)
+    // Todo se sigue sin esperar a que el inicio se dibuje (con la pantalla apagada no se dibuja).
+    LaunchedEffect(d.bus) {
+        snapshotFlow { RoadLimit.kmh != null }.collectLatest { known ->
+            if (!known) return@collectLatest
+            // La velocidad (y el tono) solo con letrero: al irse se sueltan, como antes.
+            d.bus.want(Signal.SPEED)
+            val tone = lazy { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, BEEP_VOLUME) }.getOrNull() }
+            try {
+                snapshotFlow {
+                    val limit = RoadLimit.kmh ?: 0
+                    val kmh = d.bus.value(Signal.SPEED)
+                    val miles = d.prefs.units.miles
+                    val alert = SpeedAlert.of(d.prefs.speedAlert)
+                    overLimit(kmh, limit, alert, miles) to overLimit(kmh, limit, alert, miles, if (miles) WAY_OVER_MPH else WAY_OVER_KMH)
+                }.collectLatest { (over, wayOver) ->
+                    while (true) {
+                        // Con otra app encima el letrero ya no se pone al día: no se pita con una lectura vieja.
+                        val awake = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || ScreenOffActivity.holdingGps
+                        if (awake && beeper.next(over, wayOver, SystemClock.elapsedRealtime())) tone.value?.startTone(ToneGenerator.TONE_PROP_BEEP2, BEEP_MS)
+                        if (!over) break
+                        delay(1_000)
+                    }
+                }
+            } finally {
+                d.bus.unwant(Signal.SPEED)
+                if (tone.isInitialized()) tone.value?.release()
+            }
         }
     }
 }
