@@ -392,6 +392,10 @@
     <string name="no_models">You haven\'t downloaded any car yet: find one in the catalog.</string>
     <string name="update_all">Update all (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Delete all downloaded</string>
+    <string name="car_from_file">Add from file</string>
+    <string name="car_from_file_installing">Installing the car…</string>
+    <string name="car_from_file_error">That file isn\'t a LiteDash car package.</string>
+    <string name="car_from_file_no_picker">This device has no file picker.</string>
     <string name="delete_car_question">Delete this downloaded car?</string>
     <string name="catalog_downloaded">Downloaded</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>

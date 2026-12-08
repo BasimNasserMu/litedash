@@ -2,10 +2,17 @@
 package com.irvingguerra.litedash
 
 import com.irvingguerra.litedash.core.ui.Radius
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.text.format.Formatter
+import java.io.File
 import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONException
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -30,6 +37,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -235,6 +243,63 @@ private fun ModelOptions(cars: CarRepository, current: CarPackage, entry: Catalo
     }
 }
 
+/**
+ * Un auto que no está en el catálogo (un paquete hecho a mano): se elige el zip con el selector de archivos, se
+ * copia a la caché y se instala con [CarRepository.installFromFile]; al terminar queda elegido.
+ */
+@Composable
+private fun AddCarFromFile(prefs: Preferences, cars: CarRepository) {
+    val c = LocalColors.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var error by remember { mutableStateOf<Int?>(null) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        error = null
+        scope.launch {
+            val file = withContext(Dispatchers.IO) {
+                runCatching {
+                    val f = File(context.cacheDir, "car-from-file.zip")
+                    context.contentResolver.openInputStream(uri)!!.use { input ->
+                        f.outputStream().use { out ->
+                            // Un paquete real mide unos MB: nada de copiar archivos enormes por error.
+                            var total = 0L
+                            val buffer = ByteArray(64 * 1024)
+                            while (true) {
+                                val n = input.read(buffer)
+                                if (n < 0) break
+                                total += n
+                                check(total <= CAR_FILE_MAX) { "too big" }
+                                out.write(buffer, 0, n)
+                            }
+                        }
+                    }
+                    f
+                }.getOrNull()
+            }
+            if (file == null) {
+                error = R.string.car_from_file_error
+                return@launch
+            }
+            cars.installFromFile(file, failed = { error = R.string.car_from_file_error }) { id -> prefs.carModel = id }
+        }
+    }
+    val installing = cars.downloading?.first == CarRepository.LOCAL
+    Button(stringResource(R.string.car_from_file), {
+        error = null
+        try {
+            pick.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
+        } catch (e: ActivityNotFoundException) {
+            error = R.string.car_from_file_no_picker
+        }
+    })
+    if (installing) Label(stringResource(R.string.car_from_file_installing), Typography.small, c.accent)
+    error?.let { Label(stringResource(it), Typography.small, c.danger) }
+}
+
+/** Lo más que se copia de un zip elegido (los paquetes miden unos 2–5 MB). */
+private const val CAR_FILE_MAX = 64L shl 20
+
 /** Los descargados a la vista (en tu color), el sedán dibujado, y actualizar o eliminar todos. */
 @Composable
 private fun DownloadedModels(prefs: Preferences, cars: CarRepository, catalog: List<CatalogEntry>?) {
@@ -250,6 +315,7 @@ private fun DownloadedModels(prefs: Preferences, cars: CarRepository, catalog: L
             }
         }
     }
+    AddCarFromFile(prefs, cars)
     // Los que no se pudieron leer (descarga dañada) no salen arriba pero ocupan espacio: "Eliminar todos" también los quita.
     val stored = installed.size + cars.unreadable.size
     if (installed.isEmpty()) Label(stringResource(R.string.no_models), Typography.small, c.textMuted)

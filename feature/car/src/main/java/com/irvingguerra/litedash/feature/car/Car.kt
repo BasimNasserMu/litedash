@@ -41,6 +41,8 @@ val CarColors = listOf(
     Color(0xFF1D2026), // negro
     Color(0xFFA3141D), // rojo
     Color(0xFF2457A6), // azul
+    // Al final: Welcome toma algunos por posición (CarColors[1] blanco, [3] negro).
+    Color(0xFFE9E6DB), // blanco perla (Toyota 070 Blizzard Pearl)
 )
 
 // Auto concepto de perfil, estilo maqueta de arcilla: una sola forma con volumen

@@ -474,6 +474,38 @@ class CarRepository(private val context: Context, val catalogUrl: String) {
      * ([folder]) y cada archivo va a su lugar (también dentro de giro/), con el [marker] al último (dice
      * que ya está completo); lo que hubiera de un intento cortado se quita, y el zip también. Solo en IO.
      */
+    /**
+     * Instala un paquete que no viene del catálogo (uno hecho a mano, p. ej. con el estudio de Blender) desde
+     * [zip], que se borra al terminar. Pasa por el mismo [unzipPackage] (topes y nada fuera de la carpeta) y
+     * además solo acepta imágenes WebP, JSON y texto, con un auto.json que se pueda leer con giro. Su huella es
+     * el SHA-256 del zip. [then] recibe el id del auto instalado. Como [install].
+     */
+    fun installFromFile(zip: File, failed: (InstallError) -> Unit, then: (String) -> Unit) = download(LOCAL, failed) {
+        val id = placeLocal(zip)
+        then(id)
+    }.also { started -> if (!started) scope.launch(Dispatchers.IO) { zip.delete() } }
+
+    private suspend fun placeLocal(zip: File): String {
+        val id = withContext(Dispatchers.IO) {
+            root.mkdirs()
+            val hash = runCatching { Https.sha256(zip) }.getOrElse { throw Damaged("No se pudo leer el archivo") }
+            staged(zip, File(root, LOCAL + CarFiles.STAGING_SUFFIX)) { staging ->
+                val files = staging.walkTopDown().filter { it.isFile }.toList()
+                if (files.any { it.extension.lowercase() !in LOCAL_TYPES }) throw Damaged("El paquete trae archivos que no son del auto")
+                val p = readPackage(staging) ?: throw Damaged("El paquete no trae un auto.json que sirva")
+                if (p.id.isBlank()) throw Damaged("El auto no tiene id")
+                File(staging, CarFiles.PACKAGE_HASH).writeText(hash)
+                val target = File(root, folderOf(p.id))
+                target.deleteRecursively()
+                check(staging.renameTo(target)) { "No se pudo acomodar el auto" }
+                p.id
+            }
+        }
+        checks.edit().apply { Extra.entries.forEach { remove(it.checkKey + id) } }.apply()
+        changed()
+        return id
+    }
+
     private fun installExtra(p: CarPackage, folder: String, marker: String, obtain: () -> File): Boolean =
         staged(obtain(), File(root, folderOf(p.id) + "-" + folder + CarFiles.STAGING_SUFFIX)) { staging ->
             val mark = File(staging, marker)
@@ -902,6 +934,10 @@ class CarRepository(private val context: Context, val catalogUrl: String) {
 
         /** [downloading] mientras se actualizan todos. */
         const val ALL = "all"
+        /** [downloading] mientras se instala un paquete desde un archivo (y su carpeta temporal). */
+        const val LOCAL = "local"
+        /** Lo único que puede traer un paquete instalado desde un archivo. */
+        private val LOCAL_TYPES = setOf("webp", "json", "txt")
         /** [downloading] mientras se baja la calidad alta. */
         const val HIGH = "high"
         /** [downloading] mientras se bajan las capas del acabado (y su carpeta temporal). */

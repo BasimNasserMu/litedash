@@ -398,6 +398,10 @@
     <string name="no_models">Todavía no bajas ningún auto: búscalo en el catálogo.</string>
     <string name="update_all">Actualizar todos (%1$d) · %2$.1f MB</string>
     <string name="delete_all">Eliminar todos los descargados</string>
+    <string name="car_from_file">Agregar desde archivo</string>
+    <string name="car_from_file_installing">Instalando el auto…</string>
+    <string name="car_from_file_error">Ese archivo no es un paquete de auto de LiteDash.</string>
+    <string name="car_from_file_no_picker">Este equipo no tiene selector de archivos.</string>
     <string name="delete_car_question">¿Eliminar este auto descargado?</string>
     <string name="catalog_downloaded">Descargado</string>
     <string name="catalog_entry_detail">%1$s · %2$s</string>
