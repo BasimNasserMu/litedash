@@ -17,4 +17,11 @@ class HolidaySeasonTest {
         assertFalse(on(2027, Calendar.JANUARY, 7))
         assertFalse(on(2027, Calendar.JULY, 15))
     }
+
+    @Test fun aScreenWithItsClockUnsetHasNoSeason() {
+        // Sin pila arrancan en un 1 de enero viejo: no es Navidad.
+        assertFalse(on(1970, Calendar.JANUARY, 1))
+        assertFalse(on(2015, Calendar.JANUARY, 1))
+        assertFalse(on(2020, Calendar.DECEMBER, 25))
+    }
 }

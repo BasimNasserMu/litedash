@@ -18,13 +18,17 @@ import kotlinx.coroutines.withContext
  */
 internal fun wirePhoneWall(link: PhoneLink, context: Context, deps: () -> Dependencies) {
     var waiting: WallAsk? = null
+    // La rechazada en `setWall`: sus partes, que ya venían en camino, no se vuelven a contestar.
+    var refused: String? = null
     link.onSetWall = wall@{ id, bytes, sha256, page ->
         // Una desmedida, o para una página que no existe, ni se espera.
         if (bytes > PhoneLink.WALL_MAX_BYTES || (page != null && page >= deps().dashboard.pageCount)) {
-            link.expectPackage(null)
+            link.expectPackage(null, PhoneLink.KIND_WALL)
+            refused = id
             link.sendWall(id, ok = false)
             return@wall
         }
+        refused = null
         waiting = WallAsk(id, sha256, page)
     }
     val cars = link.onPackage
@@ -33,9 +37,14 @@ internal fun wirePhoneWall(link: PhoneLink, context: Context, deps: () -> Depend
             cars?.invoke(id, kind, file)
             return@pkg
         }
+        if (id == refused) {
+            refused = null
+            if (file != null) phoneScope.launch(Dispatchers.IO) { file.delete() }
+            return@pkg
+        }
         val ask = waiting?.takeIf { it.id == id }
         waiting = null
-        link.expectPackage(null)
+        link.expectPackage(null, PhoneLink.KIND_WALL)
         phoneScope.launch {
             val ok = try {
                 file != null && ask != null && place(context, deps(), ask, file)

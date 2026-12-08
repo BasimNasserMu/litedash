@@ -34,7 +34,8 @@ internal object TripLog {
     fun encode(trips: List<PastTrip>): String = trips.takeLast(KEEP).joinToString("\n") { "${it.start},${it.end},${it.meters},${it.movingMs}" }
 
     fun decode(text: String): List<PastTrip> = text.lineSequence().mapNotNull { line ->
-        val parts = line.trim().split(',').mapNotNull { it.toLongOrNull() }
+        // Un campo que no es número salta el renglón entero (si solo se quitara, las columnas se correrían).
+        val parts = line.trim().split(',').map { it.toLongOrNull() ?: return@mapNotNull null }
         if (parts.size != 4 || parts[1] < parts[0] || parts[2] < 0 || parts[3] < 0) null
         else PastTrip(parts[0], parts[1], parts[2].coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), parts[3])
     }.toList()

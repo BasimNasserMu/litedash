@@ -142,6 +142,21 @@ internal val TireProfiles: List<TireProfile> = listOf(
     ) { r -> jeep(r) },
 )
 
+/**
+ * Antes de buscar receta en una conexión que ya hizo [searches] búsquedas (la última hace [sinceLastMs]): null = buscar
+ * ya; si no, lo que se contesta. Entre búsquedas aún no se sabe (el módulo de llantas puede despertar al rato); tras
+ * [ObdTiming.TIRE_SEARCHES] sin respuesta, el auto no la da.
+ */
+internal fun tireSearchGate(searches: Int, sinceLastMs: Long): FactoryTires? = when {
+    searches >= ObdTiming.TIRE_SEARCHES -> FactoryTires.Unsupported
+    searches > 0 && sinceLastMs < ObdTiming.TIRE_SEARCH_GAP_MS -> FactoryTires.Waiting
+    else -> null
+}
+
+/** La búsqueda número [searches] terminó sin que ninguna receta contestara. */
+internal fun tireSearchFailed(searches: Int): FactoryTires =
+    if (searches < ObdTiming.TIRE_SEARCHES) FactoryTires.Waiting else FactoryTires.Unsupported
+
 /** [TireProfiles] con primero las que corresponden al VIN (si se sabe). */
 internal fun ordered(vin: String?): List<TireProfile> {
     if (vin.isNullOrEmpty()) return TireProfiles

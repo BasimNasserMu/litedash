@@ -35,6 +35,7 @@ import com.irvingguerra.litedash.feature.map.MapPacks
 import com.irvingguerra.litedash.feature.map.RoadHere
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -259,7 +260,8 @@ internal fun SpeedLimitSign(d: Dependencies, size: Dp, modifier: Modifier = Modi
 /** Dónde el letrero es el rectangular blanco («SPEED LIMIT»), con millas. */
 private val US_SIGN_COUNTRIES = setOf("US", "PR")
 
-private val SIGN_RED = Color(0xFFD62828)
+/** El rojo de los letreros (límite, alto, tope). */
+internal val SIGN_RED = Color(0xFFD62828)
 
 /** El letrero de EUA es más alto que ancho: alto = ancho × esto. */
 private const val US_SIGN_ASPECT = 1.2f
@@ -299,13 +301,20 @@ internal fun GuideSettings(d: Dependencies) {
         // Sin motor de voz la guía se queda callada (#88): se dice aquí y se lleva a instalar o elegir uno.
         val context = LocalContext.current
         val engines = remember { mutableStateOf(true) }
-        androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
-            engines.value = voiceEngines(context).isNotEmpty()
-            onPauseOrDispose { }
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        // Al prenderla y al volver de los ajustes de Android se pregunta otra vez (fuera del hilo principal: es el
+        // PackageManager); apagada no se pregunta, el aviso no se ve.
+        val on = d.prefs.voiceGuide
+        androidx.lifecycle.compose.LifecycleResumeEffect(on) {
+            val asking = if (on) scope.launch { engines.value = withContext(Dispatchers.IO) { voiceEngines(context) }.isNotEmpty() } else null
+            onPauseOrDispose { asking?.cancel() }
         }
-        if (d.prefs.voiceGuide && !engines.value) {
+        if (on && !engines.value) {
             com.irvingguerra.litedash.core.ui.Label(stringResource(R.string.voice_guide_no_engine), com.irvingguerra.litedash.core.ui.Typography.small, com.irvingguerra.litedash.core.ui.LocalColors.current.danger)
-            com.irvingguerra.litedash.core.ui.Button(stringResource(R.string.voice_guide_engine_settings), { openSystemScreen(context, android.content.Intent(VOICE_SETTINGS)) })
+            // Pantallas con Ajustes recortados no traen la de texto a voz: entonces, los Ajustes de Android.
+            com.irvingguerra.litedash.core.ui.Button(stringResource(R.string.voice_guide_engine_settings), {
+                if (!openSystemScreen(context, android.content.Intent(VOICE_SETTINGS))) openSystemScreen(context, android.content.Intent(android.provider.Settings.ACTION_SETTINGS))
+            })
         }
     }
     RoadAlertSettings(d)

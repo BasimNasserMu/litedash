@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.irvingguerra.litedash.feature.dashboard.Grid
 import com.irvingguerra.litedash.feature.dashboard.Tile
-import com.irvingguerra.litedash.feature.dashboard.TileTypes
+import com.irvingguerra.litedash.feature.dashboard.cardless
 import kotlin.math.ceil
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.delay
@@ -60,32 +60,35 @@ private val WIDGET_INSET = 16.dp
 private val WIDGET_TOP = 5.dp
 
 /**
- * El turno de las luces navideñas: sube cada [TWINKLE_MS] y solo con LiteDash a la vista. Uno para todas las series,
- * así parpadean a la vez y hay una sola cuenta corriendo.
+ * El turno de las luces navideñas: sube cada [TWINKLE_MS] solo con LiteDash a la vista y [active] (alguna serie se está
+ * dibujando). Uno para todas las series, así parpadean a la vez y hay una sola cuenta corriendo.
  */
 @Composable
-internal fun rememberTwinkle(): State<Int> {
+internal fun rememberTwinkle(active: Boolean): State<Int> {
     val turn = remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
-    LifecycleResumeEffect(Unit) {
-        val job = scope.launch {
+    LifecycleResumeEffect(active) {
+        val job = if (!active) null else scope.launch {
             while (true) {
                 delay(TWINKLE_MS)
                 turn.intValue++
             }
         }
-        onPauseOrDispose { job.cancel(CancellationException()) }
+        onPauseOrDispose { job?.cancel(CancellationException()) }
     }
     return turn
 }
 
 /**
  * Las luces navideñas del inicio: la serie colgada a lo ancho arriba de todo ([top]) y una sobre la orilla de arriba de
- * cada widget con tarjeta ([tiles] en el tablero [board], en pixeles de esta misma capa; null = sin ellas). Los focos se
- * turnan (unos prendidos, otros a media luz) con [turn]. No recibe toques.
+ * cada widget con tarjeta ([tiles] en el tablero [board], en pixeles de esta misma capa; null = sin ellas). Las de los
+ * widgets se corren [shift] px con el tablero al deslizar de página. Los focos se turnan (unos prendidos, otros a media
+ * luz) con [turn]. No recibe toques.
  */
 @Composable
-internal fun HolidayLights(turn: State<Int>, top: Boolean, board: Rect?, grid: Grid?, tiles: List<Tile>, modifier: Modifier = Modifier) {
+internal fun HolidayLights(
+    turn: State<Int>, top: Boolean, board: Rect?, grid: Grid?, tiles: List<Tile>, shift: () -> Float, modifier: Modifier = Modifier,
+) {
     Canvas(modifier) {
         val now = turn.value
         if (top) lightString(now, 0f, 0f, size.width)
@@ -93,23 +96,37 @@ internal fun HolidayLights(turn: State<Int>, top: Boolean, board: Rect?, grid: G
         val cw = board.width / grid.columns
         val ch = board.height / grid.rows
         val inset = WIDGET_INSET.toPx()
-        for ((i, tile) in tiles.withIndex()) {
-            val width = tile.width * cw - inset * 2f
-            // El auto va sin tarjeta, igual que un widget «sin fondo»: no hay orilla de dónde colgarla.
-            if (tile.plain || tile.type == TileTypes.CAR || width < WIDGET_MIN.toPx()) continue
-            lightString(now + i, board.left + tile.col * cw + inset, board.top + tile.row * ch + WIDGET_TOP.toPx(), width, SMALL)
+        val min = WIDGET_MIN.toPx()
+        translate(left = shift()) {
+            for ((i, tile) in tiles.withIndex()) {
+                val width = tile.width * cw - inset * 2f
+                if (!hasLightString(tile, width, min)) continue
+                lightString(now + i, board.left + tile.col * cw + inset, board.top + tile.row * ch + WIDGET_TOP.toPx(), width, SMALL)
+            }
         }
     }
 }
 
-/** Las luces navideñas de la barra: a lo largo de su orilla de afuera ([vertical] = la barra de lado), con [turn]. */
+/**
+ * ¿Lleva serie este widget, con [width] px de orilla libre? Solo los que tienen tarjeta (el auto, la carretera, la imagen
+ * y los «sin fondo» no tienen orilla de dónde colgarla) y donde cabe al menos [minWidth] px.
+ */
+internal fun hasLightString(tile: Tile, width: Float, minWidth: Float) = !tile.plain && !tile.cardless && width >= minWidth
+
+/**
+ * Las luces navideñas de la barra, con [turn]. Abajo: a lo largo de su orilla de arriba, con los focos colgando sobre
+ * ella. De lado ([vertical]): la misma serie girada, con el cable pegado a la orilla de la pantalla y los focos hacia
+ * adentro; a la izquierda gira −90° desde la esquina de abajo y a la derecha ([right]) +90° desde la de arriba.
+ */
 @Composable
-internal fun BarLights(turn: State<Int>, vertical: Boolean, modifier: Modifier = Modifier) {
+internal fun BarLights(turn: State<Int>, vertical: Boolean, right: Boolean, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val now = turn.value
-        // De lado: la misma serie girada, pegada a la orilla de la pantalla y con los focos hacia adentro.
-        if (vertical) translate(top = size.height) { rotate(-90f, Offset.Zero) { lightString(now, 0f, 0f, size.height, SMALL) } }
-        else lightString(now, 0f, 0f, size.width, SMALL)
+        when {
+            !vertical -> lightString(now, 0f, 0f, size.width, SMALL)
+            right -> translate(left = size.width) { rotate(90f, Offset.Zero) { lightString(now, 0f, 0f, size.height, SMALL) } }
+            else -> translate(top = size.height) { rotate(-90f, Offset.Zero) { lightString(now, 0f, 0f, size.height, SMALL) } }
+        }
     }
 }
 

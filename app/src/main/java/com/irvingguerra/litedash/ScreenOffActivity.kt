@@ -22,7 +22,7 @@ import androidx.core.content.ContextCompat
  *   del volante (siguiente, volumen). Dato de CleanLauncher.
  *
  * Se prende al tocar, con Atrás (lo de siempre de Android), en cuanto otra cosa la tapa (cámara de reversa, llamada, otra app: [onPause]) y con
- * las señales que conocemos de cada marca ([WAKE]). Nunca se queda apagada al cerrar LiteDash: [onDestroy] la prende.
+ * las señales que conocemos de cada marca ([WAKE]). Al cerrarse esta actividad, [onDestroy] la prende (si el proceso muere de golpe, no alcanza a correr).
  */
 class ScreenOffActivity : Activity() {
     private val wake = object : BroadcastReceiver() {

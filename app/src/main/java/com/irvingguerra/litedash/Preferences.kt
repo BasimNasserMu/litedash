@@ -642,8 +642,6 @@ class Preferences(context: Context) {
     /** La guía dice las vueltas, la llegada y los avisos con la voz de la pantalla (de fábrica sí). */
     var voiceGuide by bool(PrefKeys.VOICE_GUIDE, true)
 
-    /** En el mapa de fondo del inicio: tu auto visto de atrás en vez de la flecha (de fábrica, la flecha). */
-
     /** El aspecto del mapa de LiteDash ([com.irvingguerra.litedash.feature.map.MapLook.encode]); null = el de fábrica. */
     var mapLook by string(PrefKeys.MAP_LOOK)
 
@@ -820,7 +818,7 @@ class Preferences(context: Context) {
     /** Al abrir LiteDash, el logo se arma (o aparece tu imagen) unos instantes; prendida de fábrica (Irving, 2026-11-11). */
     var logoIntro by bool(PrefKeys.LOGO_INTRO, true)
 
-    /** Luces navideñas arriba del inicio (solo se ven en su temporada, `holidaySeason`). */
+    /** Luces navideñas: el interruptor general (solo se ven en su temporada, `holidaySeason`) y dónde van: arriba, en la barra y en los widgets. */
     var holidayLights by bool(PrefKeys.HOLIDAY_LIGHTS, false)
     var holidayLightsTop by bool(PrefKeys.HOLIDAY_LIGHTS_TOP, true)
     var holidayLightsBar by bool(PrefKeys.HOLIDAY_LIGHTS_BAR, true)

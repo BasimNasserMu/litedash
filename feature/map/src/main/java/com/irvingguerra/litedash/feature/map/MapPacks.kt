@@ -904,7 +904,7 @@ class MapPacks private constructor(private val app: Context) {
         listOf(File(dir, "$id.pmtiles$PART")) + Extra.entries.map { File(dir, "$id.${it.suffix}$BUNDLE_PART") }
 
     /** Cuánto del mapa de [region] ya está bajado y se seguiría (0 si nada o si es de otro archivo). */
-    fun partialBytes(region: MapRegion): Long = partialOf(region, paused)
+    private fun partialBytes(region: MapRegion): Long = partialOf(region, paused)
 
     /** ¿Cabe bajar (o seguir) [region] en [free] bytes libres? La misma regla que usa la descarga ([spaceNeeded]). */
     fun hasRoom(region: MapRegion, free: Long): Boolean = free >= spaceNeeded(region, partialBytes(region))
@@ -957,12 +957,12 @@ class MapPacks private constructor(private val app: Context) {
             }
             synchronized(searchLock) {
                 indexes.remove(id)?.close()
-                File(dir, "$id.srch").delete()
+                File(dir, "$id.${Extra.SEARCH.suffix}").delete()
             }
             synchronized(routeLock) {
                 if (routerId == id) releaseRouterNow()
                 synchronized(openLock) { forgetGraph(id) }
-                File(dir, "$id.ldm").delete()
+                File(dir, "$id.${Extra.ROUTES.suffix}").delete()
             }
             setGap(id, null)
             // Su archivo de ruta se desmapea (solo lo hace el GC) antes de que otro estado abra el suyo.
@@ -1562,9 +1562,6 @@ class MapPacks private constructor(private val app: Context) {
          */
         internal fun indexFresh(exists: Boolean, savedAt: Long, appUpdatedAt: Long, now: Long, maxAgeMs: Long): Boolean =
             exists && isRecent(savedAt, now, maxAgeMs) && savedAt > appUpdatedAt
-
-        /** Las regiones del índice [text] (ver [readIndex]). */
-        internal fun parseIndex(text: String): List<MapRegion> = readIndex(text).regions
 
         /**
          * El índice de litedash-maps (versión 1 o 2), analizado una sola vez: sus regiones (las sin mapa o dañadas se saltan)

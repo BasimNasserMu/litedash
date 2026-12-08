@@ -415,8 +415,8 @@ private fun volumeInfo(context: Context): String = runCatching {
     "Volumen: música ${audio.getStreamVolume(AudioManager.STREAM_MUSIC)}/${audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)}, fijo=${if (audio.isVolumeFixed) "sí" else "no"}"
 }.getOrDefault("Volumen: ?")
 
-/** Datos técnicos de la pantalla para los reportes (equipo, Android, pantalla, acomodo [layout], luces y noche [lights], ubicación y si tiene Pro) más [musicInfo] y las apps [silent]. */
-private fun systemInfo(context: Context, pro: Boolean, layout: String, lights: String, musicInfo: String, silent: List<String>): String {
+/** Datos técnicos de la pantalla para los reportes (equipo, Android, pantalla, acomodo [layout], luces y noche [lights], ubicación y si tiene Pro) más [details] (música, OBD, extras y voz) y las apps [silent]. */
+private fun systemInfo(context: Context, pro: Boolean, layout: String, lights: String, details: String, silent: List<String>): String {
     val m = context.resources.displayMetrics
     return buildString {
         appendLine("LiteDash ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${BuildConfig.CHANNEL}")
@@ -436,7 +436,7 @@ private fun systemInfo(context: Context, pro: Boolean, layout: String, lights: S
         appendLine(lights)
         appendLine(locationInfo(context))
         appendLine(storageReport(context))
-        append(musicInfo)
+        append(details)
         SystemSource.describe(context)?.let { append("\n").append(it) }
         // Apps de fábrica sin receptor ni servicio: lo que dejan ver, para aprender a hablarles.
         for (pkg in silent) append("\nSin control $pkg:").append(AppProbe.describe(context, pkg).ifEmpty { " nada legible" })

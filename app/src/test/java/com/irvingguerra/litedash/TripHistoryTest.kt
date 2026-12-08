@@ -36,7 +36,7 @@ class TripHistoryTest {
         assertEquals(TripLog.KEEP, read.size)
         assertEquals(trips.last(), read.last())
         assertEquals(trips[5], read.first())
-        assertEquals(listOf(PastTrip(1, 2, 3, 4)), TripLog.decode("basura\n1,2,3,4\n9,2,3,4\n1,2,3\n"))
+        assertEquals(listOf(PastTrip(1, 2, 3, 4)), TripLog.decode("basura\n1,2,3,4\n9,2,3,4\n1,2,3\n1,x,3,4,5\n"))
         assertEquals(emptyList<PastTrip>(), TripLog.decode(""))
     }
 

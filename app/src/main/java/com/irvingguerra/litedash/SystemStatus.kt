@@ -263,7 +263,8 @@ private fun rememberVolumeLevel(): VolumeLevel {
             override fun onReceive(c: Context, i: Intent) = volume.refresh()
         }
         context.listen(receiver, VOLUME_CHANGED)
-        // NWD: su MCU avisa por sus propios avisos (de otras apps) y anota el nivel en los ajustes del sistema.
+        // NWD: su MCU avisa por sus propios avisos (de otras apps: por eso este registro va exportado) y anota el nivel
+        // en los ajustes del sistema.
         val nwd = volume.nwd
         val observer = if (!nwd) null else object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) = volume.refresh()

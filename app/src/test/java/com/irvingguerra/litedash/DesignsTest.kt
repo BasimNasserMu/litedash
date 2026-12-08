@@ -18,6 +18,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Calendar
 
 class DesignsTest {
     /** Lo de fábrica de toda la app (lo de una instalación nueva). */
@@ -29,8 +30,9 @@ class DesignsTest {
     @Test
     fun sixDesignsWithTheirOwnLayoutsAndGraphiteFirst() {
         assertEquals(listOf("graphite", "cloud", "track", "route", "neon", "emerald"), DESIGNS.map { it.id })
-        // Cada uno con su acomodo, en el orden de las plantillas de Diseño (las de Columna y Bosque se quedan sin
-        // Diseño: las páginas que ya las tienen se siguen armando con ellas; la de Arena es ahora la de Esmeralda).
+        // Cada uno con su acomodo, en el orden de las plantillas de Diseño (Columna se queda sin Diseño y Bosque solo lo
+        // usa el de Navidad, que va aparte: las páginas que ya las tienen se siguen armando con ellas; la de Arena es
+        // ahora la de Esmeralda).
         assertEquals(DESIGN_TEMPLATES.filter { t -> DESIGNS.any { it.template == t } }, DESIGNS.map { it.template })
         assertEquals(
             listOf(Template.DESIGN_COLUMN, Template.DESIGN_FOREST),
@@ -51,6 +53,18 @@ class DesignsTest {
         assertEquals("navidad-bosque-hd", themedWallpaper(HOLIDAY_DESIGN.wallpaper!!, dark = true))
         assertEquals("navidad-nieve-hd", themedWallpaper(HOLIDAY_DESIGN.wallpaper!!, dark = false))
         assertEquals(3, HOLIDAY_DESIGN.carColors().toSet().size)
+    }
+
+    @Test
+    fun theGalleryOffersTheHolidayDesignOnlyInItsSeason() {
+        fun on(year: Int, month: Int, day: Int) = Calendar.getInstance().apply { clear(); set(year, month, day, 12, 0) }
+        assertEquals(DESIGNS, galleryDesigns(on(2026, Calendar.NOVEMBER, 30)))
+        assertEquals(DESIGNS + HOLIDAY_DESIGN, galleryDesigns(on(2026, Calendar.DECEMBER, 1)))
+        assertEquals(DESIGNS + HOLIDAY_DESIGN, galleryDesigns(on(2027, Calendar.JANUARY, 6)))
+        assertEquals(DESIGNS, galleryDesigns(on(2027, Calendar.JANUARY, 7)))
+        // Pantalla sin pila que arranca en un 1 de enero viejo: no es temporada.
+        assertEquals(DESIGNS, galleryDesigns(on(1970, Calendar.JANUARY, 1)))
+        assertEquals(DESIGNS, galleryDesigns(on(2015, Calendar.JANUARY, 1)))
     }
 
     @Test

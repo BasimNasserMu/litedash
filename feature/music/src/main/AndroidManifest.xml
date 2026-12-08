@@ -13,10 +13,6 @@
         <intent>
             <action android:name="android.intent.action.MEDIA_BUTTON" />
         </intent>
-        <!-- El servicio de comandos de las pantallas TopWay (solo para saber si está, en los reportes). -->
-        <intent>
-            <action android:name="com.tw.service.xt.CommandService.Bind" />
-        </intent>
         <!-- Apps de Bluetooth de marca (chip propio): para reconocer la familia en los reportes. -->
         <package android:name="com.syu.bt" />
         <package android:name="com.syu.ms" />

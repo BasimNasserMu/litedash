@@ -129,10 +129,6 @@ internal fun parseGrid(size: String): Grid? {
 }
 
 /**
- * Lo que [DashboardStore.toFineGrid] escribe, con todo lo guardado ([all]): por cada acomodo de 96 dp sin copia en
- * la fina (o guardado después de ella), la llave de la fina ("20x10") → (su texto ×[FINE], hora del de 96 dp).
- */
-/**
  * Lo que cambia en [all] (las llaves guardadas) al quitar la página [page] de [count]: cada llave con su valor nuevo, o
  * null si se suelta. Lo de cada página de después pasa a la de antes (acomodos, horas y fondo); lo de la última se suelta.
  */
@@ -160,6 +156,10 @@ internal fun withoutPage(all: Map<String, *>, page: Int, count: Int): Map<String
     return out
 }
 
+/**
+ * Lo que [DashboardStore.toFineGrid] escribe, con todo lo guardado ([all]): por cada acomodo de 96 dp sin copia en
+ * la fina (o guardado después de ella), la llave de la fina ("20x10") → (su texto ×[FINE], hora del de 96 dp).
+ */
 internal fun fineCopies(all: Map<String, *>): Map<String, Pair<String, Long>> {
     val out = HashMap<String, Pair<String, Long>>()
     for ((key, value) in all) {

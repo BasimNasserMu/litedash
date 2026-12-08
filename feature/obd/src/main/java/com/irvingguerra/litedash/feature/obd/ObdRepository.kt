@@ -690,9 +690,7 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
         val known = s.candidate ?: TireProfiles.firstOrNull { it.id == tireProfile }
         if (known != null) readTires(s, known)?.let { return keep(s, known, it) }
         val now = SystemClock.elapsedRealtime()
-        if (s.searches >= ObdTiming.TIRE_SEARCHES) return FactoryTires.Unsupported
-        // Entre búsquedas aún no se sabe: el módulo de llantas puede despertar al rato.
-        if (s.searches > 0 && now - s.lastSearch < ObdTiming.TIRE_SEARCH_GAP_MS) return FactoryTires.Waiting
+        tireSearchGate(s.searches, now - s.lastSearch)?.let { return it }
         s.searches++
         s.lastSearch = now
         val vin = lastReport?.vin ?: withElm("VIN", s.elm) { optional("VIN", it) { it.vin() } }
@@ -705,8 +703,7 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
         // Si se cayó a media búsqueda no cuenta: la conexión nueva empieza de cero.
         return when {
             tires !== s -> FactoryTires.NotConnected
-            s.searches < ObdTiming.TIRE_SEARCHES -> FactoryTires.Waiting
-            else -> FactoryTires.Unsupported
+            else -> tireSearchFailed(s.searches)
         }
     }
 

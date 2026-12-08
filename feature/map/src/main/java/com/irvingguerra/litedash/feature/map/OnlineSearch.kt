@@ -1,6 +1,7 @@
 package com.irvingguerra.litedash.feature.map
 
 import android.content.Context
+import android.os.SystemClock
 import com.irvingguerra.litedash.core.ui.Https
 import org.json.JSONException
 import org.json.JSONObject
@@ -38,9 +39,10 @@ object OnlineSearch {
         // Privacidad: la posición va redondeada a 2 decimales (~1 km), nunca la exacta.
         val near = if (nearLat != null && nearLon != null) round2(nearLat) to round2(nearLon) else null
         val key = "${q.lowercase(Locale.ROOT)}|$lang|${near?.first}|${near?.second}|$limit"
-        val now = System.currentTimeMillis()
+        // Tiempo desde el arranque, no la hora: si el reloj se corrige hacia atrás, nada queda «fresco» para siempre.
+        val now = SystemClock.elapsedRealtime()
         synchronized(cache) {
-            cache[key]?.let { if (now - it.atMs < CACHE_MS) return it.hits }
+            cache[key]?.let { if (now - it.atMs in 0 until CACHE_MS) return it.hits }
         }
         val url = buildString {
             append(ENDPOINT).append("?q=").append(URLEncoder.encode(q, "UTF-8")).append("&limit=").append(limit)

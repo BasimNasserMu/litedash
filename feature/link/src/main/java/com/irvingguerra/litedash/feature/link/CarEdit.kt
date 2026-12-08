@@ -102,3 +102,29 @@ internal class PackageParts {
         const val MAX_PARTS = 1024
     }
 }
+
+/**
+ * Los paquetes que la pantalla espera del celular (§5f y §5k), uno por kind: el del auto y la foto de fondo pueden
+ * llegar a la vez (al conectar con los dos pendientes) y uno no le quita la espera al otro. Se escribe desde el hilo
+ * principal y el del enlace.
+ */
+internal class PackageExpectations {
+    /** Lo esperado de un kind: su id y cuántos bytes mide. */
+    class Expected(val id: String, val bytes: Long)
+
+    private val byKind = HashMap<String, Expected>()
+
+    @Synchronized fun expect(id: String, kind: String, bytes: Long) {
+        byKind[kind] = Expected(id, bytes)
+    }
+
+    /** Deja de esperar el de [kind]. */
+    @Synchronized fun forget(kind: String) {
+        byKind.remove(kind)
+    }
+
+    @Synchronized fun clear() = byKind.clear()
+
+    /** Lo esperado si [id] es el que se espera de [kind]; null = no se pidió. */
+    @Synchronized fun of(id: String, kind: String): Expected? = byKind[kind]?.takeIf { it.id == id }
+}

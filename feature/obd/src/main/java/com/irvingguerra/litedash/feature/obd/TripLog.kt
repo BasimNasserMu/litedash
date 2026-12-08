@@ -42,9 +42,6 @@ data class TripSummary(
     }
 }
 
-/** Gasolina: 14.7 g de aire por gramo, y un litro pesa 737 g (igual que el consumo en vivo). */
-private const val LITERS_PER_GRAM_AIR = 1f / (14.7f * 737f)
-
 /** Un hueco más largo que esto entre lecturas no se cuenta (el adaptador se calló). */
 private const val MAX_GAP_MS = 5_000L
 

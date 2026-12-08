@@ -3,7 +3,6 @@ package com.irvingguerra.litedash.feature.map
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.pow
 
 class MapPaletteTest {
     /** Una rejilla de colores base: cada 30° de tono en tres intensidades y luces, más grises, blanco y negro. */
@@ -60,13 +59,18 @@ class MapPaletteTest {
         assertEquals(gray shr 16 and 0xFF, gray and 0xFF)
     }
 
-    private fun hex(c: Int) = "#%06X".format(c and 0xFFFFFF)
-
-    /** Luminancia relativa (WCAG) de un color RGB. */
-    private fun luminance(c: Int): Double {
-        fun ch(v: Int) = (v / 255.0).let { if (it <= 0.03928) it / 12.92 else ((it + 0.055) / 1.055).pow(2.4) }
-        return 0.2126 * ch(c shr 16 and 0xFF) + 0.7152 * ch(c shr 8 and 0xFF) + 0.0722 * ch(c and 0xFF)
+    @Test
+    fun luminanceMatchesWcagReferenceValues() {
+        // Valores fijos de WCAG: la prueba de contraste usa la luminancia del código, y esta la ancla.
+        assertEquals(1.0, luminance(0xFFFFFF), 1e-9)
+        assertEquals(0.0, luminance(0x000000), 1e-9)
+        assertEquals(0.2159, luminance(0x808080), 1e-3)
+        assertEquals(0.2126, luminance(0xFF0000), 1e-9)
+        assertEquals(0.7152, luminance(0x00FF00), 1e-9)
+        assertEquals(0.0722, luminance(0x0000FF), 1e-9)
     }
+
+    private fun hex(c: Int) = "#%06X".format(c and 0xFFFFFF)
 
     private fun contrast(a: Int, b: Int): Double {
         val la = luminance(a)

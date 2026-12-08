@@ -20,6 +20,8 @@ class Derived(
 /** Gasolina: 14.7 g de aire por cada gramo que se quema, y un litro pesa 737 g. */
 private const val AIR_FUEL = 14.7f
 private const val FUEL_GRAMS_PER_LITER = 737f
+/** Litros de gasolina por cada gramo de aire (lo usa también el registro de viajes). */
+internal const val LITERS_PER_GRAM_AIR = 1f / (AIR_FUEL * FUEL_GRAMS_PER_LITER)
 /** Presión del aire a nivel del mar (kPa), si el auto no la reporta. */
 private const val SEA_LEVEL_KPA = 101.3f
 

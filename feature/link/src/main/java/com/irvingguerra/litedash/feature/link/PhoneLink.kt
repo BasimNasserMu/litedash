@@ -151,7 +151,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     /**
      * El celular va a mandar una foto para el fondo (`setWall`, §5k): su id, cuánto mide, su SHA-256 y la página a la
      * que va (null = el fondo de todas). Hasta [WALL_MAX_BYTES] ya se espera su paquete (kind [KIND_WALL]); quien lo
-     * recibe puede dejar de esperarlo ([expectPackage] con null) y contesta con [sendWall]. En el hilo principal.
+     * recibe puede dejar de esperarlo ([expectPackage] con null y [KIND_WALL]) y contesta con [sendWall]. En el hilo
+     * principal.
      */
     var onSetWall: ((id: String, bytes: Long, sha256: String, page: Int?) -> Unit)? = null
 
@@ -197,13 +198,22 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
      */
     var onHistory: ((Long) -> Unit)? = null
 
-    /** El paquete que la pantalla le pidió al celular (id, kind y cuántos bytes mide); lo demás se rechaza sin escribirlo. */
-    private class Expected(val id: String, val kind: String, val bytes: Long)
-    @Volatile private var expected: Expected? = null
+    /**
+     * Los paquetes que la pantalla le pidió al celular, por kind ([PackageExpectations]): el del auto y la foto de fondo
+     * pueden venir a la vez al conectar. Lo demás se rechaza sin escribirlo.
+     */
+    private val expected = PackageExpectations()
 
-    /** La pantalla le pidió al celular el paquete [kind] de [id], de [bytes] (`need`, §5f); null = ya no espera nada. */
+    /**
+     * La pantalla le pidió al celular el paquete [kind] de [id], de [bytes] (`need`, §5f). Con [id] null deja de esperar
+     * el de [kind] (sin [kind]: ninguno).
+     */
     fun expectPackage(id: String?, kind: String = "", bytes: Long = 0) {
-        expected = id?.let { Expected(it, kind, bytes) }
+        when {
+            id != null -> expected.expect(id, kind, bytes)
+            kind.isEmpty() -> expected.clear()
+            else -> expected.forget(kind)
+        }
     }
 
     /** Avisa (hilo principal) cuando el celular se conecta o se va. */
@@ -429,8 +439,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
 
     /**
      * LiteDash se ve o se dejó de ver (MainActivity avisa al pasar de 0 a 1 ventanas y de 1 a 0). Al pasar al frente los
-     * reintentos vuelven a ir seguidos; al irse al fondo se apagan Bluetooth y los reintentos por tiempo
-     * (queda el oído del faro). Una conexión abierta no se toca.
+     * reintentos vuelven a ir seguidos; al irse al fondo se apagan los reintentos por tiempo (queda el oído del faro).
+     * Una conexión abierta no se toca.
      */
     fun visible(on: Boolean) {
         val was = foreground
@@ -603,7 +613,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
     private fun screenId(): String = store.getString(SCREEN_ID, null)
         ?: ByteArray(8).also(random::nextBytes).joinToString("") { "%02x".format(it) }.also { store.edit().putString(SCREEN_ID, it).apply() }
 
-    /** Prende o apaga lo que escucha según haga falta: la red, el faro y el Bluetooth. */
+    /** Prende o apaga lo que escucha según haga falta: la red y el faro. */
     private fun sync() {
         val manager = app.getSystemService(ConnectivityManager::class.java)
         if (active != networkWatched && manager != null) {
@@ -887,10 +897,10 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         }
     }
 
-    /** Una conexión ya saludada: escribe de un mensaje a la vez (el contador del cifrado va en orden). */
     /** El intento vinculó con el código: no hay canal todavía, el siguiente saludo ya usa la llave nueva. */
     private class CodePaired : IOException("vinculado con el código")
 
+    /** Una conexión ya saludada: escribe de un mensaje a la vez (el contador del cifrado va en orden). */
     private class Session(
         private val socket: Socket,
         private val channel: SecureChannel,
@@ -966,10 +976,16 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         @Volatile private var socket: Socket? = null
         private val music = MusicReader()
         private val turns = TurnReader()
-        /** El paquete que manda el celular: el orden se revisa y se escribe aquí, en el hilo de la conexión. */
+        /**
+         * El paquete del auto (o su acabado) que manda el celular: el orden se revisa y se escribe aquí, en el hilo de la
+         * conexión. La foto de fondo va aparte ([wallParts], [wallWriter]): Connect la manda por otro hilo y sus partes
+         * se pueden mezclar.
+         */
         private val parts = PackageParts()
         // La carpeta se pide al llegar la primera parte (en este hilo): leer cacheDir toca el disco.
         private val writer = PackageWriter { File(app.cacheDir, PACKAGE_FOLDER) }
+        private val wallParts = PackageParts()
+        private val wallWriter = PackageWriter { File(app.cacheDir, WALL_FOLDER) }
 
         @Volatile private var sweepers: ExecutorService? = null
 
@@ -1045,6 +1061,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                 // Un paquete a medias ya no se va a completar.
                 writer.drop()
                 parts.cancel()
+                wallWriter.drop()
+                wallParts.cancel()
             }
         }
 
@@ -1145,24 +1163,28 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         /**
          * Una parte del paquete que manda el celular (§5f): se revisa el orden y se escribe aquí mismo (ya vienen en
          * orden y son de 64 KiB: nada se junta en memoria). Solo se acepta el paquete que la pantalla pidió y hasta su
-         * tamaño; si no, se tira y se avisa una vez.
+         * tamaño; si no, se tira y se avisa una vez. La foto de fondo lleva su propio orden y archivo: puede llegar
+         * mezclada con el paquete del auto.
          */
         private fun receive(message: JSONObject) {
             val id = message.optString("id")
             val kind = message.optString("kind")
             val n = message.optInt("n", -1)
+            val wall = kind == KIND_WALL
+            val order = if (wall) wallParts else parts
+            val file = if (wall) wallWriter else writer
             // Datos que no son base64: como una parte fuera de orden.
             val data = runCatching { Base64.decode(message.optString("data")) }.getOrNull()
-            val step = parts.take(id, kind, if (data == null) -1 else n, message.optInt("of", -1), data?.size ?: 0)
+            val step = order.take(id, kind, if (data == null) -1 else n, message.optInt("of", -1), data?.size ?: 0)
             if (step == PackageParts.Step.IGNORE) return
-            val wanted = expected?.takeIf { it.id == id && it.kind == kind }
-            if (step == PackageParts.Step.BAD || wanted == null || data == null || !writer.part(n, data, wanted.bytes)) {
+            val wanted = expected.of(id, kind)
+            if (step == PackageParts.Step.BAD || wanted == null || data == null || !file.part(n, data, wanted.bytes)) {
                 // Lo que siga de este paquete se ignora (un solo aviso).
-                if (step != PackageParts.Step.BAD) parts.cancel()
-                writer.drop()
+                if (step != PackageParts.Step.BAD) order.cancel()
+                file.drop()
                 main.post { delivered(id, kind, null) }
             } else if (step == PackageParts.Step.LAST) {
-                val done = writer.finish(wanted.bytes)
+                val done = file.finish(wanted.bytes)
                 main.post { delivered(id, kind, done) }
             }
         }
@@ -1208,7 +1230,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                     }
                     "setCar" -> {
                         val edit = CarEdit.parse(message)
-                        // Otro auto cancela el paquete que venía del anterior (sin avisar que falló).
+                        // Otro auto cancela el paquete que venía del anterior (sin avisar que falló); la foto de fondo sigue.
                         val receiving = parts.current
                         if (edit.id != null && receiving != null && receiving.first != edit.id) {
                             parts.cancel()
@@ -1226,7 +1248,7 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
                         if (REPORT_ID.matches(id) && SHA_HEX.matches(sha) && bytes > 0 && (page != null || !message.has("page"))) {
                             // Se espera desde aquí: sus partes vienen pegadas al aviso y este hilo las lee antes de que
                             // el principal lo atienda (recién abierta la app, las rechazaba).
-                            if (bytes <= WALL_MAX_BYTES) expected = Expected(id, KIND_WALL, bytes)
+                            if (bytes <= WALL_MAX_BYTES) expected.expect(id, KIND_WALL, bytes)
                             main.post { if (attempt === this) onSetWall?.invoke(id, bytes, sha, page) }
                         }
                     }
@@ -1370,6 +1392,8 @@ class PhoneLink(context: Context, private val screen: () -> ScreenInfo) {
         private const val SPEED_MAX = 4f
         /** Carpeta (en la caché de la app) de los paquetes que llegan del celular. */
         private const val PACKAGE_FOLDER = "link-packages"
+        /** Carpeta aparte de las fotos de fondo: cada escritor limpia lo viejo de la suya sin tocar el otro paquete. */
+        private const val WALL_FOLDER = "link-walls"
 
         /** Lo que vive la llave de un QR sin vincular (Ajustes → Celular lo dice). */
         const val OFFER_MS = 5 * 60_000L

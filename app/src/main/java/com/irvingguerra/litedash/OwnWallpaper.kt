@@ -1,4 +1,5 @@
-// Tu foto de fondo mientras un Diseño pone el suyo: se guarda aparte una sola vez y «Deshacer» la regresa.
+// Tu foto de fondo de antes de los Diseños: la guardaron aparte las versiones en que un Diseño cambiaba el fondo de
+// todas (1.5.x) y «Deshacer» la regresa.
 package com.irvingguerra.litedash
 
 import java.io.File
@@ -22,27 +23,12 @@ internal object OwnWallpaper {
     /** ¿El fondo de ahora es el que dejó un Diseño (nadie lo cambió después)? */
     fun placedByDesign(dir: File): Boolean = read(File(dir, PLACED)) == stamp(dir)
 
-    /**
-     * Antes de que un Diseño cambie el fondo: si el de ahora es tuyo, se copia aparte; si es de otro Diseño, se queda la
-     * copia que ya había (si no, el segundo Diseño la pisaba con el fondo del primero). Lanza si no se pudo copiar:
-     * entonces no se debe cambiar el fondo (se perdería).
-     */
-    fun keep(dir: File) {
-        val info = File(dir, OWN_INFO)
-        if (placedByDesign(dir) && info.exists()) return
-        val current = File(dir, CURRENT)
-        val had = current.exists() && !placedByDesign(dir)
-        if (had) replace(File(dir, OWN)) { current.copyTo(it, overwrite = true) }
-        val id = if (had) read(File(dir, MARKER)).orEmpty() else ""
-        replace(info) { it.writeText(if (had) "1\n$id" else "0\n") }
-    }
-
     /** Un Diseño acaba de poner su fondo (o de quitarlo mientras espera internet): se anota su huella. */
     fun placed(dir: File) = replace(File(dir, PLACED)) { it.writeText(stamp(dir)) }
 
     /**
-     * Regresa tu fondo guardado ([keep]) si el de ahora sigue siendo el de un Diseño; si lo cambiaste después, no se
-     * toca. La copia se queda (otro Diseño la vuelve a usar). true si cambió el fondo.
+     * Regresa tu fondo guardado ([OWN]; en [OWN_INFO], «1» o «0» si había imagen y su id de LiteDash) si el de ahora sigue
+     * siendo el de un Diseño; si lo cambiaste después, no se toca. La copia se queda. true si cambió el fondo.
      */
     fun restore(dir: File): Boolean {
         if (!placedByDesign(dir)) return false

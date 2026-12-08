@@ -180,6 +180,7 @@ class PhoneMirror(private val link: PhoneLink, private val surface: Surface, wid
                         needKey = true
                         arrivals.clear()
                         queued.set(0)
+                        latency = 0f
                         true
                     }
                     if (!kept) {
@@ -235,6 +236,8 @@ class PhoneMirror(private val link: PhoneLink, private val surface: Surface, wid
             runCatching { current.flush() }.isSuccess.also {
                 synchronized(arrivals) { arrivals.clear() }
                 queued.set(0)
+                // La demora del atasco ya no cuenta: si se quedara, el siguiente muestreo volvería a dar emergencia.
+                latency = 0f
             }
         }
         if (!ok) {

@@ -93,4 +93,15 @@ class SpeedLimitUiTest {
         assertFalse(overLimit(58f, 50, SpeedAlert.SMALL, miles = false, extra = WAY_OVER_KMH))
         assertTrue(overLimit(61f, 50, SpeedAlert.SMALL, miles = false, extra = WAY_OVER_KMH))
     }
+
+    @Test
+    fun aSignThatGoesAwayForAMomentDoesNotBeepAgainBefore10s() {
+        // Mientras el mismo OverBeep viva: dejar de ir pasado un momento no adelanta el siguiente pitido. (Hoy SpeedBeep lo suelta si el letrero se va.)
+        val b = OverBeep()
+        assertTrue(b.next(over = true, wayOver = false, now = 0))
+        assertFalse(b.next(over = false, wayOver = false, now = 2_000))
+        assertFalse(b.next(over = true, wayOver = false, now = 4_000))
+        assertFalse(b.next(over = false, wayOver = false, now = 6_000))
+        assertTrue(b.next(over = true, wayOver = false, now = OverBeep.REARM_MS))
+    }
 }

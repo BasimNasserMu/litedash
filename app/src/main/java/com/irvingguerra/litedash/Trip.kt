@@ -134,7 +134,8 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
     /** ¿Se guardan los viajes? (Ajustes → Celular; lo pone la app y se pregunta en cada viaje). */
     internal var keepsHistory: () -> Boolean = { false }
 
-    private fun history() = past.takeIf { keepsHistory() }
+    // Primero el interruptor: tocar [past] abre el historial (y su hilo) aunque esté apagado.
+    private fun history() = if (keepsHistory()) past else null
 
     /** Reloj de arranque de la última vez que se anotó el viaje en curso (para no escribir en cada punto del GPS). */
     private var keptAt = 0L
@@ -183,8 +184,14 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
     private fun hasPermission() = granted(Manifest.permission.ACCESS_FINE_LOCATION) || granted(Manifest.permission.ACCESS_COARSE_LOCATION)
 
     fun refreshPermission() {
+        val wasPrecise = precise
         permitted = hasPermission()
         precise = granted(Manifest.permission.ACCESS_FINE_LOCATION)
+        // Ya escuchando (p. ej. la guía tiene el GPS) y cambió la precisa: se vuelve a registrar con los proveedores de ahora.
+        if (listening && precise != wasPrecise) {
+            runCatching { manager.removeUpdates(listener) }
+            listen()
+        }
     }
 
     /**
@@ -290,18 +297,17 @@ class TripRepository(private val context: Context, private val bus: VehicleBus) 
      */
     private fun courseWithoutSpeed(l: Location): Float? {
         val from = courseFrom
-        if (from == null || l.accuracy > COURSE_ACCURACY) {
-            courseFrom = l.takeIf { it.accuracy <= COURSE_ACCURACY }
-            return null
+        return when (courseStep(from?.distanceTo(l), l.accuracy, from?.elapsedRealtimeNanos ?: 0L, l.elapsedRealtimeNanos)) {
+            CourseStep.START_OVER -> {
+                courseFrom = l.takeIf { it.accuracy <= COURSE_ACCURACY }
+                null
+            }
+            CourseStep.WAIT -> null
+            CourseStep.TURN -> {
+                courseFrom = l
+                (from!!.bearingTo(l) + 360f) % 360f
+            }
         }
-        val seconds = (l.elapsedRealtimeNanos - from.elapsedRealtimeNanos) / 1e9
-        if (from.elapsedRealtimeNanos != 0L && l.elapsedRealtimeNanos != 0L && seconds > COURSE_MAX_SECONDS) {
-            courseFrom = l
-            return null
-        }
-        if (from.distanceTo(l) < maxOf(COURSE_METERS, l.accuracy * 1.5f)) return null
-        courseFrom = l
-        return (from.bearingTo(l) + 360f) % 360f
     }
 
     private fun update(l: Location) {
@@ -543,3 +549,18 @@ private const val COURSE_MAX_SECONDS = 10.0
  * ahí, el del avance, y sin avance aún, ninguno (se queda el último). Ir justo al norte da casi lo mismo por el avance.
  */
 internal fun pickHeading(gps: Float?, moved: Float?): Float? = gps?.takeUnless { it == 0f } ?: moved
+
+/** Qué hacer con una lectura sin velocidad del GPS: empezar a medir desde ella, esperar más avance o girar el mapa. */
+internal enum class CourseStep { START_OVER, WAIT, TURN }
+
+/**
+ * Sin velocidad del GPS: [meters] desde la lectura de antes (null = no hay), el error de esta en metros y los relojes de
+ * las dos (nanos de arranque; 0 = la pantalla no lo da). Imprecisa o muy separada de la anterior: se vuelve a empezar;
+ * avance menor a [COURSE_METERS] o a 1.5 veces el error: se espera (estacionado, el punto «camina» solo).
+ */
+internal fun courseStep(meters: Float?, accuracy: Float, fromNanos: Long, nanos: Long): CourseStep = when {
+    meters == null || accuracy > COURSE_ACCURACY -> CourseStep.START_OVER
+    fromNanos != 0L && nanos != 0L && (nanos - fromNanos) / 1e9 > COURSE_MAX_SECONDS -> CourseStep.START_OVER
+    meters < maxOf(COURSE_METERS, accuracy * 1.5f) -> CourseStep.WAIT
+    else -> CourseStep.TURN
+}

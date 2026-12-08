@@ -39,10 +39,6 @@ class Route(
     }
 }
 
-/**
- * El límite de velocidad (km/h; 0 = la calle no lo dice) a lo largo de una ruta: desde [startsM] metros vale [kmh] hasta
- * el siguiente cambio. Sin cambios repetidos.
- */
 /** Qué hay en el camino: alto, tope (o reductor), radar de velocidad o caseta de cobro. */
 enum class AlertKind { STOP, BUMP, CAMERA, TOLL }
 
@@ -70,6 +66,10 @@ private const val MARK_POS_MAX = 65535.0
 /** Lo que una marca puede pasarse del final de su parte de la ruta (redondeos): se pega al final. */
 private const val MARK_SLACK_M = 2.0
 
+/**
+ * El límite de velocidad (km/h; 0 = la calle no lo dice) a lo largo de una ruta: desde [startsM] metros vale [kmh] hasta
+ * el siguiente cambio. Sin cambios repetidos.
+ */
 class SpeedLimits private constructor(private val startsM: DoubleArray, private val kmh: IntArray) {
     /** El límite a [m] metros de la salida (0 = no se sabe). */
     fun at(m: Double): Int {

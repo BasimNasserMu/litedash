@@ -105,7 +105,8 @@ class AppRepository(context: Context) {
         reload?.cancel()
         reload = scope.launch {
             if (onlyIfChanged && apps != null && withContext(Dispatchers.IO) { unchanged() }) return@launch
-            val list = load()
+            // Sin lista (Android no contestó): se queda la de antes y se vuelve a leer en el siguiente aviso o al volver.
+            val list = load() ?: return@launch
             if (list != apps) apps = list
         }
     }
@@ -126,16 +127,26 @@ class AppRepository(context: Context) {
         icons.evictAll()
     }
 
-    private suspend fun load(): List<App> = withContext(Dispatchers.IO) {
+    /** La lista de apps abribles; null si Android no la pudo dar (se reintenta la próxima vez). Fuera del hilo principal. */
+    private suspend fun load(): List<App>? = withContext(Dispatchers.IO) {
         // El número de cambios ANTES de leer: si algo cambia mientras, la siguiente vez sí se relee.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             listSeq = runCatching { pm.getChangedPackages(maxOf(listSeq, 0))?.sequenceNumber ?: maxOf(listSeq, 0) }.getOrDefault(-1)
             listLocale = Locale.getDefault()
         }
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        pm.queryIntentActivities(intent, 0)
+        // El sistema caído o una lista demasiado grande para pasarla de un proceso a otro lanzan: sin esto LiteDash se
+        // cerraba (este scope no tiene manejador de errores).
+        val found = try {
+            pm.queryIntentActivities(intent, 0)
+        } catch (_: Exception) {
+            listSeq = -1
+            return@withContext null
+        }
+        found
             .filter { it.activityInfo.packageName != ownPackage }
-            .map { App(it.loadLabel(pm).toString(), it.activityInfo.packageName, it.activityInfo.name) }
+            // Una app rota que no deja leer su nombre sale con el de su paquete; la lista sigue.
+            .map { App(runCatching { it.loadLabel(pm).toString() }.getOrDefault(it.activityInfo.packageName), it.activityInfo.packageName, it.activityInfo.name) }
             // Por idioma: "Ángel" junto a la A, no después de la Z.
             .sortedWith(compareBy(Collator.getInstance()) { it.name })
     }

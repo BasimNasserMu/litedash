@@ -58,16 +58,18 @@ import com.irvingguerra.litedash.core.ui.Typography
 import com.irvingguerra.litedash.feature.dashboard.DashboardState
 import com.irvingguerra.litedash.feature.dashboard.Grid
 import com.irvingguerra.litedash.feature.dashboard.MAX_PAGES
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
- * Diseños (Ajustes → Inicio y apariencia → Inicio → Diseño, o «Diseños» al acomodar): los 5 en tarjetas con su miniatura,
- * nombre y frase; un toque pregunta si se aplica a la página que se ve y, al confirmar, lo aplica (se puede deshacer).
- * Abajo, «Deshacer» y «Personalizar» (los ajustes de siempre). Acostada van los 5 en una fila (sin desplazar en
- * 1024×600) o, si no caben, 3 + 2 centradas; de pie o muy angosta, 2 por fila.
+ * Diseños (Ajustes → Inicio y apariencia → Inicio → Diseño, o «Diseños» al acomodar): los de la galería en tarjetas con
+ * su miniatura, nombre y frase; un toque pregunta si se aplica a la página que se ve y, al confirmar, lo aplica (se puede
+ * deshacer). Abajo, «Deshacer» y «Personalizar» (los ajustes de siempre). Acostada van 3 por fila (hasta 5 irían en una
+ * sola si caben); de pie o muy angosta, 2 por fila.
  */
 @Composable
 fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
@@ -384,7 +386,11 @@ private suspend fun retryDesignWallpaper(context: Context, prefs: Preferences) =
     if (tries >= RETRY_MAX) return@withLock
     retried = text.orEmpty() to tries + 1
     val got = putLiteDashWallpaper(context, pending.id, pending.key, byDesign = true) { prefs.designWallpaper == text }
-    if ((got == WallpaperFetch.DONE || got == WallpaperFetch.GONE) && prefs.designWallpaper == text) prefs.designWallpaper = null
+    if ((got == WallpaperFetch.DONE || got == WallpaperFetch.GONE) && prefs.designWallpaper == text) {
+        prefs.designWallpaper = null
+        // Su pareja, igual que al aplicarlo con red ([applyDesign]); sin pendiente esto deja de escuchar: que termine.
+        if (got == WallpaperFetch.DONE) withContext(NonCancellable) { keepWallpaperPair(context, pending.id) }
+    }
 }
 
 /**

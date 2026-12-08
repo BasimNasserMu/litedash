@@ -5,7 +5,7 @@
   <script>if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname))location.replace("https://litedash.dev"+location.pathname+location.search+location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LiteDash Connect — your phone's music on your car screen</title>
-  <meta name="description" content="Free, optional Android app that shows what's playing on your phone in LiteDash, with album art and controls, even when your screen can't read it over Bluetooth.">
+  <meta name="description" content="Free, optional Android app: what's playing on your phone with album art and controls, your phone's screen in a widget and the places you send from your phone, on your car screen with LiteDash.">
   <meta name="theme-color" content="#101317">
   <link rel="canonical" href="https://litedash.dev/en/connect/">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -14,12 +14,12 @@
   <link rel="alternate" hreflang="es" href="https://litedash.dev/connect/">
   <link rel="alternate" hreflang="en" href="https://litedash.dev/en/connect/">
   <meta property="og:title" content="LiteDash Connect — your phone's music in your car">
-  <meta property="og:description" content="What's playing on your phone, with album art and controls, on your car screen with LiteDash. Free and optional.">
+  <meta property="og:description" content="What's playing on your phone, your phone's screen and the places you send, on your car screen with LiteDash. Free and optional.">
   <meta property="og:image" content="https://litedash.dev/img/connect/og-en.jpg">
   <meta property="og:url" content="https://litedash.dev/en/connect/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../../landing.css?v=20261114">
+  <link rel="stylesheet" href="../../landing.css?v=20261205">
   <script>document.documentElement.classList.add('js')</script>
   <!-- seo:begin -->
   <link rel="alternate" hreflang="x-default" href="https://litedash.dev/en/connect/">
@@ -32,7 +32,7 @@
    "name": "LiteDash Connect",
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Android",
-   "description": "Companion phone app for LiteDash: shows what's playing on your phone on your car screen, with album art and controls.",
+   "description": "Companion phone app for LiteDash: shows what's playing on your phone on your car screen, with album art and controls, your phone's screen in a widget and the places you send from your phone.",
    "url": "https://litedash.dev/en/connect/",
    "installUrl": "https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect",
    "downloadUrl": "https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect",
@@ -40,6 +40,9 @@
    "featureList": [
     "What's playing on your phone (Spotify, YouTube Music…) in LiteDash's Music widget",
     "Album art, progress and playback controls on your car screen",
+    "Your phone's screen in a LiteDash widget, view only (LiteDash 1.10.0 and Connect 1.2.0)",
+    "Send a place from Share in Google Maps, Waze or any app and the screen opens the route (LiteDash 1.8.0 and Connect 1.1.0)",
+    "The next turn from Google Maps or Waze in the Map widget (LiteDash 1.8.0 and Connect 1.1.0)",
     "Links with a QR code or a 6-digit code; encrypted link over hotspot or Wi-Fi, no internet needed",
     "Free and ad-free"
    ],
@@ -103,7 +106,7 @@
      "name": "Why does it need notification access?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It's the permission Android uses to let an app see what's playing in other apps. We only read the song, never your messages."
+      "text": "It's the permission Android uses to let an app see what's playing in other apps. We only read the song and the next turn from Maps or Waze, never your messages."
      }
     },
     {
@@ -215,7 +218,7 @@
           <a class="boton principal" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Google Play</a>
           <a class="boton secundario" href="../#descargar">Don't have LiteDash yet?</a>
         </div>
-        <p class="nota">Android 7.0 or newer · your screen with LiteDash 1.4.130 or newer</p>
+        <p class="nota">Android 7.0 or newer · your screen with LiteDash 1.4.130 or newer (1.10.0 to see your phone)</p>
         <figure class="pantalla">
           <img src="../../img/connect/musica-en.webp" alt="A car screen with LiteDash playing Kilómetro cero by Luna Rodante, with album art, a progress bar and previous, pause and next buttons; the song comes from the phone" width="1024" height="600" fetchpriority="high">
         </figure>
@@ -274,6 +277,20 @@
             </div>
           </div>
         </div>
+
+        <div class="fila aparece">
+          <div class="texto-fila">
+            <span class="sobre">New</span>
+            <h3>Your phone, on the screen too.</h3>
+            <p>Connect brings more than your music to your screen.</p>
+            <ul class="puntos">
+              <li><b>Phone screen:</b> what you see on your phone (Maps, Waze or your music) in a widget on your home. View only; you use it from the phone. With LiteDash 1.10.0 and Connect 1.2.0.</li>
+              <li><b>Send a place:</b> in Google Maps, Waze, WhatsApp or any app tap Share → LiteDash Connect and the screen opens the map with the route ready. If they're not connected, it's sent when they connect. With LiteDash 1.8.0 and Connect 1.1.0.</li>
+              <li><b>The next turn from Maps or Waze:</b> if you navigate with your phone, the arrow, distance and instruction show up in the Map widget. With LiteDash 1.8.0 and Connect 1.1.0.</li>
+            </ul>
+          </div>
+          <div class="captura"><img src="../../img/celular-en.webp" alt="LiteDash home with the Phone screen widget showing the LiteDash Connect app, next to the clock, music, speedometer and weather" width="1280" height="720" loading="lazy"></div>
+        </div>
       </div>
     </section>
 
@@ -300,7 +317,7 @@
         </div>
         <div class="rejilla cuatro aparece">
           <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>An Android phone</h3><p>Android 7.0 or newer. No camera? Link with the 6‑digit code.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></div><h3>LiteDash on your screen</h3><p>Version 1.4.130 or newer, on a screen with Wi‑Fi.</p></div>
+          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></div><h3>LiteDash on your screen</h3><p>1.4.130 or newer for music; 1.8.0 to send places and 1.10.0 to see your phone. On a screen with Wi‑Fi.</p></div>
           <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div><h3>A free account</h3><p>With Google or your email. You create it in the app.</p></div>
           <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12a7 7 0 0114 0M8.5 12a3.5 3.5 0 017 0"/><circle cx="12" cy="17" r="2"/></svg></div><h3>Your hotspot or Wi‑Fi</h3><p>A network between the two. No mobile data or internet needed.</p></div>
         </div>
@@ -315,7 +332,7 @@
           <details><summary>How much is it?</summary><p>Nothing. No ads.</p></details>
           <details><summary>Why does it need an account?</summary><p>To save your LiteDash and restore it if you change phones or screens. Today it only keeps your name, your email and which screen you linked. LiteDash on the screen never asks for an account.</p></details>
           <details><summary>Does my music go through the internet?</summary><p>No. It goes straight from your phone to your screen, encrypted. It isn't stored anywhere.</p></details>
-          <details><summary>Why does it need notification access?</summary><p>It's the permission Android uses to let an app see what's playing in other apps. We only read the song, never your messages.</p></details>
+          <details><summary>Why does it need notification access?</summary><p>It's the permission Android uses to let an app see what's playing in other apps. We only read the song and the next turn from Maps or Waze, never your messages.</p></details>
           <details><summary>Does it carry the sound?</summary><p>No. Sound still plays over your car's Bluetooth. Connect carries the title, art and buttons.</p></details>
           <details><summary>Does it work with Android Auto?</summary><p>You can have both. Connect doesn't touch your Bluetooth or disconnect Android Auto. They're for different moments: while you use Android Auto, it already shows your music; when you go back to LiteDash, Connect reconnects on its own. Note: wireless Android Auto and the hotspot use the same phone Wi‑Fi, and many phones can't do both. Over USB it's fine.</p></details>
           <details><summary>iPhone?</summary><p>Not for now. iPhone doesn't let an app see what's playing in other apps.</p></details>
@@ -338,7 +355,7 @@
           <a class="boton principal" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Google Play</a>
           <a class="boton secundario" href="../#descargar">Get LiteDash</a>
         </div>
-        <p class="requisitos">Free · Android 7.0 or newer · your screen with LiteDash 1.4.130 or newer</p>
+        <p class="requisitos">Free · Android 7.0 or newer · your screen with LiteDash 1.4.130 or newer (1.10.0 to see your phone)</p>
       </div>
     </section>
   </main>

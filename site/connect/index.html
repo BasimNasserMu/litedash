@@ -5,7 +5,7 @@
   <script>if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname))location.replace("https://litedash.dev"+location.pathname+location.search+location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LiteDash Connect — la música de tu celular en la pantalla de tu auto</title>
-  <meta name="description" content="App opcional y gratis para Android que pone en LiteDash lo que suena en tu celular, con carátula y controles, aunque tu pantalla no lo lea por Bluetooth.">
+  <meta name="description" content="App opcional y gratis para Android: lo que suena en tu celular, con carátula y controles, la pantalla de tu celular en un widget y los lugares que mandas desde el celular, en la pantalla de tu auto con LiteDash.">
   <meta name="theme-color" content="#101317">
   <link rel="canonical" href="https://litedash.dev/connect/">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
@@ -14,12 +14,12 @@
   <link rel="alternate" hreflang="es" href="https://litedash.dev/connect/">
   <link rel="alternate" hreflang="en" href="https://litedash.dev/en/connect/">
   <meta property="og:title" content="LiteDash Connect — la música de tu celular en tu auto">
-  <meta property="og:description" content="Lo que suena en tu celular, con carátula y controles, en la pantalla de tu auto con LiteDash. Gratis y opcional.">
+  <meta property="og:description" content="Lo que suena en tu celular, la pantalla de tu celular y los lugares que mandas, en la pantalla de tu auto con LiteDash. Gratis y opcional.">
   <meta property="og:image" content="https://litedash.dev/img/connect/og.jpg">
   <meta property="og:url" content="https://litedash.dev/connect/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../landing.css?v=20261114">
+  <link rel="stylesheet" href="../landing.css?v=20261205">
   <script>document.documentElement.classList.add('js')</script>
   <!-- seo:begin -->
   <link rel="alternate" hreflang="x-default" href="https://litedash.dev/en/connect/">
@@ -32,7 +32,7 @@
    "name": "LiteDash Connect",
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Android",
-   "description": "App de celular compañera de LiteDash: pone en la pantalla del auto lo que suena en tu celular, con carátula y controles.",
+   "description": "App de celular compañera de LiteDash: pone en la pantalla del auto lo que suena en tu celular, con carátula y controles, la pantalla de tu celular en un widget y los lugares que mandas desde el celular.",
    "url": "https://litedash.dev/connect/",
    "installUrl": "https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect",
    "downloadUrl": "https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect",
@@ -40,6 +40,9 @@
    "featureList": [
     "Lo que suena en tu celular (Spotify, YouTube Music…) en el widget Música de LiteDash",
     "Carátula, avance y controles de reproducción en la pantalla del auto",
+    "La pantalla de tu celular en un widget de LiteDash, solo para ver (LiteDash 1.10.0 y Connect 1.2.0)",
+    "Manda un lugar desde Compartir en Google Maps, Waze o cualquier app y la pantalla abre la ruta (LiteDash 1.8.0 y Connect 1.1.0)",
+    "La siguiente vuelta de Google Maps o Waze en el widget Mapa (LiteDash 1.8.0 y Connect 1.1.0)",
     "Se vincula con un código QR o un código de 6 dígitos; enlace cifrado por el hotspot o Wi-Fi, sin internet",
     "Gratis y sin anuncios"
    ],
@@ -103,7 +106,7 @@
      "name": "¿Por qué pide acceso a notificaciones?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Es el permiso con el que Android deja ver qué suena en otras apps. Solo leemos la canción, nunca tus mensajes."
+      "text": "Es el permiso con el que Android deja ver qué suena en otras apps. Solo leemos la canción y la siguiente vuelta de Maps o Waze, nunca tus mensajes."
      }
     },
     {
@@ -215,7 +218,7 @@
           <a class="boton principal" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Google Play</a>
           <a class="boton secundario" href="../#descargar">¿Aún no tienes LiteDash?</a>
         </div>
-        <p class="nota">Android 7.0 o más nuevo · tu pantalla con LiteDash 1.4.130 o más nuevo</p>
+        <p class="nota">Android 7.0 o más nuevo · tu pantalla con LiteDash 1.4.130 o más nuevo (1.10.0 para ver tu celular)</p>
         <figure class="pantalla">
           <img src="../img/connect/musica.webp" alt="Pantalla de un auto con LiteDash: suena Kilómetro cero de Luna Rodante, con su carátula, la barra de avance y los botones de anterior, pausa y siguiente; la canción viene del celular" width="1024" height="600" fetchpriority="high">
         </figure>
@@ -274,6 +277,20 @@
             </div>
           </div>
         </div>
+
+        <div class="fila aparece">
+          <div class="texto-fila">
+            <span class="sobre">Nuevo</span>
+            <h3>Tu celular, también en la pantalla.</h3>
+            <p>Connect lleva a tu pantalla más que tu música.</p>
+            <ul class="puntos">
+              <li><b>Pantalla del celular:</b> lo que ves en tu celular (Maps, Waze o tu música) en un widget de tu inicio. Solo para ver; se maneja desde el celular. Con LiteDash 1.10.0 y Connect 1.2.0.</li>
+              <li><b>Manda un lugar:</b> en Google Maps, Waze, WhatsApp o cualquier app toca Compartir → LiteDash Connect y la pantalla abre el mapa con la ruta lista. Si no están conectados, se manda al conectarse. Con LiteDash 1.8.0 y Connect 1.1.0.</li>
+              <li><b>La siguiente vuelta de Maps o Waze:</b> si navegas con el celular, la flecha, la distancia y la indicación salen en el widget Mapa. Con LiteDash 1.8.0 y Connect 1.1.0.</li>
+            </ul>
+          </div>
+          <div class="captura"><img src="../img/celular.webp" alt="Inicio de LiteDash con el widget Pantalla del celular mostrando la app LiteDash Connect, junto al reloj, la música, el velocímetro y el clima" width="1280" height="720" loading="lazy"></div>
+        </div>
       </div>
     </section>
 
@@ -300,7 +317,7 @@
         </div>
         <div class="rejilla cuatro aparece">
           <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Un celular Android</h3><p>Android 7.0 o más nuevo. Sin cámara, vinculas con el código de 6 dígitos.</p></div>
-          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></div><h3>LiteDash en tu pantalla</h3><p>La versión 1.4.130 o más nueva, y que tu pantalla tenga Wi‑Fi.</p></div>
+          <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></div><h3>LiteDash en tu pantalla</h3><p>La 1.4.130 o más nueva para la música; la 1.8.0 para mandar lugares y la 1.10.0 para ver tu celular. Y que tu pantalla tenga Wi‑Fi.</p></div>
           <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div><h3>Una cuenta gratis</h3><p>Con Google o con tu correo. Se crea en la app.</p></div>
           <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12a7 7 0 0114 0M8.5 12a3.5 3.5 0 017 0"/><circle cx="12" cy="17" r="2"/></svg></div><h3>El hotspot o tu Wi‑Fi</h3><p>Una red entre los dos. No hace falta tener datos ni internet.</p></div>
         </div>
@@ -315,7 +332,7 @@
           <details><summary>¿Cuánto cuesta?</summary><p>Nada. Sin anuncios.</p></details>
           <details><summary>¿Por qué pide cuenta?</summary><p>Para guardar tu LiteDash y recuperarlo si cambias de celular o de pantalla. Hoy solo guarda tu nombre, tu correo y qué pantalla vinculaste. LiteDash, en la pantalla, no pide cuenta.</p></details>
           <details><summary>¿Mi música pasa por internet?</summary><p>No. Va directo de tu celular a tu pantalla, cifrada. No se guarda en ningún lado.</p></details>
-          <details><summary>¿Por qué pide acceso a notificaciones?</summary><p>Es el permiso con el que Android deja ver qué suena en otras apps. Solo leemos la canción, nunca tus mensajes.</p></details>
+          <details><summary>¿Por qué pide acceso a notificaciones?</summary><p>Es el permiso con el que Android deja ver qué suena en otras apps. Solo leemos la canción y la siguiente vuelta de Maps o Waze, nunca tus mensajes.</p></details>
           <details><summary>¿Lleva el sonido?</summary><p>No. El sonido sigue por el Bluetooth de tu auto. Connect lleva el título, la carátula y los botones.</p></details>
           <details><summary>¿Funciona con Android Auto?</summary><p>Puedes tener las dos. Connect no toca tu Bluetooth ni desconecta Android Auto. Son para momentos distintos: mientras usas Android Auto, él ya muestra tu música; al volver a LiteDash, Connect se reconecta sola. Ojo: Android Auto inalámbrico y el hotspot usan el mismo Wi‑Fi del celular, y en muchos celulares no van juntos. Por cable no pasa.</p></details>
           <details><summary>¿Y iPhone?</summary><p>Por ahora no. iPhone no deja que una app vea lo que suena en otras.</p></details>
@@ -338,7 +355,7 @@
           <a class="boton principal" href="https://play.google.com/store/apps/details?id=com.irvingguerra.litedash.connect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Google Play</a>
           <a class="boton secundario" href="../#descargar">Descargar LiteDash</a>
         </div>
-        <p class="requisitos">Gratis · Android 7.0 o más nuevo · tu pantalla con LiteDash 1.4.130 o más nuevo</p>
+        <p class="requisitos">Gratis · Android 7.0 o más nuevo · tu pantalla con LiteDash 1.4.130 o más nuevo (1.10.0 para ver tu celular)</p>
       </div>
     </section>
   </main>

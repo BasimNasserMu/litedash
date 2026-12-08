@@ -202,16 +202,16 @@ class BleLink(private val context: Context, private val device: BluetoothDevice)
 }
 
 /**
- * La característica que avisa (lo que contesta el adaptador) y la que se escribe, del
- * mismo servicio: primero los servicios conocidos, luego cualquiera que tenga las dos.
- */
-/**
  * El error de un aparato sin canal serie: [ObdError.NOT_OBD] solo si también le faltó la vez anterior ([previous] es su
  * dirección); la primera vez [ObdError.GATT_BUSY] (se reintenta solo), porque una caché de GATT incompleta se ve igual.
  */
 internal fun noChannelError(address: String, previous: String?): ObdError =
     if (address == previous) ObdError.NOT_OBD else ObdError.GATT_BUSY
 
+/**
+ * La característica que avisa (lo que contesta el adaptador) y la que se escribe, del
+ * mismo servicio: primero los servicios conocidos, luego cualquiera que tenga las dos.
+ */
 private fun serialPair(g: BluetoothGatt): Pair<BluetoothGattCharacteristic, BluetoothGattCharacteristic>? {
     val services = g.services.orEmpty().filter { s -> GENERIC_SERVICES.none { s.uuid.toString().startsWith(it) } }
     val ordered = services.sortedBy { s -> KNOWN_SERVICES.indexOf(s.uuid).let { if (it < 0) Int.MAX_VALUE else it } }

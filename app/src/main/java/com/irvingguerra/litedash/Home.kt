@@ -817,8 +817,16 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         // El fondo de un Diseño que espera internet: se baja cuando haya red (también con Ajustes o un panel abierto).
         PendingDesignWallpaper(d.prefs)
         ThemedDesignWallpaper(wallpaper)
-        // Las luces navideñas (solo en su temporada y prendidas): un solo turno para todas sus series.
-        val twinkle = if (d.prefs.holidayLights && remember { holidaySeason() }) rememberTwinkle() else null
+        // Las luces navideñas (solo en su temporada, prendidas y en algún lugar): un solo turno para todas sus series.
+        // Solo corre mientras alguna se dibuja: el inicio a la vista y, arriba o en los widgets, sin acomodar ni nada
+        // en grande encima; en la barra, con ella visible (asomada, la serie se ve quieta).
+        val lightsHome = d.prefs.holidayLightsTop || d.prefs.holidayLightsWidgets
+        val twinkle = if (d.prefs.holidayLights && remember { holidaySeason() } && (lightsHome || d.prefs.holidayLightsBar)) {
+            rememberTwinkle(
+                panel == null && !homeCovered &&
+                    (lightsHome && !editing && !expandedCovers || d.prefs.holidayLightsBar && (editing || !d.prefs.barHidden)),
+            )
+        } else null
         if (panel == null) CompositionLocalProvider(LocalHomeCovered provides homeCovered, LocalCardLook provides homeLook) {
             Box(Modifier.fillMaxSize().hiddenWhen { homeCovered }) {
                 // Detrás de todo, el fondo de esta página: tu imagen (Inicio y apariencia → Inicio → Fondo de pantalla) o
@@ -861,7 +869,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                     val freed = if (barShown) 0.dp else barThickness(d.prefs, rail)
                     val bar = @Composable { vertical: Boolean ->
                         AppBar(d.apps, d.prefs, favorites, vertical, editing, musicBig, barActions, mapOpen = expanded == Expanded.MAP, guiding = session != null) {
-                            if (twinkle != null && d.prefs.holidayLightsBar) BarLights(twinkle, vertical, Modifier.matchParentSize())
+                            if (twinkle != null && d.prefs.holidayLightsBar) BarLights(twinkle, vertical, railRight, Modifier.matchParentSize())
                         }
                     }
                     // Oculta: un toque en cualquier lugar libre (la orilla, la barra de arriba o un hueco del tablero) la
@@ -1018,12 +1026,13 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         ) { bar(rail) }
                     }
                 }
-                // Las luces navideñas (Inicio y apariencia → Diseño), encima de todo: arriba y sobre cada widget.
-                if (twinkle != null && !expandedCovers && (d.prefs.holidayLightsTop || d.prefs.holidayLightsWidgets)) {
+                // Las luces navideñas (Inicio y apariencia → Diseño), encima de todo: arriba y sobre cada widget (las de
+                // los widgets se deslizan con la página). Al acomodar no salen: taparían sus botones.
+                if (twinkle != null && lightsHome && !editing && !expandedCovers) {
                     val onWidgets = d.prefs.holidayLightsWidgets
                     HolidayLights(
                         twinkle, d.prefs.holidayLightsTop, board.takeIf { onWidgets }, d.dashboard.grid,
-                        if (onWidgets) d.dashboard.shown else emptyList(), Modifier.fillMaxSize(),
+                        if (onWidgets) d.dashboard.shown else emptyList(), { pageShift.value }, Modifier.fillMaxSize(),
                     )
                 }
             }

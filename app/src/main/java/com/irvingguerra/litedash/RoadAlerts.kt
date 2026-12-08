@@ -160,7 +160,6 @@ private val AMERICAS = setOf(
 
 private val SIGN_BLUE = Color(0xFF1F5FAD)
 private val SIGN_YELLOW = Color(0xFFF7C600)
-private val SIGN_RED = Color(0xFFD62828)
 
 private fun octagon(w: Float, inset: Float = 0f): Path = Path().apply {
     val r = w / 2f - inset

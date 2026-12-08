@@ -45,8 +45,22 @@ internal class PhoneCarEdit(
         set(value) {
             field = value
             // El enlace solo acepta el paquete que se le pidió al celular ([need]).
-            if (value?.step != NEED) link.expectPackage(null)
+            if (value?.step != NEED) stopExpecting()
         }
+
+    /** Se le pidió un paquete al celular ([need]) y el enlace lo espera. */
+    private var expecting = false
+
+    /**
+     * Deja de esperar el paquete del auto, solo si este lo pidió: lo que espera el enlace puede ser la foto de fondo
+     * (`setWall`, [wirePhoneWall]) que llegó al conectar junto con un `setCar` pendiente.
+     */
+    private fun stopExpecting() {
+        if (!expecting) return
+        expecting = false
+        link.expectPackage(null, CAR)
+        link.expectPackage(null, FINISH)
+    }
     /** Un pedido que espera a que termine otra descarga (el repositorio baja una cosa a la vez). */
     private var queued: Job? = null
 
@@ -170,6 +184,7 @@ internal class PhoneCarEdit(
     private fun need(j: Job) {
         if (job !== j) return
         j.step = NEED
+        expecting = true
         link.expectPackage(j.id, j.kind, if (j.kind == CAR) j.entry.bytes else j.entry.finish?.bytes ?: 0)
         link.sendCarJob(j.id, j.kind, NEED)
     }
@@ -215,7 +230,7 @@ internal class PhoneCarEdit(
             return fail(j, if (p == null) R.string.phone_job_unknown else R.string.phone_job_no_finish)
         }
         j.step = INSTALL
-        link.expectPackage(null)
+        stopExpecting()
         link.sendCarJob(id, kind, INSTALL)
         val failed = { e: InstallError -> fail(j, reason(e)) }
         // Si no empieza (ya se baja otra cosa), el repositorio borra el archivo. Las capas ya llevan su auto ([p]).

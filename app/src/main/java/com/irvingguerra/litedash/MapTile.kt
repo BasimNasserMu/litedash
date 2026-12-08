@@ -983,7 +983,6 @@ private fun Color.rgb() = toArgb() and 0xFFFFFF
 private fun OfflineSection(d: Dependencies) {
     val c = LocalColors.current
     Label(stringResource(R.string.map_offline), Typography.label, c.textMuted)
-    KeepTripRunning(d.trip)
     val context = LocalContext.current
     val offline = remember { OfflineMaps.get(context) }
     val packs = remember { MapPacks.get(context) }

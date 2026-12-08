@@ -39,4 +39,23 @@ class ReminderTest {
         assertEquals(2, leadingBlanks(Day(2026, 12, 1), java.util.Calendar.SUNDAY))
         assertEquals(1, leadingBlanks(Day(2026, 12, 1), java.util.Calendar.MONDAY))
     }
+
+    @Test
+    fun dueShowsTheNextWeekAndOverdueSoonestFirst() {
+        val overdue = Reminder(1, ReminderType.TAX, Day(2026, 10, 1))
+        val inAWeek = Reminder(2, ReminderType.SERVICE, Day(2026, 11, 16))
+        val later = Reminder(3, ReminderType.PLATES, Day(2026, 11, 17))
+        assertEquals(listOf(overdue, inAWeek), dueReminders(listOf(inAWeek, later, overdue), emptyMap(), today))
+    }
+
+    @Test
+    fun remindMeLaterHidesItUntilThatDay() {
+        val r = Reminder(1, ReminderType.SERVICE, Day(2026, 11, 9))
+        // «Recordarme después» hoy = hasta mañana: hoy no sale; mañana sí.
+        val later = mapOf(1L to today.plusDays(1))
+        assertEquals(emptyList<Reminder>(), dueReminders(listOf(r), later, today))
+        assertEquals(listOf(r), dueReminders(listOf(r), later, today.plusDays(1)))
+        // El «después» de otro recordatorio no lo esconde.
+        assertEquals(listOf(r), dueReminders(listOf(r), mapOf(2L to today.plusDays(1)), today))
+    }
 }

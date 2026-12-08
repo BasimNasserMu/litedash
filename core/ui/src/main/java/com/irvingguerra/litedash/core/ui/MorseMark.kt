@@ -29,7 +29,7 @@ import kotlin.math.roundToInt
 const val MORSE_ASPECT = 184f / 36f
 
 /**
- * La marca suelta —·· (brand/logo/litedash-marca-*.svg), dibujada sin imágenes.
+ * La marca suelta —·· (brand/logo/litedash-marca-*.svg), dibujada sin imágenes (en Navidad lleva el gorro, que sí es una).
  * Mismas proporciones que el SVG: lienzo de 184 × 48 unidades.
  */
 @Composable
@@ -46,8 +46,12 @@ fun MorseMark(modifier: Modifier = Modifier, color: Color = LocalColors.current.
     }
 }
 
-/** Temporada del gorro navideño en la marca: del 1 de diciembre al 6 de enero (Día de Reyes). */
+/**
+ * Temporada navideña (el gorro de la marca, las luces y el Diseño Navidad): del 1 de diciembre al 6 de enero (Día de Reyes). Con el reloj sin poner
+ * no hay temporada: las pantallas sin pila arrancan en un 1 de enero viejo (1970, 2015…) y verían el gorro todo el año.
+ */
 fun holidaySeason(now: Calendar = Calendar.getInstance()): Boolean {
+    if (Https.clockLooksWrong(now.timeInMillis)) return false
     val day = now.get(Calendar.DAY_OF_MONTH)
     return when (now.get(Calendar.MONTH)) {
         Calendar.DECEMBER -> true
