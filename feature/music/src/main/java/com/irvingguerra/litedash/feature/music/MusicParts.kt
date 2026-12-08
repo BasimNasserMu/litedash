@@ -203,6 +203,10 @@ internal fun MediaTile(
             return@Card Box(Modifier.fillMaxSize().padding(TilePadding), contentAlignment = Alignment.CenterStart) { SoundCheckPrompt(repo, check) }
         }
         if (tinted && !LocalPlainCard.current) song?.let { ArtworkTint(it) }
+        // Con piel de vidrio y carátula, la carátula llena la tarjeta ([CoverBleed]); en los chicos, en su cuadro.
+        val bleed = song?.takeIf { artwork && it.artwork != null && LocalCardLook.current.style.see && !LocalPlainCard.current }
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (bleed != null && bleedFits(maxWidth, maxHeight)) return@BoxWithConstraints CoverBleed(bleed, label, skip, text, controls)
         BoxWithConstraints(Modifier.fillMaxSize().padding(TilePadding)) {
             val tall = maxHeight > 150.dp
             // La etiqueta solo si deja lugar al título, el subtítulo y la barra.
@@ -257,6 +261,7 @@ internal fun MediaTile(
                 }
                 if (!tall) controls(Modifier, compact)
             }
+        }
         }
     }
 }
