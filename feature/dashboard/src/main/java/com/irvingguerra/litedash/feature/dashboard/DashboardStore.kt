@@ -12,6 +12,19 @@ class DashboardStore(context: Context) {
 
     init {
         toFineGrid()
+        keepClockAndVolumeBare()
+    }
+
+    /**
+     * Hasta la 1.10.2 el Reloj y el Volumen nunca dibujaban tarjeta, aunque el botón dijera que sí: los que ya están
+     * puestos se marcan una vez «sin tarjeta» para que se vean igual que antes; desde ahora el botón sí la pone.
+     * Quitar cuando < 5 % de las pantallas esté en la 1.10.2 o antes según docs/usuarios.py.
+     */
+    private fun keepClockAndVolumeBare() {
+        if (prefs.getBoolean(BARE_CLOCK_VOLUME, false)) return
+        val edit = prefs.edit()
+        for ((key, text) in rewriteTiles(prefs.all) { t -> t.copy(plain = true).takeIf { t.type in BARE_BEFORE_1103 && !t.plain } }) edit.putString(key, text)
+        edit.putBoolean(BARE_CLOCK_VOLUME, true).apply()
     }
 
     /**
@@ -178,7 +191,11 @@ internal fun fineCopies(all: Map<String, *>): Map<String, Pair<String, Long>> {
  * Lo que [DashboardStore.changeDataEverywhere] escribe, con todo lo guardado ([all]): llave del acomodo → su texto nuevo,
  * solo los que cambian. Recorre los de la cuadrícula fina de todas las páginas, del guardado más nuevo al más viejo.
  */
-internal fun rewriteLayouts(all: Map<String, *>, update: (Tile) -> String?): Map<String, String> {
+internal fun rewriteLayouts(all: Map<String, *>, update: (Tile) -> String?): Map<String, String> =
+    rewriteTiles(all) { t -> update(t)?.let { t.copy(data = it) } }
+
+/** Como [rewriteLayouts], pero [update] da la pieza entera (null = igual). */
+internal fun rewriteTiles(all: Map<String, *>, update: (Tile) -> Tile?): Map<String, String> {
     val layouts = all.entries.mapNotNull { (key, value) ->
         val savedAt = when {
             key.startsWith(LAYOUT_KEY_PREFIX) -> SAVED_AT_PREFIX + key.removePrefix(LAYOUT_KEY_PREFIX)
@@ -190,7 +207,7 @@ internal fun rewriteLayouts(all: Map<String, *>, update: (Tile) -> String?): Map
     val out = LinkedHashMap<String, String>()
     for ((key, text, _) in layouts) {
         val before = parseLayout(text)
-        val after = before.mapData(update)
+        val after = before.map { update(it) ?: it }
         if (after != before) out[key] = formatLayout(after)
     }
     return out
@@ -230,6 +247,10 @@ internal fun scaleLines(text: String, k: Int) = text.lineSequence().joinToString
 
 // Nombres guardados en el dispositivo (en inglés desde la 1.4.47).
 private const val PREFS_FILE = "dashboard"
+/** Marca de [DashboardStore.keepClockAndVolumeBare] (ya se hizo). */
+private const val BARE_CLOCK_VOLUME = "bare_clock_volume"
+/** Los widgets que hasta la 1.10.2 no dibujaban tarjeta. */
+private val BARE_BEFORE_1103 = setOf(TileTypes.CLOCK, TileTypes.VOLUME)
 /** Los acomodos en la cuadrícula fina (de 48 dp); los de 96 dp siguen con [OLD_LAYOUT_PREFIX]. */
 private const val LAYOUT_KEY_PREFIX = "fine_layout_"
 /** Hora en que se guardó cada acomodo (no empieza con el prefijo de ellos para no confundirse). */
