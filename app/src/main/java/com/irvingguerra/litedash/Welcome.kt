@@ -70,24 +70,45 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** ¿LiteDash ya es la pantalla de inicio? Consulta al sistema: fuera del hilo principal ([rememberIsHome]). */
-fun isHomeApp(context: Context): Boolean {
-    // Android 10+: el rol del sistema. Sin esto, desde Android 11 las otras apps de
-    // inicio no se ven y LiteDash creería que es la única.
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        // Capas de Android recortadas no traen el rol (ahí se elige el inicio en sus ajustes, como pide
-        // [requestHomeRole]) o truenan al preguntar: entonces se decide como antes de Android 10.
-        try {
-            context.getSystemService(RoleManager::class.java)
-                ?.takeIf { it.isRoleAvailable(RoleManager.ROLE_HOME) }
-                ?.let { return it.isRoleHeld(RoleManager.ROLE_HOME) }
-        } catch (e: RuntimeException) {
-            Log.w(LOG_TAG, "Rol de inicio ilegible", e)
-        }
+fun isHomeApp(context: Context): Boolean = homeVerdict(homeRoleHeld(context), resolvedHome(context), context.packageName)
+
+/**
+ * ¿LiteDash tiene el rol de inicio (Android 10+)? null si la pantalla no trae ese rol: capas de Android recortadas (ahí
+ * se elige el inicio en sus ajustes, como pide [requestHomeRole]) o que truenan al preguntar.
+ */
+internal fun homeRoleHeld(context: Context): Boolean? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+    return try {
+        context.getSystemService(RoleManager::class.java)
+            ?.takeIf { it.isRoleAvailable(RoleManager.ROLE_HOME) }
+            ?.isRoleHeld(RoleManager.ROLE_HOME)
+    } catch (e: RuntimeException) {
+        Log.w(LOG_TAG, "Rol de inicio ilegible", e)
+        null
     }
-    val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-    val resolved = context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
-    return resolved?.activityInfo?.packageName == context.packageName
 }
+
+/** La app que abre el botón de Inicio ("android" = Android pregunta cuál); null si no se pudo saber. */
+internal fun resolvedHome(context: Context): String? = runCatching {
+    context.packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)
+        ?.activityInfo?.packageName
+}.getOrNull()
+
+/**
+ * Con el rol (Android 10+) manda el rol: sin él, desde Android 11 las otras apps de inicio no se ven y LiteDash creería
+ * que es la única. Pero si el rol dice que sí y el botón de Inicio abre otra app, no lo es: en las Spreadtrum uis8581a el
+ * sistema da el rol y sigue abriendo su `com.android.launcher` (reporte 442E84, «no me deja que sea mi inicio con todos
+ * los OK»); así sale el aviso y el botón lleva a sus ajustes de inicio. Si no se sabe qué abre, o Android pregunta
+ * ("android"), el rol basta. Sin rol, lo que abre el botón de Inicio.
+ */
+internal fun homeVerdict(roleHeld: Boolean?, resolved: String?, own: String): Boolean = when (roleHeld) {
+    null -> resolved == own
+    false -> false
+    true -> resolved == null || resolved == own || resolved == ANDROID_RESOLVER
+}
+
+/** El paquete del "¿Con qué app?" de Android: no hay inicio elegido. */
+private const val ANDROID_RESOLVER = "android"
 
 /**
  * [isHomeApp] preguntado en un hilo aparte (el sistema puede tardar en pantallas lentas) cada vez que cambian [keys]
@@ -379,6 +400,8 @@ private fun requestHomeRole(context: Context, launch: (Intent) -> Unit): Boolean
     val roles = context.getSystemService(RoleManager::class.java) ?: return false
     return try {
         if (!roles.isRoleAvailable(RoleManager.ROLE_HOME)) return false
+        // Ya tiene el rol y aun así no es el inicio (442E84): el diálogo no haría nada, van sus ajustes de inicio.
+        if (roles.isRoleHeld(RoleManager.ROLE_HOME)) return false
         launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
         true
     } catch (e: ActivityNotFoundException) {
