@@ -4,6 +4,13 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.11.1] - 2026-12-08
+
+### Arreglado
+- **La carátula se quedaba en la canción anterior** en el widget Música (la carátula a sangre de la 1.11) con
+  reproductores como Poweramp, que avisan la canción nueva con la portada anterior y mandan la buena un momento
+  después. Ahora cambia a la portada correcta, y el tinte de color de la tarjeta también.
+
 ## [1.11.0] - 2026-12-08
 
 ### Agregado

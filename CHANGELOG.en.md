@@ -3,6 +3,13 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.11.1] - 2026-12-08
+
+### Fixed
+- **Cover art stuck on the previous song** in the Music widget (the full-bleed cover from 1.11) with players like
+  Poweramp, which announce the new song with the old cover and send the right one a moment later. It now switches to
+  the right cover, and so does the card's color tint.
+
 ## [1.11.0] - 2026-12-08
 
 ### Added
