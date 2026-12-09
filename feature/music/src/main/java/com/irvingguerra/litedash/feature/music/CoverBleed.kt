@@ -107,13 +107,31 @@ internal fun CoverBleed(
 private fun rememberCoverBleed(song: Song, side: BleedSide, w: Int, h: Int): ImageBitmap? {
     var shown by remember { mutableStateOf<ImageBitmap?>(null) }
     val art = song.artwork
-    // La llave es la canción, no el Bitmap: cada play o pausa trae otra instancia de la misma carátula.
-    LaunchedEffect(song.pkg, song.title, song.artist, art == null, side, w, h) {
+    // La llave es la canción y la huella de la carátula, no el Bitmap: cada play o pausa trae otra instancia de la
+    // misma carátula, y Poweramp manda la canción nueva con la carátula anterior y la buena un momento después.
+    LaunchedEffect(song.pkg, song.title, song.artist, artKey(art), side, w, h) {
         if (art == null || w <= 0 || h <= 0) return@LaunchedEffect
         shown = withContext(Dispatchers.Default) { runCatching { coverBleed(art, side, w, h).asImageBitmap() }.getOrNull() } ?: shown
     }
     return shown
 }
+
+/**
+ * Huella barata de una carátula (tamaño y 16 puntos): la misma imagen en otra instancia da lo mismo; otra imagen, casi
+ * siempre otra cosa. 0 = sin carátula o no se puede leer.
+ */
+internal fun artKey(art: Bitmap?): Int {
+    if (art == null || art.width <= 0 || art.height <= 0) return 0
+    return runCatching {
+        var key = art.width * 31 + art.height
+        for (y in 0 until ART_KEY_GRID) for (x in 0 until ART_KEY_GRID) {
+            key = key * 31 + art.getPixel((2 * x + 1) * art.width / (2 * ART_KEY_GRID), (2 * y + 1) * art.height / (2 * ART_KEY_GRID))
+        }
+        key
+    }.getOrDefault(System.identityHashCode(art))
+}
+
+private const val ART_KEY_GRID = 4
 
 /**
  * La imagen de la tarjeta, a lo más [BLEED_MAX] px de lado. Alta ([BleedSide.BOTTOM]): la carátula recortada al centro
