@@ -203,7 +203,8 @@ object BootLaunch {
         val default = runCatching { pm.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName }.getOrNull()
         val all = runCatching { pm.queryIntentActivities(home, 0).map { it.activityInfo.packageName }.distinct() }.getOrDefault(emptyList())
         // "android" = no hay uno elegido (Android pregunta cuál usar).
-        appendLine("Inicio: ${if (isHomeApp(context)) "LiteDash" else "otro"} (predeterminado=${default ?: "-"}; inicios=${all.joinToString().ifEmpty { "-" }})")
+        val role = when (homeRoleHeld(context)) { true -> "sí"; false -> "no"; null -> "-" }
+        appendLine("Inicio: ${if (isHomeApp(context)) "LiteDash" else "otro"} (rol=$role; predeterminado=${default ?: "-"}; inicios=${all.joinToString().ifEmpty { "-" }})")
         val log = context.getSharedPreferences(LOG, Context.MODE_PRIVATE)
         val at = log.getLong(BootReceiver.KEY_OPENED_AT, 0L)
         // "hace" puede salir raro si el reloj de la pantalla se movió desde entonces (sin pila de reloj).

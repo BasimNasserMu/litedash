@@ -10,13 +10,13 @@
     <string name="trip_heading">Курс</string>
     <string-array name="compass_points">
         <item>Пн</item>
-        <item>ПнСх</item>
+        <item>Пн-Сх</item>
         <item>Сх</item>
-        <item>ПдСх</item>
+        <item>Пд-Сх</item>
         <item>Пд</item>
-        <item>ПдЗх</item>
+        <item>Пд-Зх</item>
         <item>Зх</item>
-        <item>ПнЗх</item>
+        <item>Пн-Зх</item>
     </string-array>
     <string name="value_with_unit">%1$s %2$s</string>
     <string name="two_parts">%1$s · %2$s</string>
@@ -24,14 +24,14 @@
     <string name="weather_range">%1$d° / %2$d°</string>
     <string name="page_n">Сторінка %1$d</string>
     <string name="page_add">Додати сторінку</string>
-    <string name="page_remove">Прибрати сторінку</string>
-    <string name="page_remove_question">Прибрати сторінку %1$d?</string>
-    <string name="page_remove_message">Її віджети зникнуть; твоя перша сторінка та інші залишаться.</string>
+    <string name="page_remove">Видалити сторінку</string>
+    <string name="page_remove_question">Видалити сторінку %1$d?</string>
+    <string name="page_remove_message">Її віджети зникнуть; ваша перша сторінка та інші залишаться.</string>
     <string name="page_background_title">Фон сторінки %1$d</string>
     <string name="page_background_image">Зображення</string>
     <string name="page_background_map">Карта</string>
-    <string name="map_backdrop_help">Карта стежить за тобою позаду віджетів, а ти — на вільному місці. Її стиль — із «Налаштування → Застосунки → Навігація»; без інтернету вона використовує твої офлайн-райони.</string>
-    <string name="map_backdrop_has_widget">На цій сторінці є віджет «Карта»: з картою на тлі їх буде дві.</string>
-    <string name="map_backdrop_remove_widget">Прибрати віджет «Карта»</string>
+    <string name="map_backdrop_help">Карта стежить за вашим рухом позаду віджетів, а ваша позиція позначається на вільному місці. Стиль береться з «Налаштування → Застосунки → Навігація»; без інтернету використовуються завантажені офлайн-області.</string>
+    <string name="map_backdrop_has_widget">На цій сторінці вже є віджет «Карта»: із картою на тлі їх буде дві.</string>
+    <string name="map_backdrop_remove_widget">Видалити віджет «Карта»</string>
     <string name="apps_loading">Завантаження застосунків…</string>
 </resources>

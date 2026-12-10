@@ -676,6 +676,8 @@
     <string name="eq_bass">Basy</string>
     <string name="eq_mid">Středy</string>
     <string name="eq_treble">Výšky</string>
+    <string name="eq_bands">Pásma</string>
+    <string name="eq_bands_help">Od nejhlubšího (32 Hz) po nejvyšší (16 kHz). Posunutím pásma se předvolba přepne na Vlastní.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Víc basů a výšek při nízké hlasitosti</string>
     <string name="eq_balance">Vyvážení (vlevo / vpravo)</string>

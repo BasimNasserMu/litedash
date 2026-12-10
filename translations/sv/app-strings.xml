@@ -666,6 +666,8 @@
     <string name="eq_bass">Bas</string>
     <string name="eq_mid">Mellanregister</string>
     <string name="eq_treble">Diskant</string>
+    <string name="eq_bands">Band</string>
+    <string name="eq_bands_help">Från djupaste (32 Hz) till högsta (16 kHz). Om du flyttar ett band byts förinställningen till Anpassad.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Mer bas och diskant vid låg volym</string>
     <string name="eq_balance">Balans (vänster / höger)</string>

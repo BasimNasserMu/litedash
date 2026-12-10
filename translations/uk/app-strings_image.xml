@@ -2,14 +2,14 @@
 <resources>
     <string name="image_background">Фон</string>
     <string name="image_background_original">Оригінал</string>
-    <string name="image_background_remove">Прибрати</string>
-    <string name="image_background_help">Найкраще з однотонним фоном: стіна, небо або студія. Прибрати фон можна лише одразу після вибору фото: щоб прибрати його пізніше, вибери фото знову.</string>
-    <string name="image_strength">Сила</string>
+    <string name="image_background_remove">Видалити</string>
+    <string name="image_background_help">Найкраще працює з однотонним фоном: стіною, небом або студією. Видалити фон можна лише одразу після вибору фото — щоб зробити це пізніше, виберіть фото знову.</string>
+    <string name="image_strength">Інтенсивність</string>
     <string name="image_strength_low">М’яко</string>
     <string name="image_strength_medium">Середньо</string>
     <string name="image_strength_high">Сильно</string>
     <string name="image_strength_max">Макс.</string>
-    <string name="image_cut_failed">Не вдалося відокремити авто від фону: спробуй фото з однотонним фоном.</string>
+    <string name="image_cut_failed">Не вдалося відокремити авто від фону: спробуйте фото з однотонним фоном.</string>
     <string name="image_apply">Застосувати</string>
-    <string name="image_unusable">Це зображення не підходить, спробуй інше.</string>
+    <string name="image_unusable">Не вдалося використати це зображення; спробуйте інше.</string>
 </resources>

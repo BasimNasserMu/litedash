@@ -3,6 +3,8 @@
     <string name="tile_map">Karta</string>
     <string name="tile_map_help">OpenStreetMap med din position · använder GPS bara när den syns</string>
     <string name="map_waiting">Söker din plats…</string>
+    <string name="map_location_off">Androids plats är avstängd: slå på den så att kartan hittar dig.</string>
+    <string name="map_precise_missing">Exakt plats saknas: med ungefärlig plats kanske kartan inte hittar dig.</string>
     <string name="map_customize">Anpassa kartan</string>
     <string name="map_orientation">Orientering</string>
     <string name="map_north">Automatiskt</string>

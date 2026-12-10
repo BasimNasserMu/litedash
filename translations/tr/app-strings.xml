@@ -666,6 +666,8 @@
     <string name="eq_bass">Bas</string>
     <string name="eq_mid">Orta</string>
     <string name="eq_treble">Tiz</string>
+    <string name="eq_bands">Bantlar</string>
+    <string name="eq_bands_help">En peseden (32 Hz) en tize (16 kHz). Bir bandı oynatınca ön ayar Özel olur.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Düşük seste daha fazla bas ve tiz</string>
     <string name="eq_balance">Balans (sol / sağ)</string>

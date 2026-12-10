@@ -676,6 +676,8 @@
     <string name="eq_bass">Низкие</string>
     <string name="eq_mid">Средние</string>
     <string name="eq_treble">Высокие</string>
+    <string name="eq_bands">Полосы</string>
+    <string name="eq_bands_help">От самой низкой (32 Гц) до самой высокой (16 кГц). Если сдвинуть полосу, пресет переключится на «Свой».</string>
     <string name="eq_loudness">Тонкомпенсация</string>
     <string name="eq_loudness_help">Больше низких и высоких на малой громкости</string>
     <string name="eq_balance">Баланс (лево / право)</string>

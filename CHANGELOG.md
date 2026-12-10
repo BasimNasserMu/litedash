@@ -4,6 +4,26 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [1.11.2] - 2026-12-09
+
+### Agregado
+- **Ecualizador de 10 bandas** en las pantallas NWD que lo traen: de 32 Hz a 16 kHz, con + y −, en Ajustes → Apps →
+  Música → Ecualizador, debajo de graves, medios y agudos. Al mover una banda el ajuste pasa solo a Personalizado.
+  Códigos documentados por CleanLauncher (@jhontandazo008). Gracias a quien lo pidió en Facebook.
+- **Diagnóstico de la caja CAN de HCN** en el reporte: puertas y direccionales tal como los ve la pantalla, para
+  empezar a dibujar las puertas abiertas en tu auto. #7.
+- **El catálogo llega a 26 modelos:** Jeep Wrangler Unlimited 2018–2024, Audi A3 2004–2012 y Toyota Corolla 2014–2016,
+  y modelos nuevos del Nissan Tiida, el Renault Sandero RS y el Jeep Patriot.
+
+### Cambiado
+- **Ucraniano revisado** de punta a punta, con trato formal y unidades en cirílico. Gracias a yura253. #89.
+
+### Arreglado
+- **El mapa decía «Buscando tu ubicación…» sin explicar por qué:** ahora avisa si la ubicación de Android está apagada
+  (con un botón a sus ajustes) o si LiteDash solo tiene la ubicación aproximada (con «Permitir»).
+- **Pantallas que no dejaban a LiteDash ser el inicio** aunque el sistema dijera que sí (Spreadtrum uis8581a): ahora
+  LiteDash lo nota, avisa y «Elegir LiteDash» abre los ajustes de inicio de la pantalla.
+
 ## [1.11.1] - 2026-12-08
 
 ### Arreglado

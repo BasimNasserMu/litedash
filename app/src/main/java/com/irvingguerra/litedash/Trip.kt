@@ -1,6 +1,10 @@
 package com.irvingguerra.litedash
 
 import android.Manifest
+import androidx.core.location.LocationManagerCompat
+import androidx.compose.runtime.remember
+import android.provider.Settings
+import android.content.Intent
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
@@ -484,7 +488,7 @@ fun TripTile(d: Dependencies, time: Boolean = true, average: Boolean = true, hea
  * velocidad y el viaje se quedan en 0. Nota con «Permitir» y, ya negada, «Permisos» (los ajustes de LiteDash).
  */
 @Composable
-internal fun PreciseLocationNote(trip: TripRepository) {
+internal fun PreciseLocationNote(trip: TripRepository, message: Int = R.string.precise_location_missing) {
     val context = LocalContext.current
     var denied by rememberSaveable { mutableStateOf(false) }
     // Se pide junto con la aproximada: en Android 12+ pedir solo la precisa se ignora.
@@ -498,12 +502,47 @@ internal fun PreciseLocationNote(trip: TripRepository) {
         onPauseOrDispose { }
     }
     if (trip.precise) return
-    Label(stringResource(R.string.precise_location_missing), Typography.small, LocalColors.current.warning)
+    Label(stringResource(message), Typography.small, LocalColors.current.warning)
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Button(stringResource(R.string.local_network_allow), { launcher.launch(LOCATION_PERMISSIONS) }, primary = true)
         if (denied) Button(stringResource(R.string.local_network_settings), { openAppSettings(context) })
     }
 }
+
+/**
+ * «Buscando tu ubicación…» del mapa (widget y guía). Si no llega nada por algo que se puede arreglar, lo dice con su
+ * botón (reporte ABE48D, Mi Pad 4 con Android 8.1: solo la aproximada y la red de Android sin dar nada): con la ubicación
+ * de Android apagada, a sus ajustes; con solo la aproximada, pedir la precisa. Sin alto para los botones, solo el texto.
+ */
+@Composable
+internal fun MapWaiting(trip: TripRepository, modifier: Modifier) {
+    val context = LocalContext.current
+    val c = LocalColors.current
+    var locationOn by remember { mutableStateOf(true) }
+    // Al volver de los ajustes de Android ya puede estar prendida (no se escucha nada mientras tanto).
+    LifecycleResumeEffect(trip) {
+        locationOn = context.getSystemService(LocationManager::class.java)?.let(LocationManagerCompat::isLocationEnabled) ?: true
+        trip.refreshPermission()
+        onPauseOrDispose { }
+    }
+    BoxWithConstraints(modifier) {
+        val room = maxHeight >= MAP_WAITING_BUTTONS
+        Column(Modifier.align(Alignment.Center).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Label(stringResource(R.string.map_waiting), Typography.body, c.textMuted, maxLines = 2)
+            when {
+                !room -> Unit
+                trip.permitted && !locationOn -> {
+                    Label(stringResource(R.string.map_location_off), Typography.small, c.warning, maxLines = 2)
+                    Button(stringResource(R.string.sys_location), { openSystemScreen(context, Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }, primary = true)
+                }
+                trip.permitted && !trip.precise -> PreciseLocationNote(trip, R.string.map_precise_missing)
+            }
+        }
+    }
+}
+
+/** Desde este alto caben el aviso y su botón bajo «Buscando tu ubicación…». */
+private val MAP_WAITING_BUTTONS = 150.dp
 
 /** «Reiniciar» el viaje (en el widget ancho y en las opciones de Viaje y Carretera): no se deshace, se confirma. */
 @Composable

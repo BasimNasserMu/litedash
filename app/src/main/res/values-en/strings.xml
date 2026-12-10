@@ -690,6 +690,8 @@
     <string name="eq_bass">Bass</string>
     <string name="eq_mid">Mid</string>
     <string name="eq_treble">Treble</string>
+    <string name="eq_bands">Bands</string>
+    <string name="eq_bands_help">From deepest (32 Hz) to highest (16 kHz). Moving a band switches the preset to Custom.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">More bass and treble at low volume</string>
     <string name="eq_balance">Balance (left / right)</string>

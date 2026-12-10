@@ -661,6 +661,8 @@
     <string name="eq_bass">Bass</string>
     <string name="eq_mid">Mid</string>
     <string name="eq_treble">Treble</string>
+    <string name="eq_bands">Pita</string>
+    <string name="eq_bands_help">Dari yang paling rendah (32 Hz) sampai yang paling tinggi (16 kHz). Menggeser satu pita mengubah preset menjadi Kustom.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Bass dan treble lebih kuat saat volume rendah</string>
     <string name="eq_balance">Balance (kiri / kanan)</string>

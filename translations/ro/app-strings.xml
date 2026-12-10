@@ -671,6 +671,8 @@
     <string name="eq_bass">Bas</string>
     <string name="eq_mid">Medii</string>
     <string name="eq_treble">Înalte</string>
+    <string name="eq_bands">Benzi</string>
+    <string name="eq_bands_help">De la cea mai joasă (32 Hz) la cea mai înaltă (16 kHz). Când muți o bandă, presetarea trece pe Personalizat.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Mai mult bas și înalte la volum mic</string>
     <string name="eq_balance">Balans (stânga / dreapta)</string>

@@ -666,6 +666,8 @@
     <string name="eq_bass">Bass</string>
     <string name="eq_mid">Mitten</string>
     <string name="eq_treble">Höhen</string>
+    <string name="eq_bands">Bänder</string>
+    <string name="eq_bands_help">Vom tiefsten (32 Hz) bis zum höchsten (16 kHz). Wenn du ein Band verschiebst, wechselt die Voreinstellung zu Benutzerdefiniert.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Mehr Bass und Höhen bei geringer Lautstärke</string>
     <string name="eq_balance">Balance (links / rechts)</string>

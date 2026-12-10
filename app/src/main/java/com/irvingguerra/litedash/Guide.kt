@@ -303,7 +303,7 @@ private fun ArrowView(
             if (fit != null) camera.show(fit.lat, fit.lon) else if (active && camera.showingPlace) camera.recenter()
         }
         if (position == null) {
-            Label(stringResource(R.string.map_waiting), Typography.body, c.textMuted, maxLines = 2, modifier = Modifier.align(Alignment.Center).padding(16.dp))
+            MapWaiting(d.trip, Modifier.fillMaxSize())
             return@BoxWithConstraints
         }
         val onRoute = s != null && !s.offRoute

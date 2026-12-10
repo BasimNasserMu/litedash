@@ -661,6 +661,8 @@
     <string name="eq_bass">低音</string>
     <string name="eq_mid">中音</string>
     <string name="eq_treble">高音</string>
+    <string name="eq_bands">バンド</string>
+    <string name="eq_bands_help">最も低い音（32 Hz）から最も高い音（16 kHz）まで。バンドを動かすとプリセットはカスタムに切り替わります。</string>
     <string name="eq_loudness">ラウドネス</string>
     <string name="eq_loudness_help">小さい音量でも低音と高音を強調</string>
     <string name="eq_balance">バランス（左 / 右）</string>

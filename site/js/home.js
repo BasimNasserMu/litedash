@@ -11,14 +11,14 @@
 
   const T = {
     es: {
-      demo: 'Demo del inicio de LiteDash', design: 'Diseño', car: 'Tu auto', models: '24 modelos en la app',
+      demo: 'Demo del inicio de LiteDash', design: 'Diseño', car: 'Tu auto', models: '26 modelos en la app',
       hint: 'Arrástralo para girarlo', src: 'ARCHIVOS', play: 'Reproducir', pause: 'Pausar', next: 'Siguiente canción', prev: 'Canción anterior',
       unit: 'km/h', street: 'Calle Amberes', spin: 'en 3D: arrástralo o usa las flechas para girarlo',
       designs: { grafito: 'Grafito', nube: 'Nube', pista: 'Pista', neon: 'Neón', esmeralda: 'Esmeralda' },
       tracks: ['Midnight Drive', 'Luces de la ciudad', 'Carretera 15']
     },
     en: {
-      demo: 'LiteDash home screen demo', design: 'Design', car: 'Your car', models: '24 models in the app',
+      demo: 'LiteDash home screen demo', design: 'Design', car: 'Your car', models: '26 models in the app',
       hint: 'Drag to spin it', src: 'FILES', play: 'Play', pause: 'Pause', next: 'Next song', prev: 'Previous song',
       unit: 'mph', street: 'Amberes St', spin: 'in 3D: drag it or use the arrow keys to spin it',
       designs: { grafito: 'Graphite', nube: 'Cloud', pista: 'Track', neon: 'Neon', esmeralda: 'Emerald' },
@@ -36,7 +36,7 @@
   ];
   const CARS = [
     { id: 'lancer', name: 'Lancer Evo X', img: 'mitsubishi-lancer-evo-2010', spin: true },
-    { id: 'corolla', name: 'Corolla 2014', img: 'toyota-corolla-e180-2014' },
+    { id: 'corolla', name: 'Corolla 2011', img: 'toyota-corolla-e140-2011' },
     { id: 'rav4', name: 'RAV4 2016', img: 'toyota-rav4-2016' },
     { id: 'jetta', name: 'Jetta 2015', img: 'volkswagen-jetta-2015' },
     { id: 'tacoma', name: 'Tacoma 2012', img: 'toyota-tacoma-2012' },

@@ -3,6 +3,8 @@
     <string name="tile_map">Mapa</string>
     <string name="tile_map_help">OpenStreetMap s tvou polohou · GPS používá jen na obrazovce</string>
     <string name="map_waiting">Zjišťuji tvou polohu…</string>
+    <string name="map_location_off">Poloha v Androidu je vypnutá: zapni ji, aby tě mapa našla.</string>
+    <string name="map_precise_missing">Chybí přesná poloha: s přibližnou tě mapa nemusí najít.</string>
     <string name="map_customize">Upravit mapu</string>
     <string name="map_orientation">Orientace</string>
     <string name="map_north">Automaticky</string>

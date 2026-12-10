@@ -661,6 +661,8 @@
     <string name="eq_bass">低音</string>
     <string name="eq_mid">中音</string>
     <string name="eq_treble">高音</string>
+    <string name="eq_bands">频段</string>
+    <string name="eq_bands_help">从最低音（32 Hz）到最高音（16 kHz）。移动任一频段后，预设会切换为自定义。</string>
     <string name="eq_loudness">响度</string>
     <string name="eq_loudness_help">低音量时增强低音和高音</string>
     <string name="eq_balance">平衡（左 / 右）</string>

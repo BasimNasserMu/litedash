@@ -53,7 +53,7 @@ agrandar o quitar widgets, o cámbialo todo de un toque con un Diseño.
 | **Música** | Reproductor USB propio (carpetas, artistas, álbumes), Bluetooth con carátula y tu app (Spotify, YouTube Music…). |
 | **Mapa** | Tu posición en vivo, plano o en 3D aunque no lleves ruta, con brújula y el nombre de la calle bajo tu flecha; en vez de la flecha, tu auto. De fondo en tu inicio, y Waze o Google Maps a un toque. |
 | **Velocímetros y medidores** | Por OBD o GPS: esfera, aguja, digital, barra o degradado; tacómetro, temperatura, gasolina, batería, turbo. |
-| **Tu auto en 3D** | Catálogo de 24 modelos, del color que quieras, con giro de 360°; si quieres, gira solo en tu inicio. |
+| **Tu auto en 3D** | Catálogo de 26 modelos, del color que quieras, con giro de 360°; si quieres, gira solo en tu inicio. |
 | **Diseños** | Seis estilos completos (Grafito, Nube, Pista, Ruta, Neón y Esmeralda) que ponen acomodo, colores y una foto de fondo de día y otra de noche de un toque, con «Deshacer». Guarda tu inicio como **Diseño tuyo**, con su nombre, y vuelve a él cuando quieras. |
 | **Tu inicio** | Widgets que se mueven y crecen, hasta 5 páginas con un fondo distinto en cada una, tarjetas de vidrio líquido (con grosor a tu gusto), esmeriladas o lisas, con borde opcional y tus colores; plantillas de acomodo, barra de apps a tu manera, mandos al volante, día y noche por hora, sensor de luz o faros, pantalla dividida. |
 | **23 idiomas** | Español e inglés incluidos y 21 más que se descargan desde la app. |
@@ -123,9 +123,9 @@ la información de [OpenRadioFM](https://github.com/kapi21/OpenRadioFM) (Apache-
 [Radio+](https://github.com/edman01/radio-plus-open) (MIT). *NWD and Hengchen FM radio control is based on
 information from OpenRadioFM (Apache-2.0) and Radio+ (MIT).*
 
-Los faros, el encendido y la canción del Bluetooth de las pantallas NWD (`CarLights.kt`, `BootLaunch.kt`,
+Los faros, el encendido, el ecualizador y la canción del Bluetooth de las pantallas NWD (`CarLights.kt`, `BootLaunch.kt`, `NwdEqualizer.kt`,
 `FactoryBluetooth.kt`) usan los nombres de señales que documentó [CleanLauncher](https://github.com/jhontandazo008/CleanLauncher)
-de Jhon Jairo; el código es nuestro. *NWD headlights, power-on and Bluetooth song signals follow the names documented
+de Jhon Jairo; el código es nuestro. *NWD headlights, power-on, equalizer and Bluetooth song signals follow the names documented
 by CleanLauncher; the code is our own.*
 
 La música del Bluetooth de las pantallas QF (`QfBluetoothLink.kt`, `FactoryBluetooth.kt`) usa el protocolo que documentó

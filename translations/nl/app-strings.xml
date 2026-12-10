@@ -666,6 +666,8 @@
     <string name="eq_bass">Bas</string>
     <string name="eq_mid">Midden</string>
     <string name="eq_treble">Hoog</string>
+    <string name="eq_bands">Banden</string>
+    <string name="eq_bands_help">Van de laagste (32 Hz) tot de hoogste (16 kHz). Als je een band verschuift, wordt de voorinstelling Aangepast.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Meer bas en hoog bij laag volume</string>
     <string name="eq_balance">Balans (links / rechts)</string>
