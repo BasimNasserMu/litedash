@@ -157,6 +157,8 @@ internal fun Workshop(d: Dependencies, onTires: () -> Unit) {
         // Los viajes guardados se ven aunque no haya adaptador conectado.
         tab == ADAPTER_TAB -> {
             Connection(d, permitted) { permitted = it }
+            // Prueba de desarrollo: buscar los mensajes del control crucero.
+            if (connected) CanListenCard(d)
             alerts()
             AccelTimerCard(d)
             TripsCard(d)

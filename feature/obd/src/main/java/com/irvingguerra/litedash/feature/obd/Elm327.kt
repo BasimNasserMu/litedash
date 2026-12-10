@@ -234,6 +234,48 @@ class Elm327(
 
     /** Voltaje en el conector OBD (la batería), medido por el adaptador. */
     fun voltage(): Float? = command("ATRV").firstOrNull()?.removeSuffix("V")?.toFloatOrNull()
+
+    /**
+     * Escucha el bus ([cmd], p. ej. "ATMA") hasta [maxMs] o hasta que [stop] diga que ya: cada renglón que llega va a
+     * [onLine] tal cual (sin espacios). Para cortar se le manda un retorno y se espera su ">". Devuelve los renglones.
+     * "BUFFERFULL" lo corta el adaptador solo (llegó más de lo que el enlace alcanza a mandar).
+     */
+    fun monitor(cmd: String, maxMs: Long, stop: () -> Boolean, onLine: (String) -> Unit): Int {
+        while (link.input.available() > 0) link.input.read()
+        link.output.write("$cmd\r".toByteArray())
+        link.output.flush()
+        val end = now() + maxMs
+        val line = StringBuilder()
+        var count = 0
+        var ended = false
+        fun flush() {
+            val s = line.toString().replace(" ", "").trim().uppercase()
+            line.setLength(0)
+            if (s.isEmpty() || s == cmd.replace(" ", "").uppercase()) return
+            count++
+            onLine(s)
+        }
+        while (!ended && now() < end && !stop()) {
+            val b = link.next(50) ?: continue
+            if (b < 0) throw ObdException(ObdError.CONNECTION_LOST, "se cerró escuchando")
+            when (val c = b.toChar()) {
+                '>' -> { flush(); ended = true }
+                '\r', '\n' -> flush()
+                else -> line.append(c)
+            }
+        }
+        if (!ended) {
+            // Cualquier caracter lo detiene ("STOPPED" y su ">").
+            link.output.write("\r".toByteArray())
+            link.output.flush()
+            val stopBy = now() + 2_000
+            while (now() < stopBy) {
+                val b = link.next(stopBy - now()) ?: continue
+                if (b < 0 || b.toChar() == '>') break
+            }
+        }
+        return count
+    }
 }
 
 /**

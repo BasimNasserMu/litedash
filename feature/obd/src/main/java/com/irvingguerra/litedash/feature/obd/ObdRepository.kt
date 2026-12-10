@@ -755,6 +755,103 @@ class ObdRepository(private val context: Context, private val bus: VehicleBus) {
     }
 
     /**
+     * Prueba (solo lectura): escucha el bus CAN del conector con encabezados y anota cada trama en [log]. [filter] =
+     * (comodín de ATCRA, dirección y máscara del ELM: "1DX", "1D0", "7F0" = 0x1D0–0x1DF) o null para todo. Mientras escucha, los medidores
+     * esperan (mismo candado). Al final deja el adaptador como lo espera el motor. false si no hay adaptador.
+     */
+    suspend fun listenCan(filter: Triple<String, String, String>?, maxMs: Long, stop: () -> Boolean, log: (String) -> Unit): Boolean =
+        withElm("escuchar CAN") { e ->
+            try {
+                // Cada respuesta va al archivo: así se ve si el adaptador no tomó un filtro ("?").
+                fun say(c: String) = log("# $c -> ${runCatching { e.command(c).joinToString("|").ifEmpty { "OK" } }.getOrElse { it.message ?: "error" }}")
+                say("ATI"); say("AT@1"); say("STI")
+                say("ATH1")
+                // El filtro: primero "ATCRA" con comodín (1DX = 0x1D0–0x1DF, lo toman los ELM desde la 1.3); si no, CF/CM.
+                if (filter == null) say("ATCRA") else {
+                    val cra = "ATCRA" + filter.first
+                    val took = runCatching { e.command(cra).none { it == "?" } }.getOrDefault(false)
+                    log("# $cra -> ${if (took) "OK" else "?"}")
+                    if (!took) { say("ATCF${filter.second}"); say("ATCM${filter.third}") }
+                }
+                log("# protocolo ${e.command("ATDPN").firstOrNull()}  filtro ${filter ?: "ninguno"}")
+                val n = e.monitor("ATMA", maxMs, stop, log)
+                log("# $n renglones")
+            } finally {
+                for (c in listOf("ATCRA", "ATH0")) runCatching { e.command(c) }
+                runCatching { e.resync() }
+            }
+            true
+        } ?: false
+
+    /**
+     * Prueba (solo lectura): pide a un módulo ([header], contesta [reply]; p. ej. "7E0"/"7E8" el motor) cada una de
+     * [requests] ("21D3") y da sus respuestas crudas, unidas ("NODATA", "7F2131"…; "(error)" si no contestó). Toma el
+     * candado una vez: los medidores siguen entre llamadas. Siempre deja el adaptador como lo espera el motor.
+     */
+    suspend fun askModule(
+        header: String, reply: String, requests: List<String>, timeoutMs: Long = 1_500,
+        setup: List<String> = listOf("ATSH$header", "ATCRA$reply", "ATFCSH$header", "ATFCSD300000", "ATFCSM1"),
+    ): List<String>? =
+        withElm("probar $header") { e ->
+            val out = ArrayList<String>(requests.size)
+            try {
+                for (c in setup) e.command(c)
+                for (r in requests) {
+                    out += try {
+                        e.command(r, timeoutMs).joinToString(" ")
+                    } catch (x: ObdException) {
+                        if (x.kind == ObdError.ADAPTER_SILENT) runCatching { e.resync() }
+                        "(${x.message})"
+                    }
+                }
+            } finally {
+                for (c in RESTORE_ENGINE) {
+                    if (runCatching { e.command(c).none { it == "?" } }.getOrDefault(false)) continue
+                    runCatching { e.resync() }
+                    runCatching { e.command(c) }
+                }
+            }
+            out
+        }
+
+    /**
+     * Prueba (solo lectura): qué IDs de 11 bits pasan por el conector. Recorre los 128 grupos de 16 ("00X"…"7FX") con
+     * ATCRA y escucha [perGroupMs] cada uno; anota por grupo los IDs vistos, cuántas tramas y un ejemplo, y si se llenó
+     * el búfer. [progress] = grupos hechos de 128.
+     */
+    suspend fun scanCanIds(perGroupMs: Long, stop: () -> Boolean, progress: (Int) -> Unit, log: (String) -> Unit): Boolean =
+        withElm("buscar IDs CAN") { e ->
+            try {
+                e.command("ATH1")
+                log("# protocolo ${e.command("ATDPN").firstOrNull()}  escaneo de IDs, ${perGroupMs} ms por grupo")
+                for (g in 0 until 0x80) {
+                    if (stop()) break
+                    val group = "%02X".format(g)
+                    val seen = linkedMapOf<String, Pair<Int, String>>()
+                    var full = false
+                    if (e.command("ATCRA${group}X").any { it == "?" }) { log("# ${group}X -> ?"); continue }
+                    e.monitor("ATMA", perGroupMs, stop) { line ->
+                        if ("BUFFER" in line) { full = true; return@monitor }
+                        val id = line.take(3)
+                        if (id.length == 3 && id.all { it in "0123456789ABCDEF" }) {
+                            val (n, sample) = seen[id] ?: (0 to line.drop(3))
+                            seen[id] = (n + 1) to sample
+                        }
+                    }
+                    if (seen.isNotEmpty() || full) {
+                        log("${group}X\t" + seen.entries.joinToString("  ") { (id, v) -> "$id×${v.first} ${v.second}" } + if (full) "  [FULL]" else "")
+                    }
+                    progress(g + 1)
+                }
+                log("# fin")
+            } finally {
+                for (c in listOf("ATCRA", "ATH0")) runCatching { e.command(c) }
+                runCatching { e.resync() }
+            }
+            true
+        } ?: false
+
+    /**
      * [block] con el adaptador (el de ahora o [e], si sigue siendo el de ahora) y el candado. Un fallo
      * aquí no corta la conexión (eso lo nota la lectura del motor): se anota para el reporte y da null. Si
      * expiró, se resincroniza antes de soltar el candado: si no, los medidores leerían su respuesta tardía.
