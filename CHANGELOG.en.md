@@ -3,6 +3,26 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.11.2] - 2026-12-09
+
+### Added
+- **10-band equalizer** on NWD screens that have it: 32 Hz to 16 kHz, with + and −, in Settings → Apps → Music →
+  Equalizer, below bass, mid and treble. Moving a band switches the preset to Custom. Codes documented by
+  CleanLauncher (@jhontandazo008). Thanks to whoever asked for it on Facebook.
+- **HCN CAN box diagnostics** in the report: doors and turn signals as the screen sees them, to start drawing open
+  doors on your car. #7.
+- **The catalog reaches 26 models:** Jeep Wrangler Unlimited 2018–2024, Audi A3 2004–2012 and Toyota Corolla
+  2014–2016, plus new models of the Nissan Tiida, Renault Sandero RS and Jeep Patriot.
+
+### Changed
+- **Ukrainian reviewed** end to end, with formal address and Cyrillic units. Thanks to yura253. #89.
+
+### Fixed
+- **The map said "Finding your location…" without saying why:** it now tells you if Android location is off (with a
+  button to its settings) or if LiteDash only has approximate location (with "Allow").
+- **Screens that wouldn't let LiteDash be the home screen** even though the system said yes (Spreadtrum uis8581a):
+  LiteDash now notices, tells you, and "Choose LiteDash" opens the screen's home settings.
+
 ## [1.11.1] - 2026-12-08
 
 ### Fixed
