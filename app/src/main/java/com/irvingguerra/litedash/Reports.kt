@@ -438,6 +438,7 @@ private fun systemInfo(context: Context, pro: Boolean, layout: String, lights: S
         appendLine(storageReport(context))
         append(details)
         SystemSource.describe(context)?.let { append("\n").append(it) }
+        CarBusProbe.describe(context)?.let { append("\n").append(it) }
         // Apps de fábrica sin receptor ni servicio: lo que dejan ver, para aprender a hablarles.
         for (pkg in silent) append("\nSin control $pkg:").append(AppProbe.describe(context, pkg).ifEmpty { " nada legible" })
     }
