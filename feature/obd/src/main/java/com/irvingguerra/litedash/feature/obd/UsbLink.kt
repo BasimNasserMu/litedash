@@ -164,6 +164,9 @@ class UsbLink(manager: UsbManager, private val device: UsbDevice, baud: Int) : Q
                     c.vendorOut(0x04, 0x0008, 0)                  // 8N1
                     c.vendorOut(0x01, 0x0101, 0)                  // DTR
                     c.vendorOut(0x01, 0x0202, 0)                  // RTS
+                    // Latencia 2 ms (de fábrica 16): las respuestas del ELM son cortas y nunca llenan un paquete, así
+                    // que cada una esperaba el plazo entero antes de llegar. Opcional: un clon que no lo acepte sigue igual.
+                    runCatching { c.vendorOut(0x09, 2, 0) }
                 }
                 PL2303 -> {
                     // Los PL2303 piden esta "charla" antes de aceptar la velocidad (así lo hace Linux).

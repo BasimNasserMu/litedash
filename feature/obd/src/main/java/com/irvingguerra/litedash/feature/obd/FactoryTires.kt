@@ -109,10 +109,10 @@ internal val TireProfiles: List<TireProfile> = listOf(
         "Nissan", listOf("JN1", "JN8", "1N4", "1N6", "3N1", "3N6", "3N8", "5N1"), moduleSetup("758", "778", flow = false),
         listOf("220201", "220202", "220204", "220203"),
     ) { r -> tireValues(r.map { psiByte(it, 0, 4f) }) },
-    // Toyota y Lexus (≈2012–2023): direccionamiento extendido 2A (adaptadores ELM327 v1.4b o mejores).
+    // Toyota y Lexus (≈2012–2023): direccionamiento extendido 2A (adaptadores ELM327 v1.4b o mejores). RKL = Kuozui (Taiwán).
     // 21 30: presión de las cinco (la quinta, la refacción), bar = b/58 − 0.5; 21 16: sus temperaturas, °C = b − 40.
     TireProfile(
-        "Toyota / Lexus", listOf("JT", "2T1", "2T2", "2T3", "4T1", "4T3", "4T4", "5TD", "5TF"),
+        "Toyota / Lexus", listOf("JT", "2T1", "2T2", "2T3", "4T1", "4T3", "4T4", "5TD", "5TF", "RKL"),
         listOf("ATSH750", "ATCRA758", "ATCEA2A", "ATTA2A", "ATFCSH750", "ATFCSD2A300000", "ATFCSM1"),
         listOf("2130"),
         optional = listOf("2116"),

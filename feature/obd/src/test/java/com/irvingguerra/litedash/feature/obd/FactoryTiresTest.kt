@@ -115,4 +115,7 @@ class FactoryTiresTest {
     }
 
     @Test fun jeep_primero_con_su_vin() = assertEquals("Jeep", ordered("1C4HJXDG5JW000123").first().id)
+
+    // Corolla Altis hecho en Taiwán (Kuozui): VIN "RKL…".
+    @Test fun toyota_de_taiwan_primero() = assertEquals("Toyota / Lexus", ordered("RKLB20BE1M2000123").first().id)
 }
