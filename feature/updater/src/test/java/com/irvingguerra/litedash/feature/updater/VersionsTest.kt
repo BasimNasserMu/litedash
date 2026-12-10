@@ -2,6 +2,7 @@ package com.irvingguerra.litedash.feature.updater
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VersionsTest {
@@ -26,5 +27,12 @@ class VersionsTest {
         // Las de prueba nunca se ofrecen.
         assertNull(releaseOf("v1.1.0-beta.2"))
         assertNull(releaseOf("1.1.0-rc.1"))
+    }
+
+    @Test fun las_del_fork_entre_las_del_original() {
+        // El fork numera 1.11.101, 1.11.102…: arriba de la 1.11.1 del original y abajo de su 1.12.0.
+        assertTrue(releaseOf("1.11.101")!! > releaseOf("1.11.1")!!)
+        assertTrue(releaseOf("1.11.102")!! > releaseOf("1.11.101")!!)
+        assertTrue(releaseOf("1.12.0")!! > releaseOf("1.11.101")!!)
     }
 }

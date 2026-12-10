@@ -90,7 +90,10 @@ android {
         create("github") {
             dimension = "channel"
             buildConfigField("String", "CHANNEL", "\"github\"")
-            buildConfigField("String", "UPDATES_URL", "\"https://api.github.com/repos/IrvingGuerra/litedash/releases?per_page=20\"")
+            // Las versiones salen del fork propio (las del original están firmadas con otra llave y no traen lo del fork).
+            // Otro repo: -PupdatesRepo=dueño/repo o LITEDASH_UPDATES_REPO.
+            val updatesRepo = (findProperty("updatesRepo") as String?) ?: System.getenv("LITEDASH_UPDATES_REPO") ?: "BasimNasserMu/litedash"
+            buildConfigField("String", "UPDATES_URL", "\"https://api.github.com/repos/$updatesRepo/releases?per_page=20\"")
         }
     }
 
