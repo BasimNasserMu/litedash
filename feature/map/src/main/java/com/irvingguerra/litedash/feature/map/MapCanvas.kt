@@ -918,7 +918,6 @@ internal fun creditsCollide(
     return x - halfWidth < creditsW && y + below > holeH - creditsH
 }
 
-
 /** Lo que baja tu auto desde tu posición, en fracción de su alto (la sombra llega a 0.22 + 0.36). */
 private const val MARKER_BELOW = 0.58f
 

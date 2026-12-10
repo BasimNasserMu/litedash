@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">夜晚极光，白天薄雾。</string>
     <string name="designs_yours">我的</string>
-    <string name="design_save_mine">保存我的主屏幕</string>
+    <string name="design_save_mine">保存此页面</string>
     <string name="design_save_mine_help">将此页面、你的颜色和壁纸保存为你自己的风格。</string>
     <string name="design_mine_name">我的风格 %1$d</string>
     <string name="design_save">保存</string>
@@ -367,7 +367,7 @@
     <string name="brightness_day">白天</string>
     <string name="brightness_night">夜间</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">“仅在 LiteDash 中”无需任何权限。“所有应用”会改变屏幕亮度，Android 会请求修改系统设置的权限；日夜切换会在你回到 LiteDash 时生效。</string>
+    <string name="brightness_all_apps_help">“仅在 LiteDash 中”无需任何权限。“所有应用”会改变整个屏幕的亮度，Android 会请求修改系统设置的权限；日夜切换会在你回到 LiteDash 时生效。</string>
     <string name="brightness_only_litedash">仅在 LiteDash 中</string>
     <string name="brightness_all_apps">所有应用</string>
     <string name="brightness_permission">缺少权限：请允许 LiteDash“修改系统设置”。</string>
@@ -833,7 +833,7 @@
     <string name="tires_alerts">警报</string>
     <string name="tires_alerts_help">即使不在屏幕上也会读取轮胎数据，确保及时提醒</string>
     <string name="tires_on_home">在主屏幕上</string>
-    <string name="tires_tile_hint">也可以在“设置 → 主屏幕和外观”或布置主屏幕时添加轮胎小组件</string>
+    <string name="tires_tile_hint">也可以在“设置 → 主屏幕和外观 → 主屏幕”或布置主屏幕时添加轮胎小组件</string>
     <string name="tires_car_tap">点按车辆时</string>
     <string name="tires_car_tap_big">放大显示</string>
     <string name="tires_car_tap_tires">显示轮胎</string>
@@ -881,7 +881,7 @@
     <string name="music_mode_title">收听音乐使用</string>
     <string name="music_mode_help">选一种：音乐小组件播放的就是它。切换会暂停之前的。</string>
     <string name="sound_calibration">校准声音</string>
-    <string name="sound_calibration_help">LiteDash 让屏幕的 Bluetooth 和收音机出声的方法。首次播放时会自动测试；如果某项不再出声，请重新校准。</string>
+    <string name="sound_calibration_help">LiteDash 让屏幕的 Bluetooth 和收音机出声的方法。首次播放时会自动校准；如果某项不再出声，请重新校准。</string>
     <string name="sound_calibrate_again">重新校准</string>
     <string name="sound_recipe_line">%1$s：%2$s</string>
     <string name="image_no_permission">没有文件权限，LiteDash 无法浏览存储空间。</string>

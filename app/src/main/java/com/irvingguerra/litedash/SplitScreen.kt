@@ -81,6 +81,9 @@ object SplitScreen {
         return category == ApplicationInfo.CATEGORY_MAPS || category == ApplicationInfo.CATEGORY_AUDIO
     }
 
+    /** El intento que abrió este proceso y aún no se confirma (0 = ninguno); no sobrevive a un cierre, a propósito. */
+    private var pendingHere = 0L
+
     /** Abre [intent] dividida si toca; false = que se abra normal. */
     fun open(context: Context, intent: Intent, pkg: String): Boolean {
         val d = (context.applicationContext as LiteDashApp).dependencies
@@ -88,10 +91,15 @@ object SplitScreen {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S_V2 || !d.prefs.splitScreen || !supported()) return false
         if (context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) return false
         if (!isMapOrMusic(context, d, pkg)) return false
-        // El intento anterior nunca se armó (el proceso se fue antes de confirmarlo): cuenta como fallido.
-        if (d.prefs.splitPending != 0L) failed(d.prefs)
+        // El intento anterior nunca se armó (el proceso se fue antes de confirmarlo): cuenta como fallido. El de este mismo
+        // proceso que aún espera su revisión no: es otro toque seguido (#61), y lo revisa el nuevo intento.
+        val before = d.prefs.splitPending
+        if (before != 0L && before != pendingHere) failed(d.prefs)
         if (!d.prefs.splitScreen) return false
-        d.prefs.splitPending = System.currentTimeMillis()
+        // Distinto del anterior aunque el reloj no avance: así la revisión del intento viejo no confunde al nuevo.
+        val now = System.currentTimeMillis().let { if (it == before || it == 0L) it + 1 else it }
+        pendingHere = now
+        d.prefs.splitPending = now
         start(context, intent, d.prefs.splitCarLeft)
         return true
     }
@@ -119,6 +127,13 @@ object SplitScreen {
     }
 
     internal fun turnsOff(fails: Int) = fails >= FAILS_TO_TURN_OFF
+
+    /**
+     * La revisión a los [CONFIRM_MS] del intento [attempt] (el `splitPending` que había al abrir): true = se armó,
+     * false = fallo, null = no le toca decidir (ya se resolvió o un segundo toque empezó otro intento, que se revisa solo).
+     */
+    internal fun confirmation(attempt: Long, pending: Long, multiWindow: Boolean): Boolean? =
+        if (attempt == 0L || pending != attempt) null else multiWindow
 
     private const val FAILS_TO_TURN_OFF = 2
 
@@ -168,6 +183,9 @@ object SplitScreen {
         // Ya se armó: que no se vuelva a abrir al girar la pantalla o regresar.
         intent.removeExtra(EXTRA_OPEN)
         val left = intent.getBooleanExtra(EXTRA_LEFT, true)
+        val prefs = (activity.application as LiteDashApp).dependencies.prefs
+        // El intento que esta ventana arma: si otro toque ya empezó uno nuevo, la revisión no lo cuenta (#61).
+        val attempt = prefs.splitPending
         val view = activity.window.decorView
         val since = SystemClock.elapsedRealtime()
         fun tryOpen() {
@@ -179,9 +197,12 @@ object SplitScreen {
             }
             launch(activity, Intent(app).addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or Intent.FLAG_ACTIVITY_NEW_TASK))
             view.postDelayed({
-                val prefs = (activity.application as LiteDashApp).dependencies.prefs
-                if (activity.isDestroyed || prefs.splitPending == 0L) return@postDelayed
-                if (activity.isInMultiWindowMode) formed(prefs) else failed(prefs)
+                if (activity.isDestroyed) return@postDelayed
+                when (confirmation(attempt, prefs.splitPending, activity.isInMultiWindowMode)) {
+                    true -> formed(prefs)
+                    false -> failed(prefs)
+                    null -> Unit
+                }
             }, CONFIRM_MS)
         }
         view.post(::tryOpen)

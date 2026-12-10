@@ -343,7 +343,8 @@ private fun DownloadedModels(prefs: Preferences, cars: CarRepository, catalog: L
 
 /**
  * El catálogo: buscador, marcas (con cuántos modelos tiene cada una) y los modelos de la marca elegida, una a la vez
- * (Irving, 2026-12-05: sin «Todas»; sin marca ni búsqueda solo salen las marcas). La búsqueda sí busca en todas.
+ * (Irving, 2026-12-05: sin «Todas»; sin marca ni búsqueda solo salen las marcas). Sin marca elegida la búsqueda busca en
+ * todas; con una, solo en esa.
  * Los descargados también salen: tocarlos los elige; los demás abren su vista previa.
  */
 @Composable

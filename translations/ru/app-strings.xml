@@ -111,7 +111,7 @@
     <string name="option_skip">Кнопки «назад» и «вперёд»</string>
     <string name="option_app_name">Показывать название</string>
     <string name="option_change_app">Выбрать приложение</string>
-    <string name="option_opens">ПО НАЖАТИЮ ОТКРЫВАЕТСЯ</string>
+    <string name="option_opens">По нажатию открывается</string>
     <string name="option_opens_dialer">Набор номера</string>
     <string name="tires_show_pressure">Показывать давление в шинах</string>
     <string name="gauge_customize_help">Изменения видны сразу. То, что требует внимания (горячий двигатель, высокие обороты), всегда красное.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Ночью сияние, днём туман.</string>
     <string name="designs_yours">Твои</string>
-    <string name="design_save_mine">Сохранить мой главный экран</string>
+    <string name="design_save_mine">Сохранить эту страницу</string>
     <string name="design_save_mine_help">Сохраняет эту страницу, твои цвета и обои как твой собственный стиль.</string>
     <string name="design_mine_name">Мой стиль %1$d</string>
     <string name="design_save">Сохранить</string>
@@ -376,7 +376,7 @@
     <string name="brightness_day">День</string>
     <string name="brightness_night">Ночь</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">«Только в LiteDash» ничего не просит. «Во всех приложениях» меняет яркость экрана, и Android попросит разрешение на изменение системных настроек; переход с дня на ночь применяется, когда вернёшься в LiteDash.</string>
+    <string name="brightness_all_apps_help">Для «Только в LiteDash» никакие разрешения не нужны. «Во всех приложениях» меняет яркость всего экрана, и Android попросит разрешение на изменение системных настроек; переход с дня на ночь применяется, когда вернёшься в LiteDash.</string>
     <string name="brightness_only_litedash">Только в LiteDash</string>
     <string name="brightness_all_apps">Во всех приложениях</string>
     <string name="brightness_permission">Нет разрешения: разреши LiteDash «Изменение системных настроек».</string>
@@ -612,7 +612,7 @@
     <string name="alert_ok">Понятно</string>
     <string name="obd_ble_search">Искать адаптер</string>
     <string name="obd_ble_searching">Поиск…</string>
-    <string name="obd_ble_found">АДАПТЕРЫ РЯДОМ</string>
+    <string name="obd_ble_found">Адаптеры рядом</string>
     <string name="obd_ble_none">Адаптер не найден. Убедись, что он вставлен в машину и двигатель или зажигание включены.</string>
     <string name="night_source">Когда наступает ночь?</string>
     <string name="night_source_help">Управляет темой «День и ночь» и ночной яркостью. Время заката работает на любом экране; датчик света замечает тоннели и паркинги; фары машины LiteDash узнаёт от магнитолы.</string>
@@ -857,7 +857,7 @@
     <string name="tires_alerts">Предупреждения</string>
     <string name="tires_alerts_help">Шины читаются, даже когда их нет на экране, чтобы предупредить вовремя</string>
     <string name="tires_on_home">На главном экране</string>
-    <string name="tires_tile_hint">Виджет «Шины» можно также добавить в «Настройки → Главный экран и вид» или при настройке главного экрана</string>
+    <string name="tires_tile_hint">Виджет «Шины» можно также добавить в «Настройки → Главный экран и вид → Главный экран» или при настройке главного экрана</string>
     <string name="tires_car_tap">Нажатие на машину</string>
     <string name="tires_car_tap_big">Показать крупно</string>
     <string name="tires_car_tap_tires">Показать шины</string>
@@ -908,7 +908,7 @@
     <string name="music_mode_title">Слушать музыку через</string>
     <string name="music_mode_help">Выбери одно: оно и играет в виджете «Музыка». При переключении предыдущее ставится на паузу.</string>
     <string name="sound_calibration">Калибровка звука</string>
-    <string name="sound_calibration_help">Как LiteDash заставляет Bluetooth и радио экрана играть. Проверяется само при первом воспроизведении; если что-то перестало играть, откалибруй снова.</string>
+    <string name="sound_calibration_help">Как LiteDash заставляет Bluetooth и радио экрана играть. Калибруется само при первом воспроизведении; если что-то перестало играть, откалибруй снова.</string>
     <string name="sound_calibrate_again">Откалибровать снова</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Без разрешения на файлы LiteDash не может просматривать память.</string>

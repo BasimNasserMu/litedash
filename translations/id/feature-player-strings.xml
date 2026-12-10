@@ -30,7 +30,7 @@
     <string name="radio_search_help">Ketik nama stasiun</string>
     <string name="radio_loading">Mencari stasiun…</string>
     <string name="radio_none">Tidak ada stasiun ditemukan. Periksa koneksi internet Anda.</string>
-    <string name="radio_no_location">Tanpa lokasi: ini yang paling banyak diputar di negara Anda. Untuk melihat stasiun daerah Anda, izinkan lokasi di Modul → Izin.</string>
+    <string name="radio_no_location">Tanpa lokasi: ini yang paling banyak diputar di negara Anda. Untuk melihat stasiun daerah Anda, izinkan lokasi di Setelan → Modul → Izin.</string>
     <string name="radio_no_favorites">Ketuk bintang sebuah stasiun untuk menyimpannya di sini.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Pilih folder</string>

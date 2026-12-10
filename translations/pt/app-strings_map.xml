@@ -213,7 +213,7 @@
     <string name="speed_alert_off">Nunca</string>
     <string name="speed_alert_at">No limite</string>
     <string name="speed_beep">Apitar ao ultrapassar</string>
-    <string name="speed_beep_help">Um apito quando a placa fica vermelha e outro a cada 5 segundos se você passar %1$s acima.</string>
+    <string name="speed_beep_help">Um apito quando a placa fica vermelha e outro a cada 5 segundos se você for ainda %1$s mais rápido.</string>
     <string name="speed_limit_sign">Limite de velocidade: %1$s</string>
     <string name="road_alerts_title">Avisos na estrada</string>
     <string name="road_alerts_help">Durante a navegação, avisa o que vem pela frente na sua rota, a partir dos mapas baixados.</string>
@@ -237,4 +237,5 @@
     <string name="voice_alert_bump">Lombada à frente</string>
     <string name="voice_alert_camera">Radar à frente</string>
     <string name="voice_alert_toll">Pedágio à frente</string>
+    <string name="offline_delete_failed">Não foi possível apagar. Libere espaço na tela e tente de novo.</string>
 </resources>

@@ -1,21 +1,22 @@
 package com.irvingguerra.litedash.feature.map
 
 import android.content.Context
-import com.irvingguerra.litedash.core.ui.Https
+import android.os.SystemClock
 import org.json.JSONException
 import org.json.JSONObject
-import java.io.IOException
 import java.net.URLEncoder
 import java.util.Locale
 
 /**
  * Búsqueda con internet en Photon de komoot (gratis con uso razonable): una consulta por búsqueda que el usuario
- * pide, nunca por cada letra, y las últimas [CACHE_SIZE] se guardan [CACHE_MS] en memoria.
+ * pide, nunca por cada letra, y las últimas [CACHE_SIZE] se guardan [CACHE_MS] en memoria. El pedido, con el tope de
+ * tiempo de la ruta en línea ([OnlineRoute.fetchWithin]).
  */
 object OnlineSearch {
     private const val ENDPOINT = "https://photon.komoot.io/api/"
     private const val CACHE_SIZE = 20
     private const val CACHE_MS = 10 * 60_000L
+    private const val USER_AGENT = "LiteDash"
 
     /** Los únicos idiomas que Photon acepta (con otro contesta 400); si no, va sin `lang`. */
     private val LANGUAGES = setOf("de", "en", "fr")
@@ -38,25 +39,18 @@ object OnlineSearch {
         // Privacidad: la posición va redondeada a 2 decimales (~1 km), nunca la exacta.
         val near = if (nearLat != null && nearLon != null) round2(nearLat) to round2(nearLon) else null
         val key = "${q.lowercase(Locale.ROOT)}|$lang|${near?.first}|${near?.second}|$limit"
-        val now = System.currentTimeMillis()
+        // Tiempo desde el arranque, no la hora: si el reloj se corrige hacia atrás, nada queda «fresco» para siempre.
+        val now = SystemClock.elapsedRealtime()
         synchronized(cache) {
-            cache[key]?.let { if (now - it.atMs < CACHE_MS) return it.hits }
+            cache[key]?.let { if (now - it.atMs in 0 until CACHE_MS) return it.hits }
         }
         val url = buildString {
             append(ENDPOINT).append("?q=").append(URLEncoder.encode(q, "UTF-8")).append("&limit=").append(limit)
             lang?.let { append("&lang=").append(it) }
             near?.let { append("&lat=").append(it.first).append("&lon=").append(it.second) }
         }
-        val body = try {
-            val connection = Https.get(context, url, "application/json")
-            try {
-                connection.inputStream.bufferedReader().use { it.readText() }
-            } finally {
-                connection.disconnect()
-            }
-        } catch (e: IOException) {
-            return null
-        }
+        // Con los mismos tiempos que la ruta en línea (~15 s en total, un reintento): con poca señal se dice pronto que falló.
+        val body = OnlineRoute.fetchWithin(context, { url }, USER_AGENT) ?: return null
         // Photon pone delante calles que contienen la palabra; se reordena con la misma regla que sin internet.
         val hits = parsePhoton(body, nearLat, nearLon)?.let { orderHits(it, q) } ?: return null
         synchronized(cache) { cache[key] = Entry(now, hits) }

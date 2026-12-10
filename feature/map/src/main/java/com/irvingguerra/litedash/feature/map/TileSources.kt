@@ -317,7 +317,6 @@ class VectorTiles(
     }
 }
 
-/** La tesela que hay que leer para dibujar [key]: la misma hasta el zoom de los datos; más cerca, la del 14 que la contiene. */
 /**
  * Cuánto se ensancha el grosor de mapa (fijo en pantalla) en el zoom [z]: un poco más delgado al alejarse. Con [drop], el de
  * [z] + [drop] entre 2^[drop] (lo lejano del mapa inclinado se dibuja en un zoom menor y luego se amplía).
@@ -325,6 +324,7 @@ class VectorTiles(
 internal fun mapRoadFactor(z: Int, drop: Int = 0): Float =
     2.0.pow(0.7 * (z + drop - 16)).toFloat().coerceIn(0.35f, 4.5f) / (1 shl drop)
 
+/** La tesela que hay que leer para dibujar [key]: la misma hasta el zoom de los datos; más cerca, la del 14 que la contiene. */
 internal fun dataOrigin(key: Long): Long {
     val z = keyZ(key)
     if (z <= DATA_ZOOM) return withoutDrop(key)

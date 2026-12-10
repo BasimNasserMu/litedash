@@ -211,7 +211,7 @@
     <string name="speed_alert_off">कभी नहीं</string>
     <string name="speed_alert_at">सीमा पर</string>
     <string name="speed_beep">सीमा पार करने पर बीप</string>
-    <string name="speed_beep_help">साइन लाल होने पर एक बीप, और अगर आप उससे %1$s ज़्यादा चलें तो हर 5 सेकंड में एक और।</string>
+    <string name="speed_beep_help">साइन लाल होने पर एक बीप, और अगर आप उससे भी %1$s ज़्यादा तेज़ चलें तो हर 5 सेकंड में एक और।</string>
     <string name="speed_limit_sign">गति सीमा: %1$s</string>
     <string name="road_alerts_title">रास्ते की चेतावनियाँ</string>
     <string name="road_alerts_help">नेविगेशन के दौरान, डाउनलोड किए गए मैप से आपके रास्ते में आगे आने वाली चीज़ों की चेतावनी देता है।</string>
@@ -235,4 +235,5 @@
     <string name="voice_alert_bump">आगे स्पीड ब्रेकर है</string>
     <string name="voice_alert_camera">आगे स्पीड कैमरा है</string>
     <string name="voice_alert_toll">आगे टोल प्लाज़ा है</string>
+    <string name="offline_delete_failed">डिलीट नहीं हो सका। स्क्रीन पर जगह खाली करें और फिर से कोशिश करें।</string>
 </resources>

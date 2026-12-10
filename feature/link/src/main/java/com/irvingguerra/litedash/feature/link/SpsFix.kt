@@ -24,7 +24,7 @@ internal object SpsFix {
         }.toByteArray()
     }.getOrNull()
 
-    /** Lo que se lee del SPS (para pruebas y para el reporte). */
+    /** Lo que se lee del SPS (lo usan las pruebas para revisar lo que deja [rewrite]). */
     class Info(val profile: Int, val level: Int, val width: Int, val height: Int, val refs: Int, val reorder: Int?, val buffering: Int?)
 
     fun read(nal: ByteArray): Info? = runCatching {

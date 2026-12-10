@@ -21,7 +21,7 @@ class MapPacksTest {
 
     @Test
     fun readsTheIndexAndSkipsBrokenRegions() {
-        val regions = MapPacks.parseIndex(index)
+        val regions = MapPacks.readIndex(index).regions
         assertEquals(listOf("mx-ele", "mx-chico"), regions.map { it.id })
         val ele = regions.first()
         assertEquals("https://example.org/mx-x/mx-ele.pmtiles", ele.map.url)
@@ -33,7 +33,7 @@ class MapPacksTest {
 
     @Test
     fun knowsWhichStateYouAreIn() {
-        val ele = MapPacks.parseIndex(index).first()
+        val ele = MapPacks.readIndex(index).regions.first()
         assertTrue(ele.contains(19.5, -99.5))
         assertTrue(ele.contains(20.5, -99.5))
         // En la caja pero fuera de la L (el hueco de arriba a la derecha).
@@ -43,12 +43,12 @@ class MapPacksTest {
 
     @Test
     fun otherVersionsOfTheIndexAreIgnored() {
-        assertTrue(MapPacks.parseIndex("""{"version":3,"base":"x","regions":[]}""").isEmpty())
+        assertTrue(MapPacks.readIndex("""{"version":3,"base":"x","regions":[]}""").regions.isEmpty())
     }
 
     @Test
     fun aSavedPackKeepsItsShape() {
-        val ele = MapPacks.parseIndex(index).first()
+        val ele = MapPacks.readIndex(index).regions.first()
         val saved = InstalledPack(ele.id, "ab", 123, 1L, ele.bbox, ele.shape)
         val back = MapPacks.packFromJson(MapPacks.packToJson(saved))
         // Solo sus teselas: el hueco de la L (otro estado) no es suyo.
@@ -100,20 +100,35 @@ class MapPacksTest {
     @Test
     fun aHalfDownloadedMapIsKeptOnlyIfItCanContinue() {
         val day = 24 * 60 * 60 * 1000L
-        val now = 10 * day
+        val now = GOOD_CLOCK
         assertTrue(MapPacks.keepPartial(400, 1000, now - day, now))
         // Completo también (solo falta revisar su huella).
         assertTrue(MapPacks.keepPartial(1000, 1000, now - day, now))
-        // Vacío, más grande que el archivo, viejo o «del futuro» (reloj hacia atrás): se borra.
+        // Vacío, más grande que el archivo o viejo: se borra.
         assertFalse(MapPacks.keepPartial(0, 1000, now - day, now))
         assertFalse(MapPacks.keepPartial(1200, 1000, now - day, now))
         assertFalse(MapPacks.keepPartial(400, 1000, now - 4 * day, now))
-        assertFalse(MapPacks.keepPartial(400, 1000, now + day, now))
+    }
+
+    @Test
+    fun aHalfDownloadedMapIsKeptWhenTheClockCannotTellItsAge() {
+        val day = 24 * 60 * 60 * 1000L
+        // Auditoría 1.10.2 A2. Antes (75abe54b) lo «del futuro» se borraba: una pantalla sin pila que arranca en 2015 tiraba
+        // cientos de MB bajados. Ahora: «del futuro» (reloj hacia atrás) se queda…
+        assertTrue(MapPacks.keepPartial(400, 1000, GOOD_CLOCK + day, GOOD_CLOCK))
+        // …con la hora de ahora mal (arrancó en 2015 / 1970)…
+        assertTrue(MapPacks.keepPartial(400, 1000, GOOD_CLOCK, CLOCK_2015))
+        assertTrue(MapPacks.keepPartial(400, 1000, GOOD_CLOCK - 30 * day, 0L))
+        // …y si empezó a bajarse con el reloj atrasado y ya tiene la hora buena (su edad saldría de años).
+        assertTrue(MapPacks.keepPartial(400, 1000, CLOCK_2015, GOOD_CLOCK))
+        // Aun así, uno dañado (vacío o más grande que el archivo) se borra.
+        assertFalse(MapPacks.keepPartial(0, 1000, CLOCK_2015, GOOD_CLOCK))
+        assertFalse(MapPacks.keepPartial(1200, 1000, GOOD_CLOCK + day, GOOD_CLOCK))
     }
 
     @Test
     fun theSpaceNeededCountsWhatIsLeftAndTheExtras() {
-        val ele = MapPacks.parseIndex(index).first()
+        val ele = MapPacks.readIndex(index).regions.first()
         val margin = MapPacks.spaceNeeded(ele, ele.map.size)
         // Con el mapa ya bajado, solo el margen (no trae búsqueda ni calles).
         assertEquals(margin, MapPacks.spaceNeeded(ele, 500))
@@ -167,7 +182,7 @@ class MapPacksTest {
 
     @Test
     fun theV2IndexSaysTheFormatOfEachRegion() {
-        val regions = MapPacks.parseIndex(indexV2)
+        val regions = MapPacks.readIndex(indexV2).regions
         // Un formato 2 sin sus tres archivos y uno más nuevo que esta app se saltan; uno sin "format" es del 1.
         assertEquals(listOf("mx-nuevo", "mx-viejo"), regions.map { it.id })
         val nuevo = regions[0]
@@ -176,12 +191,12 @@ class MapPacksTest {
         assertEquals(450, nuevo.routes!!.unpacked)
         assertEquals("https://example.org/mx-z/a.ldm.gz", nuevo.routes!!.url)
         // En el índice de la versión 1, "format" no cuenta (las apps viejas no lo leen: nada cambia para ellas).
-        assertEquals(1, MapPacks.parseIndex(indexV2.replace(""""version":2""", """"version":1""")).first().format)
+        assertEquals(1, MapPacks.readIndex(indexV2.replace(""""version":2""", """"version":1""")).regions.first().format)
     }
 
     @Test
     fun aV2PackNeedsRoomForAllThreeFilesOpened() {
-        val nuevo = MapPacks.parseIndex(indexV2).first()
+        val nuevo = MapPacks.readIndex(indexV2).regions.first()
         val margin = MapPacks.spaceNeeded(MapRegion("m", "MX", emptyMap(), doubleArrayOf(0.0, 0.0, 1.0, 1.0), emptyList(), PackFile("u", 0, "a")), 0)
         // Los tres gzip (1210) más la búsqueda y las calles abiertas (lo que dice el índice: 30 + 450).
         assertEquals(1210 + 480 + margin, MapPacks.spaceNeeded(nuevo, 0))
@@ -194,11 +209,11 @@ class MapPacksTest {
 
     @Test
     fun aHalfDownloadedV2PackIsResumedOnlyForTheSameThreeFiles() {
-        val nuevo = MapPacks.parseIndex(indexV2).first()
+        val nuevo = MapPacks.readIndex(indexV2).regions.first()
         assertEquals(700, MapPacks.partialOf(nuevo, PausedPack("mx-nuevo", nuevo.packKey, 700)))
         // Solo la huella del mapa no basta: cambió el .ldm, es otro paquete.
         assertEquals(0, MapPacks.partialOf(nuevo, PausedPack("mx-nuevo", "m", 700)))
-        assertEquals("b", MapPacks.parseIndex(indexV2)[1].packKey)
+        assertEquals("b", MapPacks.readIndex(indexV2).regions[1].packKey)
     }
 
     @Test
@@ -268,7 +283,7 @@ class MapPacksTest {
         // regions.json no es un índice por país (no trae "countries")...
         assertTrue(runCatching { MapPacks.readCountries(index) }.isFailure)
         // ...pero se sigue leyendo como siempre.
-        assertEquals(2, MapPacks.parseIndex(index).size)
+        assertEquals(2, MapPacks.readIndex(index).regions.size)
     }
 
     /** El archivo de un país tiene el esquema de regions.json (sin "online"): se lee igual y no apaga Photon. */
@@ -307,7 +322,7 @@ class MapPacksTest {
 
     @Test
     fun aV2UpdateThatOnlyChangesTheStreetsIsAnUpdate() {
-        val nuevo = MapPacks.parseIndex(indexV2).first()
+        val nuevo = MapPacks.readIndex(indexV2).regions.first()
         val saved = InstalledPack("mx-nuevo", "m", 1000, 1, nuevo.bbox, emptyList(), searchSha = "s", routesSha = "r", format = 2)
         assertFalse(MapPacks.isOutdated(saved, nuevo))
         // Solo cambió el .ldm (los carriles) o solo la búsqueda: también es actualización.
@@ -317,7 +332,7 @@ class MapPacksTest {
         // Unas calles que aún no se bajan no son una versión vieja (para eso está «Bajar calles»).
         assertFalse(MapPacks.isOutdated(saved.copy(routesSha = ""), nuevo))
         // En el formato 1 solo cuenta el mapa (la búsqueda y las calles se bajan solas).
-        val viejo = MapPacks.parseIndex(indexV2)[1]
+        val viejo = MapPacks.readIndex(indexV2).regions[1]
         assertFalse(MapPacks.isOutdated(InstalledPack("mx-viejo", "b", 5, 1, viejo.bbox, emptyList(), routesSha = "otra"), viejo))
     }
 
@@ -339,5 +354,12 @@ class MapPacksTest {
         assertTrue(PmTiles.listsRoads("""{"name":"transportation"}"""))
         // "transportation" en otro lado (una descripción) no cuenta.
         assertFalse(PmTiles.listsRoads("""{"description":"sin transportation","vector_layers":[{"id":"water"}]}"""))
+    }
+
+    private companion object {
+        /** 2026-12-08: una hora buena (después de esta versión de la app). */
+        const val GOOD_CLOCK = 1_796_688_000_000L
+        /** 2015-01-01: la hora de una pantalla sin pila. */
+        const val CLOCK_2015 = 1_420_070_400_000L
     }
 }

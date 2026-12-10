@@ -34,4 +34,5 @@
     <string name="map_backdrop_help">Mapa podąża za tobą za widżetami, a ty jesteś w wolnym miejscu. Jej styl to ten z Ustawienia → Aplikacje → Nawigacja; bez internetu używa twoich stref offline.</string>
     <string name="map_backdrop_has_widget">Ta strona ma widżet Mapa: z mapą w tle widać by było dwie.</string>
     <string name="map_backdrop_remove_widget">Usuń widżet Mapa</string>
+    <string name="apps_loading">Wczytywanie aplikacji…</string>
 </resources>

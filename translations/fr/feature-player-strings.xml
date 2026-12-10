@@ -33,7 +33,7 @@
     <string name="radio_search_help">Saisissez le nom d\'une station</string>
     <string name="radio_loading">Recherche de stations…</string>
     <string name="radio_none">Aucune station trouvée. Vérifiez votre connexion internet.</string>
-    <string name="radio_no_location">Sans position : voici les plus écoutées de votre pays. Pour voir celles de votre région, autorisez la position dans Modules → Autorisations.</string>
+    <string name="radio_no_location">Sans position : voici les plus écoutées de votre pays. Pour voir celles de votre région, autorisez la position dans Paramètres → Modules → Autorisations.</string>
     <string name="radio_no_favorites">Touchez l\'étoile d\'une station pour la garder ici.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Choisir un dossier</string>

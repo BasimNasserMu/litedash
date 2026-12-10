@@ -51,23 +51,25 @@ import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.SwitchRow
-import com.irvingguerra.litedash.core.ui.holidaySeason
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.TextInput
 import com.irvingguerra.litedash.core.ui.Typography
+import com.irvingguerra.litedash.core.ui.rememberHolidaySeason
 import com.irvingguerra.litedash.feature.dashboard.DashboardState
 import com.irvingguerra.litedash.feature.dashboard.Grid
 import com.irvingguerra.litedash.feature.dashboard.MAX_PAGES
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
- * Diseños (Ajustes → Inicio y apariencia → Inicio → Diseño, o «Diseños» al acomodar): los 5 en tarjetas con su miniatura,
- * nombre y frase; un toque pregunta si se aplica a la página que se ve y, al confirmar, lo aplica (se puede deshacer).
- * Abajo, «Deshacer» y «Personalizar» (los ajustes de siempre). Acostada van los 5 en una fila (sin desplazar en
- * 1024×600) o, si no caben, 3 + 2 centradas; de pie o muy angosta, 2 por fila.
+ * Diseños (Ajustes → Inicio y apariencia → Inicio → Diseño, o «Diseños» al acomodar): los de la galería en tarjetas con
+ * su miniatura, nombre y frase; un toque pregunta si se aplica a la página que se ve y, al confirmar, lo aplica (se puede
+ * deshacer). Abajo, «Deshacer» y «Personalizar» (los ajustes de siempre). Acostada van 3 por fila (hasta 5 irían en una
+ * sola si caben); de pie o muy angosta, 2 por fila.
  */
 @Composable
 fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
@@ -109,7 +111,9 @@ fun DesignsPanel(d: Dependencies, close: () -> Unit, onCustomize: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Label(stringResource(R.string.designs_help), Typography.body, c.textMuted)
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val designs = remember { galleryDesigns() }
+                // El Diseño Navidad aparece en cuanto empieza su temporada (p. ej. al ponerse la hora).
+                val season = rememberHolidaySeason()
+                val designs = remember(season) { galleryDesigns() }
                 val columns = when {
                     grid.vertical || maxWidth < THREE_COLUMNS -> 2
                     // Hasta 5 caben bien en una fila; más, en filas parejas (6 = 3 y 3).
@@ -320,7 +324,7 @@ internal fun DesignSettingsCard(d: Dependencies, onDesigns: () -> Unit) {
             Button(stringResource(R.string.design_change), onDesigns, primary = true)
         }
         // En su temporada, las luces navideñas: van con cualquier Diseño.
-        if (remember { holidaySeason() }) {
+        if (rememberHolidaySeason()) {
             SwitchRow(stringResource(R.string.holiday_lights), d.prefs.holidayLights, { d.prefs.holidayLights = it }, stringResource(R.string.holiday_lights_help))
             // Dónde cuelgan: cada lugar se prende o se apaga por separado.
             if (d.prefs.holidayLights) {
@@ -384,7 +388,11 @@ private suspend fun retryDesignWallpaper(context: Context, prefs: Preferences) =
     if (tries >= RETRY_MAX) return@withLock
     retried = text.orEmpty() to tries + 1
     val got = putLiteDashWallpaper(context, pending.id, pending.key, byDesign = true) { prefs.designWallpaper == text }
-    if ((got == WallpaperFetch.DONE || got == WallpaperFetch.GONE) && prefs.designWallpaper == text) prefs.designWallpaper = null
+    if ((got == WallpaperFetch.DONE || got == WallpaperFetch.GONE) && prefs.designWallpaper == text) {
+        prefs.designWallpaper = null
+        // Su pareja, igual que al aplicarlo con red ([applyDesign]); sin pendiente esto deja de escuchar: que termine.
+        if (got == WallpaperFetch.DONE) withContext(NonCancellable) { keepWallpaperPair(context, pending.id) }
+    }
 }
 
 /**

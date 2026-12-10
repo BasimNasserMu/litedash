@@ -99,7 +99,7 @@ fun CarTurntable(
         for (k in 1..PREFETCH) repo.layers(p, frames[(frame + direction * k + n) % n], currentPaint, widthPx)
     }
     // Girar solo: un cuadro a la vez, al ritmo de una vuelta lenta; tocarlo lo detiene y,
-    // ya suelto, sigue tras una pausa. Cada paso es un cuadro del paquete (sin cuadros de en medio).
+    // ya suelto, sigue tras una pausa. Cada paso es un cuadro del paquete (con los de en medio si la fluidez es Media).
     // Solo si la vuelta entera cabe en la caché: si no (auto muy grande para la memoria), se queda quieto.
     var lapFits by remember(p, widthPx) { mutableStateOf(false) }
     LaunchedEffect(p, widthPx, spin) {

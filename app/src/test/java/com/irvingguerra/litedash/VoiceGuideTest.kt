@@ -5,7 +5,9 @@ import com.irvingguerra.litedash.feature.map.GuidanceState
 import com.irvingguerra.litedash.feature.map.RoadAlert
 import com.irvingguerra.litedash.feature.map.Route
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Locale
 
@@ -60,5 +62,14 @@ class VoiceGuideTest {
         assertEquals("2", decimal(1.96, 2, Locale.US))
         assertEquals("1.5", decimal(1.52, 2, Locale.US))
         assertEquals("1,5", decimal(1.52, 2, Locale.GERMANY))
+    }
+
+    @Test
+    fun issue88_aVoiceThatDidNotStartIsTriedAgainAtMostEvery30s() {
+        // Arrancó bien: nunca se rehace.
+        assertFalse(voiceRetryDue(failed = false, lastTryAt = 0, now = 10 * VOICE_RETRY_MS))
+        // No arrancó: se prueba de nuevo con la siguiente frase, pero no antes de 30 s del último intento.
+        assertFalse(voiceRetryDue(failed = true, lastTryAt = 1_000, now = 1_000 + VOICE_RETRY_MS - 1))
+        assertTrue(voiceRetryDue(failed = true, lastTryAt = 1_000, now = 1_000 + VOICE_RETRY_MS))
     }
 }

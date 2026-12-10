@@ -1,5 +1,6 @@
 package com.irvingguerra.litedash
 
+import android.content.res.Resources
 import android.text.format.DateFormat
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
@@ -27,6 +28,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -47,6 +49,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -88,6 +91,7 @@ import com.irvingguerra.litedash.feature.map.rememberMapCamera
 import kotlinx.coroutines.delay
 import java.util.Date
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
@@ -394,7 +398,8 @@ private fun CarView(d: Dependencies, session: DriveSession, modifier: Modifier, 
         // La velocidad, grande, a la izquierda debajo de la vuelta; sin dato, una raya (no «0»: parecería que vas parado).
         Column(Modifier.align(Alignment.TopStart).padding(start = 20.dp, top = topDp + 8.dp)) {
             val miles = d.prefs.units.miles
-            val speed = kmh?.let { "${(it * if (miles) 0.621371f else 1f).toInt()}" } ?: NO_SPEED
+            // Mismo número que el velocímetro: la misma conversión (Units.kt) y redondeado igual.
+            val speed = kmh?.takeIf { it.isFinite() }?.let { "${it.toMiles(miles).roundToInt()}" } ?: NO_SPEED
             Label(speed, Typography.clock.copy(fontSize = 52.sp, fontWeight = FontWeight.Bold), maxLines = 1)
             Label(stringResource(if (miles) R.string.unit_mph else R.string.unit_kmh), Typography.small, c.textMuted, maxLines = 1)
         }
@@ -485,9 +490,20 @@ private fun nextManeuver(session: DriveSession, s: GuidanceState): Maneuver =
 
 /** «Llegaste» o «Llegaste a <lugar>»; si el último tramo es a pie (zona peatonal), que sigas a pie. */
 @Composable
-internal fun arrivedText(session: DriveSession): String = when {
-    session.route.walkRest -> stringResource(R.string.guide_walk_rest)
-    else -> session.to.name.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.guide_arrived_to, it) } ?: stringResource(R.string.guide_arrived)
+internal fun arrivedText(session: DriveSession): String = arrivedText(guideResources(), session)
+
+/** Lo mismo sin composición, con los textos de [res]. */
+internal fun arrivedText(res: Resources, session: DriveSession): String = when {
+    session.route.walkRest -> res.getString(R.string.guide_walk_rest)
+    else -> session.to.name.takeIf { it.isNotEmpty() }?.let { res.getString(R.string.guide_arrived_to, it) } ?: res.getString(R.string.guide_arrived)
+}
+
+/** Los textos de la ventana, como [stringResource] (se vuelven a leer si cambia la configuración: el idioma). */
+@Composable
+@ReadOnlyComposable
+internal fun guideResources(): Resources {
+    LocalConfiguration.current
+    return LocalContext.current.resources
 }
 
 /**
@@ -747,15 +763,18 @@ internal fun ManeuverArrow(m: Maneuver, side: Dp, color: Color, modifier: Modifi
 
 /** Qué hacer en una vuelta, en palabras ("Gira a la izquierda hacia Av. Insurgentes"). */
 @Composable
-internal fun maneuverText(m: Maneuver, session: DriveSession): String {
+internal fun maneuverText(m: Maneuver, session: DriveSession): String = maneuverText(guideResources(), m, session)
+
+/** Lo mismo sin composición (la voz lo dice aunque la pantalla esté apagada), con los textos de [res]. */
+internal fun maneuverText(res: Resources, m: Maneuver, session: DriveSession): String {
     val to = session.to
     val road = m.road
     val plainId: Int
     val ontoId: Int
     when (m.type) {
-        ManeuverType.UTURN -> return stringResource(R.string.guide_uturn)
+        ManeuverType.UTURN -> return res.getString(R.string.guide_uturn)
         ManeuverType.ROUNDABOUT -> if (m.exit > 0) {
-            return if (road.isEmpty()) stringResource(R.string.guide_roundabout, m.exit) else stringResource(R.string.guide_roundabout_onto, m.exit, road)
+            return if (road.isEmpty()) res.getString(R.string.guide_roundabout, m.exit) else res.getString(R.string.guide_roundabout_onto, m.exit, road)
         } else {
             // Sin el número de salida: lo que se gira al salir.
             val ids = TURN_TEXTS.getValue(
@@ -769,8 +788,8 @@ internal fun maneuverText(m: Maneuver, session: DriveSession): String {
             ontoId = ids.second
         }
         ManeuverType.ARRIVE -> return when {
-            session.route.walkRest -> stringResource(R.string.guide_walk_rest)
-            else -> to.name.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.guide_arrive_at, it) } ?: stringResource(R.string.guide_arrive)
+            session.route.walkRest -> res.getString(R.string.guide_walk_rest)
+            else -> to.name.takeIf { it.isNotEmpty() }?.let { res.getString(R.string.guide_arrive_at, it) } ?: res.getString(R.string.guide_arrive)
         }
         else -> {
             val ids = TURN_TEXTS.getValue(m.type)
@@ -778,7 +797,7 @@ internal fun maneuverText(m: Maneuver, session: DriveSession): String {
             ontoId = ids.second
         }
     }
-    return if (road.isEmpty()) stringResource(plainId) else stringResource(ontoId, road)
+    return if (road.isEmpty()) res.getString(plainId) else res.getString(ontoId, road)
 }
 
 /** El texto de cada vuelta: sin calle y con calle. */

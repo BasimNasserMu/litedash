@@ -380,7 +380,7 @@ private fun Connection(d: Dependencies, permitted: Boolean, onPermitted: (Boolea
                 }
                 // Los adaptadores Bluetooth LE no se emparejan: aparecen al buscar.
                 if (obd.found.isNotEmpty()) {
-                    Label(stringResource(R.string.obd_ble_found), Typography.label, c.textMuted)
+                    Label(stringResource(R.string.obd_ble_found).uppercase(currentLocale()), Typography.label, c.textMuted)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         for (dev in obd.found) Button(dev.name, { obd.connect(dev) }, primary = dev == obd.target)
                     }

@@ -30,7 +30,7 @@
     <string name="radio_search_help">输入电台名称</string>
     <string name="radio_loading">正在搜索电台…</string>
     <string name="radio_none">未找到电台。请检查网络连接。</string>
-    <string name="radio_no_location">没有位置信息：这些是你所在国家最热门的电台。要查看本地电台，请在“模块 → 权限”中允许位置权限。</string>
+    <string name="radio_no_location">没有位置信息：这些是你所在国家最热门的电台。要查看本地电台，请在“设置 → 模块 → 权限”中允许位置权限。</string>
     <string name="radio_no_favorites">点按电台的星标，即可收藏到这里。</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">选择文件夹</string>

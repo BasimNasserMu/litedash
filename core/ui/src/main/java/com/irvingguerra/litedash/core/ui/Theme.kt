@@ -32,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -252,11 +254,35 @@ fun Label(
     maxLines: Int = Int.MAX_VALUE,
     modifier: Modifier = Modifier,
 ) {
-    BasicText(text, modifier, style = style.copy(color = color), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+    BasicText(text, modifier, style = style.copy(color = color, shadow = style.shadow ?: LocalTextShadow.current), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }
+
+/**
+ * La sombra que lleva el texto de adentro (null = ninguna). La pone la tarjeta de vidrio en tema oscuro: con fotos
+ * cargadas o manchas claras detrás, el texto blanco se sigue leyendo sin cerrar tanto el vidrio.
+ */
+val LocalTextShadow = compositionLocalOf<Shadow?> { null }
+
+/** La sombra del texto sobre vidrio oscuro: suave, apenas caída. */
+private fun glassTextShadow(density: Density) = with(density) {
+    Shadow(Color.Black.copy(alpha = TEXT_SHADOW_ALPHA), Offset(0f, TEXT_SHADOW_DROP.toPx()), TEXT_SHADOW_BLUR.toPx())
+}
+
+private const val TEXT_SHADOW_ALPHA = 0.45f
+private val TEXT_SHADOW_DROP = 1.dp
+private val TEXT_SHADOW_BLUR = 3.dp
 
 /** La pieza del tablero va sin fondo de tarjeta: [Card] queda transparente (lo de adentro se ve igual). */
 val LocalPlainCard = compositionLocalOf { false }
+
+/**
+ * La [Card] de un widget que antes de la 1.11 nunca llevó tarjeta (Reloj, Volumen): sin tarjeta se dibuja tal cual era,
+ * con los colores y la orilla de siempre (sin los colores ni el recorte de [Card]).
+ */
+@Composable
+fun CardOrBare(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    if (LocalPlainCard.current) Box(modifier, content = content) else Card(modifier, content = content)
+}
 
 /**
  * Tarjeta base de toda la app, con esquinas [Radius.card]: lisa o de vidrio según la piel ([LocalCardLook]) y del
@@ -281,7 +307,9 @@ fun Card(
     if (onClick != null) m = m.clickable(onClick = onClick)
     // Una vez por tema y piel, no en cada dibujo (un valor nuevo haría releer los colores a todo lo de adentro).
     val inner = remember(c, look.style, plain) { contentColors(c, look, plain) }
-    Box(m) { CompositionLocalProvider(LocalColors provides inner) { content() } }
+    val density = LocalDensity.current
+    val shadow = remember(c.dark, look.style, plain, density) { if (!plain && look.style.see && c.dark) glassTextShadow(density) else null }
+    Box(m) { CompositionLocalProvider(LocalColors provides inner, LocalTextShadow provides shadow) { content() } }
 }
 
 /**

@@ -33,7 +33,7 @@
     <string name="radio_search_help">Napiš název stanice</string>
     <string name="radio_loading">Hledám stanice…</string>
     <string name="radio_none">Žádné stanice nenalezeny. Zkontroluj připojení k internetu.</string>
-    <string name="radio_no_location">Bez polohy: toto jsou nejposlouchanější ve tvé zemi. Pro stanice z okolí povol polohu v Moduly → Oprávnění.</string>
+    <string name="radio_no_location">Bez polohy: toto jsou nejposlouchanější ve tvé zemi. Pro stanice z okolí povol polohu v Nastavení → Moduly → Oprávnění.</string>
     <string name="radio_no_favorites">Klepnutím na hvězdičku stanice si ji tu uložíš.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Vybrat složku</string>

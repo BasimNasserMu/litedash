@@ -117,7 +117,8 @@
 /* ── Phone: a portrait screen with car, speedometer and music (LiteDash also runs on portrait screens) ── */
 @container ld-home (max-width: 600px) {
   .ld-home-frame { padding: 6px; border-radius: 22px; }
-  .ld-home-screen { aspect-ratio: 4 / 5; border-radius: 17px; --k: 2.15; }
+  .ld-home-screen { border-radius: 17px; --k: 2.15; }
+  html.js .ld-home-screen { aspect-ratio: 4 / 5; } /* sin JS la captura acostada se ve entera (16:9) */
   .ld-home-bar, .ld-home-map { display: none; }
   .ld-home-clock { left: 6%; top: 5%; }
   .ld-home-date { margin-top: 1.4cqw; }

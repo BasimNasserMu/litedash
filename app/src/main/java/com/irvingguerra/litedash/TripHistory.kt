@@ -10,6 +10,9 @@ import java.util.concurrent.Callable
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
+/** ¿Se guardan los viajes? Con «Guardar mis viajes» prendido y un celular vinculado (sin celular no hay dónde verlos). */
+internal fun keepsTripHistory(switchOn: Boolean, phonePaired: Boolean): Boolean = switchOn && phonePaired
+
 /** Un viaje que ya terminó: horas de pared de su primer y último punto en movimiento, metros y tiempo en movimiento. */
 internal data class PastTrip(val start: Long, val end: Long, val meters: Int, val movingMs: Long)
 
@@ -34,7 +37,8 @@ internal object TripLog {
     fun encode(trips: List<PastTrip>): String = trips.takeLast(KEEP).joinToString("\n") { "${it.start},${it.end},${it.meters},${it.movingMs}" }
 
     fun decode(text: String): List<PastTrip> = text.lineSequence().mapNotNull { line ->
-        val parts = line.trim().split(',').mapNotNull { it.toLongOrNull() }
+        // Un campo que no es número salta el renglón entero (si solo se quitara, las columnas se correrían).
+        val parts = line.trim().split(',').map { it.toLongOrNull() ?: return@mapNotNull null }
         if (parts.size != 4 || parts[1] < parts[0] || parts[2] < 0 || parts[3] < 0) null
         else PastTrip(parts[0], parts[1], parts[2].coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), parts[3])
     }.toList()

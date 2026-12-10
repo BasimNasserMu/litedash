@@ -130,7 +130,7 @@ class Guidance(val route: Route) {
             else -> {
                 offCount++
                 // Ya cuenta como fuera: la siguiente imprecisa también (como en la 1.5.14, dos lecturas = recálculo).
-                if (!rejectedJump) vagueCount = VAGUE_READINGS
+                vagueCount = VAGUE_READINGS
             }
         }
         // Dónde se te muestra: sobre la ruta donde ibas (o vas); si te saliste, donde dice el GPS.

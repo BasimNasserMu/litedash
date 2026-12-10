@@ -44,16 +44,21 @@ internal fun wirePhoneHistory(link: PhoneLink, deps: () -> Dependencies) {
 private suspend fun readHistory(d: Dependencies, since: Long): JSONObject {
     val history = JSONObject().put("since", since)
     // Los viajes, aunque el interruptor esté apagado ahora: son los que ya se guardaron con él prendido.
-    val trips = withContext(Dispatchers.IO) { d.trip.past.since(since) }.takeLast(HISTORY_TRIPS)
+    val trips = historyPage(withContext(Dispatchers.IO) { d.trip.past.since(since) })
     history.put("trips", JSONArray(trips.map(::tripJson)))
     // La Demostración inventa presiones: no van como si fueran del auto (igual que en `state`).
     val tpms = d.tpmsIfCreated()?.takeIf { it.source != null && it.source != TpmsSource.DEMO }
     if (tpms != null) {
         val from = System.currentTimeMillis() - TIRE_DAYS_MS
-        val wheels = JSONArray()
-        for (w in Wheel.ROAD) {
-            val points = hourly(tpms.history(w, from))
-            if (points.isNotEmpty()) wheels.put(JSONObject().put("pos", w.key).put("pts", JSONArray(points.map { JSONArray().put(it.first).put(it.second) })))
+        // Las muestras se leen aquí (el historial vive en el hilo principal); agruparlas por hora va aparte.
+        val samples = Wheel.ROAD.map { it to tpms.history(it, from) }
+        val wheels = withContext(Dispatchers.Default) {
+            JSONArray().apply {
+                for ((w, list) in samples) {
+                    val points = hourly(list)
+                    if (points.isNotEmpty()) put(JSONObject().put("pos", w.key).put("pts", JSONArray(points.map { JSONArray().put(it.first).put(it.second) })))
+                }
+            }
         }
         if (wheels.length() > 0) history.put("tires", wheels)
     }
@@ -66,6 +71,12 @@ private suspend fun readHistory(d: Dependencies, since: Long): JSONObject {
     }
     return history
 }
+
+/**
+ * Una respuesta de viajes: los [HISTORY_TRIPS] MÁS VIEJOS de [trips] (que vienen del más viejo al más nuevo). El
+ * celular vuelve a pedir desde el inicio del último que recibió; con los más nuevos se saltaría los de en medio.
+ */
+internal fun historyPage(trips: List<PastTrip>): List<PastTrip> = trips.take(HISTORY_TRIPS)
 
 /** Un viaje para el celular: inicio y fin (hora de pared, ms), km con un decimal y minutos en movimiento. */
 internal fun tripJson(trip: PastTrip): JSONObject = JSONObject()
@@ -87,6 +98,6 @@ private const val HOUR_MS = 3_600_000L
 private const val TIRE_DAYS_MS = 7 * 24 * HOUR_MS
 private const val HISTORY_GAP_MS = 10_000L
 /** Lo más que viaja en una respuesta (el celular vuelve a pedir desde el último que recibió). */
-private const val HISTORY_TRIPS = 400
+internal const val HISTORY_TRIPS = 400
 private const val HISTORY_CODES = 40
 private const val HISTORY_REMINDERS = 40

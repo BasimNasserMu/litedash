@@ -31,7 +31,7 @@
     <string name="radio_search_help">Írd be egy adó nevét</string>
     <string name="radio_loading">Adók keresése…</string>
     <string name="radio_none">Nem található adó. Nézd meg az internetkapcsolatot.</string>
-    <string name="radio_no_location">Nincs helyzetadat: ezek az országod legnépszerűbb adói. A környékbeliekhez engedélyezd a helyzetet itt: Modulok → Engedélyek.</string>
+    <string name="radio_no_location">Nincs helyzetadat: ezek az országod legnépszerűbb adói. A környékbeliekhez engedélyezd a helyzetet itt: Beállítások → Modulok → Engedélyek.</string>
     <string name="radio_no_favorites">Koppints egy adó csillagára, hogy itt maradjon.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Mappa kiválasztása</string>

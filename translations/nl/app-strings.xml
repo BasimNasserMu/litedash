@@ -111,7 +111,7 @@
     <string name="option_skip">Knoppen vorige en volgende</string>
     <string name="option_app_name">Naam tonen</string>
     <string name="option_change_app">App kiezen</string>
-    <string name="option_opens">TIKKEN OPENT</string>
+    <string name="option_opens">Tikken opent</string>
     <string name="option_opens_dialer">De kiezer</string>
     <string name="tires_show_pressure">Bandenspanning tonen</string>
     <string name="gauge_customize_help">Wijzigingen zie je meteen. Wat aandacht nodig heeft (hete motor, hoog toerental) is altijd rood.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Noorderlicht \'s nachts, mist overdag.</string>
     <string name="designs_yours">Van jou</string>
-    <string name="design_save_mine">Mijn startscherm opslaan</string>
+    <string name="design_save_mine">Deze pagina opslaan</string>
     <string name="design_save_mine_help">Slaat deze pagina, je kleuren en je achtergrond op als eigen stijl.</string>
     <string name="design_mine_name">Mijn stijl %1$d</string>
     <string name="design_save">Opslaan</string>
@@ -370,7 +370,7 @@
     <string name="brightness_day">Dag</string>
     <string name="brightness_night">Nacht</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Alleen in LiteDash vraagt niets. In alle apps wijzigt de schermhelderheid en vraagt Android toestemming om systeeminstellingen te wijzigen; de wissel van dag naar nacht geldt zodra je terug bent in LiteDash.</string>
+    <string name="brightness_all_apps_help">Met ‘Alleen in LiteDash’ is geen toestemming nodig. Met ‘In alle apps’ verandert de helderheid van het hele scherm en vraagt Android toestemming om systeeminstellingen te wijzigen; de wissel van dag naar nacht geldt zodra je terug bent in LiteDash.</string>
     <string name="brightness_only_litedash">Alleen in LiteDash</string>
     <string name="brightness_all_apps">In alle apps</string>
     <string name="brightness_permission">Toestemming ontbreekt: sta \"Systeeminstellingen wijzigen\" toe voor LiteDash.</string>
@@ -602,7 +602,7 @@
     <string name="alert_ok">Begrepen</string>
     <string name="obd_ble_search">Adapter zoeken</string>
     <string name="obd_ble_searching">Zoeken…</string>
-    <string name="obd_ble_found">ADAPTERS IN DE BUURT</string>
+    <string name="obd_ble_found">Adapters in de buurt</string>
     <string name="obd_ble_none">Geen adapter gevonden. Controleer of hij in de auto zit met de motor of het contact aan.</string>
     <string name="night_source">Wanneer is het nacht?</string>
     <string name="night_source_help">Stuurt het thema Dag en nacht en de nachthelderheid. Zonsondergang werkt op elk scherm; de lichtsensor merkt tunnels en parkeergarages op; de koplampen worden geleerd van je autoradio.</string>
@@ -841,7 +841,7 @@
     <string name="tires_alerts">Waarschuwingen</string>
     <string name="tires_alerts_help">Banden worden ook gelezen als ze niet in beeld zijn, zodat je op tijd gewaarschuwd wordt</string>
     <string name="tires_on_home">Op het startscherm</string>
-    <string name="tires_tile_hint">De Banden-widget kun je ook toevoegen in Instellingen → Start &amp; uiterlijk of tijdens het indelen van je startscherm</string>
+    <string name="tires_tile_hint">De Banden-widget kun je ook toevoegen in Instellingen → Start &amp; uiterlijk → Start of tijdens het indelen van je startscherm</string>
     <string name="tires_car_tap">Tikken op de auto</string>
     <string name="tires_car_tap_big">Groot tonen</string>
     <string name="tires_car_tap_tires">Banden tonen</string>
@@ -890,7 +890,7 @@
     <string name="music_mode_title">Muziek luisteren met</string>
     <string name="music_mode_help">Kies er een: dat speelt in de Muziek-widget. Wisselen pauzeert de vorige.</string>
     <string name="sound_calibration">Geluid afstellen</string>
-    <string name="sound_calibration_help">Hoe LiteDash de Bluetooth en radio van je scherm laat spelen. Het wordt vanzelf getest de eerste keer dat ze spelen; stopt er iets met spelen, stel dan opnieuw af.</string>
+    <string name="sound_calibration_help">Hoe LiteDash de Bluetooth en radio van je scherm laat spelen. Het wordt vanzelf gekalibreerd de eerste keer dat ze spelen; stopt er iets met spelen, stel dan opnieuw af.</string>
     <string name="sound_calibrate_again">Opnieuw afstellen</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Zonder bestandsrechten kan LiteDash niet door de opslag bladeren.</string>

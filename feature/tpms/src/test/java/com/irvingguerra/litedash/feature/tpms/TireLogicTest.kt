@@ -341,6 +341,14 @@ class TireLogicTest {
     }
 
     @Test
+    fun reinicioDeLaBusquedaAntesDeQueAndroidLaDegrade() {
+        // Android 7+ vuelve oportunista la búsqueda sin filtro a los 30 min: se reinicia antes, y tan espaciado que el
+        // reinicio (un arranque) nunca choca con el límite de arranques.
+        assertTrue(BleTpmsScanner.REFRESH_MS < 30 * 60_000L)
+        assertTrue(BleTpmsScanner.REFRESH_MS > StartLimiter.WINDOW_MS)
+    }
+
+    @Test
     fun identificarPorCambioTambienSiApareceNuevo() {
         val t0 = 1_000L
         val idf = SensorIdentifier(mapOf("a" to 230f, "b" to 228f), t0)

@@ -203,6 +203,10 @@ internal fun MediaTile(
             return@Card Box(Modifier.fillMaxSize().padding(TilePadding), contentAlignment = Alignment.CenterStart) { SoundCheckPrompt(repo, check) }
         }
         if (tinted && !LocalPlainCard.current) song?.let { ArtworkTint(it) }
+        // Con piel de vidrio y carátula, la carátula llena la tarjeta ([CoverBleed]); en los chicos, en su cuadro.
+        val bleed = song?.takeIf { artwork && it.artwork != null && LocalCardLook.current.style.see && !LocalPlainCard.current }
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (bleed != null && bleedFits(maxWidth, maxHeight)) return@BoxWithConstraints CoverBleed(bleed, label, skip, text, controls)
         BoxWithConstraints(Modifier.fillMaxSize().padding(TilePadding)) {
             val tall = maxHeight > 150.dp
             // La etiqueta solo si deja lugar al título, el subtítulo y la barra.
@@ -258,6 +262,7 @@ internal fun MediaTile(
                 if (!tall) controls(Modifier, compact)
             }
         }
+        }
     }
 }
 
@@ -309,8 +314,8 @@ private fun ArtworkTint(song: Song) {
     val artwork = song.artwork ?: return
     val dark = LocalColors.current.dark
     // Una vez por carátula: se reduce a 16×16 y se promedia (si no se puede leer, sin tinte). La llave es la
-    // canción, no el Bitmap: cada play o pausa trae otra instancia de la misma carátula.
-    val average = remember(song.pkg, song.title, song.artist) { runCatching { averageColor(artwork) }.getOrNull() } ?: return
+    // canción y la huella de la carátula ([artKey]), no el Bitmap: cada play o pausa trae otra instancia de la misma.
+    val average = remember(song.pkg, song.title, song.artist, artKey(artwork)) { runCatching { averageColor(artwork) }.getOrNull() } ?: return
     val brush = remember(average, dark) {
         Brush.linearGradient(listOf(average.copy(alpha = if (dark) 0.30f else 0.22f), Color.Transparent), Offset.Zero, Offset.Infinite)
     }

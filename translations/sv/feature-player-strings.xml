@@ -31,7 +31,7 @@
     <string name="radio_search_help">Skriv en stations namn</string>
     <string name="radio_loading">Letar efter stationer…</string>
     <string name="radio_none">Inga stationer hittades. Kolla internetanslutningen.</string>
-    <string name="radio_no_location">Ingen plats: det här är de mest spelade i ditt land. För att se ditt områdes, tillåt plats i Moduler → Behörigheter.</string>
+    <string name="radio_no_location">Ingen plats: det här är de mest spelade i ditt land. För att se ditt områdes, tillåt plats i Inställningar → Moduler → Behörigheter.</string>
     <string name="radio_no_favorites">Tryck på en stations stjärna för att spara den här.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Välj mapp</string>

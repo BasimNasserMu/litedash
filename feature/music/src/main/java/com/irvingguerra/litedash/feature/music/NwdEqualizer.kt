@@ -37,7 +37,8 @@ class NwdEqualizer internal constructor(context: Context, trace: (String) -> Uni
     /** Pone [value] (se acota a su rango). */
     fun set(setting: Setting, value: Int) {
         val v = value.coerceIn(setting.range)
-        binder.send(CODE_SET, "${setting.name.lowercase()}=$v") {
+        // Mientras espera la conexión, solo el último valor de cada ajuste (no el de otro ajuste).
+        binder.send(CODE_SET, "${setting.name.lowercase()}=$v", key = setting) {
             it.writeInt(setting.type)
             it.writeInt(v)
         }

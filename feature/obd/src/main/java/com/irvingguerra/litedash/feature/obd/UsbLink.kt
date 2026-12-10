@@ -32,7 +32,15 @@ class UsbLink(manager: UsbManager, private val device: UsbDevice, baud: Int) : Q
     private val owned = device.deviceName.also { if (!busy.add(it)) throw ObdException(ObdError.ADAPTER_UNREACHABLE, "cable en uso") }
     /** El `deviceName` del cable (lo identifica mientras siga enchufado). */
     val deviceName: String get() = owned
-    private val connection: UsbDeviceConnection = manager.openDevice(device) ?: run {
+    private val connection: UsbDeviceConnection = (
+        try {
+            manager.openDevice(device)
+        } catch (x: RuntimeException) {
+            // Algunas ROM lanzan (p. ej. SecurityException) en vez de regresar null: se suelta el cable igual.
+            release(owned)
+            throw x
+        }
+    ) ?: run {
         release(owned)
         throw ObdException(ObdError.NO_USB_PERMISSION, "openDevice null")
     }

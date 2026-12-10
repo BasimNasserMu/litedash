@@ -3,6 +3,61 @@
 What people using LiteDash notice, in English. The full history (in Spanish) is in [CHANGELOG.md](CHANGELOG.md).
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions [SemVer](https://semver.org/).
 
+## [1.11.1] - 2026-12-08
+
+### Fixed
+- **Cover art stuck on the previous song** in the Music widget (the full-bleed cover from 1.11) with players like
+  Poweramp, which announce the new song with the old cover and send the right one a moment later. It now switches to
+  the right cover, and so does the card's color tint.
+
+## [1.11.0] - 2026-12-08
+
+### Added
+- **Christmas in LiteDash** (only from December 1 to January 6): the icon wears a Santa hat, and in the startup
+  animation the hat drops in place of the last dot. Optional **Christmas lights** over any Design, at the top of the
+  screen, on the bar and over the widgets (map included); they come turned off; turn them on in Settings → Home &
+  look → Design. A **Christmas Design** with a snowy forest by night and by day (if you applied it, you keep it).
+  And a seasonal car in the catalog, the **Christmas sleigh**, downloaded like any other model. With the clock set
+  wrong nothing Christmas shows up; once the time is fixed it appears without reopening LiteDash.
+- **Notice when your screen has no voice:** voice guidance stayed silent without saying why on screens that ship
+  without text-to-speech. Settings → Apps → Navigation → Guidance now says so and takes you to Android's voice
+  settings. If the voice didn't start, it tries again on its own with the next phrase. Thanks to wyattissoquiet-byte. #88.
+
+### Changed
+- **Glass that's really see-through:** the middle of the glass cards shows your wallpaper almost sharp, the edge blends
+  in with no visible line, and white text gets a soft shadow so it reads over bright photos.
+- **Full-bleed cover art in the Music widget:** with the glass skin, on a big widget the cover fills the whole card, as
+  is, with a shade only at the bottom for the text; on wide ones, the sharp cover sits on the right over a blurred copy.
+  Small widgets keep the cover in its square. Idea taken from the StradaOS launcher.
+- **Clock and Volume with a card:** the card button on these two widgets finally adds one. The ones you already had
+  stay as they were (no card); new ones come with a card, like in the Design thumbnails.
+- **Screen off:** with the screen black, guidance, voice, the speed-limit sign and its beep keep going; when you
+  reach your destination, guidance closes on its own. With no guidance and 10 minutes without moving it lets go of
+  the GPS to rest; tap the screen and it asks for it again.
+- **Voice guidance in split screen:** it stays quiet while you have another app next to it (like your maps app), so the two don't talk
+  over each other.
+- **Trip history:** only recorded with a phone linked through LiteDash Connect (what's already saved stays).
+
+### Fixed
+- **Apps when the screen turns on:** while Android hands over the list, the drawer says "Loading apps…", the bar keeps
+  your favorites in place and the App widget opens your app right away (before it showed empty or asked you to pick an
+  app). Thanks to facenorthpixel. #84.
+- **Split screen:** tapping twice in a row no longer counts as the split failing. Thanks to AfromD. #61.
+- **Music widget:** finds the song by looking at every app that's playing, not just one.
+- **Speed-limit beep:** keeps its 10 seconds even if the sign goes away for a moment, and no longer keeps beeping with
+  the home screen stopped.
+- **Offline maps:** an interrupted download resumes on its own when you're back on unmetered Wi-Fi (on Android 7 and
+  older too) and no longer carries on over mobile data; a passing error or a wrong clock no longer deletes what you
+  downloaded; if a region can't be deleted, it tells you.
+- **Online search:** if it doesn't answer, it gives up after 15 seconds instead of waiting forever.
+- **In miles:** guidance rounds distances the same way as the speedometer.
+- **NWD screens:** music and equalizer commands no longer pile up when the screen's service restarts.
+- **Bluetooth (BLE) tire pressure:** the sensor search restarts every 25 minutes so it doesn't lose them.
+- **LiteDash Connect:** two photos in a row from the phone no longer overwrite each other, and the trip history comes
+  through complete.
+- **Fewer crashes:** a failure reading the apps, deleting a region with a full disk or a USB OBD cable failing to open
+  no longer close LiteDash.
+
 ## [1.10.2] - 2026-12-05
 
 ### Changed

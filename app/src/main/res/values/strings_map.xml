@@ -212,7 +212,7 @@
     <string name="speed_alert_off">Nunca</string>
     <string name="speed_alert_at">Al límite</string>
     <string name="speed_beep">Pitar al pasarte</string>
-    <string name="speed_beep_help">Un pitido cuando el letrero se pone rojo y otro cada 5 segundos si vas %1$s más arriba.</string>
+    <string name="speed_beep_help">Un pitido cuando el letrero se pone rojo y otro cada 5 segundos si vas todavía %1$s más rápido.</string>
     <string name="speed_limit_sign">Límite de velocidad: %1$s</string>
     <string name="road_alerts_title">Avisos en el camino</string>
     <string name="road_alerts_help">Guiando, avisa lo que viene en tu ruta según tus mapas bajados.</string>
@@ -236,4 +236,5 @@
     <string name="voice_alert_bump">Tope adelante</string>
     <string name="voice_alert_camera">Radar de velocidad adelante</string>
     <string name="voice_alert_toll">Caseta de cobro adelante</string>
+    <string name="offline_delete_failed">No se pudo borrar. Libera espacio en la pantalla e inténtalo otra vez.</string>
 </resources>

@@ -226,9 +226,9 @@ private val DESIGN_NAME = 30.dp
 private val DESIGN_MIN = 120.dp
 
 /**
- * Paso 1: los 5 Diseños, el puesto marcado (Grafito de fábrica). Tocar uno lo aplica a la página como en el panel
- * Diseños, sin su aviso de «Deshacer» (aquí basta con tocar otro). Se elige cuántos van por fila (2, 3 o los 5; los de
- * la última fila, centrados) para que quepan todos sin desplazar y lo más grandes posible; en pantallas muy bajas, una
+ * Paso 1: los Diseños de siempre ([DESIGNS]), el puesto marcado (Grafito de fábrica). Tocar uno lo aplica a la página
+ * como en el panel Diseños, sin su aviso de «Deshacer» (aquí basta con tocar otro). Se elige cuántos van por fila (2, 3 o
+ * todos; los de la última fila, centrados) para que quepan todos sin desplazar y lo más grandes posible; en pantallas muy bajas, una
  * fila que se desliza.
  */
 @Composable

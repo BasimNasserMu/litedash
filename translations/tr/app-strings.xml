@@ -111,7 +111,7 @@
     <string name="option_skip">Önceki ve sonraki düğmeleri</string>
     <string name="option_app_name">Adı göster</string>
     <string name="option_change_app">Uygulama seç</string>
-    <string name="option_opens">DOKUNUNCA AÇILIR</string>
+    <string name="option_opens">Dokununca açılır</string>
     <string name="option_opens_dialer">Tuş takımı</string>
     <string name="tires_show_pressure">Lastik basıncını göster</string>
     <string name="gauge_customize_help">Değişiklikler hemen görünür. Dikkat gerekenler (sıcak motor, yüksek devir) her zaman kırmızıdır.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Gece kutup ışıkları, gündüz sis.</string>
     <string name="designs_yours">Sizinkiler</string>
-    <string name="design_save_mine">Ana ekranımı kaydet</string>
+    <string name="design_save_mine">Bu sayfayı kaydet</string>
     <string name="design_save_mine_help">Bu sayfayı, renklerinizi ve duvar kâğıdınızı kendi tasarımınız olarak kaydeder.</string>
     <string name="design_mine_name">Tasarımım %1$d</string>
     <string name="design_save">Kaydet</string>
@@ -370,7 +370,7 @@
     <string name="brightness_day">Gündüz</string>
     <string name="brightness_night">Gece</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Yalnızca LiteDash’te hiçbir şey istemez. Tüm uygulamalarda ekran parlaklığını değiştirir ve Android sistem ayarlarını değiştirme izni ister; gündüzden geceye geçiş LiteDash’e döndüğünüzde uygulanır.</string>
+    <string name="brightness_all_apps_help">“Yalnızca LiteDash’te” için hiçbir izin gerekmez. “Tüm uygulamalarda” tüm ekranın parlaklığını değiştirir ve Android sistem ayarlarını değiştirme izni ister; gündüzden geceye geçiş LiteDash’e döndüğünüzde uygulanır.</string>
     <string name="brightness_only_litedash">Yalnızca LiteDash’te</string>
     <string name="brightness_all_apps">Tüm uygulamalarda</string>
     <string name="brightness_permission">İzin eksik: LiteDash için \"Sistem ayarlarını değiştir\"e izin verin.</string>
@@ -602,7 +602,7 @@
     <string name="alert_ok">Anladım</string>
     <string name="obd_ble_search">Adaptör ara</string>
     <string name="obd_ble_searching">Aranıyor…</string>
-    <string name="obd_ble_found">YAKINDAKİ ADAPTÖRLER</string>
+    <string name="obd_ble_found">Yakındaki adaptörler</string>
     <string name="obd_ble_none">Adaptör bulunamadı. Motor veya kontak açıkken arabaya takılı olduğundan emin olun.</string>
     <string name="night_source">Gece ne zaman?</string>
     <string name="night_source_help">Gündüz ve gece temasını ve gece parlaklığını yönetir. Gün batımı saati her ekranda çalışır; ışık sensörü tünelleri ve kapalı otoparkları fark eder; araba farları ünitenizden öğrenilir.</string>
@@ -841,7 +841,7 @@
     <string name="tires_alerts">Uyarılar</string>
     <string name="tires_alerts_help">Lastikler ekranda değilken bile okunur, böylece zamanında uyarılırsınız</string>
     <string name="tires_on_home">Ana ekranda</string>
-    <string name="tires_tile_hint">Lastikler widget’ı Ayarlar → Ana ekran ve görünüm’den veya ana ekranı düzenlerken de eklenebilir</string>
+    <string name="tires_tile_hint">Lastikler widget’ı Ayarlar → Ana ekran ve görünüm → Ana ekran’dan veya ana ekranı düzenlerken de eklenebilir</string>
     <string name="tires_car_tap">Arabaya dokununca</string>
     <string name="tires_car_tap_big">Büyük göster</string>
     <string name="tires_car_tap_tires">Lastiklerini göster</string>
@@ -890,7 +890,7 @@
     <string name="music_mode_title">Müziği şununla dinle</string>
     <string name="music_mode_help">Birini seçin: Müzik widget’ında çalan budur. Değiştirmek öncekini duraklatır.</string>
     <string name="sound_calibration">Sesi kalibre et</string>
-    <string name="sound_calibration_help">LiteDash’in ünitenizin Bluetooth ve radyosunu nasıl çaldığı. İlk çaldıklarında kendi kendine test edilir; bir şey çalmayı bırakırsa tekrar kalibre edin.</string>
+    <string name="sound_calibration_help">LiteDash’in ünitenizin Bluetooth ve radyosunu nasıl çaldığı. İlk çaldıklarında kendi kendine kalibre edilir; bir şey çalmayı bırakırsa tekrar kalibre edin.</string>
     <string name="sound_calibrate_again">Tekrar kalibre et</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Dosya izni olmadan LiteDash depolamaya göz atamaz.</string>

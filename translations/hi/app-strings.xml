@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">रात में ध्रुवीय ज्योति, दिन में धुंध।</string>
     <string name="designs_yours">आपके</string>
-    <string name="design_save_mine">मेरी होम स्क्रीन सेव करें</string>
+    <string name="design_save_mine">यह पेज सेव करें</string>
     <string name="design_save_mine_help">यह पेज, आपके रंग और वॉलपेपर आपके अपने डिज़ाइन के रूप में सेव करता है।</string>
     <string name="design_mine_name">मेरा डिज़ाइन %1$d</string>
     <string name="design_save">सेव करें</string>
@@ -367,7 +367,7 @@
     <string name="brightness_day">दिन</string>
     <string name="brightness_night">रात</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">सिर्फ़ LiteDash में कुछ नहीं माँगता। सभी ऐप्स में स्क्रीन की ब्राइटनेस बदलता है और Android सिस्टम सेटिंग्स बदलने की अनुमति माँगता है; दिन से रात का बदलाव LiteDash पर लौटने पर लागू होता है।</string>
+    <string name="brightness_all_apps_help">“सिर्फ़ LiteDash में” के लिए किसी अनुमति की ज़रूरत नहीं। “सभी ऐप्स में” पूरी स्क्रीन की ब्राइटनेस बदलता है और Android सिस्टम सेटिंग्स बदलने की अनुमति माँगता है; दिन से रात का बदलाव LiteDash पर लौटने पर लागू होता है।</string>
     <string name="brightness_only_litedash">सिर्फ़ LiteDash में</string>
     <string name="brightness_all_apps">सभी ऐप्स में</string>
     <string name="brightness_permission">अनुमति नहीं: LiteDash के लिए \"सिस्टम सेटिंग्स बदलें\" की अनुमति दें।</string>
@@ -838,7 +838,7 @@
     <string name="tires_alerts">अलर्ट</string>
     <string name="tires_alerts_help">टायर स्क्रीन पर न होने पर भी पढ़े जाते हैं, ताकि आपको समय पर चेतावनी मिले</string>
     <string name="tires_on_home">होम स्क्रीन पर</string>
-    <string name="tires_tile_hint">टायर विजेट सेटिंग्स → होम और लुक में या होम सजाते समय भी जोड़ सकते हैं</string>
+    <string name="tires_tile_hint">टायर विजेट सेटिंग्स → होम और लुक → होम में या होम सजाते समय भी जोड़ सकते हैं</string>
     <string name="tires_car_tap">कार पर टैप करने पर</string>
     <string name="tires_car_tap_big">बड़ी दिखाएँ</string>
     <string name="tires_car_tap_tires">उसके टायर दिखाएँ</string>
@@ -887,7 +887,7 @@
     <string name="music_mode_title">म्यूज़िक किससे सुनें</string>
     <string name="music_mode_help">एक चुनें: यही म्यूज़िक विजेट में बजता है। बदलने पर पिछला रुक जाता है।</string>
     <string name="sound_calibration">साउंड कैलिब्रेट करें</string>
-    <string name="sound_calibration_help">LiteDash आपकी स्क्रीन का Bluetooth और रेडियो कैसे बजवाता है। पहली बार बजने पर अपने आप जाँचा जाता है; अगर कुछ बजना बंद हो जाए, तो फिर कैलिब्रेट करें।</string>
+    <string name="sound_calibration_help">LiteDash आपकी स्क्रीन का Bluetooth और रेडियो कैसे बजवाता है। पहली बार बजने पर अपने आप कैलिब्रेट हो जाता है; अगर कुछ बजना बंद हो जाए, तो फिर कैलिब्रेट करें।</string>
     <string name="sound_calibrate_again">फिर कैलिब्रेट करें</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">फ़ाइलों की अनुमति के बिना LiteDash स्टोरेज नहीं देख सकता।</string>

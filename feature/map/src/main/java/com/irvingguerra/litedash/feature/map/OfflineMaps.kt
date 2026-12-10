@@ -16,6 +16,7 @@ import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.floor
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -67,20 +68,21 @@ enum class OfflineError { BLOCKED, NETWORK, TOO_BIG }
  */
 class OfflineMaps private constructor(private val app: Context) {
     private val dir = File(app.filesDir, FOLDER)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    // Sin manejador, un error que se escape de un `launch` cerraría la app (como en MapPacks).
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, _ -> })
     private val lock = Any()
     private var running: Job? = null
     private var generation = 0
     /** Se reemplazan enteras (nunca se cambian por dentro): [tile] las lee sin candado. */
     @Volatile private var runningKeys: Set<Long> = emptySet()
     @Volatile private var areaKeys: Set<Long> = emptySet()
-    /** La lista se lee del disco una vez, fuera del hilo principal; lo que la cambia espera a que esté. */
     /**
      * ¿La lista en memoria es la de verdad? Si existe pero no se pudo leer (un apagón al guardarla) NO se barre nada en
      * esta sesión: borraría las zonas del usuario. Sin lista (nunca guardó una zona) o con una vacía bien leída (borró
      * todas) sí se barre: lo bajado de una zona cancelada a medias no es de nadie.
      */
     @Volatile private var trusted = false
+    /** La lista se lee del disco una vez, fuera del hilo principal; lo que la cambia espera a que esté. */
     private val ready = scope.async {
         trusted = readAreas()
         sweep(startup = true)
@@ -89,6 +91,9 @@ class OfflineMaps private constructor(private val app: Context) {
     var areas by mutableStateOf<List<OfflineArea>>(emptyList())
         private set
     var job by mutableStateOf<OfflineJob?>(null)
+        private set
+    /** ¿El último borrado de una zona no se pudo guardar (disco lleno) y la zona sigue? Se quita al siguiente intento. */
+    var deleteFailed by mutableStateOf(false)
         private set
 
     /** Cuántas teselas lleva una zona (por [AVG_TILE_BYTES], su tamaño aproximado); fuera del hilo principal. */
@@ -145,15 +150,28 @@ class OfflineMaps private constructor(private val app: Context) {
         scope.launch { sweep(startup = false) }
     }
 
-    /** Quita la zona [id] y borra solo sus teselas que ninguna otra zona (ni la descarga en curso) usa. */
+    /**
+     * Quita la zona [id] y borra solo sus teselas que ninguna otra zona (ni la descarga en curso) usa. Si la lista nueva
+     * no se puede guardar (disco lleno), no se borra nada: la zona sigue en la lista y en disco, como antes, y se avisa
+     * con [deleteFailed].
+     */
     fun delete(id: String) {
+        deleteFailed = false
         scope.launch {
-            ready.await()
-            val area = synchronized(lock) { areas.firstOrNull { it.id == id } } ?: return@launch
-            // Fuera del candado: una zona grande son decenas de miles (el botón de descargar lo espera).
-            val mine = areaTiles(area.lat, area.lon, area.km)
-            val kept = changeAreas { list -> list.filter { it.id != id } } ?: return@launch
-            removeTiles(mine.filter { it !in kept })
+            try {
+                ready.await()
+                val area = synchronized(lock) { areas.firstOrNull { it.id == id } } ?: return@launch
+                // Fuera del candado: una zona grande son decenas de miles (el botón de descargar lo espera).
+                val mine = areaTiles(area.lat, area.lon, area.km)
+                val kept = changeAreas { list -> list.filter { it.id != id } } ?: return@launch
+                removeTiles(mine.filter { it !in kept })
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // `writeAreas` falla antes de cambiar la lista en memoria: zona y teselas se quedan juntas. Se avisa solo si
+                // la zona sigue (si ya salió de la lista, lo que falló fue quitar teselas: se barren al arrancar).
+                deleteFailed = synchronized(lock) { areas.any { it.id == id } }
+            }
         }
     }
 
@@ -439,7 +457,6 @@ internal fun tilesOf(areas: List<OfflineArea>): Set<Long> {
     return keys
 }
 
-/** De los archivos [names] de la carpeta, las teselas (`z_x_y`) que no están en [keep]; lo demás no se toca. */
 /** Las zonas guardadas en [file]: vacía si no existe (nunca guardó una) o trae `[]`; null si existe y no se puede leer. */
 internal fun readAreaList(file: File): List<OfflineArea>? {
     if (!file.exists()) return emptyList()
@@ -452,6 +469,7 @@ internal fun readAreaList(file: File): List<OfflineArea>? {
     }.getOrNull()
 }
 
+/** De los archivos [names] de la carpeta, las teselas (`z_x_y`) que no están en [keep]; lo demás no se toca. */
 internal fun strayTiles(names: List<String>, keep: Set<Long>): List<Long> = names.mapNotNull { name ->
     val parts = name.split('_')
     if (parts.size != 3) return@mapNotNull null

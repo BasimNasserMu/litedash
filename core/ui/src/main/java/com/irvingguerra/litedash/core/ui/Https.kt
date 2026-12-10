@@ -60,7 +60,8 @@ object Https {
      */
     fun clockLooksWrong(): Boolean = clockLooksWrong(System.currentTimeMillis())
 
-    internal fun clockLooksWrong(now: Long): Boolean = now < CLOCK_FLOOR_MS
+    /** ¿[now] (o una hora guardada) es anterior a esta versión de la app? Ver [clockLooksWrong]. */
+    fun clockLooksWrong(now: Long): Boolean = now < CLOCK_FLOOR_MS
 
     /** 2026-11-01 00:00 UTC: anterior a esta versión de la app; ninguna pantalla con la hora bien puede estar antes. */
     private const val CLOCK_FLOOR_MS = 1_793_491_200_000L

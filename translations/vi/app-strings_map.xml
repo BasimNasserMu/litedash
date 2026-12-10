@@ -210,7 +210,7 @@
     <string name="speed_alert_off">Không bao giờ</string>
     <string name="speed_alert_at">Ngay giới hạn</string>
     <string name="speed_beep">Kêu bíp khi vượt</string>
-    <string name="speed_beep_help">Một tiếng bíp khi biển báo chuyển đỏ, và thêm mỗi 5 giây nếu bạn chạy nhanh hơn %1$s.</string>
+    <string name="speed_beep_help">Một tiếng bíp khi biển báo chuyển đỏ, và thêm mỗi 5 giây nếu bạn chạy nhanh thêm %1$s nữa.</string>
     <string name="speed_limit_sign">Giới hạn tốc độ: %1$s</string>
     <string name="road_alerts_title">Cảnh báo trên đường</string>
     <string name="road_alerts_help">Khi dẫn đường, cảnh báo những gì phía trước trên lộ trình của bạn từ bản đồ đã tải.</string>
@@ -234,4 +234,5 @@
     <string name="voice_alert_bump">Phía trước có gờ giảm tốc</string>
     <string name="voice_alert_camera">Phía trước có camera tốc độ</string>
     <string name="voice_alert_toll">Phía trước có trạm thu phí</string>
+    <string name="offline_delete_failed">Không xóa được. Hãy giải phóng dung lượng trên màn hình rồi thử lại.</string>
 </resources>

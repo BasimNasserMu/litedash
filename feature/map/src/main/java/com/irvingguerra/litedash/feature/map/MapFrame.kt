@@ -255,7 +255,7 @@ internal class MapFrame : ScreenPoint {
      */
     private fun traceSegment(x0: Float, y0: Float, x1: Float, y1: Float, out: Segments): Boolean {
         val seg = routeSeg
-        if (!clipToView(x0, y0, x1, y1, seg)) return false
+        if (!clipToView(projection.values, width, height, routeMargin, x0, y0, x1, y1, seg)) return false
         if (routeWide > 0f) {
             if (seg[0] != ribbonX || seg[1] != ribbonY) ribbonLine.moveTo(seg[0], seg[1])
             ribbonLine.lineTo(seg[2], seg[3])
@@ -268,36 +268,6 @@ internal class MapFrame : ScreenPoint {
         val ay = routeAt[1]
         projection.toScreen(seg[2], seg[3], routeAt)
         out.add(ax, ay, routeAt[0], routeAt[1])
-        return true
-    }
-
-    /**
-     * El tramo ([x0], [y0])–([x1], [y1]) del plano recortado a lo que cae dentro de la vista (más [routeMargin]) y delante
-     * de la cámara, en [out] (sigue en el plano); false si nada. Se recorta antes de dividir por la perspectiva: cada
-     * orilla de la vista es una recta también en el plano.
-     */
-    private fun clipToView(x0: Float, y0: Float, x1: Float, y1: Float, out: FloatArray): Boolean {
-        val m = projection.values
-        val ax = m[0] * x0 + m[1] * y0 + m[2]
-        val ay = m[3] * x0 + m[4] * y0 + m[5]
-        val aw = m[6] * x0 + m[7] * y0 + m[8]
-        val bx = m[0] * x1 + m[1] * y1 + m[2]
-        val by = m[3] * x1 + m[4] * y1 + m[5]
-        val bw = m[6] * x1 + m[7] * y1 + m[8]
-        var t0 = 0f
-        var t1 = 1f
-        for (k in 0 until 5) {
-            // Cuánto queda adentro cada punta (≥ 0): de la cámara, y de la orilla izquierda, derecha, de arriba y de abajo.
-            val a = when (k) { 0 -> aw - ROUTE_NEAR; 1 -> ax + routeMargin * aw; 2 -> (width + routeMargin) * aw - ax; 3 -> ay + routeMargin * aw; else -> (height + routeMargin) * aw - ay }
-            val b = when (k) { 0 -> bw - ROUTE_NEAR; 1 -> bx + routeMargin * bw; 2 -> (width + routeMargin) * bw - bx; 3 -> by + routeMargin * bw; else -> (height + routeMargin) * bw - by }
-            if (a < 0f && b < 0f) return false
-            if (a < 0f) t0 = maxOf(t0, a / (a - b)) else if (b < 0f) t1 = minOf(t1, a / (a - b))
-        }
-        if (t1 - t0 < 1e-6f) return false
-        out[0] = x0 + (x1 - x0) * t0
-        out[1] = y0 + (y1 - y0) * t0
-        out[2] = x0 + (x1 - x0) * t1
-        out[3] = y0 + (y1 - y0) * t1
         return true
     }
 
@@ -807,7 +777,7 @@ internal class LabelCache {
     private var fill: android.graphics.Paint? = null
     private var halo = 0
 
-    /** Lo que mide cada nombre con el pincel (medir texto cuesta). */
+    /** Lo que mide cada nombre con el pincel (medir texto cuesta); se vacía al pasar de [WIDTHS_KEPT] en un viaje largo. */
     private val widths = HashMap<String, Float>()
 
     /** El pincel de los nombres: se rehace (y se vuelven a medir) solo si cambia el tamaño o un color. */
@@ -848,6 +818,7 @@ internal class LabelCache {
         lastPaint = measure
         val names = HashMap<Long, TileNames>()
         for (i in 0 until lastCount) source.names(last[i])?.let { names[last[i]] = it }
+        if (widths.size > WIDTHS_KEPT) widths.clear()
         cached = labelRuns(names, z, ts, dp) { name -> widths.getOrPut(name) { measure.measureText(name) } }
         return cached
     }
@@ -862,4 +833,41 @@ internal class LabelCache {
         for (i in 0 until count) if (origins[i] != last[i]) return false
         return true
     }
+
+    private companion object {
+        /** Tope generoso de anchos medidos: muchos más que los nombres de las teselas a la vista. */
+        const val WIDTHS_KEPT = 4000
+    }
+}
+
+/**
+ * El tramo ([x0], [y0])–([x1], [y1]) del plano recortado a lo que cae dentro de la vista de [width] × [height] (más
+ * [margin]) y delante de la cámara, en [out] (sigue en el plano); false si nada. [m] es la matriz de la proyección
+ * ([MapProjection.values]). Se recorta antes de dividir por la perspectiva: cada orilla de la vista es una recta también
+ * en el plano (Android ≤ 8.1 no dibuja trazos más grandes que la textura).
+ */
+internal fun clipToView(
+    m: FloatArray, width: Float, height: Float, margin: Float, x0: Float, y0: Float, x1: Float, y1: Float, out: FloatArray,
+): Boolean {
+    val ax = m[0] * x0 + m[1] * y0 + m[2]
+    val ay = m[3] * x0 + m[4] * y0 + m[5]
+    val aw = m[6] * x0 + m[7] * y0 + m[8]
+    val bx = m[0] * x1 + m[1] * y1 + m[2]
+    val by = m[3] * x1 + m[4] * y1 + m[5]
+    val bw = m[6] * x1 + m[7] * y1 + m[8]
+    var t0 = 0f
+    var t1 = 1f
+    for (k in 0 until 5) {
+        // Cuánto queda adentro cada punta (≥ 0): de la cámara, y de la orilla izquierda, derecha, de arriba y de abajo.
+        val a = when (k) { 0 -> aw - ROUTE_NEAR; 1 -> ax + margin * aw; 2 -> (width + margin) * aw - ax; 3 -> ay + margin * aw; else -> (height + margin) * aw - ay }
+        val b = when (k) { 0 -> bw - ROUTE_NEAR; 1 -> bx + margin * bw; 2 -> (width + margin) * bw - bx; 3 -> by + margin * bw; else -> (height + margin) * bw - by }
+        if (a < 0f && b < 0f) return false
+        if (a < 0f) t0 = maxOf(t0, a / (a - b)) else if (b < 0f) t1 = minOf(t1, a / (a - b))
+    }
+    if (t1 - t0 < 1e-6f) return false
+    out[0] = x0 + (x1 - x0) * t0
+    out[1] = y0 + (y1 - y0) * t0
+    out[2] = x0 + (x1 - x0) * t1
+    out[3] = y0 + (y1 - y0) * t1
+    return true
 }

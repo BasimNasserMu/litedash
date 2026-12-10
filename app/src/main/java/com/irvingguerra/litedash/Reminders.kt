@@ -65,11 +65,8 @@ class ReminderRepository(context: Context) {
     /** «Recordarme después»: hasta qué día no sale el aviso de cada uno (por id). La fecha del recordatorio no cambia. */
     private var later by mutableStateOf(readLater())
 
-    /**
-     * Los que vencen en los próximos [DAYS_BEFORE] días o ya vencieron, el más próximo primero; sin los que pediste que
-     * te recuerde después (hasta ese día).
-     */
-    fun due(today: Day) = all.filter { !it.date.isAfter(today.plusDays(DAYS_BEFORE)) && later[it.id]?.isAfter(today) != true }.sortedBy { it.date }
+    /** Los avisos de hoy: ver [dueReminders]. */
+    fun due(today: Day) = dueReminders(all, later, today)
 
     /** «Recordarme después»: el aviso se va hoy y regresa mañana (o cuando abras LiteDash después). */
     fun remindLater(r: Reminder, today: Day) = saveLater(later + (r.id to today.plusDays(1)))
@@ -121,9 +118,18 @@ class ReminderRepository(context: Context) {
         const val STORE = "reminders"
         const val KEY = "list"
         const val KEY_LATER = "later"
-        const val DAYS_BEFORE = 7L
     }
 }
+
+/** Días antes de la fecha en que empieza a salir el aviso. */
+private const val DAYS_BEFORE = 7L
+
+/**
+ * Los de [all] que vencen en los próximos [DAYS_BEFORE] días o ya vencieron, el más próximo primero; sin los que en
+ * [later] tienen «Recordarme después» hasta un día posterior a [today].
+ */
+internal fun dueReminders(all: List<Reminder>, later: Map<Long, Day>, today: Day) =
+    all.filter { !it.date.isAfter(today.plusDays(DAYS_BEFORE)) && later[it.id]?.isAfter(today) != true }.sortedBy { it.date }
 
 /**
  * La siguiente fecha de un recordatorio que se repite cada [months] (> 0): al menos un periodo

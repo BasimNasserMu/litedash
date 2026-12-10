@@ -2,9 +2,10 @@
 """Datos para buscadores e IA de la web (site/).
 
 Pone en cada página un bloque JSON-LD (SoftwareApplication + preguntas frecuentes tomadas de los
-<details> que ya se ven en la página) entre <!-- seo:begin --> y <!-- seo:end -->, y rehace
-site/sitemap.xml. La versión sale de version.properties y el peso de la APK de la última release
-de GitHub (con `gh`; si no contesta, se queda el que ya estaba).
+<details> que ya se ven en la página) entre <!-- seo:begin --> y <!-- seo:end -->, rehace
+site/sitemap.xml y pone al día la versión y los países de site/llms.txt. La versión sale de
+version.properties y el peso de la APK de la última release de GitHub (con `gh`; si no contesta,
+se queda el que ya estaba).
 
 Correr después de publicar una versión o de cambiar preguntas:  python3 tools/seo.py
 """
@@ -36,7 +37,7 @@ FEATURES = {
         "La pantalla de tu celular en un widget, y mandar un lugar desde el celular, con LiteDash Connect",
         "Mapa en vivo, plano o en 3D, con tu auto en vez de la flecha y el nombre de la calle; también de fondo en el inicio, y acceso directo a Waze y Google Maps",
         "Velocímetro por OBD o GPS con varios estilos, tacómetro, temperatura, gasolina, batería y turbo",
-        "Tu auto en 3D de un catálogo de 21 modelos, de tu color y con giro de 360°",
+        "Tu auto en 3D de un catálogo de 24 modelos, de tu color y con giro de 360°",
         "Diseños de un toque (acomodo, colores y foto de fondo de día y de noche) y Diseños propios guardados con su nombre",
         "Widgets que se mueven y cambian de tamaño en hasta 5 páginas, con un fondo por página, plantillas de acomodo y tarjetas de vidrio, esmeriladas o lisas con borde opcional",
         "Mandos al volante, día y noche por hora, sensor de luz o faros, pantalla dividida",
@@ -56,7 +57,7 @@ FEATURES = {
         "Your phone's screen in a widget, and sending a place from your phone, with LiteDash Connect",
         "Live map, flat or 3D, with your car instead of the arrow and the street name; also as the home screen background, and one-tap Waze and Google Maps",
         "OBD or GPS speedometer in several styles, tachometer, temperature, fuel, battery and boost",
-        "Your car in 3D from a catalog of 21 models, in your color, with 360° spin",
+        "Your car in 3D from a catalog of 24 models, in your color, with 360° spin",
         "One-tap Designs (layout, colors and a day and a night wallpaper photo) and your own saved Designs",
         "Movable, resizable widgets on up to 5 pages, a wallpaper per page, layout templates and glass, frosted or plain cards with an optional border",
         "Steering wheel buttons, day/night by time, light sensor or headlights, split screen",
@@ -70,12 +71,18 @@ CONNECT_FEATURES = {
     "es": [
         "Lo que suena en tu celular (Spotify, YouTube Music…) en el widget Música de LiteDash",
         "Carátula, avance y controles de reproducción en la pantalla del auto",
+        "La pantalla de tu celular en un widget de LiteDash, solo para ver (LiteDash 1.10.0 y Connect 1.2.0)",
+        "Manda un lugar desde Compartir en Google Maps, Waze o cualquier app y la pantalla abre la ruta (LiteDash 1.8.0 y Connect 1.1.0)",
+        "La siguiente vuelta de Google Maps o Waze en el widget Mapa (LiteDash 1.8.0 y Connect 1.1.0)",
         "Se vincula con un código QR o un código de 6 dígitos; enlace cifrado por el hotspot o Wi-Fi, sin internet",
         "Gratis y sin anuncios",
     ],
     "en": [
         "What's playing on your phone (Spotify, YouTube Music…) in LiteDash's Music widget",
         "Album art, progress and playback controls on your car screen",
+        "Your phone's screen in a LiteDash widget, view only (LiteDash 1.10.0 and Connect 1.2.0)",
+        "Send a place from Share in Google Maps, Waze or any app and the screen opens the route (LiteDash 1.8.0 and Connect 1.1.0)",
+        "The next turn from Google Maps or Waze in the Map widget (LiteDash 1.8.0 and Connect 1.1.0)",
         "Links with a QR code or a 6-digit code; encrypted link over hotspot or Wi-Fi, no internet needed",
         "Free and ad-free",
     ],
@@ -106,14 +113,16 @@ def version():
     raise SystemExit("Sin VERSION_NAME")
 
 
-def apk_mb():
+def apk_mb(ver):
+    """Peso de la APK de la release de ESTA versión (no de la última), para no mezclar versión y peso."""
     try:
         out = subprocess.run(
-            ["gh", "release", "view", "--repo", "IrvingGuerra/litedash", "--json", "assets",
+            ["gh", "release", "view", f"v{ver}", "--repo", "IrvingGuerra/litedash", "--json", "assets",
              "-q", '.assets[] | select(.name=="litedash.apk") | .size'],
             capture_output=True, text=True, timeout=30, check=True).stdout.strip()
         return f"{int(out) / 1e6:.1f}"
     except Exception:
+        print(f"Aviso: no hay release v{ver} en GitHub (¿aún no se publica?); se deja el peso anterior")
         return None
 
 
@@ -135,9 +144,9 @@ def app_data(kind, lang, url, ver, mb):
             "name": "LiteDash Connect",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Android",
-            "description": ("App de celular compañera de LiteDash: pone en la pantalla del auto lo que suena en tu celular, con carátula y controles."
+            "description": ("App de celular compañera de LiteDash: pone en la pantalla del auto lo que suena en tu celular, con carátula y controles, la pantalla de tu celular en un widget y los lugares que mandas desde el celular."
                             if lang == "es" else
-                            "Companion phone app for LiteDash: shows what's playing on your phone on your car screen, with album art and controls."),
+                            "Companion phone app for LiteDash: shows what's playing on your phone on your car screen, with album art and controls, your phone's screen in a widget and the places you send from your phone."),
             "url": url,
             "installUrl": PLAY_CONNECT,
             "downloadUrl": PLAY_CONNECT,
@@ -228,8 +237,25 @@ def bake(page, lang, ver, mb, counts):
     return page
 
 
+def llms(ver):
+    """site/llms.txt: solo la versión (con mes y año) y el número de países, que salen de FEATURES."""
+    f = SITE / "llms.txt"
+    if not f.exists():
+        return
+    page = f.read_text()
+    today = datetime.date.today()  # el archivo está en inglés (sin depender del locale)
+    month = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+             "October", "November", "December"][today.month - 1] + f" {today.year}"
+    page = re.sub(r"Latest version: [\d.]+ \([^)]*\)", f"Latest version: {ver} ({month})", page)
+    countries = re.search(r"in (\d+) countries", " ".join(FEATURES["en"]))
+    if countries:
+        page = re.sub(r"\b\d+ countries", f"{countries.group(1)} countries", page)
+    f.write_text(page)
+
+
 def main():
-    ver, mb = version(), apk_mb()
+    ver = version()
+    mb = apk_mb(ver)
     counts = github_counts()
     if mb is None:
         old = re.search(r'"fileSize": "([\d.]+) MB"', (SITE / "index.html").read_text())
@@ -261,6 +287,7 @@ def main():
         out.append("  </url>")
     out.append("</urlset>")
     (SITE / "sitemap.xml").write_text("\n".join(out) + "\n")
+    llms(ver)
     print(f"LiteDash {ver}, APK {mb} MB, GitHub {counts}; {len(urls)} páginas en el sitemap")
 
 

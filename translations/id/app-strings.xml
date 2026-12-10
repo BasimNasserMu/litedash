@@ -111,7 +111,7 @@
     <string name="option_skip">Tombol sebelumnya dan berikutnya</string>
     <string name="option_app_name">Tampilkan nama</string>
     <string name="option_change_app">Pilih aplikasi</string>
-    <string name="option_opens">JIKA DIKETUK MEMBUKA</string>
+    <string name="option_opens">Jika diketuk membuka</string>
     <string name="option_opens_dialer">Papan panggil</string>
     <string name="tires_show_pressure">Tampilkan tekanan ban</string>
     <string name="gauge_customize_help">Perubahan langsung terlihat. Yang perlu perhatian (mesin panas, rpm tinggi) selalu merah.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Aurora di malam hari, kabut di siang hari.</string>
     <string name="designs_yours">Milik Anda</string>
-    <string name="design_save_mine">Simpan layar beranda saya</string>
+    <string name="design_save_mine">Simpan halaman ini</string>
     <string name="design_save_mine_help">Menyimpan halaman ini, warna, dan wallpaper Anda sebagai desain Anda sendiri.</string>
     <string name="design_mine_name">Desain Saya %1$d</string>
     <string name="design_save">Simpan</string>
@@ -367,7 +367,7 @@
     <string name="brightness_day">Siang</string>
     <string name="brightness_night">Malam</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Hanya di LiteDash tidak meminta apa pun. Di semua aplikasi mengubah kecerahan layar dan Android meminta izin mengubah setelan sistem; perubahan siang ke malam berlaku saat Anda kembali ke LiteDash.</string>
+    <string name="brightness_all_apps_help">Dengan “Hanya di LiteDash” tidak perlu izin apa pun. Dengan “Di semua aplikasi” kecerahan seluruh layar berubah dan Android meminta izin mengubah setelan sistem; perubahan siang ke malam berlaku saat Anda kembali ke LiteDash.</string>
     <string name="brightness_only_litedash">Hanya di LiteDash</string>
     <string name="brightness_all_apps">Di semua aplikasi</string>
     <string name="brightness_permission">Izin belum ada: izinkan \"Ubah setelan sistem\" untuk LiteDash.</string>
@@ -597,7 +597,7 @@
     <string name="alert_ok">Mengerti</string>
     <string name="obd_ble_search">Cari adaptor</string>
     <string name="obd_ble_searching">Mencari…</string>
-    <string name="obd_ble_found">ADAPTOR DI SEKITAR</string>
+    <string name="obd_ble_found">Adaptor di sekitar</string>
     <string name="obd_ble_none">Tidak ada adaptor ditemukan. Pastikan sudah tercolok ke mobil dengan mesin atau kunci kontak menyala.</string>
     <string name="night_source">Kapan malam?</string>
     <string name="night_source_help">Mengatur tema Siang dan malam serta kecerahan malam. Waktu matahari terbenam berfungsi di layar mana pun; sensor cahaya mengenali terowongan dan parkiran; lampu mobil dipelajari dari layar Anda.</string>
@@ -833,7 +833,7 @@
     <string name="tires_alerts">Peringatan</string>
     <string name="tires_alerts_help">Ban tetap dibaca meski tidak tampil di layar, agar Anda diperingatkan tepat waktu</string>
     <string name="tires_on_home">Di beranda</string>
-    <string name="tires_tile_hint">Widget Ban juga bisa ditambahkan di Setelan → Beranda &amp; tampilan atau saat mengatur beranda</string>
+    <string name="tires_tile_hint">Widget Ban juga bisa ditambahkan di Setelan → Beranda &amp; tampilan → Beranda atau saat mengatur beranda</string>
     <string name="tires_car_tap">Saat mobil diketuk</string>
     <string name="tires_car_tap_big">Tampilkan besar</string>
     <string name="tires_car_tap_tires">Tampilkan bannya</string>
@@ -881,7 +881,7 @@
     <string name="music_mode_title">Dengarkan musik dengan</string>
     <string name="music_mode_help">Pilih satu: itulah yang diputar di widget Musik. Mengganti akan menjeda yang sebelumnya.</string>
     <string name="sound_calibration">Kalibrasi suara</string>
-    <string name="sound_calibration_help">Cara LiteDash membuat Bluetooth dan radio layar Anda berbunyi. Diuji sendiri saat pertama kali diputar; jika ada yang berhenti berbunyi, kalibrasi lagi.</string>
+    <string name="sound_calibration_help">Cara LiteDash membuat Bluetooth dan radio layar Anda berbunyi. Dikalibrasi sendiri saat pertama kali diputar; jika ada yang berhenti berbunyi, kalibrasi lagi.</string>
     <string name="sound_calibrate_again">Kalibrasi lagi</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Tanpa izin berkas, LiteDash tidak bisa menelusuri penyimpanan.</string>

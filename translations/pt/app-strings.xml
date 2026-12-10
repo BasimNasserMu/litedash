@@ -113,7 +113,7 @@
     <string name="option_skip">Botões de anterior e próxima</string>
     <string name="option_app_name">Mostrar o nome</string>
     <string name="option_change_app">Escolher app</string>
-    <string name="option_opens">AO TOCAR, ABRE</string>
+    <string name="option_opens">Ao tocar, abre</string>
     <string name="option_opens_dialer">O discador</string>
     <string name="tires_show_pressure">Ver a pressão dos pneus</string>
     <string name="gauge_customize_help">As mudanças aparecem na hora. O que preocupa (motor quente, rotação alta) sempre fica em vermelho.</string>
@@ -172,7 +172,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Aurora à noite, névoa de dia.</string>
     <string name="designs_yours">Seus</string>
-    <string name="design_save_mine">Salvar minha tela inicial</string>
+    <string name="design_save_mine">Salvar esta página</string>
     <string name="design_save_mine_help">Salva esta página, suas cores e seu papel de parede como um estilo seu.</string>
     <string name="design_mine_name">Meu estilo %1$d</string>
     <string name="design_save">Salvar</string>
@@ -372,7 +372,7 @@
     <string name="brightness_day">Dia</string>
     <string name="brightness_night">Noite</string>
     <string name="brightness_level">%1$d %%</string>
-    <string name="brightness_all_apps_help">Só no LiteDash não pede nada. Em todos os apps muda o brilho da tela, e o Android pede permissão para modificar as configurações do sistema; a troca de dia para noite se aplica ao voltar ao LiteDash.</string>
+    <string name="brightness_all_apps_help">Com “Só no LiteDash” não é preciso nenhuma permissão. Com “Em todos os apps” muda o brilho da tela inteira, e o Android pede permissão para modificar as configurações do sistema; a troca de dia para noite se aplica ao voltar ao LiteDash.</string>
     <string name="brightness_only_litedash">Só no LiteDash</string>
     <string name="brightness_all_apps">Em todos os apps</string>
     <string name="brightness_permission">Falta a permissão: ative \"Modificar configurações do sistema\" para o LiteDash.</string>
@@ -604,7 +604,7 @@
     <string name="alert_ok">Entendi</string>
     <string name="obd_ble_search">Buscar adaptador</string>
     <string name="obd_ble_searching">Buscando…</string>
-    <string name="obd_ble_found">ADAPTADORES POR PERTO</string>
+    <string name="obd_ble_found">Adaptadores por perto</string>
     <string name="obd_ble_none">Nenhum adaptador encontrado. Confira se está conectado ao carro com o motor ou a ignição ligada.</string>
     <string name="night_source">Quando é noite?</string>
     <string name="night_source_help">Define o tema Dia e noite e o brilho noturno. Pelo horário do sol funciona em qualquer tela; o sensor de luz percebe túneis e estacionamentos; os faróis do carro são aprendidos da sua tela.</string>
@@ -843,7 +843,7 @@
     <string name="tires_alerts">Alertas</string>
     <string name="tires_alerts_help">Os pneus são lidos mesmo fora da tela, para avisar você a tempo</string>
     <string name="tires_on_home">Na tela inicial</string>
-    <string name="tires_tile_hint">O widget Pneus também pode ser adicionado em Configurações → Tela inicial e aparência ou ao organizar sua tela inicial</string>
+    <string name="tires_tile_hint">O widget Pneus também pode ser adicionado em Configurações → Tela inicial e aparência → Início ou ao organizar sua tela inicial</string>
     <string name="tires_car_tap">Ao tocar no carro</string>
     <string name="tires_car_tap_big">Ver em tela cheia</string>
     <string name="tires_car_tap_tires">Ver os pneus</string>
@@ -892,7 +892,7 @@
     <string name="music_mode_title">Ouvir música com</string>
     <string name="music_mode_help">Escolha um: é o que toca no widget Música. Ao trocar, o anterior é pausado.</string>
     <string name="sound_calibration">Calibrar som</string>
-    <string name="sound_calibration_help">Como o LiteDash faz o Bluetooth e o rádio da sua tela tocarem. É testado sozinho na primeira vez que tocam; se algo parar de tocar, calibre de novo.</string>
+    <string name="sound_calibration_help">Como o LiteDash faz o Bluetooth e o rádio da sua tela tocarem. É calibrado sozinho na primeira vez que tocam; se algo parar de tocar, calibre de novo.</string>
     <string name="sound_calibrate_again">Calibrar de novo</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Sem a permissão de arquivos, não é possível procurar no armazenamento.</string>

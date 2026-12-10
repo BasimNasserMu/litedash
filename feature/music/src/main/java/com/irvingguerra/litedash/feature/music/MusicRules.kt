@@ -307,6 +307,22 @@ internal fun <T> awaitedSessions(
     else -> list.filter { bluetoothLike(view(it).pkg) }
 }
 
+/**
+ * La lista que se reparte: las activas de Android, la del aviso de cada app enlazada ([notes]: paquete → su sesión) que
+ * Android no cuenta, la propia ([own]: su token y su sesión) si no está ya y la del Bluetooth de Android ([avrcp]) si su
+ * app no tiene otra. Las sesiones de [notes] y [own] solo se arman si hacen falta.
+ */
+internal fun <T> withExtras(
+    active: List<T>, notes: Map<String, () -> T?>, own: Pair<Any, () -> T?>?, avrcp: T?,
+    pkg: (T) -> String, token: (T) -> Any?,
+): List<T> {
+    val extra = notes.filterKeys { p -> active.none { pkg(it) == p } }.values.mapNotNull { it() }
+    val mine = own?.takeIf { (t, _) -> (active + extra).none { token(it) == t } }?.second?.invoke()
+    val all = active + extra + listOfNotNull(mine)
+    val av = avrcp ?: return all
+    return if (all.any { pkg(it) == pkg(av) }) all else all + av
+}
+
 internal fun bluetoothGroup(avrcp: String?, brand: String?, linked: String?): List<String> =
     listOfNotNull(avrcp, brand, linked) + HeadUnit.bluetoothApps + BluetoothAvrcp.ANDROID_PACKAGES
 

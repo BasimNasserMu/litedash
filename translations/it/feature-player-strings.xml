@@ -31,7 +31,7 @@
     <string name="radio_search_help">Scrivi il nome di una stazione</string>
     <string name="radio_loading">Cerco stazioni…</string>
     <string name="radio_none">Nessuna stazione trovata. Controlla la connessione internet.</string>
-    <string name="radio_no_location">Niente posizione: queste sono le più ascoltate del tuo paese. Per vedere quelle della tua zona, consenti la posizione in Moduli → Permessi.</string>
+    <string name="radio_no_location">Niente posizione: queste sono le più ascoltate del tuo paese. Per vedere quelle della tua zona, consenti la posizione in Impostazioni → Moduli → Permessi.</string>
     <string name="radio_no_favorites">Tocca la stella di una stazione per tenerla qui.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Scegli cartella</string>

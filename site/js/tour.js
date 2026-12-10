@@ -145,8 +145,9 @@
       }));
     });
     mode();
-    wide.addEventListener('change', mode);
     addEventListener('resize', center, { passive: true });
+    // Safari ≤ 13 no tiene MediaQueryList.addEventListener
+    if (wide.addEventListener) wide.addEventListener('change', mode); else wide.addListener(mode);
   }
 
   const near = new IntersectionObserver((es) => {

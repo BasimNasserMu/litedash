@@ -33,7 +33,7 @@
     <string name="radio_search_help">Wpisz nazwę stacji</string>
     <string name="radio_loading">Szukanie stacji…</string>
     <string name="radio_none">Nie znaleziono stacji. Sprawdź połączenie z internetem.</string>
-    <string name="radio_no_location">Brak lokalizacji: to najpopularniejsze w Twoim kraju. Aby zobaczyć stacje z okolicy, zezwól na lokalizację w Moduły → Uprawnienia.</string>
+    <string name="radio_no_location">Brak lokalizacji: to najpopularniejsze w Twoim kraju. Aby zobaczyć stacje z okolicy, zezwól na lokalizację w Ustawienia → Moduły → Uprawnienia.</string>
     <string name="radio_no_favorites">Dotknij gwiazdki stacji, aby ją tu zachować.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Wybierz folder</string>

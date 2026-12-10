@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import com.irvingguerra.litedash.core.ui.CardOrBare
 import com.irvingguerra.litedash.core.ui.Radius
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -263,7 +264,8 @@ private fun rememberVolumeLevel(): VolumeLevel {
             override fun onReceive(c: Context, i: Intent) = volume.refresh()
         }
         context.listen(receiver, VOLUME_CHANGED)
-        // NWD: su MCU avisa por sus propios avisos (de otras apps) y anota el nivel en los ajustes del sistema.
+        // NWD: su MCU avisa por sus propios avisos (de otras apps: por eso este registro va exportado) y anota el nivel
+        // en los ajustes del sistema.
         val nwd = volume.nwd
         val observer = if (!nwd) null else object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) = volume.refresh()
@@ -311,50 +313,52 @@ fun VolumeTile(data: String, editing: Boolean) {
         WidgetFlags.BAR_THICK -> 22.dp
         else -> 14.dp
     }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        // En una fila o una columna el aire de siempre se come la barra: ahí va más pegada a la orilla.
-        val pad = if (minOf(maxWidth, maxHeight) < 48.dp) 2.dp else TilePadding
-        val horizontal = maxWidth >= maxHeight
-        val innerW = maxWidth - pad * 2
-        val innerH = maxHeight - pad * 2
-        val barThickness = minOf(thickness, (if (horizontal) innerH else innerW) - 2.dp).coerceAtLeast(4.dp)
-        val buttonsFit = if (horizontal) innerW >= 96.dp else innerH >= 112.dp
-        val numberFit = if (horizontal) innerW >= 64.dp else innerH >= 64.dp
-        val showButtons = (buttons || volume.fixed) && buttonsFit
-        // Con el volumen por tecla y sin lugar para botones, el número es lo único que puede quedar (sin nivel del MCU,
-        // ni eso: no hay qué enseñar).
-        val showNumber = numberFit && (if (!volume.known) false else if (volume.fixed && !showButtons) true else number != WidgetFlags.NUMBER_OFF)
-        val showBar = volume.known
-        // El del MCU solo se ve: no se arrastra.
-        val drag = !editing && !volume.fixed
-        val buttonSize = minOf(44.dp, if (horizontal) innerH else innerW)
-        Box(Modifier.fillMaxSize().padding(pad)) {
-            if (horizontal) Row(
-                Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-            ) {
-                if (showButtons) IconButton(Icons.minus, { volume.adjust(AudioManager.ADJUST_LOWER) }, size = buttonSize, label = down)
-                if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
-                if (showBar) VolumeBar(
-                    level.toFloat() / max, volume::set, horizontal = true, thickness = barThickness, label = label,
-                    modifier = Modifier.weight(1f).fillMaxHeight(), enabled = drag,
-                )
-                if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
-                if (showButtons) IconButton(Icons.plus, { volume.adjust(AudioManager.ADJUST_RAISE) }, size = buttonSize, label = up)
-            } else Column(
-                Modifier.fillMaxSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-            ) {
-                if (showButtons) IconButton(Icons.plus, { volume.adjust(AudioManager.ADJUST_RAISE) }, size = buttonSize, label = up)
-                if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
-                if (showBar) VolumeBar(
-                    level.toFloat() / max, volume::set, horizontal = false, thickness = barThickness, label = label,
-                    modifier = Modifier.weight(1f).fillMaxWidth(), enabled = drag,
-                )
-                if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
-                if (showButtons) IconButton(Icons.minus, { volume.adjust(AudioManager.ADJUST_LOWER) }, size = buttonSize, label = down)
+    CardOrBare(Modifier.fillMaxSize()) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            // En una fila o una columna el aire de siempre se come la barra: ahí va más pegada a la orilla.
+            val pad = if (minOf(maxWidth, maxHeight) < 48.dp) 2.dp else TilePadding
+            val horizontal = maxWidth >= maxHeight
+            val innerW = maxWidth - pad * 2
+            val innerH = maxHeight - pad * 2
+            val barThickness = minOf(thickness, (if (horizontal) innerH else innerW) - 2.dp).coerceAtLeast(4.dp)
+            val buttonsFit = if (horizontal) innerW >= 96.dp else innerH >= 112.dp
+            val numberFit = if (horizontal) innerW >= 64.dp else innerH >= 64.dp
+            val showButtons = (buttons || volume.fixed) && buttonsFit
+            // Con el volumen por tecla y sin lugar para botones, el número es lo único que puede quedar (sin nivel del MCU,
+            // ni eso: no hay qué enseñar).
+            val showNumber = numberFit && (if (!volume.known) false else if (volume.fixed && !showButtons) true else number != WidgetFlags.NUMBER_OFF)
+            val showBar = volume.known
+            // El del MCU solo se ve: no se arrastra.
+            val drag = !editing && !volume.fixed
+            val buttonSize = minOf(44.dp, if (horizontal) innerH else innerW)
+            Box(Modifier.fillMaxSize().padding(pad)) {
+                if (horizontal) Row(
+                    Modifier.fillMaxSize(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                ) {
+                    if (showButtons) IconButton(Icons.minus, { volume.adjust(AudioManager.ADJUST_LOWER) }, size = buttonSize, label = down)
+                    if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                    if (showBar) VolumeBar(
+                        level.toFloat() / max, volume::set, horizontal = true, thickness = barThickness, label = label,
+                        modifier = Modifier.weight(1f).fillMaxHeight(), enabled = drag,
+                    )
+                    if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                    if (showButtons) IconButton(Icons.plus, { volume.adjust(AudioManager.ADJUST_RAISE) }, size = buttonSize, label = up)
+                } else Column(
+                    Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                ) {
+                    if (showButtons) IconButton(Icons.plus, { volume.adjust(AudioManager.ADJUST_RAISE) }, size = buttonSize, label = up)
+                    if (showNumber && number != WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                    if (showBar) VolumeBar(
+                        level.toFloat() / max, volume::set, horizontal = false, thickness = barThickness, label = label,
+                        modifier = Modifier.weight(1f).fillMaxWidth(), enabled = drag,
+                    )
+                    if (showNumber && number == WidgetFlags.NUMBER_START) Label(level.toString(), Typography.subtitle, maxLines = 1)
+                    if (showButtons) IconButton(Icons.minus, { volume.adjust(AudioManager.ADJUST_LOWER) }, size = buttonSize, label = down)
+                }
             }
         }
     }

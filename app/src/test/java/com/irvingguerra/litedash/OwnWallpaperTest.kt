@@ -12,9 +12,22 @@ class OwnWallpaperTest {
     private val current = File(dir, OwnWallpaper.CURRENT)
     private val marker = File(dir, OwnWallpaper.MARKER)
 
-    /** Un Diseño pone su fondo [id] (null = sin internet: sin imagen), como lo hace la app: tu foto aparte y su huella. */
+    /**
+     * Antes de que un Diseño cambiara el fondo de todas (1.5.x): si el de ahora era tuyo, se copiaba aparte; si era de
+     * otro Diseño, se quedaba la copia que ya había (si no, el segundo Diseño la pisaba con el fondo del primero).
+     */
+    private fun keep() {
+        val info = File(dir, "wallpaper.own")
+        if (OwnWallpaper.placedByDesign(dir) && info.exists()) return
+        val had = current.exists() && !OwnWallpaper.placedByDesign(dir)
+        if (had) current.copyTo(File(dir, "wallpaper.own.jpg"), overwrite = true)
+        val id = if (had && marker.exists()) marker.readText().trim() else ""
+        info.writeText(if (had) "1\n$id" else "0\n")
+    }
+
+    /** Un Diseño pone su fondo [id] (null = sin internet: sin imagen), como lo hacía la 1.5.x: tu foto aparte y su huella. */
     private fun design(id: String?) {
-        OwnWallpaper.keep(dir)
+        keep()
         if (id == null) {
             current.delete()
             marker.delete()

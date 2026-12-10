@@ -114,7 +114,7 @@
     <string name="option_skip">Botones de anterior y siguiente</string>
     <string name="option_app_name">Mostrar el nombre</string>
     <string name="option_change_app">Elegir app</string>
-    <string name="option_opens">AL TOCARLO ABRE</string>
+    <string name="option_opens">Al tocarlo abre</string>
     <string name="option_opens_dialer">El marcador</string>
     <string name="option_phone_everywhere">La misma app abren el botón Teléfono de la barra y el volante.</string>
     <string name="tires_show_pressure">Ver la presión de las llantas</string>
@@ -174,7 +174,7 @@
     <string name="design_emerald">Esmeralda</string>
     <string name="design_emerald_tagline">Aurora de noche, niebla de día.</string>
     <string name="designs_yours">Tuyos</string>
-    <string name="design_save_mine">Guardar mi inicio</string>
+    <string name="design_save_mine">Guardar esta página</string>
     <string name="design_save_mine_help">Guarda esta página, tus colores y tu fondo como un Diseño tuyo.</string>
     <string name="design_mine_name">Mi Diseño %1$d</string>
     <string name="design_save">Guardar</string>
@@ -351,7 +351,7 @@
     <string name="projection_app_title">Tu app de Android Auto / CarPlay</string>
     <string name="projection_help">Se abre con su botón de la barra, el widget y el volante.</string>
     <string name="wheel">Mandos al volante</string>
-    <string name="wheel_help">Presiona \"Aprender botón\" y luego el botón del volante: LiteDash lo reconoce y eliges qué hace. Los botones sin cambiar funcionan como siempre (música, volumen). Cualquier botón quita el modo estacionado.</string>
+    <string name="wheel_help">Presiona «Aprender botón» y luego el botón del volante: LiteDash lo reconoce y eliges qué hace. Los botones sin cambiar funcionan como siempre (música, volumen). Cualquier botón quita el modo estacionado.</string>
     <string name="wheel_learn">Aprender botón</string>
     <string name="wheel_press">Presiona un botón del volante…</string>
     <string name="wheel_learned">Botón: %1$s</string>
@@ -378,16 +378,16 @@
     <string name="key_rewind">Regresar</string>
     <string name="key_stop">Detener</string>
     <string name="brightness">Brillo</string>
-    <string name="brightness_help">Un brillo de día y otro de noche (la noche la decide “¿Cuándo es de noche?”).</string>
+    <string name="brightness_help">Un brillo de día y otro de noche (la noche la decide «¿Cuándo es de noche?»).</string>
     <string name="brightness_system">El del sistema</string>
     <string name="brightness_sun">Día y noche</string>
     <string name="brightness_day">Día</string>
     <string name="brightness_night">Noche</string>
     <string name="brightness_level">%1$d %%</string>
-    <string name="brightness_all_apps_help">Solo en LiteDash no pide nada. En todas las apps cambia el brillo de la pantalla y Android pide permiso para modificar ajustes del sistema; el cambio de día a noche se aplica al volver a LiteDash.</string>
+    <string name="brightness_all_apps_help">Con «Solo en LiteDash» no hace falta ningún permiso. Con «En todas las apps» cambia el brillo de toda la pantalla y Android pide permiso para modificar ajustes del sistema; el cambio de día a noche se aplica al volver a LiteDash.</string>
     <string name="brightness_only_litedash">Solo en LiteDash</string>
     <string name="brightness_all_apps">En todas las apps</string>
-    <string name="brightness_permission">Falta el permiso: activa \"Modificar ajustes del sistema\" para LiteDash.</string>
+    <string name="brightness_permission">Falta el permiso: activa «Modificar ajustes del sistema» para LiteDash.</string>
     <string name="car_home_help">En el inicio gira el auto con el dedo. Un toque lo muestra en grande (o sus llantas, si así lo elegiste en Llantas).</string>
     <string name="car_spin">Girar solo</string>
     <string name="car_spin_help">Da vueltas despacio en el inicio mientras no lo tocas. Si el auto es muy grande para la memoria de la pantalla, se queda quieto.</string>
@@ -590,7 +590,7 @@
     <string name="unit_f" translatable="false">°F</string>
     <string name="unit_percent" formatted="false" translatable="false">%</string>
     <string name="unit_volts" translatable="false">V</string>
-    <string name="unit_kml">km/l</string>
+    <string name="unit_kml">km/L</string>
     <string name="unit_mpg" translatable="false">mpg</string>
     <string name="unit_psi" translatable="false">psi</string>
     <string name="unit_lh" translatable="false">L/h</string>
@@ -643,7 +643,7 @@
     <string name="alert_ok">Entendido</string>
     <string name="obd_ble_search">Buscar adaptador</string>
     <string name="obd_ble_searching">Buscando…</string>
-    <string name="obd_ble_found">ADAPTADORES CERCA</string>
+    <string name="obd_ble_found">Adaptadores cerca</string>
     <string name="obd_ble_none">No se encontró ningún adaptador. Revisa que esté conectado al auto con el motor o la llave encendida.</string>
     <string name="night_source">¿Cuándo es de noche?</string>
     <string name="night_source_help">Decide el tema Día y noche y el brillo de noche. Por la hora del sol funciona en cualquier pantalla; el sensor de luz nota túneles y estacionamientos; las luces del auto se aprenden de tu pantalla.</string>
@@ -726,7 +726,7 @@
     <string name="bt_export_failed">No se pudo guardar.</string>
     <string name="bluetooth_turn_off">Apagar Bluetooth</string>
     <string name="android_settings">Ajustes de Android</string>
-    <string name="android_settings_help">Los ajustes del sistema de tu pantalla, que a veces quedan escondidos detrás del launcher de la marca.</string>
+    <string name="android_settings_help">Los ajustes del sistema de tu pantalla, que a veces quedan escondidos detrás del inicio de la marca.</string>
     <string name="android_settings_none">Esta pantalla no deja abrir sus ajustes desde otra app.</string>
     <string name="sys_all">Todos los ajustes</string>
     <string name="sys_bluetooth">Bluetooth</string>
@@ -898,7 +898,7 @@
     <string name="tires_alerts">Avisos</string>
     <string name="tires_alerts_help">Las llantas se leen aunque no estén en pantalla, para avisarte a tiempo</string>
     <string name="tires_on_home">En el inicio</string>
-    <string name="tires_tile_hint">El widget Llantas también se agrega en Ajustes → Inicio y apariencia o al acomodar tu inicio</string>
+    <string name="tires_tile_hint">El widget Llantas también se agrega en Ajustes → Inicio y apariencia → Inicio o al acomodar tu inicio</string>
     <string name="tires_car_tap">Al tocar el auto</string>
     <string name="tires_car_tap_big">Verlo en grande</string>
     <string name="tires_car_tap_tires">Ver sus llantas</string>
@@ -949,12 +949,12 @@
     <string name="music_mode_title">Escuchar música con</string>
     <string name="music_mode_help">Elige uno: es el que suena en el widget Música. Al cambiar, el anterior se pausa.</string>
     <string name="sound_calibration">Calibrar sonido</string>
-    <string name="sound_calibration_help">Cómo hace LiteDash que suenen el Bluetooth y la radio de tu pantalla. Se prueba solo la primera vez que suenan; si algo deja de sonar, calibra otra vez.</string>
+    <string name="sound_calibration_help">Cómo hace LiteDash que suenen el Bluetooth y la radio de tu pantalla. Se calibra sola la primera vez que suenan; si algo deja de sonar, calibra otra vez.</string>
     <string name="sound_calibrate_again">Calibrar otra vez</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Sin el permiso de archivos no se puede buscar en la memoria.</string>
     <string name="open_on_boot">Abrir LiteDash al encender</string>
-    <string name="open_on_boot_help">Para pantallas que regresan su launcher de fábrica al apagar y encender el auto: LiteDash se pone al frente solo. Si tu pantalla tiene en sus ajustes la opción «Launcher predeterminado», elige LiteDash ahí también.</string>
+    <string name="open_on_boot_help">Para pantallas que regresan su inicio de fábrica al apagar y encender el auto: LiteDash se pone al frente solo. Si tu pantalla tiene en sus ajustes la opción «Launcher predeterminado», elige LiteDash ahí también.</string>
     <string name="open_on_boot_permission">Falta el permiso «Mostrar sobre otras apps»: sin él, Android no deja que LiteDash se abra solo.</string>
     <string name="open_on_boot_grant">Dar permiso</string>
     <string name="bar_right">Derecha</string>

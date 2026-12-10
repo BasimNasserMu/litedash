@@ -111,7 +111,7 @@
     <string name="option_skip">Tlačítka předchozí a další</string>
     <string name="option_app_name">Zobrazit název</string>
     <string name="option_change_app">Vybrat aplikaci</string>
-    <string name="option_opens">KLEPNUTÍ OTEVŘE</string>
+    <string name="option_opens">Klepnutí otevře</string>
     <string name="option_opens_dialer">Vytáčení</string>
     <string name="tires_show_pressure">Zobrazit tlak v pneumatikách</string>
     <string name="gauge_customize_help">Změny se projeví hned. Co vyžaduje pozornost (horký motor, vysoké otáčky), je vždy červeně.</string>
@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">Polární záře v noci, mlha ve dne.</string>
     <string name="designs_yours">Tvoje</string>
-    <string name="design_save_mine">Uložit mou plochu</string>
+    <string name="design_save_mine">Uložit tuto stránku</string>
     <string name="design_save_mine_help">Uloží tuto stránku, tvé barvy a tapetu jako tvůj vlastní styl.</string>
     <string name="design_mine_name">Můj styl %1$d</string>
     <string name="design_save">Uložit</string>
@@ -376,7 +376,7 @@
     <string name="brightness_day">Den</string>
     <string name="brightness_night">Noc</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">Jen v LiteDash nic nepotřebuje. Ve všech aplikacích mění jas displeje a Android požádá o oprávnění měnit nastavení systému; přepnutí ze dne na noc se projeví po návratu do LiteDash.</string>
+    <string name="brightness_all_apps_help">S volbou „Jen v LiteDash“ není potřeba žádné oprávnění. S volbou „Ve všech aplikacích“ se mění jas celého displeje a Android požádá o oprávnění měnit nastavení systému; přepnutí ze dne na noc se projeví po návratu do LiteDash.</string>
     <string name="brightness_only_litedash">Jen v LiteDash</string>
     <string name="brightness_all_apps">Ve všech aplikacích</string>
     <string name="brightness_permission">Chybí oprávnění: povol LiteDash „Měnit nastavení systému“.</string>
@@ -612,7 +612,7 @@
     <string name="alert_ok">Rozumím</string>
     <string name="obd_ble_search">Hledat adaptér</string>
     <string name="obd_ble_searching">Hledám…</string>
-    <string name="obd_ble_found">ADAPTÉRY POBLÍŽ</string>
+    <string name="obd_ble_found">Adaptéry poblíž</string>
     <string name="obd_ble_none">Žádný adaptér nenalezen. Ověř, že je zapojený v autě a motor nebo zapalování je zapnuté.</string>
     <string name="night_source">Kdy je noc?</string>
     <string name="night_source_help">Řídí motiv Den a noc a noční jas. Časy slunce fungují na každém displeji; senzor světla pozná tunely a garáže; světla auta se naučí z tvého displeje.</string>
@@ -857,7 +857,7 @@
     <string name="tires_alerts">Upozornění</string>
     <string name="tires_alerts_help">Pneumatiky se čtou, i když nejsou na obrazovce, abys byl varován včas</string>
     <string name="tires_on_home">Na ploše</string>
-    <string name="tires_tile_hint">Widget Pneumatiky přidáš také v Nastavení → Plocha a vzhled nebo při uspořádání plochy</string>
+    <string name="tires_tile_hint">Widget Pneumatiky přidáš také v Nastavení → Plocha a vzhled → Plocha nebo při uspořádání plochy</string>
     <string name="tires_car_tap">Klepnutí na auto</string>
     <string name="tires_car_tap_big">Zobrazit ho ve velkém</string>
     <string name="tires_car_tap_tires">Zobrazit jeho pneumatiky</string>
@@ -908,7 +908,7 @@
     <string name="music_mode_title">Poslouchat hudbu přes</string>
     <string name="music_mode_help">Vyber jedno: to hraje ve widgetu Hudba. Přepnutí pozastaví předchozí.</string>
     <string name="sound_calibration">Kalibrovat zvuk</string>
-    <string name="sound_calibration_help">Jak LiteDash rozezní Bluetooth a rádio tvého displeje. Otestuje se samo při prvním přehrání; pokud něco přestane hrát, kalibruj znovu.</string>
+    <string name="sound_calibration_help">Jak LiteDash rozezní Bluetooth a rádio tvého displeje. Zkalibruje se samo při prvním přehrání; pokud něco přestane hrát, kalibruj znovu.</string>
     <string name="sound_calibrate_again">Kalibrovat znovu</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">Bez oprávnění k souborům nemůže LiteDash procházet úložiště.</string>

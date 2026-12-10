@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -672,6 +673,7 @@ class MapPacks private constructor(private val app: Context) {
         if (running?.isActive == true) return@synchronized null
         // Seguirla a mano (o el reintento mismo) suelta la espera de la red.
         unwatchNetwork()
+        if (!auto) mayWait = true
         job = PackJob(region.id, 0f)
         running = scope.launch {
             val me = coroutineContext.job
@@ -799,7 +801,7 @@ class MapPacks private constructor(private val app: Context) {
                     // Lo bajado se queda para seguirlo (y la pantalla lo descuenta del espacio que falta).
                     if (keepPart) paused = resumable()?.let { pausedOf(it) }
                     // Se cortó la red con una parte guardada: se sigue sola UNA vez cuando vuelva.
-                    if (!auto && paused?.id == region.id && job?.error == PackError.NETWORK) watchNetwork(region)
+                    if (!auto && mayWait && paused?.id == region.id && job?.error == PackError.NETWORK) watchNetwork(region)
                 }
             }
         }
@@ -841,17 +843,21 @@ class MapPacks private constructor(private val app: Context) {
     /** La espera de la red para seguir una descarga cortada ([watchNetwork]); null = no se espera nada. */
     private var networkWatch: ConnectivityManager.NetworkCallback? = null
 
+    /** ¿Se vale esperar la red? Sí desde que se pide una descarga; no desde que se cierra la sección ([stopWaitingForNetwork]). */
+    private var mayWait = false
+
     /**
      * Espera a que vuelva internet (sin sondear: avisos del sistema, `registerNetworkCallback`, que sirve desde Android 5)
      * y entonces sigue la descarga de [region] donde iba, una sola vez. Solo cuenta un regreso: una red con internet
-     * comprobado que aparece después de no haberla (si al armarse ya había red, espera a que se caiga y vuelva).
-     * Se suelta al seguirla (sola o a mano), al cancelar o si ya no aplica.
+     * comprobado y que no se cobra por dato que aparece después de no haberla (si al armarse ya había una así, espera a
+     * que se caiga y vuelva). Con una red medida (el hotspot del celular) no sigue sola: se queda en pausa con su botón
+     * (auditoría 1.10.2, A3). Se suelta al seguirla (sola o a mano), al cancelar, si ya no aplica o al cerrar la sección
+     * ([stopWaitingForNetwork]).
      */
     private fun watchNetwork(region: MapRegion) {
         unwatchNetwork()
         val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
-        var down = runCatching { cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) != true }
-            .getOrDefault(true)
+        var down = runCatching { cm.activeNetwork?.let { n -> cm.getNetworkCapabilities(n)?.let { unmeteredOnline(cm, n, it) } } != true }.getOrDefault(true)
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onLost(network: Network) {
                 down = true
@@ -862,7 +868,8 @@ class MapPacks private constructor(private val app: Context) {
                     down = true
                     return
                 }
-                if (!down) return
+                // Red medida: no se gastan los datos del celular sin preguntar; se sigue esperando una sin medir.
+                if (!down || !unmeteredOnline(cm, network, caps)) return
                 synchronized(stateLock) {
                     if (networkWatch !== this) return
                     unwatchNetwork()
@@ -875,6 +882,25 @@ class MapPacks private constructor(private val app: Context) {
         }
         val request = NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build()
         if (runCatching { cm.registerNetworkCallback(request, callback) }.isSuccess) networkWatch = callback
+    }
+
+    /** ¿Internet comprobado y que no se cobra por dato? */
+    private fun unmeteredOnline(cm: ConnectivityManager, network: Network, caps: NetworkCapabilities): Boolean {
+        if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return false
+        if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) return true
+        // Android viejo no siempre marca el Wi-Fi como «sin medir» en la red: ahí vale lo que dice de la red en uso.
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.O &&
+            runCatching { network == cm.activeNetwork && !cm.isActiveNetworkMetered }.getOrDefault(false)
+    }
+
+    /**
+     * Ya no se espera la red para seguir sola la descarga cortada (se cerró Ajustes → Sin conexión): lo bajado se queda en
+     * pausa con su botón. Sin esto la espera seguía registrada toda la sesión (auditoría 1.10.2, A7).
+     */
+    fun stopWaitingForNetwork() = synchronized(stateLock) {
+        // Tampoco se arma después, si la descarga se corta con la sección ya cerrada.
+        mayWait = false
+        unwatchNetwork()
     }
 
     /** Suelta la espera de la red (llamar con [stateLock]). */
@@ -904,7 +930,7 @@ class MapPacks private constructor(private val app: Context) {
         listOf(File(dir, "$id.pmtiles$PART")) + Extra.entries.map { File(dir, "$id.${it.suffix}$BUNDLE_PART") }
 
     /** Cuánto del mapa de [region] ya está bajado y se seguiría (0 si nada o si es de otro archivo). */
-    fun partialBytes(region: MapRegion): Long = partialOf(region, paused)
+    private fun partialBytes(region: MapRegion): Long = partialOf(region, paused)
 
     /** ¿Cabe bajar (o seguir) [region] en [free] bytes libres? La misma regla que usa la descarga ([spaceNeeded]). */
     fun hasRoom(region: MapRegion, free: Long): Boolean = free >= spaceNeeded(region, partialBytes(region))
@@ -957,12 +983,12 @@ class MapPacks private constructor(private val app: Context) {
             }
             synchronized(searchLock) {
                 indexes.remove(id)?.close()
-                File(dir, "$id.srch").delete()
+                File(dir, "$id.${Extra.SEARCH.suffix}").delete()
             }
             synchronized(routeLock) {
                 if (routerId == id) releaseRouterNow()
                 synchronized(openLock) { forgetGraph(id) }
-                File(dir, "$id.ldm").delete()
+                File(dir, "$id.${Extra.ROUTES.suffix}").delete()
             }
             setGap(id, null)
             // Su archivo de ruta se desmapea (solo lo hace el GC) antes de que otro estado abra el suyo.
@@ -1116,7 +1142,8 @@ class MapPacks private constructor(private val app: Context) {
             if (routerId != pack.id) {
                 // El de otro estado se suelta ya (con el candado tomado; la versión que espera el candado cerraría el nuevo).
                 releaseRouterNow()
-                // No abre (dañado): se olvida su huella para que se vuelvan a bajar.
+                // No abre (dañado): se olvida su huella para que se vuelvan a bajar. Si no se pudo leer, la IOException
+                // sale de aquí sin borrar nada (planLocal: sin ruta por ahora).
                 val g = synchronized(openLock) { graphOf(pack.id, retry = true) } ?: run {
                     synchronized(openLock) { forgetGraph(pack.id) }
                     File(dir, "${pack.id}.ldm").delete()
@@ -1253,7 +1280,8 @@ class MapPacks private constructor(private val app: Context) {
     /**
      * El archivo de ruta de [id], abierto una sola vez (con [openLock]); null si no hay o no abre. Antes de abrir uno se
      * sueltan los menos usados ([graphsToDrop]). Con [retry] = false no se reintenta uno que no abrió hasta
-     * [GRAPH_RETRY_MS] después (las teselas lo piden muchas veces); la ruta sí ([RouteException] si no cabe).
+     * [GRAPH_RETRY_MS] después (las teselas lo piden muchas veces); la ruta sí ([RouteException] si no cabe, la
+     * [IOException] si no se pudo leer). Solo lo que abre pero está mal por dentro cuenta como dañado ([corrupt]).
      */
     private fun graphOf(id: String, retry: Boolean): RoadGraph? {
         graphs[id]?.let { return it }
@@ -1271,6 +1299,11 @@ class MapPacks private constructor(private val app: Context) {
             System.gc()
             unreadable[id] = now
             setGap(id, StreetsGap.MEMORY)
+            if (retry) throw e
+            return null
+        } catch (e: IOException) {
+            // No se pudo leer ahora (demasiados archivos abiertos, permiso, disco): no está dañado, se reintenta después.
+            unreadable[id] = now
             if (retry) throw e
             return null
         } ?: run {
@@ -1337,7 +1370,13 @@ class MapPacks private constructor(private val app: Context) {
         scope.launch {
             try {
                 val ldm = File(dir, "$id.ldm")
-                if (ldm.isFile && (!RoadGraph.hasDrawing(ldm) || synchronized(openLock) { id in corrupt })) {
+                // Que no se deje leer ahora (IOException) no es estar dañado: no se borra, se revisa en la siguiente vuelta.
+                val broken = try {
+                    ldm.isFile && (!RoadGraph.hasDrawing(ldm) || synchronized(openLock) { id in corrupt })
+                } catch (_: IOException) {
+                    return@launch
+                }
+                if (broken) {
                     synchronized(routeLock) {
                         if (routerId == id) releaseRouterNow()
                         synchronized(openLock) { forgetGraph(id) }
@@ -1524,9 +1563,14 @@ class MapPacks private constructor(private val app: Context) {
                 p.installed.joinToString { it.id }.ifEmpty { "ninguno" } + if (gaps.isEmpty()) "" else "; sin calles: $gaps"
         } ?: "Mapas: sin abrir en esta sesión"
 
-        /** ¿Se sigue un `.part` de [have] bytes de un archivo de [size] empezado en [since]? (Sano, no completo de más y reciente.) */
+        /**
+         * ¿Se sigue un `.part` de [have] bytes de un archivo de [size] empezado en [since]? (Sano, no completo de más y
+         * reciente.) Si el reloj no sirve para medir su edad (la hora de ahora o la de [since] es anterior a esta versión,
+         * o [since] está en el futuro) no se tira por viejo: se queda hasta que se siga o se cancele.
+         */
         internal fun keepPartial(have: Long, size: Long, since: Long, now: Long): Boolean =
-            have in 1..size && isRecent(since, now, PARTIAL_MAX_AGE_MS)
+            have in 1..size &&
+                (Https.clockLooksWrong(now) || Https.clockLooksWrong(since) || since > now || isRecent(since, now, PARTIAL_MAX_AGE_MS))
 
         /** Lo que [paused] lleva del mapa de [region] (0 si es de otra región o de otro archivo). */
         internal fun partialOf(region: MapRegion, paused: PausedPack?): Long =
@@ -1562,9 +1606,6 @@ class MapPacks private constructor(private val app: Context) {
          */
         internal fun indexFresh(exists: Boolean, savedAt: Long, appUpdatedAt: Long, now: Long, maxAgeMs: Long): Boolean =
             exists && isRecent(savedAt, now, maxAgeMs) && savedAt > appUpdatedAt
-
-        /** Las regiones del índice [text] (ver [readIndex]). */
-        internal fun parseIndex(text: String): List<MapRegion> = readIndex(text).regions
 
         /**
          * El índice de litedash-maps (versión 1 o 2), analizado una sola vez: sus regiones (las sin mapa o dañadas se saltan)

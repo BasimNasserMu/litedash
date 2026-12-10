@@ -94,14 +94,15 @@ import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LiteDashTheme
 import com.irvingguerra.litedash.core.ui.LocalCardLook
 import com.irvingguerra.litedash.core.ui.LocalColors
-import com.irvingguerra.litedash.core.ui.holidaySeason
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.Typography
+import com.irvingguerra.litedash.core.ui.rememberHolidaySeason
 import com.irvingguerra.litedash.core.ui.blockTouches
 import com.irvingguerra.litedash.core.vehicle.Signal
 import com.irvingguerra.litedash.core.vehicle.VehicleBus
 import com.irvingguerra.litedash.feature.apps.App
 import com.irvingguerra.litedash.feature.apps.AppRepository
+import com.irvingguerra.litedash.feature.apps.appOfKey
 import com.irvingguerra.litedash.feature.apps.rememberApps
 import com.irvingguerra.litedash.feature.car.CarPackage
 import com.irvingguerra.litedash.feature.car.CarRepository
@@ -302,8 +303,9 @@ class TileActions(
 
 /** Cada tipo de pieza dibujado según su tipo. */
 @Composable
-fun TileContent(d: Dependencies, p: Tile, apps: List<App>, car: CarPackage?, revision: Int, actions: TileActions) {
+fun TileContent(d: Dependencies, p: Tile, loaded: List<App>?, car: CarPackage?, revision: Int, actions: TileActions) {
     val context = LocalContext.current
+    val apps = loaded.orEmpty()
     when (p.type) {
         TileTypes.CAR, TileTypes.ROAD, TileTypes.IMAGE -> {
             val hero = Modifier
@@ -401,9 +403,10 @@ fun TileContent(d: Dependencies, p: Tile, apps: List<App>, car: CarPackage?, rev
             )
         }
         TileTypes.APP -> {
-            val app = appKeyOf(p.data)?.let { d.apps.find(apps, it) }
+            // Cargando la lista (#84): la app guardada en su lugar y abre directo; «Elegir app» solo ya cargada.
+            val app = appKeyOf(p.data)?.let { if (loaded == null) appOfKey(it) else d.apps.find(apps, it) }
             AppTile(d.apps, app, named = p.flag(WidgetFlags.NAME)) {
-                if (app != null) d.apps.open(context, app) else actions.onPanel(Panel.PickApp(p.id))
+                if (app != null) d.apps.open(context, app) else if (loaded != null) actions.onPanel(Panel.PickApp(p.id))
             }
         }
     }
@@ -472,7 +475,9 @@ fun externalMapApp(d: Dependencies, apps: List<App>): App? = if (d.prefs.mapExte
 fun Home(d: Dependencies, revision: Int, homePressed: Int) {
     val c = LocalColors.current
     val context = LocalContext.current
-    val apps = rememberApps(d.apps).orEmpty()
+    // Null mientras carga la primera vez (#84): el cajón lo dice, la barra guarda los lugares y el widget App espera.
+    val loaded = rememberApps(d.apps)
+    val apps = loaded.orEmpty()
     val currentApps by rememberUpdatedState(apps)
     // Voz: el asistente que tenga la pantalla (volante y barra); null si no hay ninguno (sin botón).
     val voice = rememberVoiceIntent()
@@ -823,8 +828,16 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         // El fondo de un Diseño que espera internet: se baja cuando haya red (también con Ajustes o un panel abierto).
         PendingDesignWallpaper(d.prefs)
         ThemedDesignWallpaper(wallpaper)
-        // Las luces navideñas (solo en su temporada y prendidas): un solo turno para todas sus series.
-        val twinkle = if (d.prefs.holidayLights && remember { holidaySeason() }) rememberTwinkle() else null
+        // Las luces navideñas (solo en su temporada, prendidas y en algún lugar): un solo turno para todas sus series.
+        // Solo corre mientras alguna se dibuja: el inicio a la vista y, arriba o en los widgets, sin acomodar ni nada
+        // en grande encima; en la barra, con ella visible (asomada, la serie se ve quieta).
+        val lightsHome = d.prefs.holidayLightsTop || d.prefs.holidayLightsWidgets
+        val twinkle = if (d.prefs.holidayLights && rememberHolidaySeason() && (lightsHome || d.prefs.holidayLightsBar)) {
+            rememberTwinkle(
+                panel == null && !homeCovered &&
+                    (lightsHome && !editing && !expandedCovers || d.prefs.holidayLightsBar && (editing || !d.prefs.barHidden)),
+            )
+        } else null
         if (panel == null) CompositionLocalProvider(LocalHomeCovered provides homeCovered, LocalCardLook provides homeLook) {
             Box(Modifier.fillMaxSize().hiddenWhen { homeCovered }) {
                 // Detrás de todo, el fondo de esta página: tu imagen (Inicio y apariencia → Inicio → Fondo de pantalla) o
@@ -847,7 +860,9 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         BarPosition.BOTTOM -> false
                         BarPosition.AUTO -> maxWidth > maxHeight && !isShortScreen()
                     }
-                    val favorites = rememberFavorites(d, apps)
+                    // Cargando: las favoritas guardadas en su lugar (sin quitarlas ni reordenarlas); las sugeridas esperan la lista.
+                    val favorites = if (loaded == null) remember(d.prefs.dock) { d.prefs.dock.orEmpty().mapNotNull(::appOfKey) }
+                    else rememberFavorites(d, apps)
                     val railRight = rail && d.prefs.barPosition == BarPosition.RIGHT
                     // Oculta (Inicio y apariencia → Barra) se ve al acomodar (ahí está Ajustes) y, encima del tablero,
                     // unos segundos tras tocar un hueco del inicio: cada toque en ella o en un hueco reinicia la cuenta.
@@ -867,7 +882,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                     val freed = if (barShown) 0.dp else barThickness(d.prefs, rail)
                     val bar = @Composable { vertical: Boolean ->
                         AppBar(d.apps, d.prefs, favorites, vertical, editing, musicBig, barActions, mapOpen = expanded == Expanded.MAP, guiding = session != null) {
-                            if (twinkle != null && d.prefs.holidayLightsBar) BarLights(twinkle, vertical, Modifier.matchParentSize())
+                            if (twinkle != null && d.prefs.holidayLightsBar) BarLights(twinkle, vertical, railRight, Modifier.matchParentSize())
                         }
                     }
                     // Oculta: un toque en cualquier lugar libre (la orilla, la barra de arriba o un hueco del tablero) la
@@ -930,7 +945,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                                         // Los que tienen opciones; el auto 3D, solo con Llantas prendido (las de las llantas).
                                         hasSettings = { optionsPanelOf(it.type, it.id) != null && (it.type != TileTypes.CAR || d.hasTpmsSource) },
                                         onTapEmpty = { if (!barShown) barPeek++ },
-                                    ) { p -> TileContent(d, p, apps, car, revision, actions) }
+                                    ) { p -> TileContent(d, p, loaded, car, revision, actions) }
                                 }
                                 // La guía del mapa de fondo va encima del tablero (debajo no recibía toques: «Terminar» no
                                 // servía), colocada en el hueco que dejan los widgets y deslizándose con la página.
@@ -1026,12 +1041,13 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         ) { bar(rail) }
                     }
                 }
-                // Las luces navideñas (Inicio y apariencia → Diseño), encima de todo: arriba y sobre cada widget.
-                if (twinkle != null && !expandedCovers && (d.prefs.holidayLightsTop || d.prefs.holidayLightsWidgets)) {
+                // Las luces navideñas (Inicio y apariencia → Diseño), encima de todo: arriba y sobre cada widget (las de
+                // los widgets se deslizan con la página). Al acomodar no salen: taparían sus botones.
+                if (twinkle != null && lightsHome && !editing && !expandedCovers) {
                     val onWidgets = d.prefs.holidayLightsWidgets
                     HolidayLights(
                         twinkle, d.prefs.holidayLightsTop, board.takeIf { onWidgets }, d.dashboard.grid,
-                        if (onWidgets) d.dashboard.shown else emptyList(), Modifier.fillMaxSize(),
+                        if (onWidgets) d.dashboard.shown else emptyList(), { pageShift.value }, Modifier.fillMaxSize(),
                     )
                 }
             }
@@ -1041,7 +1057,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
             // En los paneles, la pastilla de la guía va en su encabezado.
             CompositionLocalProvider(LocalGuidePill provides guidePill) { FitShort {
                 when (p) {
-                    Panel.Drawer -> DrawerPanel(d, apps, close = { panel = null })
+                    Panel.Drawer -> DrawerPanel(d, loaded, close = { panel = null })
                     Panel.Settings, Panel.Updates, Panel.Report, Panel.Language, Panel.Appearance, Panel.Workshop, Panel.AppsSettings, Panel.TiresSettings, Panel.PhoneSettings -> SettingsPanel(
                         d,
                         revision = revision,
@@ -1098,7 +1114,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         d, p.tileId, apps, cell,
                         close = { panel = null },
                         onPickApp = { panel = Panel.PickApp(p.tileId, back = p) },
-                        preview = { t -> CompositionLocalProvider(LocalCardLook provides homeLook) { TileContent(d, t, apps, car, revision, actions) } },
+                        preview = { t -> CompositionLocalProvider(LocalCardLook provides homeLook) { TileContent(d, t, loaded, car, revision, actions) } },
                     )
                 }
             } }

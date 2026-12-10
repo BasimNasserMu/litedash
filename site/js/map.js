@@ -92,6 +92,7 @@
   }, { rootMargin: '300px' });
   let visible = false, kickFn = () => {};
   io.observe(root);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) kickFn(); });
 
   function build(D) {
     root.classList.add('ld-map');
@@ -200,6 +201,8 @@
     kickFn = kick;
     function frame(t) {
       raf = 0;
+      // fuera de vista o con la pestaña oculta no se dibuja; el observador o visibilitychange lo reanudan
+      if (!visible || document.hidden) { last = 0; return; }
       const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016);
       last = t;
       if (driving && visible) advance(dt);

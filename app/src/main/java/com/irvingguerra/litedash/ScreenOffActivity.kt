@@ -7,7 +7,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.Color
+import android.location.Location
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
@@ -21,16 +25,52 @@ import androidx.core.content.ContextCompat
  *   verdad, un nivel más abajo que el apagado de fábrica, así el kernel cree que sigue prendida y deja pasar las teclas
  *   del volante (siguiente, volumen). Dato de CleanLauncher.
  *
+ * Un viaje contando o una ruta guiándose siguen con la pantalla apagada (el GPS no se suelta); si nada lo usaba, no se
+ * prende. Sin guía, tras [STILL_MS] sin moverte (estacionado) se suelta; al tocar la pantalla el inicio lo vuelve a pedir.
+ *
  * Se prende al tocar, con Atrás (lo de siempre de Android), en cuanto otra cosa la tapa (cámara de reversa, llamada, otra app: [onPause]) y con
- * las señales que conocemos de cada marca ([WAKE]). Nunca se queda apagada al cerrar LiteDash: [onDestroy] la prende.
+ * las señales que conocemos de cada marca ([WAKE]). Al cerrarse esta actividad, [onDestroy] la prende (si el proceso muere de golpe, no alcanza a correr).
  */
 class ScreenOffActivity : Activity() {
     private val wake = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) = finish()
     }
 
+    /** El GPS que esta pantalla sostiene (null = no había nada usándolo: no se prende). */
+    private var heldTrip: TripRepository? = null
+
+    /** La última lectura en la que ibas andando (o la primera) y cuándo (reloj de arranque). */
+    private var anchor: Location? = null
+    private var movedAt = 0L
+    private val ticks = Handler(Looper.getMainLooper())
+    private val checkStill = object : Runnable {
+        override fun run() {
+            val trip = heldTrip ?: return
+            val now = SystemClock.elapsedRealtime()
+            val p = trip.position
+            val a = anchor
+            if (p != null && (a == null || moved(a, p))) {
+                anchor = p
+                movedAt = now
+            }
+            // Guiando no se suelta: la guía avanza y habla con la pantalla apagada.
+            if (Driving.session == null && now - movedAt >= STILL_MS) return releaseGps()
+            ticks.postDelayed(this, CHECK_MS)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // El inicio queda tapado y suelta el GPS: si algo lo usaba (un viaje contando, una ruta guiándose), se sostiene
+        // aquí para que siga sin dibujar; al despertar, el inicio lo vuelve a pedir antes de que esta se destruya.
+        val app = application as LiteDashApp
+        if (app.dependenciesReady) app.dependencies.trip.takeIf { it.inUse }?.let {
+            it.acquire()
+            heldTrip = it
+            holdingGps = true
+            movedAt = SystemClock.elapsedRealtime()
+            ticks.postDelayed(checkStill, CHECK_MS)
+        }
         @Suppress("DEPRECATION") // la forma que sirve desde Android 6
         window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
         window.attributes = window.attributes.apply { screenBrightness = DARKEST }
@@ -57,9 +97,18 @@ class ScreenOffActivity : Activity() {
     }
 
     override fun onDestroy() {
+        // Se cierre como se cierre (toque, Atrás, onPause, avisos), aquí se suelta: si otra app quedó encima, el GPS se apaga.
+        releaseGps()
         runCatching { unregisterReceiver(wake) }
         backlight(true)
         super.onDestroy()
+    }
+
+    private fun releaseGps() {
+        ticks.removeCallbacks(checkStill)
+        heldTrip?.release()
+        heldTrip = null
+        holdingGps = false
     }
 
     @SuppressLint("ClickableViewAccessibility") // tocar en cualquier lado solo la prende
@@ -69,6 +118,22 @@ class ScreenOffActivity : Activity() {
     }
 
     companion object {
+        /** ¿Esta pantalla sostiene el GPS ahora? (el pitido del límite sigue solo así: con lecturas de ahora). */
+        @Volatile
+        internal var holdingGps = false
+            private set
+
+        /** Tiempo quieto (sin guía) tras el que se suelta el GPS. */
+        internal const val STILL_MS = 10 * 60_000L
+        private const val CHECK_MS = 15_000L
+
+        /** Andando = más de [MOVED_M] de la última lectura en movimiento o más de [MOVING_MPS] (el GPS quieto brinca unos metros). */
+        private const val MOVED_M = 50f
+        private const val MOVING_MPS = 1.5f
+
+        internal fun moved(from: Location, to: Location): Boolean =
+            (to.hasSpeed() && to.speed > MOVING_MPS) || from.distanceTo(to) > MOVED_M
+
         /** El brillo más bajo que acepta una ventana sin apagar del todo (0 lo toman algunas como «de fábrica»). */
         private const val DARKEST = 0.01f
 

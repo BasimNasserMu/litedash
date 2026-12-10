@@ -145,13 +145,14 @@ internal class SecureChannel(sendKey: ByteArray, receiveKey: ByteArray) {
     /** Lanza si la línea no es base64 o no descifra con el contador que toca. */
     fun open(line: String): String = String(crypt(Cipher.DECRYPT_MODE, receiveKey, received++, Base64.decode(line)), Charsets.UTF_8)
 
-    private fun crypt(mode: Int, key: SecretKeySpec, counter: Long, data: ByteArray): ByteArray {
-        val nonce = ByteArray(12)
-        for (i in 0 until 8) nonce[11 - i] = (counter ushr (8 * i)).toByte()
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(mode, key, GCMParameterSpec(128, nonce))
-        return cipher.doFinal(data)
-    }
+    private fun crypt(mode: Int, key: SecretKeySpec, counter: Long, data: ByteArray): ByteArray = gcm(mode, key, counter).doFinal(data)
+}
+
+/** AES-256-GCM listo para [mode] con el nonce de §4: 4 bytes en cero + [counter] de 8 bytes (big-endian). */
+private fun gcm(mode: Int, key: SecretKeySpec, counter: Long): Cipher {
+    val nonce = ByteArray(12)
+    for (i in 0 until 8) nonce[11 - i] = (counter ushr (8 * i)).toByte()
+    return Cipher.getInstance("AES/GCM/NoPadding").apply { init(mode, key, GCMParameterSpec(128, nonce)) }
 }
 
 /**
@@ -174,12 +175,7 @@ internal class VideoReader(private val input: DataInputStream, key: ByteArray) {
         if (length < 16 + 9 || length > VIDEO_MAX_FRAME) throw IOException("cuadro de $length bytes")
         val sealed = ByteArray(length)
         input.readFully(sealed)
-        val nonce = ByteArray(12)
-        val counter = received++
-        for (i in 0 until 8) nonce[11 - i] = (counter ushr (8 * i)).toByte()
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, nonce))
-        val text = cipher.doFinal(sealed)
+        val text = gcm(Cipher.DECRYPT_MODE, key, received++).doFinal(sealed)
         var pts = 0L
         for (i in 1..8) pts = (pts shl 8) or (text[i].toLong() and 0xFF)
         return Frame(text[0].toInt() and 0xFF, pts, text.copyOfRange(9, text.size))

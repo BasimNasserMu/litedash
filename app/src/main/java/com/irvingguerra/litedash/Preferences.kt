@@ -19,6 +19,7 @@ import com.irvingguerra.litedash.feature.car.CarPaint
 import com.irvingguerra.litedash.feature.car.DEFAULT_GLOSS
 import com.irvingguerra.litedash.feature.car.PaintFinish
 import com.irvingguerra.litedash.feature.dashboard.DashboardStore
+import com.irvingguerra.litedash.feature.dashboard.bareClockAndVolume
 import com.irvingguerra.litedash.feature.dashboard.Tile
 import com.irvingguerra.litedash.feature.dashboard.TileTypes
 import com.irvingguerra.litedash.feature.map.MapLook
@@ -54,6 +55,7 @@ internal object PrefKeys {
     const val DESIGN_UNDO = "design_undo"
     const val DESIGN_WALLPAPER = "design_wallpaper"
     const val MY_DESIGNS = "my_designs"
+    const val BARE_CLOCK_DESIGNS = "bare_clock_designs"
     const val TRIP_HISTORY = "trip_history"
     const val HOLIDAY_LIGHTS = "holiday_lights"
     const val HOLIDAY_LIGHTS_TOP = "holiday_lights_top"
@@ -411,6 +413,7 @@ class Preferences(context: Context) {
     val freshInstall = isFreshInstall(p.contains(PrefKeys.WELCOME_SEEN), p.contains(PrefKeys.DOCK))
 
     init {
+        keepClockAndVolumeBareInDesigns()
         if (freshInstall) p.edit {
             // Tus favoritas de la barra empiezan vacías (antes se sugerían las instaladas, y quien ya tenía LiteDash las
             // conserva).
@@ -419,6 +422,19 @@ class Preferences(context: Context) {
             // Quien actualiza no ve nada distinto.
             putString(PrefKeys.DESIGN, FACTORY_DESIGN.id)
             FACTORY_DESIGN.wallpaper?.let { putString(PrefKeys.DESIGN_WALLPAPER, currentWallpaper(it)) }
+        }
+    }
+
+    /**
+     * Como `DashboardStore.keepClockAndVolumeBare`, para lo que se guarda fuera del acomodo: tus Diseños y «Deshacer».
+     * Hasta la 1.10.2 el Reloj y el Volumen no dibujaban tarjeta; al aplicar uno de antes deben verse igual. Una vez, antes
+     * de leer los ajustes. Quitar cuando < 5 % de las pantallas esté en la 1.10.2 o antes según docs/usuarios.py.
+     */
+    private fun keepClockAndVolumeBareInDesigns() {
+        if (p.getBoolean(PrefKeys.BARE_CLOCK_DESIGNS, false)) return
+        p.edit {
+            for (key in listOf(PrefKeys.MY_DESIGNS, PrefKeys.DESIGN_UNDO)) p.getString(key, null)?.let { putString(key, bareLayouts(it)) }
+            putBoolean(PrefKeys.BARE_CLOCK_DESIGNS, true)
         }
     }
 
@@ -642,8 +658,6 @@ class Preferences(context: Context) {
     /** La guía dice las vueltas, la llegada y los avisos con la voz de la pantalla (de fábrica sí). */
     var voiceGuide by bool(PrefKeys.VOICE_GUIDE, true)
 
-    /** En el mapa de fondo del inicio: tu auto visto de atrás en vez de la flecha (de fábrica, la flecha). */
-
     /** El aspecto del mapa de LiteDash ([com.irvingguerra.litedash.feature.map.MapLook.encode]); null = el de fábrica. */
     var mapLook by string(PrefKeys.MAP_LOOK)
 
@@ -820,7 +834,7 @@ class Preferences(context: Context) {
     /** Al abrir LiteDash, el logo se arma (o aparece tu imagen) unos instantes; prendida de fábrica (Irving, 2026-11-11). */
     var logoIntro by bool(PrefKeys.LOGO_INTRO, true)
 
-    /** Luces navideñas arriba del inicio (solo se ven en su temporada, `holidaySeason`). */
+    /** Luces navideñas: el interruptor general (solo se ven en su temporada, `holidaySeason`) y dónde van: arriba, en la barra y en los widgets. */
     var holidayLights by bool(PrefKeys.HOLIDAY_LIGHTS, false)
     var holidayLightsTop by bool(PrefKeys.HOLIDAY_LIGHTS_TOP, true)
     var holidayLightsBar by bool(PrefKeys.HOLIDAY_LIGHTS_BAR, true)
@@ -905,3 +919,17 @@ internal class WidgetAdoption {
         return withAppKey(t.data, null)
     }
 }
+
+/** [json] con cada `layout` (de cualquier página guardada adentro) con el Reloj y el Volumen sin tarjeta; si no se entiende, igual. */
+internal fun bareLayouts(json: String): String = runCatching {
+    fun walk(v: Any?) {
+        when (v) {
+            is org.json.JSONObject -> for (k in v.keys().asSequence().toList()) {
+                val x = v.get(k)
+                if (k == "layout" && x is String) v.put(k, bareClockAndVolume(x)) else walk(x)
+            }
+            is org.json.JSONArray -> for (i in 0 until v.length()) walk(v.get(i))
+        }
+    }
+    org.json.JSONTokener(json).nextValue().also(::walk).toString()
+}.getOrDefault(json)

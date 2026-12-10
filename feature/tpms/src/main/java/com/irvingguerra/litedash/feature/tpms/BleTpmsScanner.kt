@@ -35,7 +35,8 @@ data class UnknownAdvert(
  * Escucha anuncios Bluetooth LE sin conectarse a nada y los pasa a [onReading]. Ahorra pila
  * (LOW_POWER) salvo con la pantalla de llantas a la vista (BALANCED). Android bloquea a quien
  * llama `startScan` más de ~5 veces en 30 s: aquí nunca se reinicia en bucle; un cambio de modo
- * que no cabe en ese límite se aplaza.
+ * que no cabe en ese límite se aplaza. Android 7+ degrada a oportunista (casi nunca oye nada) toda búsqueda sin filtro
+ * que pasa de 30 min: mientras se pida, se reinicia cada [REFRESH_MS].
  */
 class BleTpmsScanner(
     private val context: Context,
@@ -51,6 +52,8 @@ class BleTpmsScanner(
     private var balanced = false
     private val limiter = StartLimiter(SystemClock::elapsedRealtime)
     private var pendingRestart: Runnable? = null
+    /** El reinicio antes de los 30 min; solo existe mientras hay una búsqueda andando. */
+    private var refresh: Runnable? = null
     /** Alguien pidió escuchar (aunque el arranque esté aplazado). */
     private var wanted = false
 
@@ -61,6 +64,7 @@ class BleTpmsScanner(
 
         override fun onScanFailed(errorCode: Int) {
             scanner = null
+            cancelRefresh()
             onFailure?.invoke(BleProblem.FAILED)
             // Sin Bluetooth LE no hay nada que reintentar; si no (registro fallido, demasiados arranques…),
             // se vuelve a intentar al pasar la ventana del límite de Android, sin dejar de avisar.
@@ -98,8 +102,33 @@ class BleTpmsScanner(
         return runCatching {
             le.startScan(null, ScanSettings.Builder().setScanMode(mode).build(), callback)
             scanner = le
+            scheduleRefresh()
             null
         }.getOrElse { BleProblem.FAILED }
+    }
+
+    /** Cuenta los [REFRESH_MS] desde este arranque: al cumplirse, si se sigue pidiendo, para y vuelve a arrancar. */
+    private fun scheduleRefresh() {
+        cancelRefresh()
+        val r = Runnable {
+            refresh = null
+            if (!wanted || scanner == null) return@Runnable
+            // Si ahora no se podría volver a arrancar (ubicación o Bluetooth apagados), no se suelta la que hay: se revisa después.
+            if (!canRestart()) return@Runnable scheduleRefresh()
+            stopNow()
+            // El límite de Android se respeta igual que siempre: si no cabe, start() lo aplaza.
+            start(balanced)?.let { onFailure?.invoke(it) }
+        }
+        refresh = r
+        main.postDelayed(r, REFRESH_MS)
+    }
+
+    private fun canRestart(): Boolean =
+        canScanBle(context) && context.getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled == true && !bleLocationOff(context)
+
+    private fun cancelRefresh() {
+        refresh?.let(main::removeCallbacks)
+        refresh = null
     }
 
     private fun scheduleRestart() {
@@ -117,6 +146,7 @@ class BleTpmsScanner(
         wanted = false
         pendingRestart?.let(main::removeCallbacks)
         pendingRestart = null
+        cancelRefresh()
         stopNow()
     }
 
@@ -154,6 +184,9 @@ class BleTpmsScanner(
 
     companion object {
         private const val MAX_UNKNOWN = 60
+
+        /** Cada cuánto se reinicia la búsqueda: antes de los 30 min en que Android la degrada (AOSP ≥ 7). */
+        internal const val REFRESH_MS = 25 * 60_000L
         private const val BASE_SUFFIX = "-0000-1000-8000-00805f9b34fb"
 
         /** "000027a5-0000-1000-8000-00805f9b34fb" → "27a5"; los de 128 bits completos. */

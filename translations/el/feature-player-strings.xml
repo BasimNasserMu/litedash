@@ -31,7 +31,7 @@
     <string name="radio_search_help">Πληκτρολογήστε το όνομα ενός σταθμού</string>
     <string name="radio_loading">Αναζήτηση σταθμών…</string>
     <string name="radio_none">Δεν βρέθηκαν σταθμοί. Ελέγξτε τη σύνδεση στο internet.</string>
-    <string name="radio_no_location">Χωρίς τοποθεσία: αυτοί είναι οι πιο δημοφιλείς της χώρας σας. Για τους σταθμούς της περιοχής σας, επιτρέψτε την τοποθεσία στο Λειτουργίες → Άδειες.</string>
+    <string name="radio_no_location">Χωρίς τοποθεσία: αυτοί είναι οι πιο δημοφιλείς της χώρας σας. Για τους σταθμούς της περιοχής σας, επιτρέψτε την τοποθεσία στο Ρυθμίσεις → Λειτουργίες → Άδειες.</string>
     <string name="radio_no_favorites">Πατήστε το αστέρι ενός σταθμού για να τον κρατήσετε εδώ.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Επιλογή φακέλου</string>

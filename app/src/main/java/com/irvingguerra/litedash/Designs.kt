@@ -21,9 +21,12 @@ import com.irvingguerra.litedash.feature.map.MapLook
 import com.irvingguerra.litedash.feature.map.MapPalettes
 import com.irvingguerra.litedash.feature.map.MapStyle
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONException
 import org.json.JSONObject
+import java.util.Calendar
 
 /**
  * Un Diseño: lo que pone de un toque. [template] es su acomodo (con el velocímetro de su estilo y, en Ruta, el mapa de
@@ -128,8 +131,8 @@ val HOLIDAY_DESIGN = Design(
     wallpaper = "navidad-bosque", carColor = Color(0xFFB8232F), accent = Color(0xFFD64B5C),
 )
 
-/** Los Diseños que ofrece la galería hoy: los de siempre y, en temporada, el de Navidad. */
-fun galleryDesigns(): List<Design> = if (holidaySeason()) DESIGNS + HOLIDAY_DESIGN else DESIGNS
+/** Los Diseños que ofrece la galería [now] (hoy): los de siempre y, en temporada, el de Navidad. */
+fun galleryDesigns(now: Calendar = Calendar.getInstance()): List<Design> = if (holidaySeason(now)) DESIGNS + HOLIDAY_DESIGN else DESIGNS
 
 /** El Diseño con que arrancan las instalaciones nuevas. */
 val FACTORY_DESIGN = DESIGNS.first()
@@ -355,15 +358,22 @@ internal fun applyDesign(d: Dependencies, context: Context, scope: CoroutineScop
     val id = if (keepSun && now.theme == ThemeMode.SUN) themedWallpaper(own, dark) ?: own else currentWallpaper(own)
     val page = before.page
     val key = newPageKey()
+    // Termina aunque se cierre quien lo pidió (el panel, o el paso de la bienvenida): si no, la pareja no se guardaba.
     scope.launch {
-        val got = putLiteDashWallpaper(context, id, key, byDesign = true) { turn == designTurn }
-        if (turn != designTurn || got == WallpaperFetch.SKIPPED) return@launch
-        // Ya con su foto lista (o sin internet: sin imagen, el resplandor del tema, hasta que haya red) se le pone a la página.
-        d.dashboard.setImage(page, key)
-        // Su pareja se guarda de una vez: al anochecer (o amanecer) puede no haber red.
-        if (got == WallpaperFetch.DONE) themedWallpaper(id, dark = themedWallpaper(id, true) != id)?.let { keepWallpaper(context, it) }
-        if (got == WallpaperFetch.OFFLINE) prefs.designWallpaper = PendingWallpaper(key, id).encode()
+        withContext(NonCancellable) {
+            val got = putLiteDashWallpaper(context, id, key, byDesign = true) { turn == designTurn }
+            if (turn != designTurn || got == WallpaperFetch.SKIPPED) return@withContext
+            // Ya con su foto lista (o sin internet: sin imagen, el resplandor del tema, hasta que haya red) se le pone a la página.
+            d.dashboard.setImage(page, key)
+            if (got == WallpaperFetch.DONE) keepWallpaperPair(context, id)
+            if (got == WallpaperFetch.OFFLINE) prefs.designWallpaper = PendingWallpaper(key, id).encode()
+        }
     }
+}
+
+/** Guarda en la caché la pareja día/noche del fondo [id] de un Diseño: al anochecer (o amanecer) puede no haber red. */
+internal suspend fun keepWallpaperPair(context: Context, id: String) {
+    themedWallpaper(id, dark = themedWallpaper(id, true) != id)?.let { keepWallpaper(context, it) }
 }
 
 /** Lo guardado para «Deshacer», leído una vez por texto (se pregunta en cada dibujo del aviso y del panel). */

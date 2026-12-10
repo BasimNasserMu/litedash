@@ -31,7 +31,7 @@
     <string name="radio_search_help">Bir istasyonun adını yazın</string>
     <string name="radio_loading">İstasyonlar aranıyor…</string>
     <string name="radio_none">İstasyon bulunamadı. İnternet bağlantınızı kontrol edin.</string>
-    <string name="radio_no_location">Konum yok: bunlar ülkenizin en çok dinlenenleri. Bölgenizdekileri görmek için Modüller → İzinler’de konuma izin verin.</string>
+    <string name="radio_no_location">Konum yok: bunlar ülkenizin en çok dinlenenleri. Bölgenizdekileri görmek için Ayarlar → Modüller → İzinler’de konuma izin verin.</string>
     <string name="radio_no_favorites">Burada tutmak için bir istasyonun yıldızına dokunun.</string>
     <string name="radio_km">%1$d km</string>
     <string name="library_pick_folder">Klasör seç</string>

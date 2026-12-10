@@ -170,7 +170,7 @@
     <string name="design_emerald">Emerald</string>
     <string name="design_emerald_tagline">밤에는 오로라, 낮에는 안개.</string>
     <string name="designs_yours">내 디자인</string>
-    <string name="design_save_mine">내 홈 화면 저장</string>
+    <string name="design_save_mine">이 페이지 저장</string>
     <string name="design_save_mine_help">이 페이지와 색상, 배경화면을 나만의 디자인으로 저장해요.</string>
     <string name="design_mine_name">내 디자인 %1$d</string>
     <string name="design_save">저장</string>
@@ -367,7 +367,7 @@
     <string name="brightness_day">주간</string>
     <string name="brightness_night">야간</string>
     <string name="brightness_level">%1$d%%</string>
-    <string name="brightness_all_apps_help">LiteDash에서만은 권한이 필요 없어요. 모든 앱에서는 화면 밝기를 바꾸며 Android가 시스템 설정 수정 권한을 요청해요. 주간에서 야간으로의 전환은 LiteDash로 돌아오면 적용돼요.</string>
+    <string name="brightness_all_apps_help">“LiteDash에서만”은 권한이 필요 없어요. “모든 앱에서”는 화면 전체의 밝기를 바꾸며 Android가 시스템 설정 수정 권한을 요청해요. 주간에서 야간으로의 전환은 LiteDash로 돌아오면 적용돼요.</string>
     <string name="brightness_only_litedash">LiteDash에서만</string>
     <string name="brightness_all_apps">모든 앱에서</string>
     <string name="brightness_permission">권한 없음: LiteDash에 \"시스템 설정 수정\"을 허용하세요.</string>
@@ -833,7 +833,7 @@
     <string name="tires_alerts">경고</string>
     <string name="tires_alerts_help">화면에 보이지 않을 때도 타이어를 읽어 제때 알려 줘요</string>
     <string name="tires_on_home">홈 화면에서</string>
-    <string name="tires_tile_hint">타이어 위젯은 설정 → 홈 &amp; 모양이나 홈 정리 중에도 추가할 수 있어요</string>
+    <string name="tires_tile_hint">타이어 위젯은 설정 → 홈 &amp; 모양 → 홈이나 홈 정리 중에도 추가할 수 있어요</string>
     <string name="tires_car_tap">차를 탭하면</string>
     <string name="tires_car_tap_big">크게 보기</string>
     <string name="tires_car_tap_tires">타이어 보기</string>
@@ -881,7 +881,7 @@
     <string name="music_mode_title">음악 재생 방식</string>
     <string name="music_mode_help">하나를 고르세요: 음악 위젯에서 재생돼요. 바꾸면 이전 것은 일시정지돼요.</string>
     <string name="sound_calibration">소리 보정</string>
-    <string name="sound_calibration_help">LiteDash가 화면의 Bluetooth와 라디오 소리를 내는 방법이에요. 처음 재생할 때 자동으로 테스트되며, 소리가 나지 않게 되면 다시 보정하세요.</string>
+    <string name="sound_calibration_help">LiteDash가 화면의 Bluetooth와 라디오 소리를 내는 방법이에요. 처음 재생할 때 자동으로 보정되며, 소리가 나지 않게 되면 다시 보정하세요.</string>
     <string name="sound_calibrate_again">다시 보정</string>
     <string name="sound_recipe_line">%1$s: %2$s</string>
     <string name="image_no_permission">파일 권한이 없으면 LiteDash가 저장소를 탐색할 수 없어요.</string>

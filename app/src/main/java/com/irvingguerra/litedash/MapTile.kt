@@ -607,6 +607,17 @@ private val WHOLE_SCREEN = Rect(0f, 0f, 1f, 1f)
 /** El último marcador hecho (auto, versión y pintura): el widget, el mapa en grande y el de fondo usan el mismo. */
 private var lastMarker: Pair<Any, ImageBitmap>? = null
 
+/** Cuántos mapas en pantalla usan el marcador ahora. */
+private var markerUsers = 0
+
+/**
+ * Con «Tu posición» en Flecha y ningún mapa usándolo, el marcador se suelta de memoria; al volver a Auto se dibuja otra
+ * vez fuera del hilo principal, como la primera vez.
+ */
+private fun dropRearMarkerIfUnused(d: Dependencies) {
+    if (markerUsers == 0 && !MapLook.parse(d.prefs.mapLook.orEmpty()).car) lastMarker = null
+}
+
 /**
  * Tu auto de espaldas para ponerlo sobre el mapa ([car] null = sin auto: la flecha); se dibuja y recorta fuera del hilo
  * principal una vez por auto y pintura (al volver a verse el mapa sale de una vez, sin pasar por la flecha).
@@ -628,6 +639,13 @@ internal fun rememberRearMarker(d: Dependencies, car: CarPackage?): ImageBitmap?
             ?.let { withContext(Dispatchers.Default) { it.solidPart().asImageBitmap() } }
         if (made != null) lastMarker = key to made
         value = made
+    }
+    DisposableEffect(Unit) {
+        markerUsers++
+        onDispose {
+            markerUsers--
+            dropRearMarkerIfUnused(d)
+        }
     }
     return marker
 }
@@ -896,6 +914,8 @@ private val COMPASS_HEIGHT = 150.dp
 /** Guarda el aspecto del mapa: todos los mapas de LiteDash lo leen de aquí ([rememberMapLook]). */
 private fun applyMapLook(d: Dependencies, look: MapLook) {
     d.prefs.mapLook = look.encode().ifEmpty { null }
+    // Si ningún mapa está a la vista, nadie lo suelta al irse: se suelta aquí.
+    dropRearMarkerIfUnused(d)
 }
 
 /** Ancho desde el que la vista previa de Ajustes va a un lado de las opciones. */
@@ -983,11 +1003,12 @@ private fun Color.rgb() = toArgb() and 0xFFFFFF
 private fun OfflineSection(d: Dependencies) {
     val c = LocalColors.current
     Label(stringResource(R.string.map_offline), Typography.label, c.textMuted)
-    KeepTripRunning(d.trip)
     val context = LocalContext.current
     val offline = remember { OfflineMaps.get(context) }
     val packs = remember { MapPacks.get(context) }
     LaunchedEffect(Unit) { packs.refresh(maxAgeMs = MapPacks.INDEX_SCREEN_MAX_AGE_MS) }
+    // Al cerrar la sección ya no se espera la red para seguir sola una descarga cortada: queda en pausa con su botón.
+    DisposableEffect(packs) { onDispose { packs.stopWaitingForNetwork() } }
     // Aquí hace falta saber dónde estás (tu estado arriba, tu zona en el mapa) aunque ningún widget use el GPS.
     LifecycleStartEffect(d.trip) {
         d.trip.acquire()
@@ -1054,6 +1075,7 @@ private fun OfflineSection(d: Dependencies) {
         }
         Label(downloadError(text), Typography.small, c.warning)
     }
+    if (offline.deleteFailed) Label(stringResource(R.string.offline_delete_failed), Typography.small, c.warning)
     var km by rememberSaveable { mutableIntStateOf(OFFLINE_RADII[1]) }
     // Con una zona elegida el radio es el suyo. En millas solo cambia la etiqueta: se baja lo mismo.
     if (selected == null) Segmented(

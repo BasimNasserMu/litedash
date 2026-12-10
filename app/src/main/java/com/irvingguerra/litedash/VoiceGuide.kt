@@ -1,6 +1,8 @@
 package com.irvingguerra.litedash
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -8,16 +10,15 @@ import android.media.AudioManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import com.irvingguerra.litedash.feature.map.AlertKind
 import com.irvingguerra.litedash.feature.map.GuidanceState
 import com.irvingguerra.litedash.feature.map.RoadAlert
@@ -119,7 +120,8 @@ internal fun decimal(value: Double, steps: Int, locale: Locale): String {
 
 /**
  * La guía por voz: habla con la voz de la pantalla (Texto a voz de Android) lo que dice [VoiceCues], bajando la música
- * mientras habla. Vive mientras hay guía y «Guía por voz» está prendida; sin voz instalada, calla.
+ * mientras habla. Vive mientras hay guía y «Guía por voz» está prendida; sin voz instalada, calla. Sigue cada lectura de
+ * la guía sin esperar a que la pantalla se vuelva a dibujar: con «Apagar pantalla» también habla.
  */
 @Composable
 internal fun VoiceGuide(d: Dependencies, session: DriveSession) {
@@ -129,26 +131,37 @@ internal fun VoiceGuide(d: Dependencies, session: DriveSession) {
     val voice = remember(context, locale) { Voice(context.applicationContext, locale) }
     DisposableEffect(voice) { onDispose { voice.close() } }
     val cues = remember(session) { VoiceCues() }
-    val s = session.state
-    val route = session.route
     // Los textos, como los de la pantalla (mismo idioma, mismas palabras).
-    val turnText = s?.takeIf { !it.arrived && !it.offRoute && it.next in route.maneuvers.indices }?.let { maneuverText(route.maneuvers[it.next], session) }
-    val arriveText = arrivedText(session)
-    val alertTexts = AlertKind.entries.associateWith { stringResource(voiceAlertText(it)) }
-    val texts by rememberUpdatedState(Triple(turnText, arriveText, alertTexts))
-    val miles = d.prefs.units.miles
-    val speed = d.trip.position?.takeIf { it.hasSpeed() }?.speed
-    LaunchedEffect(s) {
-        s ?: return@LaunchedEffect
-        val alert = nextRoadAlert(route.alerts, s.doneM) { d.prefs.alertOn(it) }?.first
-        val (turn, arrive, alerts) = texts
-        val line = when (val cue = cues.next(route, s, speed, alert) ?: return@LaunchedEffect) {
-            is VoiceCue.Turn -> turn?.let { t -> cue.distanceM?.let { "${spokenDistance(context, it, miles, locale)}, $t" } ?: t }
-            VoiceCue.Arrive -> arrive
-            is VoiceCue.Alert -> alerts[cue.alert.kind]
-        } ?: return@LaunchedEffect
-        voice.say(line)
+    val res = guideResources()
+    LaunchedEffect(session, voice, res) {
+        snapshotFlow { session.state }.collect { s ->
+            s ?: return@collect
+            val route = session.route
+            val alert = nextRoadAlert(route.alerts, s.doneM) { d.prefs.alertOn(it) }?.first
+            val speed = d.trip.position?.takeIf { it.hasSpeed() }?.speed
+            val line = when (val cue = cues.next(route, s, speed, alert) ?: return@collect) {
+                is VoiceCue.Turn -> s.takeIf { !it.arrived && !it.offRoute && it.next in route.maneuvers.indices }
+                    ?.let { maneuverText(res, route.maneuvers[it.next], session) }
+                    ?.let { t -> cue.distanceM?.let { "${spokenDistance(context, it, d.prefs.units.miles, locale)}, $t" } ?: t }
+                VoiceCue.Arrive -> arrivedText(res, session)
+                is VoiceCue.Alert -> res.getString(voiceAlertText(cue.alert.kind))
+            } ?: return@collect
+            // Con la pantalla dividida (Maps u otra app a un lado) habla la de al lado: la nuestra calla (Irving, 2026-12-08).
+            if (inSplitScreen(context)) return@collect
+            voice.say(line)
+        }
     }
+}
+
+/** ¿LiteDash comparte la pantalla con otra app (pantalla dividida)? */
+private fun inSplitScreen(context: Context): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return false
+    var c: Context? = context
+    while (c is ContextWrapper) {
+        if (c is Activity) return c.isInMultiWindowMode
+        c = c.baseContext
+    }
+    return false
 }
 
 private fun voiceAlertText(kind: AlertKind) = when (kind) {
@@ -170,6 +183,12 @@ internal fun voiceEngines(context: Context): List<String> = runCatching {
 internal fun voiceInfo(context: Context, on: Boolean): String =
     "Voz: guía=${if (on) "sí" else "no"}, motores=${voiceEngines(context).ifEmpty { listOf("ninguno") }.joinToString()}"
 
+/** Cada cuánto, a lo más, se vuelve a prender la voz que no arrancó (#88); solo cuando hay algo que decir. */
+internal const val VOICE_RETRY_MS = 30_000L
+
+/** ¿Toca volver a prender la voz? Solo si el arranque falló y pasaron [VOICE_RETRY_MS] desde el último intento. */
+internal fun voiceRetryDue(failed: Boolean, lastTryAt: Long, now: Long): Boolean = failed && now - lastTryAt >= VOICE_RETRY_MS
+
 /** Los ajustes de texto a voz de Android (la acción no está en el SDK, pero es la misma desde Android 4). */
 internal const val VOICE_SETTINGS = "com.android.settings.TTS_SETTINGS"
 
@@ -178,8 +197,8 @@ internal const val VOICE_SETTINGS = "com.android.settings.TTS_SETTINGS"
  * (no que se pause) mientras habla. Se prende al crearse; lo que se pide antes de estar lista se dice al estarlo (solo lo
  * último).
  */
-private class Voice(context: Context, private val locale: Locale) {
-    private val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+private class Voice(private val appContext: Context, private val locale: Locale) {
+    private val audio = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val attributes = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -196,9 +215,20 @@ private class Voice(context: Context, private val locale: Locale) {
     @Volatile private var ready = false
     @Volatile private var pending: String? = null
     private var closed = false
-    private val tts: TextToSpeech = TextToSpeech(context) { status ->
-        if (status != TextToSpeech.SUCCESS || closed) return@TextToSpeech
-        setUp()
+
+    /** Cuál arranque cuenta (#88): la respuesta de un motor ya soltado no prepara nada. */
+    @Volatile private var generation = 0
+    @Volatile private var failed = false
+    private var startedAt = SystemClock.elapsedRealtime()
+    private var tts: TextToSpeech = start()
+
+    /** Prende un motor; si no arranca (sin motor instalado o activo) queda [failed] y [say] lo vuelve a intentar. */
+    private fun start(): TextToSpeech {
+        val mine = ++generation
+        return TextToSpeech(appContext) { status ->
+            if (closed || mine != generation) return@TextToSpeech
+            if (status != TextToSpeech.SUCCESS) failed = true else setUp()
+        }
     }
 
     private fun setUp() {
@@ -220,6 +250,14 @@ private class Voice(context: Context, private val locale: Locale) {
         if (closed) return
         if (!ready) {
             pending = text
+            // Si se instaló o activó un motor con la guía en curso (#88), se prueba otra vez con lo que hay que decir.
+            val now = SystemClock.elapsedRealtime()
+            if (voiceRetryDue(failed, startedAt, now)) {
+                failed = false
+                startedAt = now
+                runCatching { tts.shutdown() }
+                tts = start()
+            }
             return
         }
         grab()

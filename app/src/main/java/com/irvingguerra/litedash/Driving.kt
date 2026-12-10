@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -28,6 +29,7 @@ import com.irvingguerra.litedash.feature.map.SearchHit
 import com.irvingguerra.litedash.feature.map.onlineMiss
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
@@ -108,63 +110,68 @@ internal fun GuideEngine(d: Dependencies, session: DriveSession) {
     }
     // Al llegar termina sola un rato después (si no se terminó antes); si se vuelve a salir de la ruta, ya no. «Ver ruta»
     // se cierra al llegar (su botón ya no está).
-    val arrived = session.state?.arrived == true
-    LaunchedEffect(session, arrived) {
-        if (!arrived) {
-            session.notArrived()
-            return@LaunchedEffect
+    // Se sigue el estado sin esperar a que el inicio se vuelva a dibujar: con «Apagar pantalla» también se cierra sola
+    // (y el GPS no se queda pedido hasta que alguien toque).
+    LaunchedEffect(session) {
+        snapshotFlow { session.state?.arrived == true }.collectLatest { arrived ->
+            if (!arrived) {
+                session.notArrived()
+                return@collectLatest
+            }
+            session.overview = false
+            delay(session.closeInMs(SystemClock.elapsedRealtime()))
+            if (Driving.session === session) Driving.session = null
         }
-        session.overview = false
-        delay(session.closeInMs(SystemClock.elapsedRealtime()))
-        if (Driving.session === session) Driving.session = null
     }
     // Al terminar la guía, los almacenes de la vista Auto ya no sirven.
     DisposableEffect(session) {
         onDispose { if (Driving.session !== session) forgetCarViewStores() }
     }
-    val here = d.trip.position
     // Con cada lectura del GPS: dónde vas en la ruta y, si te saliste, una ruta nueva desde donde estás (en la pantalla).
-    LaunchedEffect(session, here) {
-        val p = here ?: return@LaunchedEffect
-        // La misma lectura no cuenta dos veces (con dos ventanas de LiteDash las dos la reciben).
-        if (p.time != 0L && p.time == session.lastFix) return@LaunchedEffect
-        session.lastFix = p.time
-        // Velocidad, rumbo y hora de la lectura (reloj que no brinca): con ellos la guía descarta brincos imposibles del GPS
-        // y cuenta el sentido contrario como salirse. El rumbo solo si es de ahora y vas andando (ver [reliableHeading]).
-        val speed = if (p.hasSpeed()) p.speed else null
-        val fixAgeMs = (SystemClock.elapsedRealtimeNanos() - p.elapsedRealtimeNanos) / 1_000_000
-        val heading = reliableHeading(d.trip.bearing, speed, fixAgeMs)
-        val accuracy = if (p.hasAccuracy()) p.accuracy else null
-        val timeMs = p.elapsedRealtimeNanos / 1_000_000
-        val s = session.guidance.update(p.latitude, p.longitude, accuracy, speedMps = speed, headingDeg = heading, timeMs = timeMs)
-        session.state = s
-        // Las esperas con el reloj que no brinca (en pantallas sin pila la hora se corrige al sincronizar).
-        val now = SystemClock.elapsedRealtime()
-        if (!s.offRoute) session.recalcStep = 0
-        // Una ruta en línea se rehace en el servidor de voluntarios: no más de uno cada [OnlineRoute.RECALC_GAP_MS].
-        val gap = maxOf(RECALC_GAPS_MS[session.recalcStep], if (session.route.online) OnlineRoute.RECALC_GAP_MS else 0L)
-        if (s.offRoute && !s.arrived && !session.recalculating && now - session.lastRecalc > gap) {
-            session.recalculating = true
-            session.lastRecalc = now
-            scope.launch {
-                try {
-                    // Andando, la ruta nueva no arranca contra tu rumbo; detenido o sin rumbo fiable, sin castigo (como en la 1.5.14).
-                    val plan = withContext(Dispatchers.IO) { packs.planRoute(p.latitude, p.longitude, session.to.lat, session.to.lon, heading) }
-                    // Lejos de la calle (estacionamiento, GPS malo) sale la misma ruta: no se cambia (la tarjeta no parpadea).
-                    val next = (plan as? RoutePlan.Found)?.route?.takeUnless { it.sameAs(session.route) }
-                    // Sin mapa de ahí y sin internet: se sigue la flecha y se vuelve a probar (al volver la red, recalcula).
-                    session.noInternet = plan.onlineMiss == OnlineMiss.NO_NET
-                    if (next != null) {
-                        session.replace(next)
-                        // La ruta nueva sale de donde estabas: se te pone en ella ya, sin esperar la siguiente lectura (la
-                        // tarjeta no pasa por «Esperando tu ubicación…» un instante).
-                        session.state = session.guidance.update(p.latitude, p.longitude, accuracy, speedMps = speed, headingDeg = heading, timeMs = timeMs)
-                        session.recalcStep = 0
-                    } else if (!session.noInternet) {
-                        session.recalcStep = (session.recalcStep + 1).coerceAtMost(RECALC_GAPS_MS.lastIndex)
+    // Se sigue la lectura sin esperar a que el inicio se vuelva a dibujar: con «Apagar pantalla» la guía sigue avanzando.
+    LaunchedEffect(session) {
+        snapshotFlow { d.trip.position }.collect { here ->
+            val p = here ?: return@collect
+            // La misma lectura no cuenta dos veces (con dos ventanas de LiteDash las dos la reciben).
+            if (p.time != 0L && p.time == session.lastFix) return@collect
+            session.lastFix = p.time
+            // Velocidad, rumbo y hora de la lectura (reloj que no brinca): con ellos la guía descarta brincos imposibles del GPS
+            // y cuenta el sentido contrario como salirse. El rumbo solo si es de ahora y vas andando (ver [reliableHeading]).
+            val speed = if (p.hasSpeed()) p.speed else null
+            val fixAgeMs = (SystemClock.elapsedRealtimeNanos() - p.elapsedRealtimeNanos) / 1_000_000
+            val heading = reliableHeading(d.trip.bearing, speed, fixAgeMs)
+            val accuracy = if (p.hasAccuracy()) p.accuracy else null
+            val timeMs = p.elapsedRealtimeNanos / 1_000_000
+            val s = session.guidance.update(p.latitude, p.longitude, accuracy, speedMps = speed, headingDeg = heading, timeMs = timeMs)
+            session.state = s
+            // Las esperas con el reloj que no brinca (en pantallas sin pila la hora se corrige al sincronizar).
+            val now = SystemClock.elapsedRealtime()
+            if (!s.offRoute) session.recalcStep = 0
+            // Una ruta en línea se rehace en el servidor de voluntarios: no más de uno cada [OnlineRoute.RECALC_GAP_MS].
+            val gap = maxOf(RECALC_GAPS_MS[session.recalcStep], if (session.route.online) OnlineRoute.RECALC_GAP_MS else 0L)
+            if (s.offRoute && !s.arrived && !session.recalculating && now - session.lastRecalc > gap) {
+                session.recalculating = true
+                session.lastRecalc = now
+                scope.launch {
+                    try {
+                        // Andando, la ruta nueva no arranca contra tu rumbo; detenido o sin rumbo fiable, sin castigo (como en la 1.5.14).
+                        val plan = withContext(Dispatchers.IO) { packs.planRoute(p.latitude, p.longitude, session.to.lat, session.to.lon, heading) }
+                        // Lejos de la calle (estacionamiento, GPS malo) sale la misma ruta: no se cambia (la tarjeta no parpadea).
+                        val next = (plan as? RoutePlan.Found)?.route?.takeUnless { it.sameAs(session.route) }
+                        // Sin mapa de ahí y sin internet: se sigue la flecha y se vuelve a probar (al volver la red, recalcula).
+                        session.noInternet = plan.onlineMiss == OnlineMiss.NO_NET
+                        if (next != null) {
+                            session.replace(next)
+                            // La ruta nueva sale de donde estabas: se te pone en ella ya, sin esperar la siguiente lectura (la
+                            // tarjeta no pasa por «Esperando tu ubicación…» un instante).
+                            session.state = session.guidance.update(p.latitude, p.longitude, accuracy, speedMps = speed, headingDeg = heading, timeMs = timeMs)
+                            session.recalcStep = 0
+                        } else if (!session.noInternet) {
+                            session.recalcStep = (session.recalcStep + 1).coerceAtMost(RECALC_GAPS_MS.lastIndex)
+                        }
+                    } finally {
+                        session.recalculating = false
                     }
-                } finally {
-                    session.recalculating = false
                 }
             }
         }

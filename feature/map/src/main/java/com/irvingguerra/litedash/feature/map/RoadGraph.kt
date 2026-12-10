@@ -2,6 +2,7 @@ package com.irvingguerra.litedash.feature.map
 
 import java.io.Closeable
 import java.io.File
+import java.io.IOException
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -413,18 +414,19 @@ class RoadGraph private constructor(private val channel: FileChannel, private va
 
         /**
          * Abre [file]; null si no es un LDM0 o LDM1 sano (cabecera y secciones, también las de dibujo, dentro del archivo y en
-         * orden). Si el archivo está sano pero no cabe en la memoria de la pantalla (el `map` falla en equipos de 32 bits),
-         * [RouteException] con [RouteError.TOO_BIG]: no está dañado y no hay que volver a bajarlo.
+         * orden): solo null cuenta como dañado. Si el archivo está sano pero no cabe en la memoria de la pantalla (el `map`
+         * falla en equipos de 32 bits), [RouteException] con [RouteError.TOO_BIG]: no está dañado y no hay que volver a
+         * bajarlo. Si no se pudo abrir ni medir (no existe, demasiados archivos abiertos, permiso, error de lectura),
+         * [IOException]: tampoco está dañado, se reintenta después (auditoría 1.10.2, A5).
          */
         fun open(file: File): RoadGraph? {
-            val raf = runCatching { RandomAccessFile(file, "r") }.getOrNull() ?: return null
+            val (raf, size) = openSized(file)
             return try {
                 val channel = raf.channel
-                val size = channel.size()
                 if (size < 64 || size > Int.MAX_VALUE) return null.also { channel.close() }
                 val mapped = try {
                     channel.map(FileChannel.MapMode.READ_ONLY, 0, size)
-                } catch (_: java.io.IOException) {
+                } catch (_: IOException) {
                     channel.close()
                     throw RouteException(RouteError.TOO_BIG)
                 } catch (_: OutOfMemoryError) {
@@ -448,18 +450,32 @@ class RoadGraph private constructor(private val channel: FileChannel, private va
          * ¿[file] es un LDM1 sano con las secciones de dibujo (lo que necesita un mapa del formato 2)? Lee la cabecera y el
          * principio de cada sección (no el archivo completo ni lo mapea): sirve para revisar un paquete antes de usarlo.
          */
-        fun hasDrawing(file: File): Boolean = runCatching {
-            RandomAccessFile(file, "r").use { raf ->
-                val size = raf.length()
-                if (size < 128 || size > Int.MAX_VALUE) return false
-                val head = ByteArray(128)
-                raf.readFully(head)
-                val b = ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN)
-                val ok = head[0] == 'L'.code.toByte() && head[1] == 'D'.code.toByte() && head[2] == 'M'.code.toByte() &&
-                    head[3] == '1'.code.toByte() && flagged(b) && valid(b, size)
-                ok && drawingFits(size) { at -> raf.seek(at); Integer.reverseBytes(raf.readInt()) }
+        fun hasDrawing(file: File): Boolean {
+            val (raf, size) = openSized(file)
+            return raf.use {
+                runCatching {
+                    if (size < 128 || size > Int.MAX_VALUE) return false
+                    val head = ByteArray(128)
+                    raf.readFully(head)
+                    val b = ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN)
+                    val ok = head[0] == 'L'.code.toByte() && head[1] == 'D'.code.toByte() && head[2] == 'M'.code.toByte() &&
+                        head[3] == '1'.code.toByte() && flagged(b) && valid(b, size)
+                    ok && drawingFits(size) { at -> raf.seek(at); Integer.reverseBytes(raf.readInt()) }
+                }.getOrDefault(false)
             }
-        }.getOrDefault(false)
+        }
+
+        /** Abre [file] y lee su tamaño; si algo de eso falla, la [IOException] sale (no es daño: ver [open]). */
+        private fun openSized(file: File): Pair<RandomAccessFile, Long> {
+            val raf = RandomAccessFile(file, "r")
+            val size = try {
+                raf.length()
+            } catch (e: IOException) {
+                runCatching { raf.close() }
+                throw e
+            }
+            return raf to size
+        }
 
         /** ¿La cabecera dice que trae las secciones de dibujo (LDM1 con la bandera 1)? */
         private fun flagged(b: ByteBuffer) = b.get(3) == '1'.code.toByte() && b.getShort(6).toInt() and FLAG_DRAW != 0

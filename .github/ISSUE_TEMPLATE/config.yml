@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Idea / Feature request
+    url: https://github.com/IrvingGuerra/litedash/discussions/new?category=ideas
+    about: Las ideas y pedidos (incluidos autos) van en Discussions → Ideas / Ideas and requests (cars included) go to Discussions → Ideas.

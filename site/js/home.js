@@ -11,14 +11,14 @@
 
   const T = {
     es: {
-      demo: 'Demo del inicio de LiteDash', design: 'Diseño', car: 'Tu auto', models: '21 modelos en la app',
+      demo: 'Demo del inicio de LiteDash', design: 'Diseño', car: 'Tu auto', models: '24 modelos en la app',
       hint: 'Arrástralo para girarlo', src: 'ARCHIVOS', play: 'Reproducir', pause: 'Pausar', next: 'Siguiente canción', prev: 'Canción anterior',
       unit: 'km/h', street: 'Calle Amberes', spin: 'en 3D: arrástralo o usa las flechas para girarlo',
       designs: { grafito: 'Grafito', nube: 'Nube', pista: 'Pista', neon: 'Neón', esmeralda: 'Esmeralda' },
       tracks: ['Midnight Drive', 'Luces de la ciudad', 'Carretera 15']
     },
     en: {
-      demo: 'LiteDash home screen demo', design: 'Design', car: 'Your car', models: '21 models in the app',
+      demo: 'LiteDash home screen demo', design: 'Design', car: 'Your car', models: '24 models in the app',
       hint: 'Drag to spin it', src: 'FILES', play: 'Play', pause: 'Pause', next: 'Next song', prev: 'Previous song',
       unit: 'mph', street: 'Amberes St', spin: 'in 3D: drag it or use the arrow keys to spin it',
       designs: { grafito: 'Graphite', nube: 'Cloud', pista: 'Track', neon: 'Neon', esmeralda: 'Emerald' },
@@ -132,12 +132,13 @@
       $('.ld-home-time').innerHTML = `${hm}<small>${dp}</small>`;
       const d = df.format(now); $('.ld-home-date').textContent = d.charAt(0).toUpperCase() + d.slice(1);
     };
-    clock(); setInterval(clock, 15000);
+    clock(); let clockT = 0; // el reloj solo corre mientras el héroe está a la vista (run/halt)
 
     // ── Car: 24 frames of the silver Lancer (same as the catalog), or a still picture
     const N = 24, START = 4, frames = [];
     let shown = START, framesLoaded = false, touched = false, spinCar = true;
-    const show = i => { shown = ((i % N) + N) % N; const f = frames[shown]; if (f && f.complete && f.naturalWidth) carImg.src = f.src; };
+    // Mientras bajan los cuadros, el auto se queda en el que ya se ve (el arrastre no se siente roto).
+    const show = i => { const j = ((i % N) + N) % N, f = frames[j]; if (f && f.complete && f.naturalWidth) { shown = j; carImg.src = f.src; } };
     const loadFrames = () => {
       if (framesLoaded) return; framesLoaded = true;
       for (let i = 0; i < N; i++) { const f = new Image(); f.src = frameSrc(i); frames[i] = f; }
@@ -216,8 +217,12 @@
       }
       run();
     };
-    const run = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); };
-    const halt = () => { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; };
+    const run = () => {
+      if (!visible || document.hidden) return;
+      if (!clockT) { clock(); clockT = setInterval(clock, 15000); }
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const halt = () => { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; clearInterval(clockT); clockT = 0; };
     document.addEventListener('visibilitychange', () => (document.hidden ? halt() : run()));
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? run() : halt(); }).observe(root);
     drawSpeed(); drawMusic();
@@ -278,18 +283,24 @@
       root.classList.add('is-ready');
       const fb = root.querySelector('.ld-home-fallback'); if (fb) { fb.alt = ''; fb.setAttribute('aria-hidden', 'true'); }
       run();
-      // The other 23 frames come after (they don't hold the page back), then one welcome turn.
-      setTimeout(() => {
-        loadFrames();
-        if (calm || !('IntersectionObserver' in window)) return;
-        const io = new IntersectionObserver(es => {
-          if (!es[0].isIntersecting) return; io.disconnect();
+      // Los otros 23 cuadros (~860 KB) solo bajan al tocar/arrastrar el auto o cuando el héroe lleva un rato a la
+      // vista, sin «ahorro de datos» ni movimiento reducido; entonces da una vuelta de bienvenida.
+      const saveData = !!(navigator.connection && navigator.connection.saveData);
+      if (calm || saveData || !('IntersectionObserver' in window)) return;
+      let dwell = 0;
+      const io = new IntersectionObserver(es => {
+        clearTimeout(dwell);
+        if (!es[0].isIntersecting) return;
+        dwell = setTimeout(() => {
+          io.disconnect();
+          if (touched) return;
+          loadFrames();
           const wait = () => frames.every(f => f.complete) ? spin() : setTimeout(wait, 150);
           const spin = () => { let k = 0; const t = setInterval(() => { if (touched || !spinCar || ++k > N) return clearInterval(t); show(START + k); }, 70); };
           setTimeout(wait, 300);
-        }, { threshold: .6 });
-        io.observe(car);
-      }, 300);
+        }, 2500);
+      }, { threshold: .6 });
+      io.observe(car);
     };
     Promise.all([loadImg(bgSrc(design)), loadImg(frameSrc(START))]).then(ready);
     setTimeout(ready, 4000);
