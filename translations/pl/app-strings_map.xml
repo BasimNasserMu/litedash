@@ -3,6 +3,8 @@
     <string name="tile_map">Mapa</string>
     <string name="tile_map_help">OpenStreetMap z Twoją pozycją · używa GPS tylko, gdy jest na ekranie</string>
     <string name="map_waiting">Szukanie Twojej lokalizacji…</string>
+    <string name="map_location_off">Lokalizacja Androida jest wyłączona: włącz ją, żeby mapa mogła Cię znaleźć.</string>
+    <string name="map_precise_missing">Brak dokładnej lokalizacji: z przybliżoną mapa może Cię nie znaleźć.</string>
     <string name="map_customize">Dostosuj mapę</string>
     <string name="map_orientation">Orientacja</string>
     <string name="map_north">Automatycznie</string>

@@ -490,7 +490,7 @@ private fun LiveMap(
     val centered by remember(camera) { derivedStateOf { camera.centered } }
     BoxWithConstraints(modifier) {
         if (position == null) {
-            Label(stringResource(R.string.map_waiting), Typography.body, c.textMuted, maxLines = 2, modifier = Modifier.align(Alignment.Center).padding(16.dp))
+            MapWaiting(d.trip, Modifier.fillMaxSize())
             return@BoxWithConstraints
         }
         // De viaje, la calle donde vas va debajo de tu flecha (estilo Tesla); detenido o con el mapa movido, abajo a la izquierda.

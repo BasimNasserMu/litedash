@@ -3,6 +3,8 @@
     <string name="tile_map">Map</string>
     <string name="tile_map_help">OpenStreetMap with your position · only uses GPS while on screen</string>
     <string name="map_waiting">Finding your location…</string>
+    <string name="map_location_off">Android location is off: turn it on so the map can find you.</string>
+    <string name="map_precise_missing">Precise location is missing: with approximate location the map may not find you.</string>
     <string name="map_customize">Customize map</string>
     <string name="map_customize_help">The look and the offline maps are the same for all your maps: change them in Settings → Apps → Navigation.</string>
     <string name="map_orientation">Orientation</string>
