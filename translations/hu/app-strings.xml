@@ -666,6 +666,8 @@
     <string name="eq_bass">Mély</string>
     <string name="eq_mid">Közép</string>
     <string name="eq_treble">Magas</string>
+    <string name="eq_bands">Sávok</string>
+    <string name="eq_bands_help">A legmélyebbtől (32 Hz) a legmagasabbig (16 kHz). Ha elmozdítasz egy sávot, az előbeállítás Egyéni lesz.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Több mély és magas halk hangerőn</string>
     <string name="eq_balance">Balansz (bal / jobb)</string>

@@ -658,6 +658,8 @@
     <string name="eq_bass">เสียงทุ้ม</string>
     <string name="eq_mid">เสียงกลาง</string>
     <string name="eq_treble">เสียงแหลม</string>
+    <string name="eq_bands">แบนด์</string>
+    <string name="eq_bands_help">จากเสียงต่ำสุด (32 Hz) ถึงเสียงสูงสุด (16 kHz) เมื่อเลื่อนแบนด์ใด ค่าที่ตั้งไว้จะเปลี่ยนเป็น กำหนดเอง</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">เพิ่มเสียงทุ้มและแหลมเมื่อเปิดเบา</string>
     <string name="eq_balance">บาลานซ์ (ซ้าย / ขวา)</string>

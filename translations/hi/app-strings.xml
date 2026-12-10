@@ -663,6 +663,8 @@
     <string name="eq_bass">बेस</string>
     <string name="eq_mid">मिड</string>
     <string name="eq_treble">ट्रेबल</string>
+    <string name="eq_bands">बैंड</string>
+    <string name="eq_bands_help">सबसे गहरे (32 Hz) से सबसे ऊँचे (16 kHz) तक। किसी बैंड को हिलाने पर प्रीसेट कस्टम हो जाता है।</string>
     <string name="eq_loudness">लाउडनेस</string>
     <string name="eq_loudness_help">कम वॉल्यूम पर ज़्यादा बेस और ट्रेबल</string>
     <string name="eq_balance">बैलेंस (बाएँ / दाएँ)</string>

@@ -710,6 +710,8 @@
     <string name="eq_bass">Graves</string>
     <string name="eq_mid">Medios</string>
     <string name="eq_treble">Agudos</string>
+    <string name="eq_bands">Bandas</string>
+    <string name="eq_bands_help">Del más grave (32 Hz) al más agudo (16 kHz). Al mover una banda el ajuste pasa a Personalizado.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Más graves y agudos con el volumen bajo</string>
     <string name="eq_balance">Balance (izquierda / derecha)</string>

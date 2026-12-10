@@ -676,6 +676,8 @@
     <string name="eq_bass">Низькі</string>
     <string name="eq_mid">Середні</string>
     <string name="eq_treble">Високі</string>
+    <string name="eq_bands">Смуги</string>
+    <string name="eq_bands_help">Від найнижчої (32 Гц) до найвищої (16 кГц). Якщо Ви посунете смугу, пресет перемкнеться на «Користувацький».</string>
     <string name="eq_loudness">Тонкомпенсація</string>
     <string name="eq_loudness_help">Підсилює низькі й високі частоти на малій гучності</string>
     <string name="eq_balance">Баланс (ліво / право)</string>

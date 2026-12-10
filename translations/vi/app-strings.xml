@@ -661,6 +661,8 @@
     <string name="eq_bass">Trầm</string>
     <string name="eq_mid">Trung</string>
     <string name="eq_treble">Cao</string>
+    <string name="eq_bands">Dải tần</string>
+    <string name="eq_bands_help">Từ trầm nhất (32 Hz) đến cao nhất (16 kHz). Khi di chuyển một dải, cài đặt sẵn sẽ chuyển sang Tùy chỉnh.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Tăng trầm và cao khi âm lượng nhỏ</string>
     <string name="eq_balance">Cân bằng (trái / phải)</string>

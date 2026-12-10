@@ -661,6 +661,8 @@
     <string name="eq_bass">저음</string>
     <string name="eq_mid">중음</string>
     <string name="eq_treble">고음</string>
+    <string name="eq_bands">밴드</string>
+    <string name="eq_bands_help">가장 낮은 음(32 Hz)부터 가장 높은 음(16 kHz)까지. 밴드를 움직이면 프리셋이 사용자 지정으로 바뀝니다.</string>
     <string name="eq_loudness">라우드니스</string>
     <string name="eq_loudness_help">볼륨이 작을 때 저음과 고음을 강조해요</string>
     <string name="eq_balance">밸런스 (왼쪽 / 오른쪽)</string>

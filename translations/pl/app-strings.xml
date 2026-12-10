@@ -676,6 +676,8 @@
     <string name="eq_bass">Basy</string>
     <string name="eq_mid">Średnie</string>
     <string name="eq_treble">Soprany</string>
+    <string name="eq_bands">Pasma</string>
+    <string name="eq_bands_help">Od najniższego (32 Hz) do najwyższego (16 kHz). Przesunięcie pasma przełącza ustawienie na Własny.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Więcej basów i sopranów przy niskiej głośności</string>
     <string name="eq_balance">Balans (lewo / prawo)</string>

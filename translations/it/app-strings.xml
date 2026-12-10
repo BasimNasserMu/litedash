@@ -666,6 +666,8 @@
     <string name="eq_bass">Bassi</string>
     <string name="eq_mid">Medi</string>
     <string name="eq_treble">Alti</string>
+    <string name="eq_bands">Bande</string>
+    <string name="eq_bands_help">Dalla più grave (32 Hz) alla più acuta (16 kHz). Spostando una banda il preset passa a Personalizzato.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Più bassi e alti a volume basso</string>
     <string name="eq_balance">Bilanciamento (sinistra / destra)</string>

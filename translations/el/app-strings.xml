@@ -666,6 +666,8 @@
     <string name="eq_bass">Μπάσα</string>
     <string name="eq_mid">Μεσαία</string>
     <string name="eq_treble">Πρίμα</string>
+    <string name="eq_bands">Ζώνες</string>
+    <string name="eq_bands_help">Από την πιο βαθιά (32 Hz) έως την πιο ψηλή (16 kHz). Αν μετακινήσετε μια ζώνη, η προρύθμιση γίνεται Προσαρμοσμένο.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Περισσότερα μπάσα και πρίμα σε χαμηλή ένταση</string>
     <string name="eq_balance">Ισορροπία (αριστερά / δεξιά)</string>

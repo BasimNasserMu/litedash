@@ -664,6 +664,8 @@
     <string name="eq_bass">Graves</string>
     <string name="eq_mid">Médiums</string>
     <string name="eq_treble">Aigus</string>
+    <string name="eq_bands">Bandes</string>
+    <string name="eq_bands_help">De la plus grave (32 Hz) à la plus aiguë (16 kHz). Déplacer une bande fait passer le préréglage sur Personnalisé.</string>
     <string name="eq_loudness">Loudness</string>
     <string name="eq_loudness_help">Plus de graves et d\'aigus à faible volume</string>
     <string name="eq_balance">Balance (gauche / droite)</string>
