@@ -110,7 +110,7 @@ private class TireSession(val elm: Elm327) {
     @Volatile var searches = 0
     @Volatile var lastSearch = 0L
     /** Recetas cuyas peticiones opcionales ([TireProfile.optional]) no contestó este auto: ya no se piden. */
-    val noOptional: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    val noOptional: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 }
 
 /**
