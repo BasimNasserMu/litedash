@@ -4,6 +4,8 @@
 
     <!-- Apps a la vista sin el permiso restringido QUERY_ALL_PACKAGES (el cajón declara las suyas). -->
     <queries>
+        <!-- Pantallas NWD: su servicio del sistema, por el que se cambia el volumen que se oye (NwdKernel). -->
+        <package android:name="com.nwd.kernel" />
         <!-- Botón de voz: el asistente que tenga la pantalla. -->
         <intent>
             <action android:name="android.intent.action.VOICE_COMMAND" />

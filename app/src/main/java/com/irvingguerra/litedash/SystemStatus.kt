@@ -199,7 +199,7 @@ fun Volume(buttonSize: Dp, vertical: Boolean = false) {
                 if (known) {
                     VolumeBar(
                         level.toFloat() / max, ::set, horizontal = false, thickness = 14.dp, label = label,
-                        modifier = Modifier.width(48.dp).height(VOLUME_BAR_LENGTH), enabled = !fixed,
+                        modifier = Modifier.width(48.dp).height(VOLUME_BAR_LENGTH), enabled = volume.draggable,
                     )
                     Label(level.toString(), Typography.subtitle, maxLines = 1, modifier = Modifier.padding(vertical = 4.dp))
                 }
@@ -229,13 +229,19 @@ private class VolumeLevel(context: Context) {
     val shownMax: Int get() = mcu?.max ?: max
     /** Hay un nivel que enseñar (por tecla solo si el MCU lo dice). */
     val known: Boolean get() = !fixed || mcu != null
+    /** La barra se arrastra: el volumen de Android, o el del MCU si su servicio está ([NwdKernel]). */
+    val draggable: Boolean get() = !fixed || (mcu != null && kernel)
+    private var kernel by mutableStateOf(false)
 
     private val main = Handler(Looper.getMainLooper())
     private val reread = Runnable { refresh() }
 
     fun refresh() {
         level = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
-        if (nwd) mcu = McuVolume.read(app)
+        if (nwd) {
+            mcu = McuVolume.read(app)
+            kernel = NwdKernel.available(app)
+        }
     }
 
     fun adjust(direction: Int) {
@@ -245,6 +251,15 @@ private class VolumeLevel(context: Context) {
     }
 
     fun set(fraction: Float) {
+        // NWD: en la escala de su MCU (0 a 40), por su servicio; el nivel de verdad llega por su aviso.
+        val m = mcu
+        if (m != null && kernel) {
+            val target = (fraction * m.max + 0.5f).toInt().coerceIn(0, m.max)
+            if (target == m.level) return
+            SystemVolume.setMcu(app, target)
+            mcu = m.copy(level = target)
+            return
+        }
         val target = (fraction * max + 0.5f).toInt().coerceIn(0, max)
         if (target == level) return
         SystemVolume.set(app, target)
@@ -328,8 +343,8 @@ fun VolumeTile(data: String, editing: Boolean) {
             // ni eso: no hay qué enseñar).
             val showNumber = numberFit && (if (!volume.known) false else if (volume.fixed && !showButtons) true else number != WidgetFlags.NUMBER_OFF)
             val showBar = volume.known
-            // El del MCU solo se ve: no se arrastra.
-            val drag = !editing && !volume.fixed
+            // El del MCU se arrastra solo si su servicio está ([NwdKernel]).
+            val drag = !editing && volume.draggable
             val buttonSize = minOf(44.dp, if (horizontal) innerH else innerW)
             Box(Modifier.fillMaxSize().padding(pad)) {
                 if (horizontal) Row(
@@ -499,6 +514,17 @@ object SystemVolume {
         worker.execute {
             val audio = app.getSystemService(AudioManager::class.java)
             val byKey = byKey(app)
+            // NWD: el volumen que se oye, por su servicio (como su panel); si no se puede, la tecla de siempre.
+            val step = when (direction) { AudioManager.ADJUST_RAISE -> 1; AudioManager.ADJUST_LOWER -> -1; else -> 0 }
+            val mcu = if (nwd == true && step != 0) McuVolume.read(app) else null
+            if (mcu != null) {
+                val target = (mcu.level + step).coerceIn(0, mcu.max)
+                if (target == mcu.level || NwdKernel.setVolume(app, target)) {
+                    mode = "servicio (nwd)"
+                    last = "${if (step > 0) "+" else "−"} mcu ${mcu.level}→$target"
+                    return@execute
+                }
+            }
             val before = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
             if (!byKey) runCatching { audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, direction, if (ui) AudioManager.FLAG_SHOW_UI else 0) }
             val after = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
@@ -518,6 +544,18 @@ object SystemVolume {
         }
     }
     private val pendingLevel = AtomicInteger(NO_LEVEL)
+
+    /** NWD: el volumen de su MCU a [level] por su servicio ([NwdKernel]); si llegan varios seguidos, solo el último. */
+    fun setMcu(context: Context, level: Int) {
+        val app = context.applicationContext
+        if (pendingMcu.getAndSet(level) != NO_LEVEL) return
+        worker.execute {
+            val target = pendingMcu.getAndSet(NO_LEVEL)
+            val ok = NwdKernel.setVolume(app, target)
+            last = "mcu →$target, ${if (ok) "servicio" else "falló"}"
+        }
+    }
+    private val pendingMcu = AtomicInteger(NO_LEVEL)
 
     /**
      * Aprieta la tecla dentro de la ventana de LiteDash (se permite sin permisos porque es la propia app): el
