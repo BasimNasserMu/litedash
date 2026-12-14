@@ -80,6 +80,9 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
     }
 
     /** Volver a intentar (botón de la pantalla, o tras un error). */
+    /** ¿Ese dato sale del CAN ahora? (Escuchando y el auto lo da: [CorollaDecoder.PROVIDED].) Estado de Compose. */
+    fun provides(signal: String): Boolean = state == CanState.ON && signal in CorollaDecoder.PROVIDED
+
     fun retry() {
         disconnect(CanState.NO_ADAPTER, null)
         manager.deviceList.values.firstOrNull(::isAdapter)?.let(::connect)

@@ -203,7 +203,7 @@ fun RoadView(
                 }
             }
         }
-        if (!obdOn && !gps) {
+        if (!obdOn && !gps && !d.can.provides(Signal.SPEED)) {
             Box(Modifier.align(Alignment.TopCenter).padding(top = 16.dp)) {
                 Button(stringResource(R.string.tap_to_enable), ask, primary = true)
             }

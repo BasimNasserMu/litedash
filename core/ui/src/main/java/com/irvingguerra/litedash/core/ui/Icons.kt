@@ -31,6 +31,11 @@ object Icons {
     val apps = icon("M4 4h6v6h-6z M14 4h6v6h-6z M4 14h6v6h-6z M14 14h6v6h-6z")
     val home = icon("M4 11.5l8 -7.5l8 7.5 M6 10v10h4.5v-6h3v6h4.5v-10")
     val settings = icon("M4 6h8 M16 6h4 M14 4v4 M4 12h2 M10 12h10 M8 10v4 M4 18h11 M19 18h1 M17 16v4")
+    /** Engrane: los Ajustes de Android (los de LiteDash son [settings], las perillas). */
+    val gear = icon(
+        "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M5.5 12a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0 M12 5.5v-2.5 M12 18.5v2.5 " +
+            "M5.5 12h-2.5 M18.5 12h2.5 M16.6 7.4l1.8 -1.8 M7.4 7.4l-1.8 -1.8 M16.6 16.6l1.8 1.8 M7.4 16.6l-1.8 1.8",
+    )
     val minus = icon("M6 12h12")
     /** Tarjeta tachada: quitar o poner el fondo de una pieza. */
     val noCard = icon("M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z M4 20l16 -16")

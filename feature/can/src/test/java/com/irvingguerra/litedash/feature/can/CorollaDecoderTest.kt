@@ -60,6 +60,26 @@ class CorollaDecoderTest {
         assertTrue(CorollaDecoder.decode(0x123, hex("00")).isEmpty())
     }
 
+    @Test fun gasPedalAlsoFeedsTheThrottleGauge() {
+        val v = decode(0x2C1, "00 00 00 00 00 00 50 00")
+        assertEquals(40f, v[CanSignal.ACCELERATOR])
+        assertEquals(40f, v[Signal.THROTTLE])
+    }
+
+    @Test fun everythingDecodedIsListedAsProvided() {
+        val frames = mapOf(
+            0x0B4 to "00 00 00 00 00 17 70 00", 0x1C4 to "07 D0 00 00 00 00 00 00", 0x2C1 to "00 00 00 00 00 00 50 00",
+            0x226 to "00 00 00 00 20 00 00 00", 0x025 to "00 10 00 00 00 00 00 00", 0x361 to "26 4d 00 1f 46 3e 3c 84",
+            0x3B7 to "00 30 00 00 00 00 00 00", 0x620 to "10 00 00 00 B0 60 00 50", 0x610 to "20 00 00 64 D0 FF FD 40",
+            0x2D8 to "00 10 20 00 00 00 00 00", 0x622 to "12 00 08 70 00 00 00 00", 0x614 to "29 00 00 38 00 00 AC E6",
+            0x2F3 to "00 08 01 00 00 00 00 00", 0x621 to "11 80 03 00 00 00 00 00",
+        )
+        val internal = setOf(CorollaDecoder.GEAR_1D0, CorollaDecoder.MANUAL_3BC)
+        for ((id, data) in frames) for (s in decode(id, data).keys) {
+            if (s !in internal) assertTrue("0x%03X da %s sin listarlo".format(id, s), s in CorollaDecoder.PROVIDED)
+        }
+    }
+
     @Test fun doorsAndTrunk() {
         // test_doors: cada puerta abierta por turno (byte 5).
         val closed = decode(0x620, "10 00 00 00 B0 40 00 50")

@@ -49,6 +49,8 @@ internal fun BarItem.title(): Int? = when (this) {
     BarItem.PHONE -> R.string.bar_item_phone
     BarItem.VOICE -> R.string.bar_item_voice
     BarItem.SCREEN_OFF -> R.string.bar_item_screen_off
+    BarItem.CAR_VIEW -> R.string.bar_item_car_view
+    BarItem.ANDROID_SETTINGS -> R.string.bar_item_android_settings
     BarItem.FAVORITES -> R.string.bar_item_favorites
     BarItem.SETTINGS, BarItem.SPLIT_START, BarItem.SPLIT_END -> null
 }

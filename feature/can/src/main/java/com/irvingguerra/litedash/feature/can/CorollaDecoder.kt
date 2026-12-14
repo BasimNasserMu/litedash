@@ -86,6 +86,21 @@ object CorollaDecoder {
     /** Una lectura con cuánto dura sin repetirse antes de darla por perdida. */
     class Value(val signal: String, val value: Float, val staleMs: Long)
 
+    /**
+     * Lo que este auto da por el CAN (lo que publica el lector en el bus): con el adaptador escuchando, los widgets
+     * que muestran uno de estos no necesitan el OBD.
+     */
+    val PROVIDED: Set<String> = setOf(
+        Signal.SPEED, Signal.RPM, Signal.THROTTLE,
+        CanSignal.ACCELERATOR, CanSignal.BRAKE, CanSignal.STEERING,
+        CanSignal.CRUISE_MAIN, CanSignal.CRUISE_ENGAGED, CanSignal.CRUISE_SET, CanSignal.CRUISE_BUTTONS,
+        CanSignal.TRAC_OFF, CanSignal.VSC_OFF, CanSignal.GEAR, CanSignal.GEAR_STEP, CanSignal.HANDBRAKE,
+        CanSignal.DOOR_FL, CanSignal.DOOR_FR, CanSignal.DOOR_RL, CanSignal.DOOR_RR, CanSignal.TRUNK,
+        CanSignal.BELT_DRIVER, CanSignal.BELT_PASSENGER, CanSignal.LIGHT_SWITCH, CanSignal.PARKING_LAMPS,
+        CanSignal.LOW_BEAM, CanSignal.HIGH_BEAM, CanSignal.FOG_FRONT, CanSignal.FOG_REAR, CanSignal.TURN,
+        CanSignal.HAZARD, CanSignal.WIPER, CanSignal.WASHER, CanSignal.LOCKED,
+    )
+
     /** Los mensajes que sabe leer: el lector puede ignorar los demás sin decodificarlos. */
     val IDS = setOf(0x0B4, 0x1C4, 0x2C1, 0x226, 0x025, 0x361, 0x3B7, 0x1D0, 0x3BC, 0x620, 0x610, 0x2D8, 0x622, 0x614, 0x2F3, 0x621)
 
@@ -94,8 +109,8 @@ object CorollaDecoder {
         0x0B4 -> if (d.size >= 7) listOf(Value(Signal.SPEED, u16(d, 5) * 0.01f, FAST)) else emptyList()
         // ENGINE_RPM: bytes 0-1 con signo, 0.78125 rpm.
         0x1C4 -> if (d.size >= 2) listOf(Value(Signal.RPM, s16(d, 0) * 0.78125f, FAST)) else emptyList()
-        // Pedal del acelerador: byte 6, 0.5 %.
-        0x2C1 -> if (d.size >= 7) listOf(Value(CanSignal.ACCELERATOR, u8(d[6]) * 0.5f, FAST)) else emptyList()
+        // Pedal del acelerador: byte 6, 0.5 %. También como "Acelerador" (el medidor de LiteDash, rotulado PEDAL).
+        0x2C1 -> if (d.size >= 7) (u8(d[6]) * 0.5f).let { listOf(Value(CanSignal.ACCELERATOR, it, FAST), Value(Signal.THROTTLE, it, FAST)) } else emptyList()
         // Freno: byte 4 bit 5.
         0x226 -> if (d.size >= 5) listOf(Value(CanSignal.BRAKE, bit(d, 4, 5), FAST)) else emptyList()
         // Volante: 12 bits con signo (byte 0 bits 3-0 y byte 1), 1.5 °.

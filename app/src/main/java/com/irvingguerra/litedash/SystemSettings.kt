@@ -307,6 +307,15 @@ internal fun openSystemScreen(context: Context, intent: Intent): Boolean = try {
     false
 }
 
+/**
+ * Los Ajustes de Android, su menú principal. Hay pantallas que esconden su ícono y mandan "Ajustes" a los suyos (la
+ * NWD); el menú sigue ahí y se abre directo. Si no está, lo que la pantalla tenga como Ajustes.
+ */
+internal fun openAndroidSettings(context: Context) {
+    val home = Intent().setClassName("com.android.settings", "com.android.settings.homepage.SettingsHomepageActivity")
+    if (!openSystemScreen(context, home)) openSystemScreen(context, Intent(Settings.ACTION_SETTINGS))
+}
+
 /** Una pantalla de Ajustes de Android sobre una app ([action], p. ej. sus permisos): de LiteDash si no se dice [pkg]. */
 internal fun appSettingsIntent(context: Context, action: String, pkg: String = context.packageName): Intent =
     Intent(action, Uri.fromParts("package", pkg, null))

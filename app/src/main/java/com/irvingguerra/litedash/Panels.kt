@@ -246,7 +246,8 @@ fun PickGaugePanel(d: Dependencies, tileId: String?, close: () -> Unit) {
             } else if (d.dashboard.addTile(TileTypes.GAUGE, spec.signal)) close()
             else noRoom = true
         }) { spec ->
-            val readable = obd?.canRead(spec.signal) ?: true
+            // Del CAN si el auto lo da; si no, del OBD (sin conectar aún, se ofrece todo menos lo que solo da el CAN).
+            val readable = d.can.provides(spec.signal) || (obd?.canRead(spec.signal) ?: !spec.canOnly)
             Icon(spec.icon, if (readable) c.accent else c.textMuted, 28.dp)
             Label(stringResource(spec.name), Typography.subtitle, if (readable) c.text else c.textMuted, maxLines = 1)
             if (!readable) Label(stringResource(R.string.gauge_unsupported), Typography.small, c.textMuted, maxLines = 1)

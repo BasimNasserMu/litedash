@@ -9,13 +9,19 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -59,6 +65,7 @@ import com.irvingguerra.litedash.core.ui.IconButton
 import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalCardLook
+import com.irvingguerra.litedash.core.ui.LocalGlassBackdrop
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.Typography
@@ -86,6 +93,10 @@ class BarActions(
     /** Apaga la pantalla (sigue sonando); se prende al tocar ([ScreenOffActivity]). */
     val onScreenOff: () -> Unit,
     val onSettings: () -> Unit,
+    /** La vista del auto por el bus CAN (manejo y carrocería). */
+    val onCarView: () -> Unit,
+    /** Los Ajustes de Android (el menú principal). */
+    val onAndroidSettings: () -> Unit,
     /** Al acomodar: el panel de la barra (agregar botones y apps, posición, tamaño, estilo). */
     val onBarSettings: () -> Unit,
     /** Dejar presionada la barra entra a acomodar (como los widgets). */
@@ -161,7 +172,7 @@ fun AppBar(
             )
             .clip(shape)
             // Lisa o de vidrio como las tarjetas; flotando sobre el inicio, nunca tan transparente que no se lea.
-            .then(if (vertical && !floating) Modifier else Modifier.skinSurface(LocalCardLook.current, c, shape, floor = BAR_OPACITY))
+            .then(if (vertical && !floating) Modifier else Modifier.skinSurface(LocalCardLook.current, c, shape, floor = BAR_OPACITY, live = LocalGlassBackdrop.current))
             .then(if (editing) Modifier.border(1.5.dp, c.accent, shape) else press)
             .padding(horizontal = if (vertical) 0.dp else if (floating || editing) 18.dp else 8.dp, vertical = if (vertical && floating) 14.dp else 0.dp)
         if (editing) {
@@ -176,27 +187,46 @@ fun AppBar(
         val start = items.subList(0, first)
         val middle = items.subList(first + 1, second)
         val end = items.subList(second + 1, items.size)
-        // Los que no quepan se recortan; Ajustes (al final) nunca: sin él no habría cómo salir del inicio.
-        val group = @Composable { list: List<BarItem> ->
-            if (vertical) Column(Modifier.clipToBounds(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) { for (i in list) item(i) }
-            else Row(Modifier.clipToBounds(), verticalAlignment = Alignment.CenterVertically) { for (i in list) item(i) }
+        // Los que no quepan se deslizan (con la orilla desvanecida: se nota que hay más); el final, con Ajustes, va fijo
+        // y nunca se recorta: sin él no habría cómo salir del inicio.
+        val group = @Composable { list: List<BarItem>, scrolls: Boolean ->
+            if (vertical) {
+                val scroll = rememberScrollState()
+                Column(
+                    if (scrolls) Modifier.scrollFade(scroll, vertical = true).verticalScroll(scroll) else Modifier.clipToBounds(),
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) { for (i in list) item(i) }
+            } else {
+                val scroll = rememberScrollState()
+                Row(
+                    if (scrolls) Modifier.scrollFade(scroll, vertical = false).horizontalScroll(scroll) else Modifier.clipToBounds(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) { for (i in list) item(i) }
+            }
         }
         Box(surface, contentAlignment = Alignment.Center) {
             DockLayout(
                 vertical = vertical,
                 wrap = floating,
-                start = { group(start) },
+                // Con algo en medio, el principio no se lo come todo: le deja su lugar (y se desliza él).
+                shareWithCenter = middle.any { it != BarItem.FAVORITES } || favorites.isNotEmpty(),
+                start = { group(start, true) },
                 center = {
-                    // De tus favoritas caben las que quepan junto a los botones del centro: en pantallas chicas no se encima.
-                    BoxWithConstraints(contentAlignment = Alignment.Center) {
-                        val buttons = middle.count { it != BarItem.FAVORITES }
-                        val apps = (if (vertical) (maxHeight - (sizes.button + 4.dp) * buttons) / (sizes.button + 4.dp) else (maxWidth - sizes.button * buttons) / (sizes.box + 8.dp)).toInt().coerceAtLeast(0)
-                        val parts = @Composable { for (i in middle) if (i == BarItem.FAVORITES) favoritesBlock(apps) else item(i) }
-                        if (vertical) Column(Modifier.clipToBounds(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) { parts() }
-                        else Row(Modifier.clipToBounds(), verticalAlignment = Alignment.CenterVertically) { parts() }
+                    // Tus favoritas y los botones del centro: los que no quepan, deslizando (antes se quedaban fuera).
+                    Box(contentAlignment = Alignment.Center) {
+                        val parts = @Composable { for (i in middle) if (i == BarItem.FAVORITES) favoritesBlock(null) else item(i) }
+                        val scroll = rememberScrollState()
+                        if (vertical) {
+                            Column(
+                                Modifier.scrollFade(scroll, vertical = true).verticalScroll(scroll),
+                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) { parts() }
+                        } else {
+                            Row(Modifier.scrollFade(scroll, vertical = false).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) { parts() }
+                        }
                     }
                 },
-                end = { group(end) },
+                end = { group(end, false) },
             )
             overlay()
         }
@@ -212,7 +242,7 @@ fun AppBar(
 internal fun BarPreview(repo: AppRepository, favorites: List<App>, items: List<BarItem>, selected: BarItem?, onSelect: (BarItem) -> Unit) {
     val c = LocalColors.current
     val sizes = BarSizes(button = 48.dp, icon = 36.dp)
-    val actions = remember { BarActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
+    val actions = remember { BarActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
     val shape = RoundedCornerShape(Radius.card)
     val mark = RoundedCornerShape(Radius.inner)
     // Lo elegido (también lo recién agregado o movido) se trae a la vista, al centro si se puede, sin animar.
@@ -300,6 +330,8 @@ private fun BarButton(item: BarItem, sizes: BarSizes, vertical: Boolean, musicOp
         BarItem.PHONE -> IconButton(Icons.phone, actions.onPhone, size = sizes.button, label = label)
         BarItem.VOICE -> actions.onVoice?.let { IconButton(Icons.mic, it, size = sizes.button, label = label) }
         BarItem.SCREEN_OFF -> IconButton(Icons.moon, actions.onScreenOff, size = sizes.button, label = label)
+        BarItem.CAR_VIEW -> IconButton(Icons.car, actions.onCarView, size = sizes.button, label = label)
+        BarItem.ANDROID_SETTINGS -> IconButton(Icons.gear, actions.onAndroidSettings, size = sizes.button, label = label)
         // Siempre: sin Ajustes no habría cómo salir del inicio.
         BarItem.SETTINGS -> IconButton(Icons.settings, actions.onSettings, size = sizes.button, label = stringResource(R.string.bar_item_settings))
         BarItem.FAVORITES, BarItem.SPLIT_START, BarItem.SPLIT_END -> Unit
@@ -449,10 +481,10 @@ private fun EditChip(text: String, vertical: Boolean, onClick: () -> Unit) {
  * medio. [end] se mide primero (lleva Ajustes: nunca se queda sin lugar) y [start] con lo que sobre. Abajo, el centro
  * va al centro de TODA la barra, no del hueco entre los dos (como Tesla), con lo que dejan libre los lados por igual; con
  * [wrap] (flotante) mide solo lo que ocupa y la píldora queda al centro. A un lado ([vertical]), el centro llena el
- * hueco entre los dos.
+ * hueco entre los dos. Con [shareWithCenter] (hay algo en medio), [start] llega a lo más a [SIDE_SHARE] de la barra.
  */
 @Composable
-private fun DockLayout(vertical: Boolean, wrap: Boolean, start: @Composable () -> Unit, center: @Composable () -> Unit, end: @Composable () -> Unit) {
+private fun DockLayout(vertical: Boolean, wrap: Boolean, shareWithCenter: Boolean, start: @Composable () -> Unit, center: @Composable () -> Unit, end: @Composable () -> Unit) {
     val fill = when {
         !wrap -> Modifier.fillMaxSize()
         vertical -> Modifier.fillMaxWidth()
@@ -465,7 +497,8 @@ private fun DockLayout(vertical: Boolean, wrap: Boolean, start: @Composable () -
             val width = constraints.maxWidth
             val gap = 4.dp.roundToPx()
             val endPlaced = e.first().measure(loose)
-            val startPlaced = s.first().measure(loose.copy(maxHeight = (max - endPlaced.height - gap).coerceAtLeast(0)))
+            val startMax = (max - endPlaced.height - gap).let { if (shareWithCenter) minOf(it, (max * SIDE_SHARE).toInt()) else it }
+            val startPlaced = s.first().measure(loose.copy(maxHeight = startMax.coerceAtLeast(0)))
             val room = (max - startPlaced.height - endPlaced.height - 2 * gap).coerceAtLeast(0)
             // Flotante: el centro ocupa lo suyo (no todo lo que sobra) y la píldora, lo que suman las tres partes.
             val centerPlaced = m.first().measure(loose.copy(minHeight = if (wrap) 0 else room, maxHeight = room))
@@ -482,7 +515,8 @@ private fun DockLayout(vertical: Boolean, wrap: Boolean, start: @Composable () -
         }
         val max = constraints.maxWidth
         val endPlaced = e.first().measure(loose)
-        val startPlaced = s.first().measure(loose.copy(maxWidth = (max - endPlaced.width).coerceAtLeast(0)))
+        val startMax = (max - endPlaced.width).let { if (shareWithCenter) minOf(it, (max * SIDE_SHARE).toInt()) else it }
+        val startPlaced = s.first().measure(loose.copy(maxWidth = startMax.coerceAtLeast(0)))
         val gap = 16.dp.roundToPx()
         val sideWidth = maxOf(startPlaced.width, endPlaced.width) + gap
         val centerPlaced = m.first().measure(loose.copy(maxWidth = (max - 2 * sideWidth).coerceAtLeast(0)))
@@ -500,6 +534,33 @@ private fun DockLayout(vertical: Boolean, wrap: Boolean, start: @Composable () -
         }
     }
 }
+
+/** Lo más que ocupa el principio de la barra cuando hay algo en medio (el resto, deslizando). */
+private const val SIDE_SHARE = 0.4f
+
+/** Lo que se desvanece la orilla de una parte que se desliza, del lado donde hay más. */
+private val SCROLL_FADE = 28.dp
+
+/**
+ * Desvanece la orilla de una lista que se desliza ([scroll]) del lado donde queda algo: un botón cortado se lee como
+ * "hay más", no como roto. Sin nada escondido no cambia nada.
+ */
+private fun Modifier.scrollFade(scroll: ScrollState, vertical: Boolean): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+        drawContent()
+        val length = if (vertical) size.height else size.width
+        val edge = minOf(SCROLL_FADE.toPx(), length / 3)
+        if (edge <= 0f) return@drawWithContent
+        fun fade(from: Float, to: Float) {
+            val (a, b) = if (from < to) from to to else to to from
+            val brush = if (vertical) Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = from, endY = to)
+            else Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), startX = from, endX = to)
+            if (vertical) drawRect(brush, Offset(0f, a), Size(size.width, b - a), blendMode = BlendMode.DstIn)
+            else drawRect(brush, Offset(a, 0f), Size(b - a, size.height), blendMode = BlendMode.DstIn)
+        }
+        if (scroll.value > 0) fade(0f, edge)
+        if (scroll.value < scroll.maxValue) fade(length, length - edge)
+    }
 
 /** Una app favorita de la barra: su ícono, un toque la abre. */
 @Composable

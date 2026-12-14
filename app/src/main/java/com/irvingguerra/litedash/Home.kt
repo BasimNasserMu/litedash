@@ -2,6 +2,7 @@ package com.irvingguerra.litedash
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -92,7 +93,11 @@ import com.irvingguerra.litedash.core.ui.CardStyle
 import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LiteDashTheme
+import com.irvingguerra.litedash.core.ui.GlassBackdrop
+import com.irvingguerra.litedash.feature.can.CanState
 import com.irvingguerra.litedash.core.ui.LocalCardLook
+import com.irvingguerra.litedash.core.ui.LocalGlassBackdrop
+import com.irvingguerra.litedash.core.ui.glassSource
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.Typography
@@ -428,7 +433,9 @@ private fun Modifier.expandable(p: Tile, actions: TileActions) =
  * apagado, las plantillas la traen y desde ella se prende.
  */
 fun moduleOff(d: Dependencies, type: String): Int? = when (type) {
-    TileTypes.WORKSHOP, TileTypes.GAUGE -> R.string.module_obd.takeIf { !d.obdModule }
+    TileTypes.WORKSHOP -> R.string.module_obd.takeIf { !d.obdModule }
+    // Los medidores también con el adaptador CAN (una vez visto: desconectarlo no reacomoda el inicio).
+    TileTypes.GAUGE -> R.string.module_obd.takeIf { !d.obdModule && !d.prefs.canSeen }
     TileTypes.TIRES -> R.string.module_tpms.takeIf { !d.hasTpmsSource }
     else -> null
 }
@@ -480,6 +487,8 @@ fun externalMapApp(d: Dependencies, apps: List<App>): App? = if (d.prefs.mapExte
 fun Home(d: Dependencies, revision: Int, homePressed: Int) {
     val c = LocalColors.current
     val context = LocalContext.current
+    // El adaptador CAN escuchando una vez basta para ofrecer los medidores (ver [moduleOff]).
+    LaunchedEffect(d.can.state) { if (d.can.state == CanState.ON && !d.prefs.canSeen) d.prefs.canSeen = true }
     // Null mientras carga la primera vez (#84): el cajón lo dice, la barra guarda los lugares y el widget App espera.
     val loaded = rememberApps(d.apps)
     val apps = loaded.orEmpty()
@@ -743,6 +752,8 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
             onVoice = onVoice,
             onScreenOff = { context.startActivity(Intent(context, ScreenOffActivity::class.java)) },
             onSettings = { panel = Panel.Settings },
+            onCarView = { panel = Panel.CarView },
+            onAndroidSettings = { openAndroidSettings(context) },
             onBarSettings = { panel = Panel.BarSettings },
             onEdit = { expanded = null; editing = true },
         )
@@ -845,10 +856,16 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         } else null
         if (panel == null) CompositionLocalProvider(LocalHomeCovered provides homeCovered, LocalCardLook provides homeLook) {
             Box(Modifier.fillMaxSize().hiddenWhen { homeCovered }) {
+                // Lo que hay detrás de la barra (tu fondo y el tablero), para que su cristal lo muestre de verdad: un
+                // widget que se desliza por debajo se ve a través de ella. Sobre el mapa vivo, no (no se puede grabar).
+                val glassBackdrop = remember { GlassBackdrop() }
+                val liveGlass = d.dashboard.background == PageBackground.WALLPAPER && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 // Detrás de todo, el fondo de esta página: tu imagen (Inicio y apariencia → Inicio → Fondo de pantalla) o
                 // el mapa vivo, contigo en el hueco que dejan los widgets.
                 when (d.dashboard.background) {
-                    PageBackground.WALLPAPER -> HomeWallpaper(d.prefs, key = wallpaper)
+                    PageBackground.WALLPAPER -> Box(Modifier.fillMaxSize().then(if (liveGlass) Modifier.glassSource(glassBackdrop, 0) else Modifier)) {
+                        HomeWallpaper(d.prefs, key = wallpaper)
+                    }
                     // Con algo en grande encima (la música o el mapa) se queda quieto: no se ve.
                     PageBackground.MAP -> MapBackdrop(
                         d, remember(d.dashboard.shown, d.dashboard.grid, board, rootSize) { mapFocus(d.dashboard, board, rootSize) },
@@ -857,6 +874,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                 }
                 // Sin apartarse del teclado: lo tapa (como pide adjustNothing) y quien escribe acomoda lo suyo arriba de él
                 // (el buscador del mapa). Si se apartara, en un celular acostado todo el inicio quedaba en una franja.
+                CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop.takeIf { liveGlass }) {
                 BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))) {
                     // Pantalla acostada: barra lateral (como DuduAuto) y el tablero con toda la altura. Parada: la
                     // barra abajo.
@@ -917,7 +935,11 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                             // Sin barra abajo (va al costado o está oculta) el tablero lleva su propio aire inferior
                             // (en pantallas sin barra de gestos las piezas quedaban pegadas al borde).
                             val barBelow = barShown && !rail
-                            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = if (barBelow) 0.dp else 10.dp)) {
+                            // El tablero (sin la barra de abajo, que va después) es lo que la barra deja ver al pasar por debajo.
+                            BoxWithConstraints(
+                                Modifier.weight(1f).fillMaxWidth().then(if (liveGlass) Modifier.glassSource(glassBackdrop, 1) else Modifier)
+                                    .padding(start = 10.dp, end = 10.dp, bottom = if (barBelow) 0.dp else 10.dp),
+                            ) {
                                 // La cuadrícula se calcula siempre como si la barra estuviera: si dependiera
                                 // de ella, un reloj en el acomodo la oculta, la cuadrícula crece, se carga
                                 // otro acomodo sin reloj, vuelve la barra... y el inicio parpadea sin parar.
@@ -1045,6 +1067,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                                 },
                         ) { bar(rail) }
                     }
+                }
                 }
                 // Las luces navideñas (Inicio y apariencia → Diseño), encima de todo: arriba y sobre cada widget (las de
                 // los widgets se deslizan con la página). Al acomodar no salen: taparían sus botones.

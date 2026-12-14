@@ -103,6 +103,7 @@ internal object PrefKeys {
     const val BRIGHTNESS_ORIGINAL = "brightness_original"
     const val ENGINE_ALERTS = "engine_alerts"
     const val CRUISE_BANNER = "cruise_banner"
+    const val CAN_SEEN = "can_seen"
     const val BAR_POSITION = "bar_position"
     const val BAR_SIZE = "bar_size"
     const val BAR_VOLUME = "bar_volume"
@@ -200,6 +201,12 @@ enum class BarItem(val stored: String) {
     HOME("home"), APPS("apps"), MUSIC("music"), VOLUME("volume"), NAVIGATE("navigate"), BLUETOOTH("bluetooth"), PROJECTION("projection"),
     PHONE("phone"),
     VOICE("voice"), SCREEN_OFF("screen_off"), FAVORITES("favorites"), SETTINGS("settings"),
+
+    /** La vista del auto por el bus CAN ([CarViewPanel]). */
+    CAR_VIEW("car_view"),
+
+    /** Los Ajustes de Android (no los de LiteDash): el menú principal, aunque la pantalla esconda su ícono. */
+    ANDROID_SETTINGS("android_settings"),
 
     /**
      * Las dos divisiones de la barra (no son botones): lo de antes de la primera va al principio (izquierda o
@@ -834,6 +841,9 @@ class Preferences(context: Context) {
 
     /** Con el adaptador CAN: el aviso del crucero sobre cualquier app ([CruiseBanner]). */
     var cruiseBanner by bool(PrefKeys.CRUISE_BANNER, true)
+
+    /** El adaptador CAN ya escuchó alguna vez: los medidores se ofrecen aunque el OBD esté apagado. */
+    var canSeen by bool(PrefKeys.CAN_SEEN, false)
 
     /** Al abrir LiteDash, el logo se arma (o aparece tu imagen) unos instantes; prendida de fábrica (Irving, 2026-11-11). */
     var logoIntro by bool(PrefKeys.LOGO_INTRO, true)

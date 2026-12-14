@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import com.irvingguerra.litedash.core.ui.Icons
 import com.irvingguerra.litedash.core.vehicle.Signal
 import com.irvingguerra.litedash.core.vehicle.watch
+import com.irvingguerra.litedash.feature.can.CanSignal
 import com.irvingguerra.litedash.feature.car.CarStill
 import com.irvingguerra.litedash.feature.obd.CHARGING_MAX_V
 import com.irvingguerra.litedash.feature.obd.HOT_COOLANT_C
@@ -23,13 +24,14 @@ import java.util.Locale
 @Composable
 fun SpeedometerTile(d: Dependencies, look: GaugeLook) {
     // Con un adaptador ya guardado, se reconecta solo (sin abrir el Taller).
-    val obdOn = rememberObd(d)?.state == ObdState.ON
+    // La velocidad del auto (OBD o el bus CAN, que gana) no necesita el GPS.
+    val carSpeed = rememberObd(d)?.state == ObdState.ON || d.can.provides(Signal.SPEED)
     val (gps, ask) = rememberGpsPermission(d)
-    if (!obdOn && !gps) {
+    if (!carSpeed && !gps) {
         return ShortcutTile(Icons.speed, stringResource(R.string.tile_speedometer), stringResource(R.string.tap_to_enable), ask)
     }
-    // Sin OBD, el GPS publica la velocidad en el bus mientras la pieza se ve.
-    if (!obdOn) KeepTripRunning(d.trip)
+    // Sin el auto, el GPS publica la velocidad en el bus mientras la pieza se ve.
+    if (!carSpeed) KeepTripRunning(d.trip)
     val kmh = d.bus.watch(Signal.SPEED)
     val miles = d.prefs.units.miles
     SpeedGaugeCard((kmh ?: 0f).toMiles(miles), miles, speedTag(d), look, d.prefs.carColor, rememberSpeedFront(d, look))
@@ -112,6 +114,12 @@ class GaugeSpec(
     val red: Float? = null,
     /** En unidades de EE. UU., un rango propio con números redondos (convertido tal cual salían 12, 24, 35…). */
     val imperial: ImperialScale? = null,
+    /** El número como palabra (la marcha: P, R, N, D, M); null = el valor con sus decimales. */
+    val text: ((Float) -> String)? = null,
+    /** El nombre de cada marca en vez de su número (la marcha). */
+    val tickText: List<String>? = null,
+    /** Solo lo da el bus CAN (el OBD no tiene ese dato). */
+    val canOnly: Boolean = false,
 ) {
     /** Hasta dónde llega el arco (unidad del bus) con estas unidades. */
     fun maxFor(units: UnitChoice) = imperial?.takeIf { units.miles }?.max ?: max
@@ -127,6 +135,7 @@ class GaugeSpec(
 
     /** El número de la marca [i], en la unidad que se ve (las rpm en miles). */
     fun label(i: Int, units: UnitChoice, locale: Locale): String {
+        tickText?.getOrNull(i)?.let { return it }
         val max = maxFor(units)
         val v = shown(min + (max - min) * i / ticksFor(units), units).let { if (shown(max, units) >= 1000f) it / 1000f else it }
         // Un cero con error de redondeo (-0.000001) no sale como "-0".
@@ -190,7 +199,28 @@ val GaugeSpecs = listOf(
         // 0–8 gal/h de 1 en 1.
         min = 0f, max = 30f, imperial = ImperialScale(8f / GAL_PER_L, 8),
     ),
+    // Los que solo da el bus CAN.
+    GaugeSpec(
+        CanSignal.GEAR, R.string.gauge_gear, null, Icons.engine, ticks = 4,
+        shown = { v, _ -> v }, unit = { R.string.unit_none }, decimals = 0,
+        min = CanSignal.Gear.P, max = CanSignal.Gear.M, red = CanSignal.Gear.M + 1f,
+        text = { CanSignal.Gear.label(kotlin.math.round(it), null) }, tickText = listOf("P", "R", "N", "D", "M"), canOnly = true,
+    ),
+    GaugeSpec(
+        // El auto lo da positivo a la izquierda; el arco crece hacia donde giras (derecha = más).
+        CanSignal.STEERING, R.string.gauge_steering, R.string.gauge_steering_tag, Icons.wheel, ticks = 6,
+        shown = { v, _ -> -v }, unit = { R.string.unit_degrees }, decimals = 0,
+        min = STEERING_LOCK, max = -STEERING_LOCK, red = -2 * STEERING_LOCK, canOnly = true,
+    ),
+    GaugeSpec(
+        CanSignal.CRUISE_SET, R.string.gauge_cruise, null, Icons.speed, ticks = 6,
+        shown = { v, u -> v.toMiles(u.miles) }, unit = { if (it.miles) R.string.unit_mph else R.string.unit_kmh }, decimals = 0,
+        min = 0f, max = 180f, red = 1000f, imperial = ImperialScale(120f * KM_PER_MILE, 6), canOnly = true,
+    ),
 )
+
+/** Hasta dónde gira el volante hacia cada lado (°, el del Corolla ronda 1.4 vueltas por lado). */
+private const val STEERING_LOCK = 540f
 
 fun gaugeOf(signal: String) = GaugeSpecs.firstOrNull { it.signal == signal }
 
@@ -204,6 +234,9 @@ fun GaugeTile(d: Dependencies, signal: String, look: GaugeLook, onPick: () -> Un
         ?: return ShortcutTile(Icons.plus, stringResource(R.string.tile_gauge), stringResource(R.string.gauge_pick), onPick)
     // Con un adaptador ya guardado, se reconecta solo (sin abrir el Taller).
     val obd = rememberObd(d)
+    // Del bus CAN (solo escucha) si el auto lo da: no hace falta el OBD.
+    if (d.can.provides(spec.signal)) return CanGaugeCard(d, spec, look, onPick)
+    if (spec.canOnly) return SpecGaugeCard(spec, null, d.prefs.units, look, d.prefs.carColor, onClick = onPick, note = stringResource(R.string.gauge_no_can))
     // Sin adaptador (o sin ese dato) se ve igual, vacío y con "—", y una nota corta: no un texto largo.
     if (obd?.state != ObdState.ON) {
         val note = stringResource(if (obd?.state == ObdState.CONNECTING) R.string.obd_connecting_short else R.string.gauge_no_obd)
@@ -216,15 +249,43 @@ fun GaugeTile(d: Dependencies, signal: String, look: GaugeLook, onPick: () -> Un
 }
 
 /**
- * La tarjeta de un medidor de [spec] con [value] en la unidad del bus (null = sin
- * lectura: "—"); la usan la pieza y la vista previa de Personalizar medidor.
+ * Un medidor con lo que da el bus CAN. Sin etiqueta propia dice de dónde sale ("CAN", como el velocímetro); la marcha
+ * lleva el paso en M (M3) y el crucero solo muestra la velocidad fijada con el crucero prendido, y si la sostiene.
  */
 @Composable
-fun SpecGaugeCard(spec: GaugeSpec, value: Float?, units: UnitChoice, look: GaugeLook, carColor: Color, onClick: (() -> Unit)? = null, note: String? = null) {
+private fun CanGaugeCard(d: Dependencies, spec: GaugeSpec, look: GaugeLook, onPick: () -> Unit) {
+    val raw = d.bus.watch(spec.signal)
+    var value = raw
+    var note: String? = if (spec.tag == null) "CAN" else null
+    var number: String? = null
+    when (spec.signal) {
+        CanSignal.GEAR -> number = CanSignal.Gear.label(raw, d.bus.watch(CanSignal.GEAR_STEP))
+        CanSignal.CRUISE_SET -> {
+            val main = (d.bus.watch(CanSignal.CRUISE_MAIN) ?: 0f) >= 1f
+            val engaged = (d.bus.watch(CanSignal.CRUISE_ENGAGED) ?: 0f) >= 1f
+            if (!main || (raw ?: 0f) <= 0f) value = null
+            note = stringResource(
+                when {
+                    !main -> R.string.gauge_cruise_off
+                    engaged -> R.string.gauge_cruise_on
+                    else -> R.string.gauge_cruise_paused
+                },
+            )
+        }
+    }
+    SpecGaugeCard(spec, value, d.prefs.units, look, d.prefs.carColor, onClick = onPick, note = note, number = number)
+}
+
+/**
+ * La tarjeta de un medidor de [spec] con [value] en la unidad del bus (null = sin
+ * lectura: "—"); la usan la pieza y la vista previa de Personalizar medidor. [number] = el texto ya armado (la marcha).
+ */
+@Composable
+fun SpecGaugeCard(spec: GaugeSpec, value: Float?, units: UnitChoice, look: GaugeLook, carColor: Color, onClick: (() -> Unit)? = null, note: String? = null, number: String? = null) {
     val locale = currentLocale()
     val labels = remember(spec, units, locale) { List(spec.ticksFor(units) + 1) { spec.label(it, units, locale) } }
     GaugeCard(
-        number = value?.let { gaugeText(spec, it, units, locale) } ?: "—",
+        number = number ?: value?.let { gaugeText(spec, it, units, locale) } ?: "—",
         unit = stringResource(spec.unit(units)),
         // La nota (sin OBD, conectando…) va donde va la etiqueta del dato.
         tag = note ?: spec.tag?.let { stringResource(it) } ?: "",
@@ -242,4 +303,4 @@ fun SpecGaugeCard(spec: GaugeSpec, value: Float?, units: UnitChoice, look: Gauge
 
 /** El número como se lee en la tarjeta (sin unidad). */
 fun gaugeText(spec: GaugeSpec, value: Float, units: UnitChoice, locale: Locale): String =
-    String.format(locale, "%.${spec.decimals}f", spec.shown(value, units))
+    spec.text?.invoke(value) ?: String.format(locale, "%.${spec.decimals}f", spec.shown(value, units))

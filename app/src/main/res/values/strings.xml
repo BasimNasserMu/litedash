@@ -552,6 +552,8 @@
     <string name="bar_item_phone">Teléfono</string>
     <string name="bar_item_voice">Voz</string>
     <string name="bar_item_screen_off">Apagar pantalla</string>
+    <string name="bar_item_car_view">Vista del auto</string>
+    <string name="bar_item_android_settings">Ajustes de Android</string>
     <string name="bar_item_favorites">Tus apps favoritas</string>
     <string name="bar_item_settings">Ajustes</string>
     <string name="bar_auto">Automática</string>
@@ -602,6 +604,16 @@
     <string name="gauge_pick">Toca para elegir qué mostrar</string>
     <string name="gauge_unsupported">Tu auto no da este dato</string>
     <string name="speed_title">Velocidad</string>
+    <string name="gauge_gear">Marcha</string>
+    <string name="gauge_steering">Volante</string>
+    <string name="gauge_steering_tag">ÁNGULO</string>
+    <string name="gauge_cruise">Crucero</string>
+    <string name="gauge_cruise_on">FIJADO</string>
+    <string name="gauge_cruise_paused">EN PAUSA</string>
+    <string name="gauge_cruise_off">APAGADO</string>
+    <string name="gauge_no_can">Sin CAN</string>
+    <string name="unit_none" translatable="false"></string>
+    <string name="unit_degrees" translatable="false">°</string>
     <string name="gauge_no_obd">Sin OBD</string>
     <string name="gauge_no_data">Sin dato</string>
     <string name="pick_gauge">¿Qué quieres ver?</string>
