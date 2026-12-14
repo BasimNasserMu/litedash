@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,6 +55,7 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -187,46 +189,46 @@ fun AppBar(
         val start = items.subList(0, first)
         val middle = items.subList(first + 1, second)
         val end = items.subList(second + 1, items.size)
-        // Los que no quepan se deslizan (con la orilla desvanecida: se nota que hay más); el final, con Ajustes, va fijo
-        // y nunca se recorta: sin él no habría cómo salir del inicio.
-        val group = @Composable { list: List<BarItem>, scrolls: Boolean ->
+        // Si algo no cabe en sus tres partes, la barra se vuelve una sola tira que se desliza de punta a punta (con la
+        // orilla desvanecida: se nota que hay más), con Ajustes fijo al final: sin él no habría cómo salir del inicio.
+        // Se vuelve a probar en tres partes al cambiar los botones, tus favoritas o el tamaño.
+        val screen = LocalConfiguration.current.let { it.screenWidthDp to it.screenHeightDp }
+        var overflow by remember(items, favorites, vertical, floating, thickness, screen) { mutableStateOf(false) }
+        if (overflow) {
+            Box(surface, contentAlignment = Alignment.Center) {
+                ScrollingBar(vertical, floating, items, item, favoritesBlock)
+                overlay()
+            }
+            return@Box
+        }
+        val group = @Composable { list: List<BarItem> ->
+            val scroll = rememberScrollState()
+            LaunchedEffect(scroll.maxValue) { if (scroll.maxValue > 0) overflow = true }
             if (vertical) {
-                val scroll = rememberScrollState()
-                Column(
-                    if (scrolls) Modifier.scrollFade(scroll, vertical = true).verticalScroll(scroll) else Modifier.clipToBounds(),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) { for (i in list) item(i) }
+                Column(Modifier.verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) { for (i in list) item(i) }
             } else {
-                val scroll = rememberScrollState()
-                Row(
-                    if (scrolls) Modifier.scrollFade(scroll, vertical = false).horizontalScroll(scroll) else Modifier.clipToBounds(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) { for (i in list) item(i) }
+                Row(Modifier.horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) { for (i in list) item(i) }
             }
         }
         Box(surface, contentAlignment = Alignment.Center) {
             DockLayout(
                 vertical = vertical,
                 wrap = floating,
-                // Con algo en medio, el principio no se lo come todo: le deja su lugar (y se desliza él).
-                shareWithCenter = middle.any { it != BarItem.FAVORITES } || favorites.isNotEmpty(),
-                start = { group(start, true) },
+                start = { group(start) },
                 center = {
-                    // Tus favoritas y los botones del centro: los que no quepan, deslizando (antes se quedaban fuera).
+                    // Tus favoritas y los botones del centro (si no caben, la tira).
                     Box(contentAlignment = Alignment.Center) {
                         val parts = @Composable { for (i in middle) if (i == BarItem.FAVORITES) favoritesBlock(null) else item(i) }
                         val scroll = rememberScrollState()
+                        LaunchedEffect(scroll.maxValue) { if (scroll.maxValue > 0) overflow = true }
                         if (vertical) {
-                            Column(
-                                Modifier.scrollFade(scroll, vertical = true).verticalScroll(scroll),
-                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) { parts() }
+                            Column(Modifier.verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) { parts() }
                         } else {
-                            Row(Modifier.scrollFade(scroll, vertical = false).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) { parts() }
+                            Row(Modifier.horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) { parts() }
                         }
                     }
                 },
-                end = { group(end, false) },
+                end = { group(end) },
             )
             overlay()
         }
@@ -481,10 +483,10 @@ private fun EditChip(text: String, vertical: Boolean, onClick: () -> Unit) {
  * medio. [end] se mide primero (lleva Ajustes: nunca se queda sin lugar) y [start] con lo que sobre. Abajo, el centro
  * va al centro de TODA la barra, no del hueco entre los dos (como Tesla), con lo que dejan libre los lados por igual; con
  * [wrap] (flotante) mide solo lo que ocupa y la píldora queda al centro. A un lado ([vertical]), el centro llena el
- * hueco entre los dos. Con [shareWithCenter] (hay algo en medio), [start] llega a lo más a [SIDE_SHARE] de la barra.
+ * hueco entre los dos.
  */
 @Composable
-private fun DockLayout(vertical: Boolean, wrap: Boolean, shareWithCenter: Boolean, start: @Composable () -> Unit, center: @Composable () -> Unit, end: @Composable () -> Unit) {
+private fun DockLayout(vertical: Boolean, wrap: Boolean, start: @Composable () -> Unit, center: @Composable () -> Unit, end: @Composable () -> Unit) {
     val fill = when {
         !wrap -> Modifier.fillMaxSize()
         vertical -> Modifier.fillMaxWidth()
@@ -497,8 +499,7 @@ private fun DockLayout(vertical: Boolean, wrap: Boolean, shareWithCenter: Boolea
             val width = constraints.maxWidth
             val gap = 4.dp.roundToPx()
             val endPlaced = e.first().measure(loose)
-            val startMax = (max - endPlaced.height - gap).let { if (shareWithCenter) minOf(it, (max * SIDE_SHARE).toInt()) else it }
-            val startPlaced = s.first().measure(loose.copy(maxHeight = startMax.coerceAtLeast(0)))
+            val startPlaced = s.first().measure(loose.copy(maxHeight = (max - endPlaced.height - gap).coerceAtLeast(0)))
             val room = (max - startPlaced.height - endPlaced.height - 2 * gap).coerceAtLeast(0)
             // Flotante: el centro ocupa lo suyo (no todo lo que sobra) y la píldora, lo que suman las tres partes.
             val centerPlaced = m.first().measure(loose.copy(minHeight = if (wrap) 0 else room, maxHeight = room))
@@ -515,8 +516,7 @@ private fun DockLayout(vertical: Boolean, wrap: Boolean, shareWithCenter: Boolea
         }
         val max = constraints.maxWidth
         val endPlaced = e.first().measure(loose)
-        val startMax = (max - endPlaced.width).let { if (shareWithCenter) minOf(it, (max * SIDE_SHARE).toInt()) else it }
-        val startPlaced = s.first().measure(loose.copy(maxWidth = startMax.coerceAtLeast(0)))
+        val startPlaced = s.first().measure(loose.copy(maxWidth = (max - endPlaced.width).coerceAtLeast(0)))
         val gap = 16.dp.roundToPx()
         val sideWidth = maxOf(startPlaced.width, endPlaced.width) + gap
         val centerPlaced = m.first().measure(loose.copy(maxWidth = (max - 2 * sideWidth).coerceAtLeast(0)))
@@ -535,8 +535,37 @@ private fun DockLayout(vertical: Boolean, wrap: Boolean, shareWithCenter: Boolea
     }
 }
 
-/** Lo más que ocupa el principio de la barra cuando hay algo en medio (el resto, deslizando). */
-private const val SIDE_SHARE = 0.4f
+/**
+ * La barra que no cabe: todos sus botones y tus favoritas en orden, en una tira que se desliza, y Ajustes fijo al
+ * final. Flotante, la píldora mide lo que ocupa (hasta lo que haya).
+ */
+@Composable
+private fun ScrollingBar(
+    vertical: Boolean,
+    floating: Boolean,
+    items: List<BarItem>,
+    item: @Composable (BarItem) -> Unit,
+    favoritesBlock: @Composable (Int?) -> Unit,
+) {
+    val scroll = rememberScrollState()
+    val parts = @Composable { for (i in items) if (i == BarItem.FAVORITES) favoritesBlock(null) else if (!i.isSplit && i != BarItem.SETTINGS) item(i) }
+    if (vertical) {
+        Column(if (floating) Modifier else Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                Modifier.weight(1f, fill = !floating).scrollFade(scroll, vertical = true).verticalScroll(scroll),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) { parts() }
+            Spacer(Modifier.height(4.dp))
+            item(BarItem.SETTINGS)
+        }
+    } else {
+        Row(if (floating) Modifier else Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f, fill = !floating).scrollFade(scroll, vertical = false).horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically) { parts() }
+            Spacer(Modifier.width(8.dp))
+            item(BarItem.SETTINGS)
+        }
+    }
+}
 
 /** Lo que se desvanece la orilla de una parte que se desliza, del lado donde hay más. */
 private val SCROLL_FADE = 28.dp
