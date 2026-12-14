@@ -201,9 +201,10 @@ fun AppBar(
             }
             return@Box
         }
+        // Antes de medirse, el máximo de un ScrollState es Int.MAX_VALUE: eso no es "no cabe".
         val group = @Composable { list: List<BarItem> ->
             val scroll = rememberScrollState()
-            LaunchedEffect(scroll.maxValue) { if (scroll.maxValue > 0) overflow = true }
+            LaunchedEffect(scroll.maxValue) { if (scroll.maxValue in 1 until Int.MAX_VALUE) overflow = true }
             if (vertical) {
                 Column(Modifier.verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) { for (i in list) item(i) }
             } else {
@@ -220,7 +221,7 @@ fun AppBar(
                     Box(contentAlignment = Alignment.Center) {
                         val parts = @Composable { for (i in middle) if (i == BarItem.FAVORITES) favoritesBlock(null) else item(i) }
                         val scroll = rememberScrollState()
-                        LaunchedEffect(scroll.maxValue) { if (scroll.maxValue > 0) overflow = true }
+                        LaunchedEffect(scroll.maxValue) { if (scroll.maxValue in 1 until Int.MAX_VALUE) overflow = true }
                         if (vertical) {
                             Column(Modifier.verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) { parts() }
                         } else {
