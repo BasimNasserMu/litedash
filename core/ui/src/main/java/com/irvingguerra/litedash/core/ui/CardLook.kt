@@ -3,6 +3,8 @@ package com.irvingguerra.litedash.core.ui
 import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.Build
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -23,6 +25,7 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.Shape
@@ -112,6 +115,9 @@ class CardBackdrop(val image: ImageBitmap, internal val sharp: Pixels? = null, v
         val mean = meanColor(image.asAndroidBitmap())
         Color(mean.red * SHADOW_TINT, mean.green * SHADOW_TINT, mean.blue * SHADOW_TINT)
     }
+
+    /** La copia nítida como imagen, para el cristal en la GPU ([GlassLens]); una sola para todas las tarjetas. */
+    internal val sharpBitmap: Bitmap? by lazy { sharp?.let { Bitmap.createBitmap(it.px, it.w, it.h, Bitmap.Config.ARGB_8888) } }
 }
 
 /**
@@ -473,8 +479,10 @@ private const val LOW_MEMORY_MB = 128
 
 /**
  * Dibuja [b] detrás, recortado como el fondo de la ventana: se ve la parte del fondo que la tarjeta tapa. Con [lens]
- * (la forma de un cristal) esa parte va doblada en la orilla, como a través de un vidrio grueso ([refracted]): se
- * calcula fuera del hilo principal cuando la tarjeta deja de moverse y, mientras, va la de antes o el fondo sin doblar.
+ * (la forma de un cristal) esa parte va doblada en la orilla, como a través de un vidrio grueso ([refracted]). Desde
+ * Android 13 se dobla en la GPU en cada cuadro ([GlassLens]): queda bien aunque la tarjeta se mueva. Antes, se calcula
+ * fuera del hilo principal cuando la tarjeta deja de moverse y, mientras se mueve, va el fondo sin doblar (el doblado
+ * es de otro lugar: la tarjeta se llevaba ese pedazo de fondo al deslizar la página).
  * [thickness] = qué tan ancho es ese canto. En equipos de poca memoria, sin doblar.
  */
 fun Modifier.blurredBackdrop(b: CardBackdrop, lens: Shape? = null, dark: Boolean = true, thickness: GlassDepth = GlassDepth.MEDIUM): Modifier = composed {
@@ -486,7 +494,31 @@ fun Modifier.blurredBackdrop(b: CardBackdrop, lens: Shape? = null, dark: Boolean
     val context = LocalContext.current
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
-    if (lens != null && !lowMemoryDevice(context)) LaunchedEffect(b.image, lens, dark, thickness) {
+    val bends = lens != null && !lowMemoryDevice(context)
+    if (bends && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        // Si el shader no compila en esta GPU, queda el doblado en la CPU (y se anota por qué).
+        val glass = remember(b) { runCatching { GlassLens(b) }.onFailure { Log.w("LiteDash", "Vidrio en la GPU no disponible", it) }.getOrNull() }
+        if (glass != null) return@composed onGloballyPositioned {
+            at = it.positionInRoot()
+            root = it.findRootCoordinates().size.toSize()
+        }.drawBehind {
+            if (root.width <= 0f || size.width < 1f || size.height < 1f) return@drawBehind
+            val radius = when (val o = lens.createOutline(size, layoutDirection, this)) {
+                is Outline.Rounded -> o.roundRect.topLeftCornerRadius.x
+                is Outline.Rectangle -> 0f
+                // Otra forma: sin doblar, como en la CPU.
+                else -> null
+            }
+            val k = thickness.scale
+            if (radius == null) plainBackdrop(b, at, root)
+            else glass.draw(
+                this, at, root, radius, (LENS_DEPTH * k).toPx(), (LENS_PUSH * k).toPx(), (INNER_SHADOW * k).toPx(),
+                if (dark) INNER_SHADOW_ALPHA else INNER_SHADOW_LIGHT,
+            )
+            drawRect(b.veil())
+        }
+    }
+    if (bends) LaunchedEffect(b.image, lens, dark, thickness) {
         snapshotFlow { Triple(at, root, extent) }.collectLatest { (where, window, size) ->
             if (window.width <= 0f || size.width < 1f || size.height < 1f) return@collectLatest
             val radius = when (val o = lens.createOutline(size, direction, density)) {
@@ -498,7 +530,7 @@ fun Modifier.blurredBackdrop(b: CardBackdrop, lens: Shape? = null, dark: Boolean
             val k = thickness.scale
             val (depth, push, inner) = with(density) { Triple((LENS_DEPTH * k).toPx(), (LENS_PUSH * k).toPx(), (INNER_SHADOW * k).toPx()) }
             val image = withContext(Dispatchers.Default) { refracted(b, where, window, size, radius, depth, push, inner, if (dark) INNER_SHADOW_ALPHA else INNER_SHADOW_LIGHT) }
-            bent = Bent(image, size)
+            bent = Bent(image, size, where)
         }
     }
     onGloballyPositioned {
@@ -507,23 +539,32 @@ fun Modifier.blurredBackdrop(b: CardBackdrop, lens: Shape? = null, dark: Boolean
         extent = it.size.toSize()
     }.drawBehind {
         if (root.width <= 0f) return@drawBehind
-        val ready = bent?.takeIf { it.size == size }
+        // Solo si se calculó para este tamaño Y este lugar: moviéndose, el fondo sin doblar (que sí sigue al lugar).
+        val ready = bent?.takeIf { it.size == size && (it.at - at).getDistance() < BENT_SLACK }
         if (ready != null) {
             drawImage(ready.image, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.High)
         } else {
-            val iw = b.image.width.toFloat()
-            val ih = b.image.height.toFloat()
-            val s = maxOf(root.width / iw, root.height / ih)
-            translate((root.width - iw * s) / 2 - at.x, (root.height - ih * s) / 2 - at.y) {
-                scale(s, Offset.Zero) { drawImage(b.image, filterQuality = FilterQuality.High) }
-            }
+            plainBackdrop(b, at, root)
         }
         drawRect(b.veil())
     }
 }
 
+/** [b] sin doblar, cubriendo una ventana de [root] y corrido a [at]: la parte que la tarjeta tapa. */
+private fun DrawScope.plainBackdrop(b: CardBackdrop, at: Offset, root: Size) {
+    val iw = b.image.width.toFloat()
+    val ih = b.image.height.toFloat()
+    val s = maxOf(root.width / iw, root.height / ih)
+    translate((root.width - iw * s) / 2 - at.x, (root.height - ih * s) / 2 - at.y) {
+        scale(s, Offset.Zero) { drawImage(b.image, filterQuality = FilterQuality.High) }
+    }
+}
+
 /** Tu fondo ya doblado para una tarjeta y cuánto medía cuando se calculó. */
-private class Bent(val image: ImageBitmap, val size: Size)
+private class Bent(val image: ImageBitmap, val size: Size, val at: Offset)
+
+/** Cuánto (px) puede haberse movido una tarjeta y seguir usando su fondo doblado. */
+private const val BENT_SLACK = 0.5f
 
 /**
  * La parte de [b] que cae bajo una tarjeta de [size] en [at] (ventana de [root]), vista a través de un cristal grueso
@@ -618,7 +659,7 @@ private val LENS_PROFILE = FloatArray(64) { i ->
     val t = i / 63f
     (1f - t) * (1f - t)
 }
-private const val LENS_BEND = 0.42f
+internal const val LENS_BEND = 0.42f
 
 /** [a] con [amount] (0–1) de [b], canal por canal. */
 private fun mix(a: Int, b: Int, amount: Float): Int {
@@ -832,13 +873,13 @@ private val LENS_PUSH = 40.dp
  * Hasta qué fracción de la franja el canto va del todo nítido; de ahí al centro se funde con el esmerilado, poco a poco:
  * un corte rápido se veía como un marco por dentro de la tarjeta (Irving, 2026-11-27).
  */
-private const val LENS_CLEAR = 0.12f
+internal const val LENS_CLEAR = 0.12f
 /** Hasta dónde llega el fundido de lo nítido con el centro, en veces el canto (más largo = sin línea a la vista). */
-private const val LENS_FADE = 2.2f
+internal const val LENS_FADE = 2.2f
 /** Cuánto de tu fondo nítido se ve al centro del vidrio (el resto, desenfocado): casi transparente (Irving, 2026-12-08). */
-private const val GLASS_CLEAR = 0.85f
+internal const val GLASS_CLEAR = 0.85f
 /** Cuánto más (el azul) o menos (el rojo) se dobla cada color en la orilla: el filo prismático. */
-private const val LENS_DISPERSION = 0.12f
+internal const val LENS_DISPERSION = 0.12f
 /** A qué fracción del tamaño de la tarjeta se calcula el fondo doblado, y su tope de pixeles (≈ 1.6 MB por tarjeta). */
 private const val LENS_SCALE = 0.75f
 private const val LENS_MAX_PIXELS = 400_000f
@@ -850,7 +891,7 @@ private const val INNER_SHADOW_ALPHA = 0.16f
 /** En tema claro, mucho menos: sobre blanco una orilla oscura se ve sucia (Irving, Nube, 2026-11-27). */
 private const val INNER_SHADOW_LIGHT = 0.05f
 /** El grano del fondo doblado, en niveles de 0–255 hacia cada lado. */
-private const val GRAIN = 3
+internal const val GRAIN = 3
 /** El brillo fino de la orilla del cristal, el resplandor del lado de la luz y el contorno oscuro de afuera. */
 private val GLASS_RIM = 1.dp
 private val GLASS_GLOW = 10.dp
