@@ -249,14 +249,17 @@ fun contentColors(c: Colors, look: CardLook, plain: Boolean): Colors = when {
 /**
  * Una superficie con la piel [look] y la forma [shape] (ya recortada por quien la llama): de vidrio, tu fondo
  * desenfocado detrás (si el inicio lo puso), el relleno translúcido y la luz del cristal ([liquidGlass]).
- * [floor] = lo menos que se ve una flotante (la barra), que va sobre cualquier cosa.
+ * [floor] = lo menos que se ve una flotante (la barra), que va sobre cualquier cosa. Con [live] (lo que de verdad hay
+ * detrás, en Android 13+) se ve eso doblado en vez de la copia de tu fondo: lo que pasa por debajo no desaparece.
  */
-fun Modifier.skinSurface(look: CardLook, c: Colors, shape: Shape, floor: Float = 0f): Modifier {
+fun Modifier.skinSurface(look: CardLook, c: Colors, shape: Shape, floor: Float = 0f, live: GlassBackdrop? = null): Modifier {
     var m = this
     if (!look.style.see) return m.background(c.surface)
     val frosted = look.style == CardStyle.FROSTED
     // Esmerilado: tu fondo (ya muy desenfocado) sin doblar en el canto, más ligero que el vidrio.
-    if (look.backdrop != null) m = m.blurredBackdrop(look.backdrop, if (frosted) null else shape, c.dark, look.depth)
+    if (live != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        m = m.liveBackdrop(live, if (frosted) null else shape, c.dark, look.depth, look.backdrop?.veil)
+    } else if (look.backdrop != null) m = m.blurredBackdrop(look.backdrop, if (frosted) null else shape, c.dark, look.depth)
     val fill = glassFill(look, floor)
     // Sobre el mapa de fondo, el mismo cristal pero ahumado con el color del fondo, que se vuelve el de la tarjeta
     // conforme se llena.
@@ -867,8 +870,8 @@ private const val PLAIN_CONTRAST = 3f
 /** Puntos por lado con que se saca el color medio de tu fondo. */
 private const val MEAN_SAMPLES = 64
 /** El canto del cristal que dobla tu fondo: cuánto entra desde la orilla y hasta cuánto empuja lo que se ve. */
-private val LENS_DEPTH = 44.dp
-private val LENS_PUSH = 40.dp
+internal val LENS_DEPTH = 44.dp
+internal val LENS_PUSH = 40.dp
 /**
  * Hasta qué fracción de la franja el canto va del todo nítido; de ahí al centro se funde con el esmerilado, poco a poco:
  * un corte rápido se veía como un marco por dentro de la tarjeta (Irving, 2026-11-27).
@@ -886,10 +889,10 @@ private const val LENS_MAX_PIXELS = 400_000f
 /** Cuánto debe estar quieta la tarjeta para doblar su fondo (al arrastrarla o deslizar la página va el de antes). */
 private const val LENS_SETTLE_MS = 90L
 /** La sombra interior de la orilla: qué tan adentro llega y qué tan oscura es justo en el borde. */
-private val INNER_SHADOW = 9.dp
-private const val INNER_SHADOW_ALPHA = 0.16f
+internal val INNER_SHADOW = 9.dp
+internal const val INNER_SHADOW_ALPHA = 0.16f
 /** En tema claro, mucho menos: sobre blanco una orilla oscura se ve sucia (Irving, Nube, 2026-11-27). */
-private const val INNER_SHADOW_LIGHT = 0.05f
+internal const val INNER_SHADOW_LIGHT = 0.05f
 /** El grano del fondo doblado, en niveles de 0–255 hacia cada lado. */
 internal const val GRAIN = 3
 /** El brillo fino de la orilla del cristal, el resplandor del lado de la luz y el contorno oscuro de afuera. */
