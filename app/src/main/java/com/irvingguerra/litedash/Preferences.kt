@@ -102,6 +102,7 @@ internal object PrefKeys {
     const val BRIGHTNESS_ALL_APPS = "brightness_all_apps"
     const val BRIGHTNESS_ORIGINAL = "brightness_original"
     const val ENGINE_ALERTS = "engine_alerts"
+    const val CRUISE_BANNER = "cruise_banner"
     const val BAR_POSITION = "bar_position"
     const val BAR_SIZE = "bar_size"
     const val BAR_VOLUME = "bar_volume"
@@ -830,6 +831,9 @@ class Preferences(context: Context) {
 
     /** Con el OBD conectado: avisar de motor caliente o batería que no carga. */
     var engineAlerts by bool(PrefKeys.ENGINE_ALERTS, true)
+
+    /** Con el adaptador CAN: el aviso del crucero sobre cualquier app ([CruiseBanner]). */
+    var cruiseBanner by bool(PrefKeys.CRUISE_BANNER, true)
 
     /** Al abrir LiteDash, el logo se arma (o aparece tu imagen) unos instantes; prendida de fábrica (Irving, 2026-11-11). */
     var logoIntro by bool(PrefKeys.LOGO_INTRO, true)

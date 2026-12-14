@@ -101,7 +101,7 @@ private const val ADAPTER_TAB = 4
  * OBD solo lee lo que hay aquí.
  */
 @Composable
-internal fun Workshop(d: Dependencies, onTires: () -> Unit) {
+internal fun Workshop(d: Dependencies, onTires: () -> Unit, onCarView: () -> Unit = {}) {
     val obd = d.obd
     val alerts = @Composable {
         SettingsCard {
@@ -157,6 +157,8 @@ internal fun Workshop(d: Dependencies, onTires: () -> Unit) {
         // Los viajes guardados se ven aunque no haya adaptador conectado.
         tab == ADAPTER_TAB -> {
             Connection(d, permitted) { permitted = it }
+            // El adaptador CAN USB (solo escucha): no depende del escáner OBD.
+            CanAdapterCard(d, onCarView)
             // Prueba de desarrollo: buscar los mensajes del control crucero.
             if (connected) CanListenCard(d)
             alerts()

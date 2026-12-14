@@ -94,6 +94,8 @@ fun SettingsPanel(
     start: SettingsSection = SettingsSection.CAR,
     /** Las llantas a pantalla completa (desde la tarjeta de Salud). */
     onTires: () -> Unit = {},
+    /** El auto por el bus CAN a pantalla completa (desde la tarjeta del adaptador CAN). */
+    onCarView: () -> Unit = {},
 ) {
     val c = LocalColors.current
     // Si el inicio pide otra sección con Ajustes abiertos (p. ej. el aviso de la calibración), cambia a ella.
@@ -140,7 +142,7 @@ fun SettingsPanel(
                             SettingsCard(stringResource(R.string.wheel_assigned)) { WheelAssigned(d.prefs) }
                         }
                         // Con el OBD apagado el escáner ni se crea.
-                        SettingsSection.WORKSHOP -> if (d.obdModule) Workshop(d, onTires)
+                        SettingsSection.WORKSHOP -> if (d.obdModule) Workshop(d, onTires, onCarView)
                         SettingsSection.TIRES -> TiresSettings(d)
                         SettingsSection.MODULES -> Modules(d, revision, open = { section = it })
                         SettingsSection.PHONE -> PhoneSettings(d)

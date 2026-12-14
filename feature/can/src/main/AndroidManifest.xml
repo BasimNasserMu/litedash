@@ -1,0 +1,29 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+        Bus CAN del auto por un adaptador USB (la pantalla es el host), solo escuchando:
+        el adaptador va en modo listen-only y este módulo no sabe mandar tramas.
+    -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <application>
+        <!--
+            Adaptador CAN conectado: Android ofrece "usar siempre LiteDash" y el permiso queda dado
+            (no se pide en cada encendido ni cada vez que el adaptador se reconecta). Sin pantalla y en
+            su propia tarea. Prendida siempre: el filtro solo reconoce al Waveshare (04D8:0053).
+        -->
+        <activity
+            android:name=".CanAttachActivity"
+            android:exported="true"
+            android:taskAffinity="${applicationId}.can"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/can_usb_devices" />
+        </activity>
+    </application>
+</manifest>

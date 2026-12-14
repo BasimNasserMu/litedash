@@ -121,6 +121,7 @@ import com.irvingguerra.litedash.feature.music.ParkedSong
 import com.irvingguerra.litedash.feature.music.RadioTile
 import com.irvingguerra.litedash.feature.music.SoundPiece
 import com.irvingguerra.litedash.feature.navigation.NavigationRepository
+import com.irvingguerra.litedash.feature.can.CanRepository
 import com.irvingguerra.litedash.feature.obd.ObdRepository
 import com.irvingguerra.litedash.feature.tpms.TpmsRepository
 import kotlinx.coroutines.Dispatchers
@@ -180,6 +181,8 @@ sealed interface Panel {
     data object TiresSettings : Panel
     /** Ajustes abiertos en Celular, donde se vincula LiteDash Connect (desde «Controla la música desde tu celular»). */
     data object PhoneSettings : Panel
+    /** El auto por el bus CAN: manejo y carrocería ([CarViewPanel]). */
+    data object CarView : Panel
 }
 
 /**
@@ -218,6 +221,8 @@ class Dependencies(
     private val tpmsLazy: Lazy<TpmsRepository>,
     private val tpmsSaved: () -> Boolean,
     private val phoneLazy: Lazy<PhoneLink>,
+    /** El bus CAN por un adaptador USB (solo escucha): se conecta solo al enchufarlo. */
+    val can: CanRepository,
 ) {
     /** Estado de Compose: las piezas que preguntaron antes de que existiera se vuelven a dibujar. */
     private val obdCreated = mutableStateOf(false)
@@ -1077,7 +1082,9 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                             else -> SettingsSection.CAR
                         },
                         onTires = { panel = null; tiresLayer.open = true },
+                        onCarView = { panel = Panel.CarView },
                     )
+                    Panel.CarView -> CarViewPanel(d, close = { panel = null })
                     Panel.Templates -> TemplatesPanel(d.dashboard, close = { panel = null }, onDesigns = { panel = Panel.Designs })
                     Panel.Designs -> DesignsPanel(d, close = { panel = null }, onCustomize = {
                         openInterfaceSettings()

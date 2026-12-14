@@ -12,6 +12,7 @@ import java.util.Locale
 import kotlin.concurrent.thread
 import com.irvingguerra.litedash.core.vehicle.Signal
 import com.irvingguerra.litedash.core.vehicle.VehicleBus
+import com.irvingguerra.litedash.feature.can.CanRepository
 import com.irvingguerra.litedash.feature.obd.ObdRepository
 import com.irvingguerra.litedash.feature.tpms.CarTires
 import com.irvingguerra.litedash.feature.tpms.TpmsRepository
@@ -121,7 +122,9 @@ class LiteDashApp : Application() {
             },
             tpmsSaved = { TpmsRepository.hasSavedSource(this) },
             phoneLazy = phoneLazy,
-        )
+            // Barato si no hay adaptador: solo escucha el aviso de USB enchufado.
+            can = CanRepository(this, bus).apply { start() },
+        ).also { CruiseBanner(this, it).start() }
     }
     val dependencies: Dependencies by dependenciesLazy
 

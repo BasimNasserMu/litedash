@@ -173,6 +173,7 @@ dependencies {
     implementation(project(":feature:map"))
     implementation(project(":core:vehicle"))
     implementation(project(":feature:obd"))
+    implementation(project(":feature:can"))
     implementation(project(":feature:tpms"))
     implementation(project(":feature:link"))
 
