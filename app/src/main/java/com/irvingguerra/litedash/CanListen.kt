@@ -135,6 +135,25 @@ internal fun CanListenCard(d: Dependencies) {
         true
     }
 
+    /**
+     * ¿Por qué calla el motor? Pregunta lo mismo a todos (7DF, lo que siempre pasa la compuerta) y directo al motor
+     * (7E0): RPM estándar, el VIN al estilo nuevo (UDS 22 F190) y los bloques del crucero (21 21, 21 D3, 21 25).
+     * Tres rondas.
+     */
+    fun addressTest() = begin("engine address test") {
+        val all = listOf("ATSH7DF", "ATCRA", "ATFCSM0")
+        repeat(3) { round ->
+            if (session.stop) return@begin true
+            val a = d.obd.askModule("7DF", "", listOf("010C", "2121", "21D3", "2125"), setup = all) ?: return@begin false
+            listOf("010C", "2121", "21D3", "2125").zip(a).forEach { (q, r) -> onLine("7DF $q = $r") }
+            val b = d.obd.askModule("7E0", "7E8", listOf("010C", "22F190", "0902")) ?: return@begin false
+            listOf("010C", "22F190", "0902").zip(b).forEach { (q, r) -> onLine("7E0 $q = $r") }
+            if (round < 2) delay(2_000)
+        }
+        onLine("# fin")
+        true
+    }
+
     SettingsCard(
         "CAN listen test (developer)",
         "Read-only: records what the car sends on the OBD port. Right after you press a cruise button, tap the same one here.",
@@ -150,9 +169,10 @@ internal fun CanListenCard(d: Dependencies) {
                 val f = custom()
                 if (f == null) status = "No valid can-filter.txt" else start("custom ${f.first}", f, 300_000)
             }, enabled = !listening)
-            Button("Engine cruise poll (10 min)", { pollCruise() }, primary = true, enabled = !listening)
+            Button("Engine cruise poll (10 min)", { pollCruise() }, enabled = !listening)
             Button("Scan engine blocks (~1 min)", { scanBlocks() }, enabled = !listening)
             Button("Tyre positions (15 s)", { tpmsPositions() }, enabled = !listening)
+            Button("Engine address test (10 s)", { addressTest() }, primary = true, enabled = !listening)
             Button("Stop", { session.stop = true }, enabled = listening)
         }
         Label("$status  ·  $lines lines", Typography.body, if (listening) c.accent else c.textMuted)
