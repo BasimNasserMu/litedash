@@ -120,6 +120,8 @@ class GaugeSpec(
     val tickText: List<String>? = null,
     /** Solo lo da el bus CAN (el OBD no tiene ese dato). */
     val canOnly: Boolean = false,
+    /** Solo el número, sin arco ni aguja: para datos que no son de rango (el odómetro). */
+    val numberOnly: Boolean = false,
 ) {
     /** Hasta dónde llega el arco (unidad del bus) con estas unidades. */
     fun maxFor(units: UnitChoice) = imperial?.takeIf { units.miles }?.max ?: max
@@ -230,10 +232,10 @@ val GaugeSpecs = listOf(
         min = 0f, max = 160f, canOnly = true,
     ),
     GaugeSpec(
-        // Odómetro: los km totales del auto (del tablero). El arco no dice mucho; el número es lo que importa.
-        CanSignal.ODOMETER, R.string.gauge_odometer, R.string.gauge_odometer_tag, Icons.road, ticks = 4,
+        // Odómetro: los km totales del auto (del tablero). Solo el número, sin arco.
+        CanSignal.ODOMETER, R.string.gauge_odometer, R.string.gauge_odometer_tag, Icons.road, ticks = 1,
         shown = { v, u -> v.toMiles(u.miles) }, unit = { if (it.miles) R.string.unit_mi else R.string.unit_km }, decimals = 0,
-        min = 0f, max = 300_000f, imperial = ImperialScale(200_000f, 4), canOnly = true,
+        min = 0f, max = 1_000_000f, canOnly = true, numberOnly = true,
     ),
 )
 
@@ -316,6 +318,7 @@ fun SpecGaugeCard(spec: GaugeSpec, value: Float?, units: UnitChoice, look: Gauge
         warning = value != null && spec.warning(value),
         onClick = onClick,
         title = stringResource(spec.name),
+        numberOnly = spec.numberOnly,
     )
 }
 
