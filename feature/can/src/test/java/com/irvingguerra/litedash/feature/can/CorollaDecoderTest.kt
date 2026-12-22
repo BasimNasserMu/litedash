@@ -60,6 +60,19 @@ class CorollaDecoderTest {
         assertTrue(CorollaDecoder.decode(0x123, hex("00")).isEmpty())
     }
 
+    @Test fun gForcesFromKinematics() {
+        // ACCEL_X/Y: 10 bits big-endian (2 bits bajos del byte + el siguiente). En reposo raw≈512 ≈ 0 g.
+        // Lateral raw=612 (02 64) → 612*0.03589-18.375 = 3.590 m/s² = 0.366 g.
+        val v = decode(0x024, "02 00 02 00 02 64 00 00")
+        assertEquals(0f, v[CanSignal.G_LON]!!, 0.01f)
+        assertEquals(0.366f, v[CanSignal.G_LAT]!!, 0.01f)
+        // Longitudinal raw=412 (01 9C) → -3.588 m/s² = -0.366 g (frenada).
+        val b = decode(0x024, "02 00 01 9C 02 00 00 00")
+        assertEquals(-0.366f, b[CanSignal.G_LON]!!, 0.01f)
+        assertEquals(0f, b[CanSignal.G_LAT]!!, 0.01f)
+        assertTrue(CorollaDecoder.decode(0x024, hex("00 00 00")).isEmpty())
+    }
+
     @Test fun gasPedalAlsoFeedsTheThrottleGauge() {
         val v = decode(0x2C1, "00 00 00 00 00 00 50 00")
         assertEquals(40f, v[CanSignal.ACCELERATOR])
@@ -69,7 +82,7 @@ class CorollaDecoderTest {
     @Test fun everythingDecodedIsListedAsProvided() {
         val frames = mapOf(
             0x0B4 to "00 00 00 00 00 17 70 00", 0x1C4 to "07 D0 00 00 00 00 00 00", 0x2C1 to "00 00 00 00 00 00 50 00",
-            0x226 to "00 00 00 00 20 00 00 00", 0x025 to "00 10 00 00 00 00 00 00", 0x361 to "26 4d 00 1f 46 3e 3c 84",
+            0x226 to "00 00 00 00 20 00 00 00", 0x024 to "02 00 02 00 02 64 00 00", 0x025 to "00 10 00 00 00 00 00 00", 0x361 to "26 4d 00 1f 46 3e 3c 84",
             0x3B7 to "00 30 00 00 00 00 00 00", 0x620 to "10 00 00 00 B0 60 00 50", 0x610 to "20 00 00 64 D0 FF FD 40",
             0x2D8 to "00 10 20 00 00 00 00 00", 0x622 to "12 00 08 70 00 00 00 00", 0x614 to "29 00 00 38 00 00 AC E6",
             0x2F3 to "00 08 01 00 00 00 00 00", 0x621 to "11 80 03 00 00 00 00 00",

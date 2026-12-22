@@ -217,6 +217,17 @@ val GaugeSpecs = listOf(
         shown = { v, u -> v.toMiles(u.miles) }, unit = { if (it.miles) R.string.unit_mph else R.string.unit_kmh }, decimals = 0,
         min = 0f, max = 180f, red = 1000f, imperial = ImperialScale(120f * KM_PER_MILE, 6), canOnly = true,
     ),
+    // Fuerza G del acelerómetro del auto (KINEMATICS). Arco centrado en 0 (como el volante): marcas −1, 0, 1.
+    GaugeSpec(
+        CanSignal.G_LAT, R.string.gauge_glat, R.string.gauge_glat_tag, Icons.gLateral, ticks = 2,
+        shown = { v, _ -> v }, unit = { R.string.unit_g }, decimals = 2,
+        min = -1f, max = 1f, red = 2f, canOnly = true,
+    ),
+    GaugeSpec(
+        CanSignal.G_LON, R.string.gauge_glon, R.string.gauge_glon_tag, Icons.gLongitudinal, ticks = 2,
+        shown = { v, _ -> v }, unit = { R.string.unit_g }, decimals = 2,
+        min = -1f, max = 1f, red = 2f, canOnly = true,
+    ),
 )
 
 /** Hasta dónde gira el volante hacia cada lado (°, el del Corolla ronda 1.4 vueltas por lado). */

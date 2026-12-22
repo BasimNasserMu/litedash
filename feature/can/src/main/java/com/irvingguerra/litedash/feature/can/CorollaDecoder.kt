@@ -10,6 +10,8 @@ object CanSignal {
     const val ACCELERATOR = "accelerator"           // % del pedal
     const val BRAKE = "brake"                       // 1 = pisado
     const val STEERING = "steering_angle"           // ° (positivo = izquierda)
+    const val G_LAT = "g_lateral"                   // g lateral (del acelerómetro del auto; + = una mano)
+    const val G_LON = "g_longitudinal"              // g longitudinal (+ = acelerar / − = frenar, por confirmar en auto)
     const val CRUISE_MAIN = "cruise_main"           // 1 = crucero prendido (esperando o activo)
     const val CRUISE_ENGAGED = "cruise_engaged"     // 1 = sosteniendo la velocidad
     const val CRUISE_SET = "cruise_set_speed"       // km/h fijados (o los que retomaría con RES)
@@ -92,7 +94,7 @@ object CorollaDecoder {
      */
     val PROVIDED: Set<String> = setOf(
         Signal.SPEED, Signal.RPM, Signal.THROTTLE,
-        CanSignal.ACCELERATOR, CanSignal.BRAKE, CanSignal.STEERING,
+        CanSignal.ACCELERATOR, CanSignal.BRAKE, CanSignal.STEERING, CanSignal.G_LAT, CanSignal.G_LON,
         CanSignal.CRUISE_MAIN, CanSignal.CRUISE_ENGAGED, CanSignal.CRUISE_SET, CanSignal.CRUISE_BUTTONS,
         CanSignal.TRAC_OFF, CanSignal.VSC_OFF, CanSignal.GEAR, CanSignal.GEAR_STEP, CanSignal.HANDBRAKE,
         CanSignal.DOOR_FL, CanSignal.DOOR_FR, CanSignal.DOOR_RL, CanSignal.DOOR_RR, CanSignal.TRUNK,
@@ -102,7 +104,7 @@ object CorollaDecoder {
     )
 
     /** Los mensajes que sabe leer: el lector puede ignorar los demás sin decodificarlos. */
-    val IDS = setOf(0x0B4, 0x1C4, 0x2C1, 0x226, 0x025, 0x361, 0x3B7, 0x1D0, 0x3BC, 0x620, 0x610, 0x2D8, 0x622, 0x614, 0x2F3, 0x621)
+    val IDS = setOf(0x0B4, 0x1C4, 0x2C1, 0x226, 0x024, 0x025, 0x361, 0x3B7, 0x1D0, 0x3BC, 0x620, 0x610, 0x2D8, 0x622, 0x614, 0x2F3, 0x621)
 
     fun decode(id: Int, d: ByteArray): List<Value> = when (id) {
         // SPEED: bytes 5-6, 0.01 km/h.
@@ -113,6 +115,12 @@ object CorollaDecoder {
         0x2C1 -> if (d.size >= 7) (u8(d[6]) * 0.5f).let { listOf(Value(CanSignal.ACCELERATOR, it, FAST), Value(Signal.THROTTLE, it, FAST)) } else emptyList()
         // Freno: byte 4 bit 5.
         0x226 -> if (d.size >= 5) listOf(Value(CanSignal.BRAKE, bit(d, 4, 5), FAST)) else emptyList()
+        // Acelerómetro (KINEMATICS): cada eje 10 bits big-endian (2 bits bajos de un byte + el siguiente). Longitudinal
+        // (ACCEL_X) bytes 2-3, lateral (ACCEL_Y) bytes 4-5. Validado con CorollaCAN/logs (en reposo ≈ 0).
+        0x024 -> if (d.size >= 6) listOf(
+            Value(CanSignal.G_LON, accelG(d, 2), FAST),
+            Value(CanSignal.G_LAT, accelG(d, 4), FAST),
+        ) else emptyList()
         // Volante: 12 bits con signo (byte 0 bits 3-0 y byte 1), 1.5 °.
         0x025 -> if (d.size >= 2) {
             val raw = ((u8(d[0]) and 0x0F) shl 8) or u8(d[1])
@@ -216,4 +224,10 @@ object CorollaDecoder {
     private fun u16(d: ByteArray, o: Int) = (u8(d[o]) shl 8) or u8(d[o + 1])
     private fun s16(d: ByteArray, o: Int) = ((d[o].toInt() shl 8) or u8(d[o + 1])).toShort().toInt()
     private fun bit(d: ByteArray, byte: Int, b: Int) = ((u8(d[byte]) shr b) and 1).toFloat()
+
+    /** Un eje de KINEMATICS: 10 bits big-endian desde [hi] (sus 2 bits bajos + el byte siguiente), en m/s², ya pasado a g. */
+    private fun accelG(d: ByteArray, hi: Int): Float =
+        ((((u8(d[hi]) and 0x03) shl 8) or u8(d[hi + 1])) * 0.03589f - 18.375f) / GRAVITY
+
+    private const val GRAVITY = 9.80665f
 }

@@ -599,6 +599,7 @@
     <string name="unit_kpa" translatable="false">kPa</string>
     <string name="unit_gs" translatable="false">g/s</string>
     <string name="unit_galh" translatable="false">gal/h</string>
+    <string name="unit_g" translatable="false">g</string>
     <string name="tile_gauge">Medidor</string>
     <string name="tile_gauge_help">Un dato del auto por OBD: revoluciones, temperatura, gasolina, batería, consumo, turbo, acelerador, aceite o gasto de gasolina</string>
     <string name="gauge_pick">Toca para elegir qué mostrar</string>
@@ -607,6 +608,10 @@
     <string name="gauge_gear">Marcha</string>
     <string name="gauge_steering">Volante</string>
     <string name="gauge_steering_tag">ÁNGULO</string>
+    <string name="gauge_glat">G lateral</string>
+    <string name="gauge_glat_tag">LATERAL</string>
+    <string name="gauge_glon">G longitudinal</string>
+    <string name="gauge_glon_tag">ACEL·FRENO</string>
     <string name="gauge_cruise">Crucero</string>
     <string name="gauge_cruise_on">FIJADO</string>
     <string name="gauge_cruise_paused">EN PAUSA</string>

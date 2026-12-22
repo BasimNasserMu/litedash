@@ -110,6 +110,10 @@ object Icons {
     val back = icon("M9 14l-5 -5l5 -5 M4 9h11a5 5 0 0 1 0 10h-3")
     /** Volante: aro, centro y tres rayos. */
     val wheel = icon("M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M3.5 10.5l6.5 1 M14 11.5l6.5 -1 M12 14v7")
+    /** Fuerza G lateral: flecha doble horizontal (izquierda–derecha). */
+    val gLateral = icon("M4 12h16 M7 9l-3 3l3 3 M17 9l3 3l-3 3")
+    /** Fuerza G longitudinal: flecha doble vertical (acelerar–frenar). */
+    val gLongitudinal = icon("M12 4v16 M9 7l3 -3l3 3 M9 17l3 3l3 -3")
     /** Llanta de lado: aro, rin y cuatro birlos. */
     val tire = icon("M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0 M12 9.5h.01 M12 14.5h.01 M9.5 12h.01 M14.5 12h.01")
     /** El testigo del tablero de presión de llantas: la llanta en corte con un signo de admiración. */
