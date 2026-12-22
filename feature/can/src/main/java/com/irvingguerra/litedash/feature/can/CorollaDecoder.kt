@@ -9,6 +9,7 @@ import com.irvingguerra.litedash.core.vehicle.Signal
 object CanSignal {
     const val ACCELERATOR = "accelerator"           // % del pedal
     const val BRAKE = "brake"                       // 1 = pisado
+    const val BRAKE_PRESSURE = "brake_pressure"     // bar en el circuito de freno (sensor del cilindro maestro)
     const val STEERING = "steering_angle"           // ° (positivo = izquierda)
     const val CRUISE_MAIN = "cruise_main"           // 1 = crucero prendido (esperando o activo)
     const val CRUISE_ENGAGED = "cruise_engaged"     // 1 = sosteniendo la velocidad
@@ -19,6 +20,7 @@ object CanSignal {
     const val GEAR = "gear"                         // [Gear]
     const val GEAR_STEP = "gear_step"               // 1-10 en modo manual (M), 0 si no
     const val HANDBRAKE = "handbrake"               // 1 = puesto
+    const val ODOMETER = "odometer"                 // km totales del auto (del tablero)
 
     // Carrocería (mensajes lentos, ~1 Hz).
     const val DOOR_FL = "door_fl"                   // 1 = abierta (delantera izquierda, la del conductor)
@@ -91,10 +93,11 @@ object CorollaDecoder {
      * que muestran uno de estos no necesitan el OBD.
      */
     val PROVIDED: Set<String> = setOf(
-        Signal.SPEED, Signal.RPM, Signal.THROTTLE,
-        CanSignal.ACCELERATOR, CanSignal.BRAKE, CanSignal.STEERING,
+        Signal.SPEED, Signal.RPM, Signal.THROTTLE, Signal.COOLANT, Signal.FUEL, Signal.AMBIENT,
+        CanSignal.ACCELERATOR, CanSignal.BRAKE, CanSignal.BRAKE_PRESSURE, CanSignal.STEERING,
         CanSignal.CRUISE_MAIN, CanSignal.CRUISE_ENGAGED, CanSignal.CRUISE_SET, CanSignal.CRUISE_BUTTONS,
         CanSignal.TRAC_OFF, CanSignal.VSC_OFF, CanSignal.GEAR, CanSignal.GEAR_STEP, CanSignal.HANDBRAKE,
+        CanSignal.ODOMETER,
         CanSignal.DOOR_FL, CanSignal.DOOR_FR, CanSignal.DOOR_RL, CanSignal.DOOR_RR, CanSignal.TRUNK,
         CanSignal.BELT_DRIVER, CanSignal.BELT_PASSENGER, CanSignal.LIGHT_SWITCH, CanSignal.PARKING_LAMPS,
         CanSignal.LOW_BEAM, CanSignal.HIGH_BEAM, CanSignal.FOG_FRONT, CanSignal.FOG_REAR, CanSignal.TURN,
@@ -102,7 +105,10 @@ object CorollaDecoder {
     )
 
     /** Los mensajes que sabe leer: el lector puede ignorar los demás sin decodificarlos. */
-    val IDS = setOf(0x0B4, 0x1C4, 0x2C1, 0x226, 0x025, 0x361, 0x3B7, 0x1D0, 0x3BC, 0x620, 0x610, 0x2D8, 0x622, 0x614, 0x2F3, 0x621)
+    val IDS = setOf(
+        0x0B4, 0x1C4, 0x2C1, 0x226, 0x025, 0x361, 0x3B7, 0x1D0, 0x3BC, 0x620, 0x610, 0x2D8, 0x622, 0x614, 0x2F3, 0x621,
+        0x3BB, 0x3B0, 0x611, 0x612,
+    )
 
     fun decode(id: Int, d: ByteArray): List<Value> = when (id) {
         // SPEED: bytes 5-6, 0.01 km/h.
@@ -111,8 +117,12 @@ object CorollaDecoder {
         0x1C4 -> if (d.size >= 2) listOf(Value(Signal.RPM, s16(d, 0) * 0.78125f, FAST)) else emptyList()
         // Pedal del acelerador: byte 6, 0.5 %. También como "Acelerador" (el medidor de LiteDash, rotulado PEDAL).
         0x2C1 -> if (d.size >= 7) (u8(d[6]) * 0.5f).let { listOf(Value(CanSignal.ACCELERATOR, it, FAST), Value(Signal.THROTTLE, it, FAST)) } else emptyList()
-        // Freno: byte 4 bit 5.
-        0x226 -> if (d.size >= 5) listOf(Value(CanSignal.BRAKE, bit(d, 4, 5), FAST)) else emptyList()
+        // Freno: byte 4 bit 5 pisado; presión 12 bits (byte 0 bits 0-3 + byte 1), ~0.2 bar/bit (sensor 0-20 MPa del
+        // cilindro maestro; un alto en seco ronda 500 cuentas ≈ 100 bar).
+        0x226 -> if (d.size >= 5) listOf(
+            Value(CanSignal.BRAKE, bit(d, 4, 5), FAST),
+            Value(CanSignal.BRAKE_PRESSURE, (((u8(d[0]) and 0x0F) shl 8) or u8(d[1])) * 0.2f, FAST),
+        ) else emptyList()
         // Volante: 12 bits con signo (byte 0 bits 3-0 y byte 1), 1.5 °.
         0x025 -> if (d.size >= 2) {
             val raw = ((u8(d[0]) and 0x0F) shl 8) or u8(d[1])
@@ -192,6 +202,15 @@ object CorollaDecoder {
         } else emptyList()
         // Seguros: solo mientras dura el aviso (byte 1 bit 7); byte 2 bit 7 = quitar. Lo último visto se queda.
         0x621 -> if (d.size >= 3 && bit(d, 1, 7) == 1f) listOf(Value(CanSignal.LOCKED, 1f - bit(d, 2, 7), REMEMBER)) else emptyList()
+        // Temperatura del motor (refrigerante): byte 2, 0.5 °C/bit con -1 de ajuste. Calibrado contra OBD (PID 05).
+        0x3BB -> if (d.size >= 3) listOf(Value(Signal.COOLANT, u8(d[2]) * 0.5f - 1f, SLOW)) else emptyList()
+        // Temperatura exterior: byte 3, raw - 48 °C (coincide con la del tablero).
+        0x3B0 -> if (d.size >= 4) listOf(Value(Signal.AMBIENT, (u8(d[3]) - 48).toFloat(), SLOW)) else emptyList()
+        // Odómetro: bytes 4-7, 1 km/bit (big-endian). Confirmado contra OBD (PID A6).
+        0x611 -> if (d.size >= 8) listOf(Value(CanSignal.ODOMETER, u32(d, 4), SLOW)) else emptyList()
+        // Nivel de gasolina: byte 5, como % del tanque (0xFF = lleno). ESCALA TENTATIVA: aún por confirmar a 3/4 de
+        // tanque si es nivel o autonomía; por ahora raw*100/255.
+        0x612 -> if (d.size >= 6) listOf(Value(Signal.FUEL, u8(d[5]) * 100f / 255f, SLOW)) else emptyList()
         else -> emptyList()
     }
 
@@ -214,6 +233,8 @@ object CorollaDecoder {
 
     private fun u8(b: Byte) = b.toInt() and 0xFF
     private fun u16(d: ByteArray, o: Int) = (u8(d[o]) shl 8) or u8(d[o + 1])
+    private fun u32(d: ByteArray, o: Int): Float =
+        ((u8(d[o]).toLong() shl 24) or (u8(d[o + 1]).toLong() shl 16) or (u8(d[o + 2]).toLong() shl 8) or u8(d[o + 3]).toLong()).toFloat()
     private fun s16(d: ByteArray, o: Int) = ((d[o].toInt() shl 8) or u8(d[o + 1])).toShort().toInt()
     private fun bit(d: ByteArray, byte: Int, b: Int) = ((u8(d[byte]) shr b) and 1).toFloat()
 }

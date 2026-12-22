@@ -595,6 +595,7 @@
     <string name="unit_kml">km/L</string>
     <string name="unit_mpg" translatable="false">mpg</string>
     <string name="unit_psi" translatable="false">psi</string>
+    <string name="unit_bar" translatable="false">bar</string>
     <string name="unit_lh" translatable="false">L/h</string>
     <string name="unit_kpa" translatable="false">kPa</string>
     <string name="unit_gs" translatable="false">g/s</string>
@@ -623,6 +624,12 @@
     <string name="gauge_coolant_tag">MOTOR</string>
     <string name="gauge_fuel">Gasolina</string>
     <string name="gauge_fuel_tag">TANQUE</string>
+    <string name="gauge_ambient">Temp. exterior</string>
+    <string name="gauge_ambient_tag">EXTERIOR</string>
+    <string name="gauge_brake">Freno</string>
+    <string name="gauge_brake_tag">PRESIÓN</string>
+    <string name="gauge_odometer">Odómetro</string>
+    <string name="gauge_odometer_tag">TOTAL</string>
     <string name="gauge_voltage">Batería</string>
     <string name="gauge_voltage_tag">BATERÍA</string>
     <string name="gauge_consumption">Consumo</string>

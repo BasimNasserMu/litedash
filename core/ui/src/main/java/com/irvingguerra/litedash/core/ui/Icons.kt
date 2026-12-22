@@ -83,6 +83,8 @@ object Icons {
     val pedal = icon("M10 3.5l4 1l-3 13.5l-4 -1z M9.8 8l2.8 .7 M5 20.5h14 M9 17.5l1 3")
     /** Aceite: la gota sobre una línea. */
     val oil = icon("M12 3s5 5.5 5 9a5 5 0 0 1 -10 0c0 -3.5 5 -9 5 -9z M4 21h16")
+    /** Freno: el disco, el buje y la pinza. */
+    val brake = icon("M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0", "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0", "M17 9.5v5")
     val turbo = icon("M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M12 12q0 -4 3.5 -5.5 M12 12q4 0 5.5 3.5 M12 12q0 4 -3.5 5.5 M12 12q-4 0 -5.5 -3.5")
     val warning = icon("M12 4l9 16h-18z M12 10v4 M12 17h.01")
     val navigate = icon("M12 3l7.5 17.5l-7.5 -4l-7.5 4z")

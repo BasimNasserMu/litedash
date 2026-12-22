@@ -66,6 +66,38 @@ class CorollaDecoderTest {
         assertEquals(40f, v[Signal.THROTTLE])
     }
 
+    @Test fun brakePressureAndPressed() {
+        // 12 bits = byte 0 bits 0-3 + byte 1: 0x01 0xF4 = 500 cuentas ≈ 100 bar; byte 4 bit 5 = pisado.
+        val v = decode(0x226, "01 F4 00 00 20 00 00 00")
+        assertEquals(100f, v[CanSignal.BRAKE_PRESSURE]!!, 0.5f)
+        assertEquals(1f, v[CanSignal.BRAKE])
+        // El bit 6 de byte 0 (0x40) no entra en la presión.
+        assertEquals(0f, decode(0x226, "40 00 00 00 00 00 00 00")[CanSignal.BRAKE_PRESSURE]!!, 0.01f)
+    }
+
+    @Test fun coolantFromCan() {
+        // Byte 2 = 0xA8 (168): 168*0.5 - 1 = 83 °C.
+        assertEquals(83f, decode(0x3BB, "00 06 A8 00 00 00 00 00")[Signal.COOLANT]!!, 0.01f)
+        assertTrue(CorollaDecoder.decode(0x3BB, hex("00 06")).isEmpty())
+    }
+
+    @Test fun outsideTemp() {
+        // Byte 3 = 0x3E (62): 62 - 48 = 14 °C.
+        assertEquals(14f, decode(0x3B0, "00 00 00 3E 00 00 00 00")[Signal.AMBIENT]!!, 0.01f)
+    }
+
+    @Test fun odometerKm() {
+        // Bytes 4-7 big-endian: 0x0003A89D = 239 773 km.
+        assertEquals(239773f, decode(0x611, "00 00 00 00 00 03 A8 9D")[CanSignal.ODOMETER]!!, 0.5f)
+        assertTrue(CorollaDecoder.decode(0x611, hex("00 00 00 00")).isEmpty())
+    }
+
+    @Test fun fuelLevelFromCan() {
+        // Byte 5 como % del tanque: 0xFF = 100 %, 0xB4 (180) ≈ 70.6 %.
+        assertEquals(100f, decode(0x612, "00 00 00 00 00 FF 00 00")[Signal.FUEL]!!, 0.5f)
+        assertEquals(70.6f, decode(0x612, "00 00 00 00 00 B4 00 00")[Signal.FUEL]!!, 0.2f)
+    }
+
     @Test fun everythingDecodedIsListedAsProvided() {
         val frames = mapOf(
             0x0B4 to "00 00 00 00 00 17 70 00", 0x1C4 to "07 D0 00 00 00 00 00 00", 0x2C1 to "00 00 00 00 00 00 50 00",
@@ -73,6 +105,8 @@ class CorollaDecoderTest {
             0x3B7 to "00 30 00 00 00 00 00 00", 0x620 to "10 00 00 00 B0 60 00 50", 0x610 to "20 00 00 64 D0 FF FD 40",
             0x2D8 to "00 10 20 00 00 00 00 00", 0x622 to "12 00 08 70 00 00 00 00", 0x614 to "29 00 00 38 00 00 AC E6",
             0x2F3 to "00 08 01 00 00 00 00 00", 0x621 to "11 80 03 00 00 00 00 00",
+            0x3BB to "00 06 A8 00 00 00 00 00", 0x3B0 to "00 00 00 3E 00 00 00 00",
+            0x611 to "00 00 00 00 00 03 A8 9D", 0x612 to "00 00 00 00 00 FF 00 00",
         )
         val internal = setOf(CorollaDecoder.GEAR_1D0, CorollaDecoder.MANUAL_3BC)
         for ((id, data) in frames) for (s in decode(id, data).keys) {

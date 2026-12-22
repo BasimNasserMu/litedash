@@ -167,6 +167,12 @@ val GaugeSpecs = listOf(
         min = 0f, max = 100f, warning = { it <= 12f },
     ),
     GaugeSpec(
+        // Temperatura exterior: por OBD (PID 46) o por el bus CAN, el que gane.
+        Signal.AMBIENT, R.string.gauge_ambient, R.string.gauge_ambient_tag, Icons.thermometer, ticks = 7,
+        shown = { v, u -> v.toFahrenheit(u.fahrenheit) }, unit = { if (it.fahrenheit) R.string.unit_f else R.string.unit_c }, decimals = 0,
+        min = -20f, max = 50f,
+    ),
+    GaugeSpec(
         Signal.VOLTAGE, R.string.gauge_voltage, R.string.gauge_voltage_tag, Icons.battery, ticks = 6,
         shown = { v, _ -> v }, unit = { R.string.unit_volts }, decimals = 1,
         min = 10f, max = 16f, warning = { it < RESTING_MIN_V || it > CHARGING_MAX_V },
@@ -216,6 +222,18 @@ val GaugeSpecs = listOf(
         CanSignal.CRUISE_SET, R.string.gauge_cruise, null, Icons.speed, ticks = 6,
         shown = { v, u -> v.toMiles(u.miles) }, unit = { if (it.miles) R.string.unit_mph else R.string.unit_kmh }, decimals = 0,
         min = 0f, max = 180f, red = 1000f, imperial = ImperialScale(120f * KM_PER_MILE, 6), canOnly = true,
+    ),
+    GaugeSpec(
+        // Presión del freno (sensor del cilindro maestro): un alto en seco ronda 100 bar.
+        CanSignal.BRAKE_PRESSURE, R.string.gauge_brake, R.string.gauge_brake_tag, Icons.brake, ticks = 4,
+        shown = { v, _ -> v }, unit = { R.string.unit_bar }, decimals = 0,
+        min = 0f, max = 160f, canOnly = true,
+    ),
+    GaugeSpec(
+        // Odómetro: los km totales del auto (del tablero). El arco no dice mucho; el número es lo que importa.
+        CanSignal.ODOMETER, R.string.gauge_odometer, R.string.gauge_odometer_tag, Icons.road, ticks = 4,
+        shown = { v, u -> v.toMiles(u.miles) }, unit = { if (it.miles) R.string.unit_mi else R.string.unit_km }, decimals = 0,
+        min = 0f, max = 300_000f, imperial = ImperialScale(200_000f, 4), canOnly = true,
     ),
 )
 
