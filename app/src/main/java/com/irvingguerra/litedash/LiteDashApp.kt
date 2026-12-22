@@ -124,6 +124,8 @@ class LiteDashApp : Application() {
             phoneLazy = phoneLazy,
             // Barato si no hay adaptador: solo escucha el aviso de USB enchufado.
             can = CanRepository(this, bus).apply { start() },
+            // Enlaza el chip del equipo NWD si existe; si no, queda UNAVAILABLE sin estorbar.
+            nwd = NwdKernelSource(this, bus).apply { start() },
         ).also { CruiseBanner(this, it).start() }
     }
     val dependencies: Dependencies by dependenciesLazy

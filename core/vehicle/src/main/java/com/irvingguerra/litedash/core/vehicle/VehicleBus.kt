@@ -34,8 +34,12 @@ object Signal {
     const val BOOST = "boost"           // kPa sobre la presión del aire (negativo = vacío)
 }
 
-/** De dónde viene un dato; con varias fuentes para la misma señal gana la mayor. */
-enum class Source(val priority: Int) { GPS(1), OBD(2), CAN(3), TPMS(4) }
+/**
+ * De dónde viene un dato; con varias fuentes para la misma señal gana la mayor.
+ * NWD es la más débil (0): el chip del equipo da el voltaje de la batería solo cuando no hay
+ * OBD ni CAN, que lo leen del propio auto.
+ */
+enum class Source(val priority: Int) { NWD(0), GPS(1), OBD(2), CAN(3), TPMS(4) }
 
 /**
  * El tablero nunca le habla directo al OBD ni al GPS: lee aquí. Cada fuente publica

@@ -228,6 +228,8 @@ class Dependencies(
     private val phoneLazy: Lazy<PhoneLink>,
     /** El bus CAN por un adaptador USB (solo escucha): se conecta solo al enchufarlo. */
     val can: CanRepository,
+    /** El chip del equipo NWD (voltaje de la batería y la fuente de audio): enlaza si hay servicio. */
+    val nwd: NwdKernelSource,
 ) {
     /** Estado de Compose: las piezas que preguntaron antes de que existiera se vuelven a dibujar. */
     private val obdCreated = mutableStateOf(false)
