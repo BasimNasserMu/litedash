@@ -41,25 +41,33 @@ class BootReceiver : BroadcastReceiver() {
         if (action == BootLaunch.NWD_MCU_STATE && !BootLaunch.nwdAccOn(intent.extras?.get(BootLaunch.NWD_MCU_EXTRA))) return
         val app = context.applicationContext
         if (!BootLaunch.enabled(app)) return
-        val log = app.getSharedPreferences(BootLaunch.LOG, Context.MODE_PRIVATE)
-        val up = SystemClock.elapsedRealtime()
-        val boot = bootCount(app)
-        val last = Stamp(log.getLong(KEY_UPTIME, -1L), log.getInt(KEY_BOOT, NO_BOOT))
-        if (repeated(last, Stamp(up, boot), memory)) return
-        // El sello va antes de esperar: los avisos que llegan juntos en esos segundos ya no pasan.
-        memory = up
-        log.edit { putLong(KEY_UPTIME, up).putInt(KEY_BOOT, boot) }
-        val pending = goAsync()
-        // Se espera a que el sistema termine de abrir su launcher, para quedar encima.
-        Handler(Looper.getMainLooper()).postDelayed({
-            // Desde Android 10, sin el permiso el sistema bloquea la apertura sin avisar: se anota.
-            val ok = BootLaunch.allowed(app) && BootLaunch.open(app)
-            log.edit { putString(KEY_ACTION, action).putLong(KEY_OPENED_AT, System.currentTimeMillis()).putBoolean(KEY_OK, ok) }
-            pending.finish()
-        }, DELAY_MS)
+        bringUp(app, action)
     }
 
     companion object {
+        /**
+         * LiteDash al frente al encender: al momento (antes se esperaban 3 s fijos a que la pantalla abriera su launcher)
+         * y otra vez a los [RETRY_MS] si algo quedó encima: la pantalla abre su launcher de fábrica y reabre las apps de
+         * la última vez (NWD: mapa y pantalla dividida, hasta unos 4 s después del arranque). Si LiteDash ya está al
+         * frente, no se toca. Una vez por encendido aunque llegue por varios caminos ([repeated]).
+         */
+        internal fun bringUp(app: Context, action: String) {
+            val log = app.getSharedPreferences(BootLaunch.LOG, Context.MODE_PRIVATE)
+            val up = SystemClock.elapsedRealtime()
+            val boot = bootCount(app)
+            val last = Stamp(log.getLong(KEY_UPTIME, -1L), log.getInt(KEY_BOOT, NO_BOOT))
+            if (repeated(last, Stamp(up, boot), memory)) return
+            // El sello va primero: los avisos que llegan juntos en estos segundos ya no pasan.
+            memory = up
+            log.edit { putLong(KEY_UPTIME, up).putInt(KEY_BOOT, boot) }
+            // Desde Android 10, sin el permiso el sistema bloquea la apertura sin avisar: se anota.
+            val ok = BootLaunch.allowed(app) && BootLaunch.open(app)
+            log.edit { putString(KEY_ACTION, action).putLong(KEY_OPENED_AT, System.currentTimeMillis()).putBoolean(KEY_OK, ok) }
+            if (!ok) return
+            val main = Handler(Looper.getMainLooper())
+            for (ms in RETRY_MS) main.postDelayed({ if (!MainActivity.inFront) BootLaunch.open(app) }, ms)
+        }
+
         /** Cuándo se abrió ([up], tiempo desde el arranque; -1 = nunca) y en qué arranque ([boot]; [NO_BOOT] = no se sabe). */
         internal class Stamp(val up: Long, val boot: Int)
 
@@ -94,7 +102,8 @@ class BootReceiver : BroadcastReceiver() {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) NO_BOOT
             else runCatching { Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, NO_BOOT) }.getOrDefault(NO_BOOT)
 
-        private const val DELAY_MS = 3_000L
+        /** Cuándo se vuelve a mirar si LiteDash sigue al frente tras abrirla al encender. */
+        private val RETRY_MS = longArrayOf(1_500L, 3_000L, 6_000L)
         private const val DEBOUNCE_MS = 30_000L
         private const val KEY_UPTIME = "opened_uptime"
         private const val KEY_BOOT = "opened_boot"
@@ -145,6 +154,20 @@ object BootLaunch {
     /** La pantalla de Android para dar "Mostrar sobre otras apps" a LiteDash. */
     fun permissionIntent(context: Context): Intent =
         appSettingsIntent(context, Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
+
+    /**
+     * El proceso de LiteDash acaba de nacer: si es al poco de arrancar la pantalla, LiteDash se abre ya. Android
+     * levanta el proceso antes del aviso de arranque (el servicio de la música, por el acceso a notificaciones) y
+     * la pantalla NWD reparte ese aviso unos 4 s tarde: así se ve unos 8 s antes. Fuera del arranque, nada.
+     */
+    fun onProcessStart(context: Context) {
+        val app = context.applicationContext
+        if (SystemClock.elapsedRealtime() > EARLY_BOOT_MS || !enabled(app)) return
+        Handler(Looper.getMainLooper()).post { BootReceiver.bringUp(app, "process-start") }
+    }
+
+    /** Hasta cuándo, desde que arranca la pantalla, un proceso nuevo cuenta como "al encender". */
+    private const val EARLY_BOOT_MS = 120_000L
 
     fun open(context: Context): Boolean = runCatching {
         context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

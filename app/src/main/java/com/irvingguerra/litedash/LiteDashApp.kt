@@ -145,6 +145,8 @@ class LiteDashApp : Application() {
             override fun onRemoved(notification: StatusBarNotification) = dependencies.navigation.removed(notification)
         }
         watchUsbOffer()
+        // Recién arrancada la pantalla: LiteDash al frente ya, sin esperar el aviso de arranque.
+        BootLaunch.onProcessStart(this)
         // La caché del mapa «Completo» de OSM ya no se usa: se borra una vez, en otro hilo.
         thread(name = "old-map-cache") { TileStore.dropRetiredCache(this) }
         // Un idioma bajado (el elegido o, con «Como el sistema», el del sistema) se pone al día solo (la lista se revisa a
