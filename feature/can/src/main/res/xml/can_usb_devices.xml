@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptador CAN USB: Waveshare USB-CAN-FD-B (04D8:0053, en decimal). Solo este: no toca otros chips. -->
+<!--
+    Adaptador CAN USB: LilyGO T-CAN485, su CH9102F (1A86:55D4, en decimal). Solo este: no toca otros chips
+    (los CH340 de los cables ELM327 y receptores de llantas son 1A86:7523).
+-->
 <resources>
-    <usb-device vendor-id="1240" product-id="83" />
+    <usb-device vendor-id="6790" product-id="21972" />
 </resources>

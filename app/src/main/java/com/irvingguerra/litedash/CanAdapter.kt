@@ -34,7 +34,7 @@ internal fun CanAdapterCard(d: Dependencies, onCarView: () -> Unit = {}) {
 
     val status = when (can.state) {
         CanState.IDLE -> "Off"
-        CanState.NO_ADAPTER -> "No adapter (plug in the Waveshare USB-CAN-FD-B)"
+        CanState.NO_ADAPTER -> "No adapter (plug in the LilyGO T-CAN485)"
         CanState.NO_PERMISSION -> "Waiting for USB permission"
         CanState.CONNECTING -> "Connecting…"
         CanState.ON -> "Listening (listen-only)  ·  %.0f frames/s  ·  %d IDs".format(can.framesPerSecond, can.idsSeen)

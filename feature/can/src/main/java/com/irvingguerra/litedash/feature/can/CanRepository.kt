@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicInteger
 enum class CanState { IDLE, NO_ADAPTER, NO_PERMISSION, CONNECTING, ON, ERROR }
 
 /**
- * El bus CAN del auto por un adaptador USB (hoy el Waveshare), solo escuchando. Se conecta solo al enchufarlo
+ * El bus CAN del auto por la LilyGO T-CAN485 enchufada por USB, solo escuchando. Se conecta solo al enchufarlo
  * (o si ya estaba al arrancar), decodifica con [CorollaDecoder] y publica en el [VehicleBus] como [Source.CAN],
  * que gana sobre el OBD: la velocidad y las RPM del CAN reemplazan a las del escáner sin tocar nada más.
  *
@@ -88,7 +88,7 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
         manager.deviceList.values.firstOrNull(::isAdapter)?.let(::connect)
     }
 
-    private fun isAdapter(d: UsbDevice) = d.vendorId == WaveshareProtocol.VENDOR_ID && d.productId == WaveshareProtocol.PRODUCT_ID
+    private fun isAdapter(d: UsbDevice) = d.vendorId == SlcanProtocol.VENDOR_ID && d.productId == SlcanProtocol.PRODUCT_ID
 
     private fun connect(device: UsbDevice) {
         if (reader != null || state == CanState.CONNECTING) return
@@ -103,7 +103,7 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
         }
         state = CanState.CONNECTING
         detail = null
-        val l = WaveshareUsbLink(manager, device)
+        val l = SlcanUsbLink(manager, device)
         link = l
         reader = Thread({
             try {

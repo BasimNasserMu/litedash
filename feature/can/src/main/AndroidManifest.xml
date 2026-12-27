@@ -9,7 +9,7 @@
         <!--
             Adaptador CAN conectado: Android ofrece "usar siempre LiteDash" y el permiso queda dado
             (no se pide en cada encendido ni cada vez que el adaptador se reconecta). Sin pantalla y en
-            su propia tarea. Prendida siempre: el filtro solo reconoce al Waveshare (04D8:0053).
+            su propia tarea. Prendida siempre: el filtro solo reconoce a la LilyGO T-CAN485 (1A86:55D4).
         -->
         <activity
             android:name=".CanAttachActivity"
