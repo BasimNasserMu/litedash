@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,7 +67,7 @@ import com.irvingguerra.litedash.feature.can.CanState
 
 /**
  * El auto visto por el bus CAN (desarrollo, sin traducir todavía), a pantalla completa con dos pestañas:
- * - Manejo: velocidad, marcha y crucero del lado del conductor (a la izquierda) y el mapa en el resto; los avisos
+ * - Manejo: velocidad y marcha del lado del conductor (a la izquierda) y el mapa en el resto; los avisos
  *   (puerta abierta, cinturón, freno de mano andando) caen sobre el mapa solo cuando pasan.
  * - Carrocería: puertas, luces, limpiaparabrisas, seguros, cinturones y freno de mano con los testigos de siempre
  *   del tablero (prendidos en su color, apagados en gris, rojo lo que pide atención).
@@ -77,11 +76,6 @@ import com.irvingguerra.litedash.feature.can.CanState
 @Composable
 internal fun CarViewPanel(d: Dependencies, close: () -> Unit) {
     var body by rememberSaveable { mutableStateOf(false) }
-    // Aquí ya está la tarjeta del crucero: el aviso sobre otras apps no se pone encima.
-    DisposableEffect(Unit) {
-        CruiseBanner.hiddenByCarView = true
-        onDispose { CruiseBanner.hiddenByCarView = false }
-    }
     Box(
         Modifier
             .fillMaxSize()
@@ -163,7 +157,6 @@ private fun ColumnScope.DriveReadout(d: Dependencies, car: CarRead, openBody: ()
         }
         Label(rpm?.let { "%,.0f rpm".format(it) } ?: "— rpm", Typography.small, c.textMuted)
     }
-    CruiseCard(car, miles, Modifier.padding(top = 18.dp))
     Spacer(Modifier.weight(1f))
     StatusTiles(car, openBody)
 }
@@ -183,39 +176,6 @@ private fun GearChip(gear: String) {
         contentAlignment = Alignment.Center,
     ) { Label(gear, TextStyle(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold), ink, 1) }
 }
-
-/**
- * El crucero como en el aviso que se acordó (8 dic): ícono en su cuadro de color, qué pasa, la velocidad y una
- * etiqueta. Verde sosteniendo, ámbar en pausa (con lo que retomaría), gris listo; apagado no se ve.
- */
-@Composable
-private fun CruiseCard(car: CarRead, miles: Boolean, modifier: Modifier = Modifier) {
-    val c = LocalColors.current
-    if (car.on(CanSignal.CRUISE_MAIN) != true) return
-    val set = car.v(CanSignal.CRUISE_SET)?.takeIf { it > 0f }?.toMiles(miles)?.let { "%.0f".format(it) }
-    val unit = if (miles) "mph" else "km/h"
-    val (title, big, tag, color) = when {
-        car.on(CanSignal.CRUISE_ENGAGED) == true -> Quad("Cruise set", "${set ?: "—"} $unit", "ON", c.good)
-        set != null -> Quad("Cruise paused", "was $set $unit", "PAUSED", c.warning)
-        else -> Quad("Cruise ready", "Press SET", "READY", c.textMuted)
-    }
-    Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(c.surfaceHigh).padding(start = 12.dp, end = 18.dp, top = 12.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(color.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
-            Icon(Icons.speed, color, 28.dp)
-        }
-        Column(Modifier.weight(1f)) {
-            Label(title, Typography.small, c.textMuted, 1)
-            Label(big, TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold), maxLines = 1)
-        }
-        Tag(tag, color)
-    }
-}
-
-private data class Quad(val a: String, val b: String, val c: String, val color: Color)
 
 @Composable
 private fun Tag(text: String, color: Color) {

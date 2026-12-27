@@ -93,7 +93,7 @@ internal class CruiseBanner(private val context: Context, private val d: Depende
                 }
         }
         scope.launch {
-            snapshotFlow { (event != null || engagedAt != null) && d.prefs.cruiseBanner && !hiddenByCarView }
+            snapshotFlow { (event != null || engagedAt != null) && d.prefs.cruiseBanner }
                 .distinctUntilChanged()
                 .collectLatest { show -> if (show) attach() else detachSoon() }
         }
@@ -141,9 +141,6 @@ internal class CruiseBanner(private val context: Context, private val d: Depende
     }
 
     companion object {
-        /** La vista del auto ya tiene su tarjeta de crucero: mientras está abierta el aviso no se pone encima. */
-        var hiddenByCarView by mutableStateOf(false)
-
         private const val EVENT_MS = 4_000L
         private const val FADE_MS = 250L
         private const val TOP_DP = 12
