@@ -51,6 +51,11 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
     private val frameCount = AtomicInteger()
     private var rateFrom = 0L
 
+    /** Lo que dijo la placa al abrir, para el puente (se lee desde sus hilos). */
+    @Volatile private var bridgeInfo: String? = null
+    /** Las mismas tramas en SLCAN en 127.0.0.1:35001, para otras herramientas en la pantalla ([CanBridge]). */
+    val bridge = CanBridge { bridgeInfo }
+
     private var link: CanLink? = null
     private var reader: Thread? = null
     private var cancelPermission: (() -> Unit)? = null
@@ -64,6 +69,7 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
         val attached = watchUsbAttached(context) { if (isAdapter(it)) connect(it) }
         val detached = watchUsbDetached(context) { if (isAdapter(it)) disconnect(CanState.NO_ADAPTER, null) }
         stopWatching = { attached(); detached() }
+        bridge.start()
         main.post(tick)
         val present = manager.deviceList.values.firstOrNull(::isAdapter)
         if (present != null) connect(present) else state = CanState.NO_ADAPTER
@@ -77,6 +83,7 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
         stopWatching = null
         main.removeCallbacks(tick)
         disconnect(CanState.IDLE, null)
+        bridge.stop()
     }
 
     /** Volver a intentar (botón de la pantalla, o tras un error). */
@@ -111,6 +118,7 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
                 main.post {
                     if (link === l) {
                         adapterInfo = l.info
+                        bridgeInfo = l.info
                         state = CanState.ON
                     }
                 }
@@ -134,6 +142,7 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
         ids.clear()
         published.clear()
         bus.clear(Source.CAN)
+        bridgeInfo = null
         framesPerSecond = 0f
         idsSeen = 0
         state = next
@@ -144,6 +153,7 @@ class CanRepository(private val context: Context, private val bus: VehicleBus) {
     private fun onFrames(frames: List<CanFrame>) {
         val now = SystemClock.elapsedRealtime()
         frameCount.addAndGet(frames.size)
+        bridge.publish(frames)
         for (f in frames) {
             ids.add(f.id)
             if (f.extended || f.id !in CorollaDecoder.IDS) continue
